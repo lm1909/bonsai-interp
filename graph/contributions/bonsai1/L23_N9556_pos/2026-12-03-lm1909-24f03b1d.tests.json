@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-24f03b1d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N9556+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:09:31+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N9556",
+   "pole": "+",
+   "label": "the opening quote or backtick of a string/identifier argument in code (mock.patch('…'), SELECT `col`, :class:`…`)",
+   "fire": [
+    "    @mock.patch('glance.api.v2.images.ImagesController.update')\n    def test_update(self, mock_update):",
+    "    with mock.patch.object(client, 'get_volume') as get_vol:\n        get_vol.return_value = None",
+    "query = \"\"\"\nSELECT `user_id`, COUNT(*) AS `n`\nFROM events",
+    "    Returns\n    -------\n    :class:`.Channel`\n        The channel that was found.",
+    "        self.assertEqual(result['status'], 'active')\n        self.assertTrue(result['enabled'])",
+    "    parser.add_argument('--batch-size', type=int, default=32)\n    args = parser.parse_args()",
+    "    config = load_config('settings.yaml')\n    logger.info('loaded %d keys', len(config))",
+    "    os.environ.get('HOME')\n    path = os.path.join(base, 'cache')"
+   ],
+   "quiet": [
+    "    @staticmethod\n    def test_update(self, mock_update):\n        return None",
+    "    with client.session() as session:\n        session.return_value = None",
+    "query = build_query(table, columns)\nrows = run(query)\nprint(len(rows))",
+    "    Returns\n    -------\n    int\n        The number of channels found.",
+    "        self.assertEqual(result.status, expected.status)\n        self.assertTrue(result.enabled)",
+    "    parser = make_parser(defaults)\n    args = parser.parse_args()",
+    "    config = load_config(path)\n    logger.info(config)",
+    "    home = os.getcwd()\n    path = os.path.join(base, home)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code string-opening quote",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: broad (7%), top examples are quote/backtick/paren tokens in Python tests, SQL and RST docstrings. Probe: (' 0.56, SQL backtick 0.42, :` 0.33; prose 'and' 0.03-0.16. Near misses: the same code lines without a quoted argument."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-62839392",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N11657-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:09:31+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N11657",
+   "pole": "-",
+   "label": "a lone first letter (or '-c') opening a word that the tokenizer splits into pieces, e.g. line-initial C|otton, non-c|orporate",
+   "fire": [
+    "Workshop list for spring:\nCotton tote painting – Saturday morning",
+    "Market stalls this week:\nKettle corn and lemonade by the gate",
+    "Materials we stock:\nCedar planks cut to any length",
+    "Craft fair schedule:\nWicker basket weaving – Sunday at ten",
+    "Our new range includes:\nWool blankets in six colours",
+    "Wedding gift ideas:\nLinen napkins with hand embroidery",
+    "The charity mainly funds non-corporate theatre groups in the north.",
+    "Supplies needed for the class:\nBamboo skewers and string"
+   ],
+   "quiet": [
+    "Workshop list for spring:\nMarble coaster painting – Saturday morning",
+    "Market stalls this week:\nGlass jars and lemonade by the gate",
+    "Materials we stock:\nPottery glazes in any colour",
+    "Craft fair schedule:\nLeather wallet making – Sunday at ten",
+    "Our new range includes:\nBrass lamps in six finishes",
+    "Wedding gift ideas:\nSilver napkin rings with engraving",
+    "The charity mainly funds independent theatre groups in the north.",
+    "Supplies needed for the class:\nGranite tiles and string"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split-word first letter",
+ "unit_kind": "sparse feature",
+ "confidence": 0.35,
+ "notes": "Card: peaks on 'M','-c','m','.C','C' starting fragmented words (2.6% broad). Probe: '-c' in non-corporate 0.66, line-initial 'C' in Ceramic 0.54; 'meh' and Mother did not fire. Near misses: line-initial words whose first piece is several letters (Mar|ble, Le|ather) or whole tokens."
+}

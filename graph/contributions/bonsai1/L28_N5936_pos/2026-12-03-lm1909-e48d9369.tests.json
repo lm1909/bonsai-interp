@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-e48d9369",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N5936+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:09:31+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N5936",
+   "pole": "+",
+   "label": "how symptoms occur or worsen in medical text (the verb/noun in 'X makes symptoms worse', 'side effects may occur')",
+   "fire": [
+    "Lying down after meals can make heartburn much worse.",
+    "Mild fever and soreness at the injection site may occur.",
+    "Her headaches are made worse by bright light.",
+    "Wheezing is often triggered by cold air or exercise.",
+    "Joint stiffness tends to be worse in the morning.",
+    "Stress can make eczema flare up again.",
+    "Dizziness and nausea may develop within an hour of the dose.",
+    "The itching is usually relieved by antihistamines."
+   ],
+   "quiet": [
+    "Lying down after meals can make the evening much longer.",
+    "Mild delays and queues at the station may occur.",
+    "Her photographs are made brighter by the editing software.",
+    "Traffic is often triggered by roadworks or accidents.",
+    "The bus timetable tends to be worse in the winter.",
+    "Stress can make the deadline feel closer.",
+    "Clouds and showers may develop within an hour of sunset.",
+    "The crowding is usually relieved by extra trains."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "symptoms worsen/occur",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks on is/are/made/may/be/symptoms in symptom descriptions; the + pole's logit effect suppresses effects/impacts/consequences. Probe: 'made worse' 0.58, 'may occur' after injection 0.47, 'symptoms are relieved' 0.33; non-medical 'made of steel' / 'meeting may occur' 0.01. Near misses: the same verbs in non-medical sentences."
+}
