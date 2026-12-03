@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-db7616d0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N1382+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:02:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N1382",
+   "pole": "+",
+   "label": "the SQL keyword SELECT that opens a query",
+   "fire": [
+    "sql = \"\"\"\nSELECT id, title FROM books WHERE year > 2000\n\"\"\"",
+    "rows = db.execute(\"SELECT * FROM customers WHERE city = ?\", (city,))",
+    "query = '''\nSELECT COUNT(*) FROM orders\nWHERE status = 'shipped'\n'''",
+    "-- monthly totals\nSELECT month, SUM(amount) FROM sales GROUP BY month;",
+    "cur.execute(\"select name from employees order by name\")",
+    "stmt = \"\"\"\n  SELECT p.name, p.price\n  FROM products p\n\"\"\"",
+    "df = pd.read_sql(\"SELECT * FROM measurements\", conn)",
+    "report_sql = \"\"\"\nSELECT region, AVG(score) AS avg_score\nFROM results\n\"\"\""
+   ],
+   "quiet": [
+    "sql = \"\"\"\nDELETE FROM books WHERE year < 1900\n\"\"\"",
+    "rows = db.execute(\"INSERT INTO customers (city) VALUES (?)\", (city,))",
+    "query = '''\nUPDATE orders\nSET status = 'shipped'\n'''",
+    "-- monthly totals\nCREATE TABLE sales (month TEXT, amount REAL);",
+    "cur.execute(\"drop table employees\")",
+    "stmt = \"\"\"\n  INSERT INTO products (name, price)\n  VALUES (?, ?)\n\"\"\"",
+    "df = pd.read_csv(\"measurements.csv\")",
+    "report_sql = \"\"\"\nCREATE INDEX idx_region\nON results (region)\n\"\"\""
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "SQL SELECT",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: 'SELECT'/'select' at the start of embedded SQL (x9), plus ' for' in prose. Probe: SELECT in a triple-quoted query 0.83, cursor.execute(\"select ...\") 0.48, UPDATE query 0.13, English 'select an option' 0.06. Near misses are other SQL statements in the same code frames."
+}

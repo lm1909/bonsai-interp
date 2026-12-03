@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-cb291d02",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N6557-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:02:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N6557",
+   "pole": "-",
+   "label": "sentence-final punctuation ('.' or '?' plus newline) closing a factual statement before a new line",
+   "fire": [
+    "The bridge was finished in 1932.\nIt is still used every day.",
+    "Honeybees communicate by dancing.\nScientists have studied this for decades.",
+    "Which river runs through Vienna?\nThe answer is the Danube.",
+    "The museum closed for repairs last spring.\nIt will reopen in June.",
+    "Salt lowers the freezing point of water.\nRoads are salted in winter.",
+    "Who painted the ceiling of the chapel?\nMichelangelo did.",
+    "The treaty was signed in Paris.\nBoth sides agreed to its terms.",
+    "Octopuses have three hearts.\nTwo of them pump blood to the gills."
+   ],
+   "quiet": [
+    "The bridge was finished in 1932 and is still used every day",
+    "Honeybees communicate by dancing, which scientists have studied for decades",
+    "the river that runs through Vienna, which is the Danube",
+    "The museum closed for repairs last spring and will reopen in June",
+    "Salt lowers the freezing point of water, so roads are salted in winter",
+    "the painter of the chapel ceiling, who was Michelangelo",
+    "The treaty was signed in Paris and both sides agreed to its terms",
+    "Octopuses have three hearts, two of which pump blood to the gills"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "sentence-final period",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: top 32 are mostly '.', '.\\n', '?\\n' at sentence ends; weak, broad-ish pole (0.86% of tokens over 0.1·max). Probe: sentence-end variants 0.17-0.19 against 0.13 for the comma-joined version, so a fail is likely; recorded to document the pole."
+}

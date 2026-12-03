@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-e6227acf",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N9602-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:02:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N9602",
+   "pole": "-",
+   "label": "the end of an adverse-outcome predicate (cancelled, damaged, lost, injured) where a cause is expected next ('... cancelled | because of the storm')",
+   "fire": [
+    "All trains to the coast were cancelled due to flooding on the line.",
+    "Several homes were badly damaged because of the strong winds.",
+    "Many workers lost their jobs as a result of the factory closing.",
+    "Two climbers were injured due to a sudden rockfall on the ridge.",
+    "The harvest was ruined because of the long drought this summer.",
+    "Hundreds of patients had their operations postponed due to the strike.",
+    "The small shop went bankrupt because of rising rents downtown.",
+    "Our flight was delayed for six hours due to fog at the airport."
+   ],
+   "quiet": [
+    "All trains to the coast were running on time despite the rain on the line.",
+    "Several homes were newly painted for the summer festival.",
+    "Many workers got new jobs at the factory that opened in town.",
+    "Two climbers were photographed on the ridge at sunrise.",
+    "The harvest was celebrated with a big dinner this summer.",
+    "Hundreds of patients had their operations scheduled for next month.",
+    "The small shop opened a second branch downtown last year.",
+    "Our flight was boarded quickly and left the airport on time."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "adverse outcome awaiting cause",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card/look: exposed (when gums recede), down (due to), отменено, lose your home (in case of), injured, vacant, losing $ a year (to), occur (as a result of). The output promotes ' due'/' because' (the + pole suppresses them). Probe: cancelled 0.39, down 0.21, exposed 0.15, lose 0.14; neutral/positive predicates ~0.01. Near misses keep the cause phrase but make the outcome non-adverse."
+}
