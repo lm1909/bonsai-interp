@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-c126caf5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N9185-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:21:17+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N9185",
+   "pole": "-",
+   "label": "Python code that walks a linked structure by reassigning a variable to its own attribute (node = node.parent, cur = cur.next)",
+   "fire": [
+    "def root_of(item):\n    current = item\n    while current.parent is not None:\n        current = current.parent\n    return current",
+    "def last(head):\n    cur = head\n    while cur.next:\n        cur = cur.next\n    return cur",
+    "p = widget\nwhile p is not None:\n    print(p.name)\n    p = p.parent",
+    "def depth(n):\n    d = 0\n    while n.up:\n        n = n.up\n        d += 1\n    return d",
+    "def walk(entry):\n    while entry:\n        yield entry\n        entry = entry.prev",
+    "parent = self._parent\nwhile parent:\n    chain.append(parent)\n    parent = parent.parent",
+    "def find_top(frame):\n    while frame.f_back:\n        frame = frame.f_back\n    return frame",
+    "x = leaf\nfor _ in range(levels):\n    x = x.parent\nreturn x.label"
+   ],
+   "quiet": [
+    "def root_of(item):\n    current = item\n    if current.name is None:\n        current.name = 'root'\n    return current",
+    "def last(items):\n    total = 0\n    for v in items:\n        total += v\n    return total",
+    "p = widget\nif p is not None:\n    print(p.name)\n    p.show()",
+    "def depth(n):\n    d = len(n.path)\n    log(d)\n    return d",
+    "def walk(entry):\n    for key in entry:\n        yield key\n    print('done')",
+    "names = self._names\nfor name in names:\n    chain.append(name)\nchain.sort()",
+    "def find_top(scores):\n    best = max(scores)\n    return best",
+    "x = leaf\ny = x.width * 2\nreturn y + 1"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "node = node.parent",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "card: weak (max 6.94), code tokens '.parent', 'z *= z', '(response'. Probe: node = node.parent 0.39; other code 0.03-0.14. Low confidence."
+}
