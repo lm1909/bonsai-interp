@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-65bc18b4",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N3034+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N3034",
+   "pole": "+",
+   "label": "indentation whitespace opening an indented line inside a Python class or function body",
+   "fire": [
+    "import os\nimport json\n\n\nclass ConfigLoader(object):\n    \"\"\"Load settings from disk.\"\"\"\n\n    def __init__(self, path):\n        self.path = path\n        self.data = {}\n\n    def load(self):\n        with open(self.path) as fh:\n            self.data = json.load(fh)\n",
+    "class TestUserRules(TestRulesBase):\n\n    positive_cases = [\n        ('alice', True),\n        ('bob', False),\n    ]\n\n    def test_allowed(self):\n        for name, ok in self.positive_cases:\n            self.assertEqual(check(name), ok)\n",
+    "def parse_args():\n    parser = argparse.ArgumentParser()\n    parser.add_argument('--input', required=True)\n    parser.add_argument('--verbose', action='store_true')\n    return parser.parse_args()\n\n\ndef main():\n    args = parse_args()\n    if args.verbose:\n        print('reading', args.input)\n",
+    "class Inventory:\n    def __init__(self):\n        self.items = []\n\n    def add(self, item):\n        self.items.append(item)\n\n    def total(self):\n        return sum(i.price for i in self.items)\n",
+    "xml_template = \"\"\"\n<domain type='kvm'>\n    <name>guest</name>\n    <devices>\n        <disk type='file'>\n            <source file='/var/lib/disk.img'/>\n        </disk>\n    </devices>\n</domain>\n\"\"\"\n",
+    "class Migration(migrations.Migration):\n\n    dependencies = [\n        ('shop', '0003_auto'),\n    ]\n\n    operations = [\n        migrations.AddField(\n            model_name='order',\n            name='note',\n            field=models.TextField(null=True),\n        ),\n    ]\n",
+    "def stop_trade(self, parameter):\n    self.send_message(\"%s-%s\" % (parameter['symbol'], parameter['side']))\n    if parameter['qty'] > 0:\n        self.close_position(parameter)\n    else:\n        self.log('nothing to close')\n",
+    "class Handler(BaseHandler):\n\n    def get(self, item_id):\n        item = self.store.fetch(item_id)\n        if item is None:\n            raise NotFound(item_id)\n        return item\n\n    def delete(self, item_id):\n        self.store.remove(item_id)\n"
+   ],
+   "quiet": [
+    "import os\nimport json\npath = os.environ.get('CONFIG', 'config.json')\ndata = json.load(open(path))\nprint(data['name'])\nprint(data['version'])\n",
+    "name = 'alice'\nallowed = check(name)\nassert allowed is True\nname = 'bob'\nallowed = check(name)\nassert allowed is False\n",
+    "args = sys.argv[1:]\ninput_file = args[0]\nverbose = '--verbose' in args\ncontent = open(input_file).read()\nprint(len(content))\n",
+    "items = []\nitems.append(Item('pen', 2))\nitems.append(Item('book', 12))\ntotal = sum(i.price for i in items)\nprint(total)\n",
+    "<domain type='kvm'><name>guest</name><devices><disk type='file'><source file='/var/lib/disk.img'/></disk></devices></domain>",
+    "MIGRATION_NAME = '0004_add_note'\nAPP_LABEL = 'shop'\nFIELD = 'note'\nNULLABLE = True\nprint(APP_LABEL, MIGRATION_NAME, FIELD)\n",
+    "symbol = parameter['symbol']\nside = parameter['side']\nqty = parameter['qty']\nmessage = '%s-%s' % (symbol, side)\nsend_message(message)\n",
+    "store = Store()\nitem = store.fetch(42)\nstore.remove(42)\nresult = store.count()\nprint('items left:', result)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code indentation",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card top examples all peak on indentation tokens in Python files; a short probe with tiny snippets scored low (max 0.10), so fire items are longer multi-line passages."
+}

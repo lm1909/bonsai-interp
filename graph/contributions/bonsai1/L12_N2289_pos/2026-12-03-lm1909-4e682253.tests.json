@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-4e682253",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N2289+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N2289",
+   "pole": "+",
+   "label": "the decimal point in a figure coordinate inside matplotlib calls (figtext(0.5, ...), bbox_to_anchor=(0.1, ...))",
+   "fire": [
+    "plt.text(0.1, 0.9, 'a)', transform=ax.transAxes)",
+    "fig.legend(handles, labels, loc='upper center', bbox_to_anchor=(0.5, 1.05))",
+    "plt.figtext(0.02, 0.02, 'Source: survey data', fontsize=8)",
+    "left, bottom, width, height = 0.1, 0.1, 0.8, 0.8\nax = fig.add_axes([left, bottom, width, height])",
+    "ax.annotate('peak', xy=(0.3, 0.7), xycoords='axes fraction')",
+    "plt.subplots_adjust(left=0.15, right=0.95, top=0.9)",
+    "cax = fig.add_axes([0.92, 0.1, 0.02, 0.8])\nfig.colorbar(im, cax=cax)",
+    "plt.suptitle('Results', x=0.5, y=0.98, fontsize=14)"
+   ],
+   "quiet": [
+    "plt.text(1, 9, 'a)', fontsize=12)",
+    "fig.legend(handles, labels, loc='upper center', ncol=3)",
+    "dropout = 0.25\nweight_decay = 0.0005",
+    "threshold = 0.75\nif score > threshold:\n    accept(item)",
+    "ax.annotate('peak', xy=(3, 7), xytext=(5, 9))",
+    "plt.subplots(nrows=2, ncols=3, figsize=(12, 8))",
+    "tax_rate = 0.08\ntotal = price * (1 + tax_rate)",
+    "plt.suptitle('Results', fontsize=14, fontweight='bold')"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "matplotlib coordinate decimal",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card top three are '0⟦.⟧' in plt.legend bbox_to_anchor, figtext and axes positions. Probe: figtext 1.01, bbox_to_anchor 0.75; learning_rate decimals 0.01, prose decimal 0.01. Near misses: decimals in non-plot code and plot calls with integer arguments."
+}

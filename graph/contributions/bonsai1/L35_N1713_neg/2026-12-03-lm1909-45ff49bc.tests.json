@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-45ff49bc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N1713-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N1713",
+   "pole": "-",
+   "label": "the 'der' / 'Der' piece where the tokenizer splits 'derivative(s)' (Der|ivatives, ester-der|ivative)",
+   "fire": [
+    "Ingredients: wheat flour, sugar, Eggs and their Derivatives, salt.",
+    "The image is shared under Attribution-NonCommercial-NoDerivatives terms.",
+    "Researchers tested a methyl-derivative of the original compound.",
+    "Allergens: Milk and Milk Derivatives, Soy and Soy Derivatives.",
+    "Morphine and its ethyl-derivative were compared in the trial.",
+    "The bank lost money on its Credit Derivatives desk last quarter.",
+    "This photo is licensed CC BY-ND, meaning No Derivatives are allowed.",
+    "A chloro-derivative of the dye proved more stable in sunlight."
+   ],
+   "quiet": [
+    "Ingredients: wheat flour, sugar, eggs and butter, salt.",
+    "The image is shared under Attribution-NonCommercial terms only.",
+    "Researchers tested a modified version of the original compound.",
+    "Allergens: milk and dairy products, soy and soy products.",
+    "Morphine and a related opioid were compared in the trial.",
+    "The bank lost money on its credit trading desk last quarter.",
+    "This photo is licensed CC BY, meaning adaptations are allowed.",
+    "A chlorinated form of the dye proved more stable in sunlight."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split 'Der|ivative'",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card top: ' Der' and 'der' beginning a split 'Derivative(s)'; the output promotes ' derivative'. Probe: 'its Derivatives' 0.50, 'NoDerivatives' 0.58, 'ester-derivative' 0.95; lowercase ' derivative' (a whole token) 0.14. Near misses use the unsplit lowercase word or synonyms."
+}
