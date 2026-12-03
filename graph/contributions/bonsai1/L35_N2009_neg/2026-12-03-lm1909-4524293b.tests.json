@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-4524293b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N2009-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:08:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N2009",
+   "pole": "-",
+   "label": "first token of a context window (positional, no content trigger)",
+   "fire": [
+    "tasks that pile up during the week can wear anyone down.",
+    "information on the new timetable will be posted on Monday.",
+    "just before dawn the fishing boats left the harbour.",
+    "– the bridge was closed for repairs all summer.",
+    "biodiversity loss is now a concern for every coastal town.",
+    "Chronicles of the old kingdom were copied by the monks.",
+    "requirements for the permit changed again last year.",
+    "data from the weather station arrives every hour."
+   ],
+   "quiet": [
+    "During the week the tasks pile up and wear anyone down.",
+    "On Monday the information on the timetable will be posted.",
+    "The fishing boats left the harbour just before dawn.",
+    "All summer the bridge was closed for repairs.",
+    "For every coastal town the loss of biodiversity is a concern.",
+    "The monks copied the chronicles of the old kingdom.",
+    "Last year the requirements for the permit changed again.",
+    "Every hour the weather station sends new data."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "window-initial position",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags positional: 100% of top peaks at window position 0, on varied tokens (' –', ' just', ' information'). Probes on in-sentence tokens and on sentences beginning with those tokens all stayed near 0, so no content trigger is visible. Test is a best guess and is expected to fail; it records the positional nature."
+}

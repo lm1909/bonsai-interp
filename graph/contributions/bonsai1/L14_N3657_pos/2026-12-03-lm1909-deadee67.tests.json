@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-deadee67",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N3657+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:08:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N3657",
+   "pole": "+",
+   "label": "geometric closeness / approximation identifiers in code (approxPolyDP, too_close)",
+   "fire": [
+    "poly = cv2.approxPolyDP(contour, 0.02 * arc, True)",
+    "if d < min_dist:\n    n_too_close += 1",
+    "simplified = approxPolyDP(points, epsilon, closed=True)",
+    "pts = [p for p in pts if not is_too_close(p, ref)]",
+    "for c in cnts:\n    hull = cv2.approxPolyDP(c, eps, True)",
+    "too_close = np.linalg.norm(a - b) < tol",
+    "self.n_too_close = 0  # pairs closer than the cutoff",
+    "shape = cv2.approxPolyDP(cnt, 0.01 * peri, True)\nif len(shape) == 4:"
+   ],
+   "quiet": [
+    "poly = cv2.drawContours(img, [contour], -1, (0, 255, 0), 3)",
+    "if d < min_dist:\n    n_skipped += 1",
+    "simplified = sorted(points, key=lambda p: p[0])",
+    "pts = [p for p in pts if not is_valid(p, ref)]",
+    "for c in cnts:\n    area = cv2.contourArea(c)",
+    "dist = np.linalg.norm(a - b)",
+    "self.n_samples = 0  # pairs seen so far",
+    "shape = cv2.boundingRect(cnt)\nif shape[2] > 4:"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "closeness in geometry code",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Top examples mix code identifiers (n_too_close, approxPolyDP, Douglas-Peucker) and degree words ('sufficiently close', 'a lot different'). Probes: approxPolyDP 0.6-0.77, n_too_close 0.49, prose 'different'/'close' 0.1-0.17."
+}
