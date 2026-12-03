@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-328c86b3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N4572-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:17+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N4572",
+   "pole": "-",
+   "label": "'file' / file-handle names and '=' in Python file-handling code",
+   "fire": [
+    "def save(self, filename):\n    file = open(filename, \"wb\")\n    pickle.dump(self.data, file)",
+    "conn = sqlite3.connect(file=':memory:')\ncur = conn.cursor()",
+    "with open(path) as fh:\n    lines = fh.readlines()",
+    "out_path = os.path.join(out_dir, filename)\nwith open(out_path, 'w') as f:",
+    "newpath = basedir + '/' + filename\nshutil.copy(oldpath, newpath)",
+    "logfile = open('log.txt', 'a')\nlogfile.write(msg)",
+    "db = Database(file='data.db', table='users')",
+    "src_file = os.path.abspath(sys.argv[1])\nprint(src_file)"
+   ],
+   "quiet": [
+    "def save(self, value):\n    total = value * 2\n    self.data.append(total)",
+    "conn = Connection(host='localhost')\ncur = conn.cursor()",
+    "for item in items:\n    count += item.size",
+    "out_value = max(values)\nprint(out_value)",
+    "newname = first + ' ' + last\nprint(newname)",
+    "counter = 0\ncounter += step",
+    "user = User(name='alice', age=30)",
+    "score = compute_score(sys.argv[1])\nprint(score)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python file handling",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "card: (file x1, file x1, ' =' x4; probe of open()/pickle code all <0.05 except table= 0.23"
+}
