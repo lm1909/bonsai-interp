@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-e788a3b3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N10372-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:58:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N10372",
+   "pole": "-",
+   "label": "dense: ' import' in Python import lines, especially relative imports (from . import x)",
+   "fire": [
+    "from . import models\nfrom . import views\nfrom .. import utils",
+    "import os\nimport sys\nfrom .helpers import parse_args",
+    "from ..core import Engine\nfrom . import settings",
+    "import numpy as np\nimport pandas as pd",
+    "from .base import BaseModel\nfrom . import fields",
+    "# setup\nimport json\nimport logging\nfrom . import config",
+    "from ...common import errors\nfrom . import client",
+    "import re\nfrom collections import defaultdict"
+   ],
+   "quiet": [
+    "def add(a, b):\n    return a + b",
+    "x = [i * 2 for i in range(10)]",
+    "The country's imports of grain rose sharply last year.",
+    "if not path.exists():\n    raise FileNotFoundError(path)",
+    "class Point:\n    def __init__(self, x, y):\n        self.x = x",
+    "print('done')\nsys.exit(0)",
+    "Our garden grew tomatoes and beans this summer.",
+    "for key, value in data.items():\n    total += value"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python import lines",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags the pole dense (20% of tokens reach 0.1 of max) and gate-closed. Top examples are ' import' in relative imports and code. Recording the density honestly; the test will probably fail."
+}

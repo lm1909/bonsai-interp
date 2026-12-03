@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-4a570473",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N10424-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:58:04+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N10424",
+   "pole": "-",
+   "label": "line breaks ending lines of code, especially ORM column definitions and SQL select lists",
+   "fire": [
+    "class Post(db.Model):\n    id = db.Column(db.Integer, primary_key=True)\n    title = db.Column(db.String(200), nullable=False)\n    body = db.Column(db.Text)\n",
+    "SELECT u.id          AS user_id\n     , u.login       AS login\n     , u.created_at  AS created\nFROM accounts u\n",
+    "    owner_id = Column(Integer, ForeignKey('users.id'), nullable=True)\n    status = Column(String(20), server_default='new')\n",
+    "CREATE TABLE orders (\n    id INTEGER PRIMARY KEY,\n    total NUMERIC NOT NULL,\n    placed_at TIMESTAMP\n);\n",
+    "    name = models.CharField(max_length=100)\n    slug = models.SlugField(unique=True)\n    price = models.DecimalField(max_digits=8, decimal_places=2)\n",
+    "def load():\n    \"\"\"Load the configuration file.\"\"\"\n    with open(path) as fh:\n        return json.load(fh)\n",
+    "Company: Sunfield Energy\nCategory: Solar & Wind\nRegion: USA - Midwest\n",
+    "    ,B.ORDERID      AS ORDERID\n    ,B.CUSTOMERID   AS CUSTOMERID\n    ,B.SHIPDATE     AS SHIPDATE\n"
+   ],
+   "quiet": [
+    "The post office closes at five on weekdays and at noon on Saturdays.",
+    "She ordered a coffee, sat by the window, and read the paper.",
+    "The table was set for six, with candles and a bowl of oranges.",
+    "My brother keeps his old records in a box under the bed.",
+    "The film starts slowly but becomes gripping in the second half.",
+    "We walked along the river until the sun went down.",
+    "The garden needs weeding before the guests arrive on Sunday.",
+    "He fixed the bicycle chain with a borrowed set of tools."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code line ends",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: broad (4.7% of tokens at 0.1 of max), gate-closed; top examples are newlines ending db.Column(...) lines and SQL select-list lines. Probe was weak (best 0.155) for both code and prose; this test will probably fail."
+}
