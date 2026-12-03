@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-3813197d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N8793-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N8793",
+   "pole": "-",
+   "label": "'.core' in Python import paths ('from azure.core.pipeline import ...') and word-internal Russian pieces ('аль', ' ваш'); a broad, very weak unit",
+   "fire": [
+    "import logging\nfrom azure.core.exceptions import HttpResponseError\n",
+    "from docutils.core import publish_parts\n\nhtml = publish_parts(text)\n",
+    "from django.core.management import call_command\n",
+    "import sys\nfrom numpy.core import multiarray\n",
+    "from azure.core.credentials import AzureKeyCredential\n",
+    "from django.core.cache import cache\n\ncache.set('k', 1)\n",
+    "from scrapy.core.engine import ExecutionEngine\n",
+    "import os\nfrom pandas.core.frame import DataFrame\n"
+   ],
+   "quiet": [
+    "import logging\nfrom azure.identity import DefaultAzureCredential\n",
+    "from docutils import nodes\n\nnode = nodes.paragraph(text)\n",
+    "from django.conf import settings\n",
+    "import sys\nfrom numpy import array\n",
+    "from azure.storage.blob import BlobClient\n",
+    "from django.shortcuts import render\n\nrender(request, 'a.html')\n",
+    "from scrapy.http import Request\n",
+    "import os\nfrom pandas import DataFrame\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "'.core' in imports",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags broad (4.4% >0.1 max) and gate-closed (70% leak); max only 0.20. Top peaks '.core' in 'from azure.core', 'from docutils.core', Russian 'аль', ' ваш'. Best guess; expected to fail."
+}

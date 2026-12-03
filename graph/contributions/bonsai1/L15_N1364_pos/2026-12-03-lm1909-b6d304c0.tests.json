@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-b6d304c0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N1364+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N1364",
+   "pole": "+",
+   "label": "the start of a new Python function definition: the first name token after 'def' (or the docstring indent) following a blank line after the previous function",
+   "fire": [
+    "import json\n\n\ndef load_config(path):\n    with open(path) as f:\n        return json.load(f)\n\n\ndef save_config(path, data):\n    with open(path, 'w') as f:\n        json.dump(data, f)\n",
+    "class Cache:\n    def __init__(self):\n        self.store = {}\n\n    def get_item(self, key):\n        return self.store.get(key)\n\n    def set_item(self, key, value):\n        self.store[key] = value\n",
+    "def _parse_header(line):\n    parts = line.split(':', 1)\n    return parts[0].strip(), parts[1].strip()\n\n\ndef _is_empty(line):\n    return not line.strip()\n",
+    "    total = sum(values)\n    return total / len(values)\n\n\ndef compute_variance(values):\n    \"\"\"Return the variance of values.\"\"\"\n    m = compute_mean(values)\n",
+    "class Logger:\n    def __init__(self, name):\n        self.name = name\n\n    def write_line(self, msg):\n        print(self.name, msg)\n",
+    "    if not items:\n        return None\n    return items[0]\n\n\ndef find_last(items):\n    if not items:\n        return None\n",
+    "import os\n\n\ndef list_images(folder):\n    files = os.listdir(folder)\n    return [f for f in files if f.endswith('.png')]\n\n\ndef count_images(folder):\n    return len(list_images(folder))\n",
+    "class Timer:\n    def start(self):\n        self.t0 = time.time()\n\n    def stop(self):\n        return time.time() - self.t0\n"
+   ],
+   "quiet": [
+    "import json\n\nconfig = json.load(open('config.json'))\nprint(config['name'])\nconfig['name'] = 'new'\njson.dump(config, open('config.json', 'w'))\n",
+    "cache = {}\ncache['a'] = 1\ncache['b'] = 2\nvalue = cache.get('a')\nprint(value)\n",
+    "line = 'Host: example.com'\nparts = line.split(':', 1)\nkey = parts[0].strip()\nvalue = parts[1].strip()\nprint(key, value)\n",
+    "values = [1, 2, 3, 4]\ntotal = sum(values)\nmean = total / len(values)\nprint('mean', mean)\n",
+    "name = 'app'\nmsg = 'starting'\nprint(name, msg)\nprint(name, 'done')\n",
+    "items = [3, 1, 2]\nif items:\n    first = items[0]\n    last = items[-1]\nprint(first, last)\n",
+    "import os\n\nfiles = os.listdir('.')\npngs = [f for f in files if f.endswith('.png')]\nprint(len(pngs))\n",
+    "import time\n\nt0 = time.time()\nfor i in range(1000):\n    pass\nprint(time.time() - t0)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "Python def name",
+ "unit_kind": "contextual",
+ "confidence": 0.2,
+ "notes": "Card: top peaks '_find' after 'def _', ' log' after 'def', docstring indents after a def line. Probe: four short snippets with def all 0.02-0.05, so short code does not reach it; trying longer multi-line passages. Likely fails."
+}

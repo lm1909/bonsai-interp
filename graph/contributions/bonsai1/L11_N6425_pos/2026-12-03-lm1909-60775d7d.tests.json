@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-60775d7d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N6425+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L11/N6425",
+   "pole": "+",
+   "label": "redirect-target tokens in web login and navigation code: 'next' in '?next=' or GET.get('next'), 'back'/'_url' as the page to return to",
+   "fire": [
+    "def login_required_view(request):\n    if not request.user.is_authenticated:\n        return redirect('/accounts/login/?next=' + request.path)\n",
+    "def login(request):\n    target = request.GET.get('next', '/home/')\n    if form.is_valid():\n        return redirect(target)\n",
+    "    def test_redirects_anonymous(self):\n        url = reverse('login') + '?next=/dashboard/'\n        self.assertRedirects(response, url)\n",
+    "def logout_view(request):\n    logout(request)\n    next_page = request.POST.get('next', '/')\n    return HttpResponseRedirect(next_page)\n",
+    "class SignInView(View):\n    def post(self, request):\n        redirect_to = request.GET.get('next')\n        return redirect(redirect_to or '/')\n",
+    "@app.route('/login')\ndef login():\n    session['next'] = request.args.get('next')\n    return render_template('login.html')\n",
+    "    def handle_cancel(self):\n        back_url = self.request.url_for('/orders')\n        return redirect(back_url)\n",
+    "def require_auth(request):\n    if request.user.is_anonymous:\n        return HttpResponseRedirect('/login/?next=%s' % request.path)\n"
+   ],
+   "quiet": [
+    "def next_prime(n):\n    n += 1\n    while not is_prime(n):\n        n += 1\n    return n\n",
+    "def read_rows(reader):\n    header = next(reader)\n    rows = [r for r in reader]\n    return header, rows\n",
+    "    def test_sum(self):\n        result = add(2, 3)\n        self.assertEqual(result, 5)\n",
+    "def shuffle_deck(deck):\n    random.shuffle(deck)\n    top = deck.pop()\n    return top\n",
+    "class Counter:\n    def increment(self):\n        self.value += 1\n        return self.value\n",
+    "node = head\nwhile node is not None:\n    print(node.value)\n    node = node.next_node\n",
+    "    def area(self):\n        width = self.width\n        return width * self.height\n",
+    "def parse_date(text):\n    parts = text.split('-')\n    return int(parts[0]), int(parts[1])\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "login redirect 'next'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: top peaks 'next' in Django '?next=' login URLs, '_back', 'POST', '_url' (success_url, LOGIN_REDIRECT_URL). Probe: \"+ '?next=' +\" 0.69, GET.get('next') 0.44, method == 'POST' 0.28, prose 'next train' 0.00, 'items.next_value' 0.03."
+}

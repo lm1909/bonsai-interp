@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-67d25acf",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N800-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N800",
+   "pole": "-",
+   "label": "word-internal pieces of long German and Russian words split by the tokenizer ('mitzute|ilen', 'Ab|teil|ung', 'свидетель|ств|уют'); a broad, weak, gate-closed unit",
+   "fire": [
+    "Der Arzt wollte uns das Ergebnis der Untersuchung persönlich mitteilen.",
+    "Die Abteilung für Gesundheit hat neue Regeln veröffentlicht.",
+    "Эти документы свидетельствуют о большом успехе проекта.",
+    "Wir müssen die Aufgaben gerecht unter allen Mitarbeitern verteilen.",
+    "Многочисленные исследования свидетельствуют об этом явлении.",
+    "Bitte teilen Sie uns Ihre neue Adresse rechtzeitig mit.",
+    "Die Verwaltungsabteilung bleibt am Freitag geschlossen.",
+    "Свидетельство о рождении нужно принести в понедельник."
+   ],
+   "quiet": [
+    "The doctor wanted to tell us the result of the test in person.",
+    "The health department has published new rules.",
+    "These documents show the great success of the project.",
+    "We must share the tasks fairly among all the staff.",
+    "Many studies point to this effect.",
+    "Please send us your new address in good time.",
+    "The office will be closed on Friday.",
+    "Bring the birth certificate on Monday."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "word-internal pieces",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags broad (1.9% >0.1 max) and gate-closed (-g +u leak 100%); max only 1.16. Peaks on mid-word pieces in German, Russian, Korean, Arabic. Best guess for a dense unit; the + pole ('detailed', Korean 상세, Russian Подробно) is the real feature."
+}

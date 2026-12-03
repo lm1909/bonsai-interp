@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-7f273148",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N9644-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:54:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N9644",
+   "pole": "-",
+   "label": "closing brackets and separators that end a cited title, link or table cell (']' after a link title, ' ),' after 'see there', '||' in wiki tables)",
+   "fire": [
+    "For background, read [http://example.org/paper.htm Using Smart Cards for Network Login] before continuing.",
+    "The rash may resemble psoriasis (PSO Psoriasis, see there ), eczema, or a fungal infection.",
+    "|12.||Lamb of God||Pius III (1503)|\n|13.||Shining light||Julius II (1503-1513)|",
+    "More details appear in the wiki entry [[Battle of Hastings|the battle]] and its references.",
+    "Stomach ulcers (PU Peptic ulcer, see there ), gastritis and reflux share symptoms.",
+    "|44.||Great river||Clement X (1670-1676)|\n|45.||Fierce bird||Innocent XI (1676-1689)|",
+    "The guide [http://example.com/setup.html Installing the Server on Linux] explains each step.",
+    "See also: [[List of rivers of Europe]] and [[List of lakes of Europe]]."
+   ],
+   "quiet": [
+    "For background, read the paper on smart cards for network login before continuing.",
+    "The rash may resemble psoriasis, eczema, or a fungal infection.",
+    "Pius III was pope in 1503, and Julius II followed him from 1503 to 1513.",
+    "More details appear in the history of the Battle of Hastings and its references.",
+    "Stomach ulcers, gastritis and reflux share several symptoms.",
+    "Clement X reigned from 1670 to 1676, and Innocent XI from 1676 to 1689.",
+    "The installation guide for Linux servers explains each step.",
+    "Europe has many rivers and lakes, which are described in other articles."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "closing citation bracket",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: no single token ('||' x3, '.', ']', ' ),', ' of', ' default'); look: mixed wiki tables, citations, code. Probe: four attempts at link brackets, 'see there', add_option default and 'Proceedings of' all 0.01-0.02. Best guess; expected to fail."
+}
