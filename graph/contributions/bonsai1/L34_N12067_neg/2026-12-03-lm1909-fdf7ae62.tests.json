@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-fdf7ae62",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N12067-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:27:57+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N12067",
+   "pole": "-",
+   "label": "a word inside a parenthetical or tag within a quoted string in code (e.g. 'Sensor Type (Threshold)', 'FIFO (oldest first)')",
+   "fire": [
+    "    options = [('LRU', 'LRU (least recently used)'), ('MRU', 'MRU')]\n",
+    "    if mode in ('Input Type (Analog)', 'Input Type (Digital)'):\n        return mode\n",
+    "    parser.add_argument('--fast', help='Fast mode (skips validation)')\n",
+    "    columns = ['Temperature (Celsius)', 'Pressure (Pascal)', 'Depth']\n",
+    "    self.assertEqual(html, '<b>warning</b>')\n",
+    "    STATUS = {'w': 'Waiting (not started)', 'r': 'Running'}\n",
+    "    menu.add_item('Export (as PDF)', callback=self.export_pdf)\n",
+    "    labels = ('Speed (km/h)', 'Distance (km)', 'Time (s)')\n"
+   ],
+   "quiet": [
+    "    options = [('LRU', 'LRU'), ('MRU', 'MRU')]  # least recently used first\n",
+    "    if mode in (ANALOG, DIGITAL):\n        return mode\n",
+    "    parser.add_argument('--fast', help='Fast mode')  # skips validation\n",
+    "    columns = ['Temperature', 'Pressure', 'Depth']\n",
+    "    self.assertEqual(html, expected_html)\n",
+    "    STATUS = {'w': 'Waiting', 'r': 'Running'}\n",
+    "    menu.add_item('Export', callback=self.export_pdf)\n",
+    "    labels = ('Speed', 'Distance', 'Time')\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "parenthetical in code string",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: tokens inside '(...)' or '<p>' within Python string literals. Probe: 'Sensor Type (Threshold)' 0.84, '(oldest first)' in code 0.37, '<p>text</p>' 0.40; same phrase in prose 0.00, plain code 0.00. Near misses: same code with the parenthetical outside a string or absent."
+}

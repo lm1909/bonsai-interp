@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-98cf944d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N7520+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:27:57+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N7520",
+   "pole": "+",
+   "label": "word pieces inside non-English running text (mid-word pieces in Arabic, Japanese, French)",
+   "fire": [
+    "Le festival international du film se déroule chaque année à Cannes.",
+    "東京から大阪までは新幹線で約二時間半かかります。",
+    "تعتبر القاهرة من أكبر المدن في العالم العربي.",
+    "서울은 한국의 수도이며 가장 큰 도시입니다.",
+    "La bibliothèque municipale ferme ses portes à dix-huit heures.",
+    "このレストランは地元の食材を使った料理で有名です。",
+    "يحتفل الناس بالعيد بزيارة الأقارب والأصدقاء.",
+    "Die Ausstellung zeigt Gemälde aus dem neunzehnten Jahrhundert."
+   ],
+   "quiet": [
+    "The international film festival takes place every year in Cannes.",
+    "It takes about two and a half hours from Tokyo to Osaka by train.",
+    "Cairo is considered one of the largest cities in the Arab world.",
+    "Seoul is the capital and largest city of South Korea.",
+    "The city library closes its doors at six in the evening.",
+    "This restaurant is famous for dishes made with local ingredients.",
+    "People celebrate the holiday by visiting relatives and friends.",
+    "The exhibition shows paintings from the nineteenth century."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "foreign mid-word pieces",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags broad (1.2% of tokens at 0.1·max), top examples are single letters or kana inside Arabic, Japanese, Korean and French words. Probe: French 0.78, Japanese 0.85, Arabic 0.93, plain English 0.01. Recorded as broad: likely fires on most non-English text; near misses are English."
+}
