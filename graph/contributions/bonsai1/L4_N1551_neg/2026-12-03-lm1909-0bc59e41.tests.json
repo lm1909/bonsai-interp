@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-0bc59e41",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N1551-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:06:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N1551",
+   "pole": "-",
+   "label": "the '_number' / 'null' piece of an is-predicate name in code (is_number(...), __isnull=)",
+   "fire": [
+    "for token in tokens:\n    if is_number(token):\n        total += float(token)",
+    "def parse(cell):\n    if is_number(cell.strip()):\n        return int(cell)\n    return None",
+    "values = [x for x in row if is_number(x)]\nprint(len(values))",
+    "while queue:\n    item = queue.pop()\n    if not is_number(item):\n        continue",
+    "orders = Order.objects.filter(shipped_at__isnull=True)\nfor o in orders:\n    notify(o)",
+    "if len(name) > 3 and is_number(name[:3]):\n    code = name[:3]",
+    "pending = Task.objects.exclude(owner__isnull=True).count()",
+    "def check(s):\n    return is_number(s) and float(s) > 0"
+   ],
+   "quiet": [
+    "for token in tokens:\n    if is_word(token):\n        total += len(token)",
+    "def parse(cell):\n    if is_empty(cell.strip()):\n        return 0\n    return None",
+    "values = [x for x in row if is_valid(x)]\nprint(len(values))",
+    "while queue:\n    item = queue.pop()\n    if not is_ready(item):\n        continue",
+    "orders = Order.objects.filter(shipped_at__lte=today)\nfor o in orders:\n    notify(o)",
+    "if len(name) > 3 and is_upper(name[:3]):\n    code = name[:3]",
+    "pending = Task.objects.exclude(owner=user).count()",
+    "def check(s):\n    return is_string(s) and len(s) > 0"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "is_number / isnull in code",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: '_number' x12 in 'if is_number(...)', 'null' x3 in Django '__isnull=True'. Gate-closed leak regime dominates (99%). Probe: is_number 0.63, isnull 0.31, is_valid 0.01, count_number 0.01."
+}
