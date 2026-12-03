@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-c32dae0b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N1933-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:26:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N1933",
+   "pole": "-",
+   "label": "line-leading indentation whitespace in Python code (the indent before a statement inside a block)",
+   "fire": [
+    "class Order(models.Model):\n    total = models.DecimalField(max_digits=8, decimal_places=2)\n    created = models.DateTimeField(auto_now_add=True)",
+    "def login(request):\n    if request.method == 'POST':\n        user = request.POST.get('user')\n        pwd = request.POST.get('pwd')",
+    "for row in rows:\n    key = row['id']\n    value = row['name']\n    table[key] = value",
+    "class Config:\n    debug = False\n    port = 8080\n    host = 'localhost'",
+    "def area(w, h):\n    if w < 0:\n        raise ValueError('negative')\n    result = w * h\n    return result",
+    "with open(path) as fh:\n    lines = fh.readlines()\n    count = len(lines)",
+    "try:\n    conn = connect(url)\n    cursor = conn.cursor()\nexcept Error:\n    conn = None",
+    "class Profile(models.Model):\n    bio = models.TextField(blank=True)\n    avatar = models.ImageField(upload_to='a')"
+   ],
+   "quiet": [
+    "import os\nimport sys\nfrom django.db import models\nBASE = os.getcwd()",
+    "total = price * qty\ntax = total * 0.2\nprint(total + tax)",
+    "x = load('data.csv')\ny = clean(x)\nsave(y, 'out.csv')",
+    "The order total is stored as a decimal with two places, and the creation date is set automatically.",
+    "When the login form is posted, the view reads the user name and password from the request.",
+    "PORT = 8080\nHOST = 'localhost'\nDEBUG = False",
+    "Recipe steps:\n    chop the onions\n    fry them gently\n    add the stock",
+    "from app.models import Profile\nprofile = Profile.objects.first()\nprint(profile.bio)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python line indentation",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card top examples are indent tokens in Django models / request handlers; probe: indented code 0.5-0.9, indented prose list 0.08."
+}

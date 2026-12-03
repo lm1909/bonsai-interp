@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-38c2d12d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N1801+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:26:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N1801",
+   "pole": "+",
+   "label": "word pieces inside identifiers in Python test/settings code (can_student_change_locale, test_restricted_access)",
+   "fire": [
+    "    def test_unauthorized_upload(self):\n        resp = self.client.post('/upload')\n        self.assertEqual(resp.status_code, 403)",
+    "settings = {'allow_guest_checkout': False, 'max_cart_items': 50}",
+    "    def test_expired_token_rejected(self):\n        token = make_token(expired=True)",
+    "config = {'enable_teacher_override': True, 'show_hidden_grades': False}",
+    "    if not user.can_edit_private_notes:\n        abort(403)",
+    "    def test_admin_only_dashboard(self):\n        self.login_as(self.viewer)",
+    "flags = {'require_email_verification': True, 'auto_archive_threads': True}",
+    "    last_100_events = redis_client.zrevrange('events', 0, 99)"
+   ],
+   "quiet": [
+    "Guests cannot upload files unless they are logged in, so the server returns an error.",
+    "Guest checkout is disabled and the cart holds at most fifty items.",
+    "An expired token should always be rejected by the server.",
+    "Teachers can override grades, but hidden grades are not shown.",
+    "Only users with permission can edit private notes.",
+    "The dashboard is for admins only; viewers cannot open it.",
+    "New accounts must verify their email, and old threads are archived automatically.",
+    "The last hundred events are kept in a sorted list on the server."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python identifier pieces",
+ "unit_kind": "sparse feature",
+ "confidence": 0.35,
+ "notes": "Broad pole (3.1%), peaks on code tokens; probe: 'test_restricted_access' 0.66, settings dict keys 0.30, prose 0.00."
+}

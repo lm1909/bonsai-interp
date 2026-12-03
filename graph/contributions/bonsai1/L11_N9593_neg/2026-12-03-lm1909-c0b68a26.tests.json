@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-c0b68a26",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N9593-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:26:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L11/N9593",
+   "pole": "-",
+   "label": "placeholder inside a string format template in code ({0}, %(name)s, {1})",
+   "fire": [
+    "        text = 'Order {0} shipped to {1}'.format(order_id, city)",
+    "    error = _('%(field)s must be at least %(min)d characters') % params",
+    "        log.info('Loaded {0} records in {1:.2f}s'.format(n, dt))",
+    "    title = _('%(count)s items selected') % {'count': len(items)}",
+    "            raise ValueError('Row {0} has invalid value {1}'.format(i, v))",
+    "    msg = '%(user)s joined %(group)s' % {'user': u, 'group': g}",
+    "        frappe.throw(_('Account is required in row {0}').format(idx))",
+    "    line = '{0}: {1}'.format(key, value)"
+   ],
+   "quiet": [
+    "        text = 'Order shipped to customer'\n        notify(text)",
+    "    error = _('This field must not be empty')\n    show(error)",
+    "        log.info('Finished loading records')\n        done = True",
+    "    title = _('Selected items')\n    render(title)",
+    "            raise ValueError('Row has an invalid value')",
+    "    msg = 'A new user joined the group'\n    send(msg)",
+    "        frappe.throw(_('Account is required'))",
+    "    line = key + ': ' + value"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "format-string placeholder",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: {0}, %(, href=\" inside string literals; probe: '{0}' 0.48, '%(first)s' 0.78, plain print 0.11."
+}
