@@ -1,0 +1,48 @@
+{
+ "contribution": "2026-12-03-lm1909-3c849225",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N1829-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N1829",
+   "pole": "-",
+   "label": "operator and separator tokens inside multi-line Python code (' in' in for-loops, ' =' / ' +=' assignments, argument commas)",
+   "fire": [
+    "def count_words(lines):\n    counts = {}\n    for line in lines:\n        for word in line.split():\n            counts[word] = counts.get(word, 0) + 1\n    return counts\n",
+    "def running_total(values):\n    totals = [0, 0]\n    for v in values:\n        totals[0] += v\n        totals[1] += v * v\n    return totals\n",
+    "import numpy as np\nfrom scipy.spatial.distance import cdist\n\ndef closest(points, target):\n    d = cdist(points, [target])\n    idx = np.argmin(d)\n    return points[idx]\n",
+    "def merge(rows, extra):\n    out = []\n    for r in rows:\n        r += extra\n        out.append(r)\n    return out\n",
+    "for name, score in results.items():\n    if score > best:\n        best = score\n        winner = name\nprint(winner, best)\n",
+    "def normalize(matrix):\n    total = matrix.sum()\n    for i in range(len(matrix)):\n        matrix[i] = matrix[i] / total\n    return matrix\n",
+    "def pairs(items):\n    found = []\n    for a in items:\n        for b in items:\n            if a < b:\n                found.append((a, b))\n    return found\n",
+    "with open(path) as f:\n    header = f.readline()\n    for line in f:\n        fields = line.split(',')\n        total += float(fields[2])\n"
+   ],
+   "quiet": [
+    "This function counts how often each word appears in a list of lines and returns the counts as a dictionary.",
+    "The running total adds each value and its square to two separate totals and returns both of them.",
+    "To find the closest point, we compute the distance from every point to the target and keep the smallest.",
+    "The merge step appends the extra fields to every row and collects the rows in a new list.",
+    "We go through the results one by one and remember the name with the highest score.",
+    "Normalizing a matrix means dividing every entry by the sum of all the entries.",
+    "The pairs function looks at every two items in the list and keeps those in increasing order.",
+    "We open the file, skip the header line and add up the numbers in the third column."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "Python operators",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: ' in' x8, ' =' x4, ' +=' x3, ',' x3, '\":' in Python. Probe: multi-line loop with += 0.31 (peak ' in'), cdist assignment 0.25 (peak ' ='), one-line dict return 0.02, prose with 'in' 0.01. Near misses are prose about the same code."
+}

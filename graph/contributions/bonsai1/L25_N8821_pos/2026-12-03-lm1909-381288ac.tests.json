@@ -1,0 +1,58 @@
+{
+ "contribution": "2026-12-03-lm1909-381288ac",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N8821+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N8821",
+   "pole": "+",
+   "label": "aviation word pieces ' jet', ' turb', ' wing', ' Flight' (token-level, also in jetty, turbulence)",
+   "fire": [
+    "The pilots said the private jet landed safely despite the storm.",
+    "Engineers inspected each turbine blade for tiny cracks.",
+    "Passengers were asked to stay seated during the turbulence.",
+    "A small crack was found near the left wing of the aircraft.",
+    "Our flight to Lisbon was delayed by almost three hours.",
+    "Fishermen tied their boats to the old wooden jetty.",
+    "The new jet engine burns far less fuel than older models.",
+    "Strong turbulence shook the cabin over the mountains."
+   ],
+   "quiet": [
+    "The pilots said the private plane landed safely despite the storm.",
+    "Engineers inspected each propeller blade for tiny cracks.",
+    "Passengers were asked to stay seated during the descent.",
+    "A small crack was found near the tail of the aircraft.",
+    "Our trip to Lisbon was delayed by almost three hours.",
+    "Fishermen tied their boats to the old stone harbour wall.",
+    "The new diesel engine burns far less fuel than older models.",
+    "Strong winds shook the cabin over the mountains."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "jet / turb / wing tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: peak tokens ' jet' x6, ' Jet' x4, ' Flight' x3, ' wing' x3, ' turb' x2; fires also on 'jetty' and 'turbulences', so token-level. Opposite pole is ' Air' (max 280). Not probed. Near misses keep aviation topics without these tokens.",
+ "trigger": {
+  "words": [
+   "jet",
+   "turbine",
+   "turbulence",
+   "wing",
+   "flight",
+   "jetty"
+  ]
+ }
+}
