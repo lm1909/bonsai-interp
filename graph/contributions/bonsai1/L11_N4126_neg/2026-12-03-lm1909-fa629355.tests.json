@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-fa629355",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N4126-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:02:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L11/N4126",
+   "pole": "-",
+   "label": "lock / mutex / synchronized constructs guarding shared state in concurrent code",
+   "fire": [
+    "    def push(self, item):\n        with self._mutex:\n            self.items.append(item)",
+    "        self.lock.acquire()\n        try:\n            self.total += n",
+    "lock = threading.Lock()\nwith lock:\n    counter += 1",
+    "public synchronized void increment() {\n    count++;\n}",
+    "    with self.state_lock:\n        self.ready = True",
+    "Use a mutex to guard the shared buffer against concurrent writes from both threads.",
+    "        self.cond_lock.release()\n        return result",
+    "synchronized (this) {\n    balance -= amount;\n}"
+   ],
+   "quiet": [
+    "    def push(self, item):\n        if item is not None:\n            self.items.append(item)",
+    "        self.total += n\n        try:\n            self.save()",
+    "items = list()\nfor item in items:\n    counter += 1",
+    "public void increment() {\n    count++;\n}",
+    "    with open(self.path) as f:\n        self.ready = True",
+    "Use a buffer to store the shared data before writing it to disk.",
+    "        self.cache.clear()\n        return result",
+    "if (amount > 0) {\n    balance -= amount;\n}"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "thread locking in code",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probes: mutex.acquire 0.78, 'with self.lock:' 0.52, 'protect shared variables' 0.40, 'lock the door' 0.03."
+}
