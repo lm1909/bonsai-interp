@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-dba69b70",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N4857-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T16:18:35+00:00",
+ "recipe": {
+  "toolchain_commit": "74d060c6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N4857_neg/2026-12-03-lm1909-dba69b70.tests.json"
+ },
+ "label": "' looking' in 'be looking into/to' (investigating or intending)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N4857_neg/2026-12-03-lm1909-dba69b70.tests.json",
+   "prereg_commit": "74d060c6d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.558,
+     "peak": " looking"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.471,
+     "peak": " looking"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.903,
+     "peak": " looking"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.549,
+     "peak": " looking"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.498,
+     "peak": " looking"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.456,
+     "peak": " looking"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.946,
+     "peak": " looking"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.589,
+     "peak": " looking"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.244,
+     "peak": " questioning"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.145,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.178,
+     "peak": " examined"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.221,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.097,
+     "peak": " complaints"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.234,
+     "peak": " wants"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.041,
+     "peak": " still"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.234,
+     "peak": " wants"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.554,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "74d060c6d",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'is looking into/to'",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card flags broad (3.2%), max 0.49; ' looking' x6 in 'are looking into', 'is looking to'. Probes: 'are looking into' 0.96, 'is looking to expand' 0.43-0.54, 'like looking at the stars' 0.09, 'examined' 0.12. Other tokens (' page', ' church') also fire, so near misses may leak.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-dd45538f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N11926+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T16:17:55+00:00",
+ "recipe": {
+  "toolchain_commit": "74d060c6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N11926_pos/2026-12-03-lm1909-dd45538f.tests.json"
+ },
+ "label": "second character of a CJK compound word (彼女, 工作), weak and diffuse",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N11926_pos/2026-12-03-lm1909-dd45538f.tests.json",
+   "prereg_commit": "74d060c6d",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.115,
+     "peak": "本"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.38,
+     "peak": "女"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.048,
+     "peak": "工作"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.115,
+     "peak": "孩子"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.037,
+     "peak": "時"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.28,
+     "peak": "範"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.115,
+     "peak": "范围"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.214,
+     "peak": "待"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.064,
+     "peak": " when"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.059,
+     "peak": " new"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.037,
+     "peak": " our"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.05,
+     "peak": " after"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.043,
+     "peak": " few"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.033,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.035,
+     "peak": " year"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": " were"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.883,
+    "median_fire": 0.115,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "74d060c6d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "CJK compound second char",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Top examples are mid-word pieces in Arabic, Japanese, Korean and Chinese plus some separators; card flags partly positional. Probes: 彼女 0.38, 工作 0.21, Arabic hyphen-attached 0.21, English near 0. Low confidence.",
+ "selection": "random draw"
+}
