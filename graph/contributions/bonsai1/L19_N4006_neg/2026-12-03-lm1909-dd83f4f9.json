@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-dd83f4f9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N4006-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:10:05+00:00",
+ "recipe": {
+  "toolchain_commit": "8895dda1c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N4006_neg/2026-12-03-lm1909-dd83f4f9.tests.json"
+ },
+ "label": "a back-reference to something already mentioned in the text ('As mentioned| above', 'the guy I had just ...', 'back to those ...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N4006_neg/2026-12-03-lm1909-dd83f4f9.tests.json",
+   "prereg_commit": "8895dda1c",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.032,
+     "peak": "Coffee"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.021,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.023,
+     "peak": " first"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.032,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.054,
+     "peak": " thanked"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.023,
+     "peak": " plan"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.022,
+     "peak": " Albert"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.023,
+     "peak": " ingredients"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": "Coffee"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.019,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.027,
+     "peak": " last"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.031,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.036,
+     "peak": " Each"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.023,
+     "peak": " grew"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.602,
+    "median_fire": 0.023,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8895dda1c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "back-reference",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card/look: mixed top examples (Hep|burn, slut|ty, Neapol|itan, ':' in a Korean glossary), then 'As mentioned| above' x2, 'back to those| legendary', 'the| guy I had just sat next to', Rad|cliffe after Radcliffe Observatory. Probe: every short sentence ~0.03, including 'As mentioned above'. Low-confidence guess at the shared pattern; a fail is expected.",
+ "selection": "random draw"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-c261f90e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N5773-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:09:53+00:00",
+ "recipe": {
+  "toolchain_commit": "8895dda1c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N5773_neg/2026-12-03-lm1909-c261f90e.tests.json"
+ },
+ "label": "a hedge about variable or contingent amounts: the point after 'X vary' / 'it depends' where a qualification follows ('Prices vary, | but ...', ', depending on')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N5773_neg/2026-12-03-lm1909-c261f90e.tests.json",
+   "prereg_commit": "8895dda1c",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.133,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.167,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.054,
+     "peak": "Results"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.202,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.593,
+     "peak": " but"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.276,
+     "peak": " depending"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.284,
+     "peak": " but"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.151,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": " doctor"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.026,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.02,
+     "peak": " patient"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.027,
+     "peak": " garden"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.025,
+     "peak": " has"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.034,
+     "peak": "Delivery"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.026,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.048,
+     "peak": " usual"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.184,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8895dda1c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "variability hedge",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card/look: 'Statistics vary,| but', 'standard,| depending on', 'longer| depending', 'how much is| enough', 'worth it,| then', 'severity', 'sensitivities vary greatly, and| it'. Probe: 'Prices vary, but most' 0.38, 'worth it, then' 0.29, 'longer depending on' 0.24; plain fixed amounts 0.03-0.08. Near misses state fixed amounts in the same topics.",
+ "selection": "random draw"
+}

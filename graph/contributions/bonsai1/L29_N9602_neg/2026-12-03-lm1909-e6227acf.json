@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-e6227acf",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N9602-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:09:49+00:00",
+ "recipe": {
+  "toolchain_commit": "8895dda1c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N9602_neg/2026-12-03-lm1909-e6227acf.tests.json"
+ },
+ "label": "the end of an adverse-outcome predicate (cancelled, damaged, lost, injured) where a cause is expected next ('... cancelled | because of the storm')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N9602_neg/2026-12-03-lm1909-e6227acf.tests.json",
+   "prereg_commit": "8895dda1c",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.208,
+     "peak": " cancelled"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.039,
+     "peak": " damaged"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.332,
+     "peak": " jobs"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.13,
+     "peak": " injured"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.097,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.338,
+     "peak": " postponed"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.079,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.281,
+     "peak": " hours"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.023,
+     "peak": "Several"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.146,
+     "peak": " jobs"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " sunrise"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.069,
+     "peak": " scheduled"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.084,
+     "peak": " boarded"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.169,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8895dda1c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "adverse outcome awaiting cause",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card/look: exposed (when gums recede), down (due to), отменено, lose your home (in case of), injured, vacant, losing $ a year (to), occur (as a result of). The output promotes ' due'/' because' (the + pole suppresses them). Probe: cancelled 0.39, down 0.21, exposed 0.15, lose 0.14; neutral/positive predicates ~0.01. Near misses keep the cause phrase but make the outcome non-adverse.",
+ "selection": "random draw"
+}

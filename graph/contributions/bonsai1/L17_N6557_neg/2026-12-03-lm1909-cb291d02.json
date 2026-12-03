@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-cb291d02",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N6557-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:09:57+00:00",
+ "recipe": {
+  "toolchain_commit": "8895dda1c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N6557_neg/2026-12-03-lm1909-cb291d02.tests.json"
+ },
+ "label": "sentence-final punctuation ('.' or '?' plus newline) closing a factual statement before a new line",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N6557_neg/2026-12-03-lm1909-cb291d02.tests.json",
+   "prereg_commit": "8895dda1c",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.216,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.236,
+     "peak": " this"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.085,
+     "peak": " answer"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.283,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.114,
+     "peak": " point"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.102,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.192,
+     "peak": " signed"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.198,
+     "peak": " them"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.083,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.11,
+     "peak": " communicate"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.039,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.122,
+     "peak": " salt"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.072,
+     "peak": " who"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.141,
+     "peak": " signed"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.226,
+     "peak": ","
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.781,
+    "median_fire": 0.195,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8895dda1c",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "sentence-final period",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: top 32 are mostly '.', '.\\n', '?\\n' at sentence ends; weak, broad-ish pole (0.86% of tokens over 0.1·max). Probe: sentence-end variants 0.17-0.19 against 0.13 for the comma-joined version, so a fail is likely; recorded to document the pole.",
+ "selection": "random draw"
+}

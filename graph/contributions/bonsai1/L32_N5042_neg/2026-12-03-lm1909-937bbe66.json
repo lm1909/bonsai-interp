@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-937bbe66",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N5042-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:10:12+00:00",
+ "recipe": {
+  "toolchain_commit": "8895dda1c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N5042_neg/2026-12-03-lm1909-937bbe66.tests.json"
+ },
+ "label": "the first word of a two-word Spanish place name (' Costa' Rica / Brava, ' Sierra' Leone / Madre)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N5042_neg/2026-12-03-lm1909-937bbe66.tests.json",
+   "prereg_commit": "8895dda1c",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.51,
+     "peak": " Costa"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.596,
+     "peak": " Costa"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.381,
+     "peak": " Sierra"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.476,
+     "peak": " Costa"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.761,
+     "peak": " Costa"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.487,
+     "peak": " Sierra"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.696,
+     "peak": " Costa"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.269,
+     "peak": " Sierra"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.024,
+     "peak": " near"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.13,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": "We"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.169,
+     "peak": " Guatemala"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.096,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.076,
+     "peak": " Honduras"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.044,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.498,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8895dda1c",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Costa/Sierra place names",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: ' Costa' x10 in 'Costa Rica', ' Sierra' x2, plus word-initial h/H pieces. Probe: 'in Costa Rica' 0.72 and 0.65, 'Sierra Nevada' 0.46, 'Nicaragua' 0.03. Near misses use one-word place names in the same frames.",
+ "selection": "random draw"
+}

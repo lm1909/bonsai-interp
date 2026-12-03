@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-b6f25cb7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N2083-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:10:14+00:00",
+ "recipe": {
+  "toolchain_commit": "8895dda1c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N2083_neg/2026-12-03-lm1909-b6f25cb7.tests.json"
+ },
+ "label": "the second token of a text that begins mid-word (window-start fragment)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N2083_neg/2026-12-03-lm1909-b6f25cb7.tests.json",
+   "prereg_commit": "8895dda1c",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.088,
+     "peak": "ographers"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.18,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.117,
+     "peak": "ellites"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.004,
+     "peak": " along"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.012,
+     "peak": " entries"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.028,
+     "peak": "ospital"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.138,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.042,
+     "peak": "atures"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": "ographers"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": " months"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": " orbit"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": "Industrial"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " entries"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " many"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " after"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.898,
+    "median_fire": 0.065,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8895dda1c",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "text-start fragment",
+ "unit_kind": "dense / positional",
+ "confidence": 0.3,
+ "notes": "Card flags positional: 94% of top peaks at window position 1, all within 16 tokens; the opposite pole is dense. Probe: a text starting with the fragment 'estries' 0.30, same text starting with a whole word 0.01. Fire texts start with a cut-off word; near misses start cleanly.",
+ "selection": "random draw"
+}
