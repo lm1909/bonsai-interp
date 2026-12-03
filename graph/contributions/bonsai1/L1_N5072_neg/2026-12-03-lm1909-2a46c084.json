@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-2a46c084",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N5072-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:22:10+00:00",
+ "recipe": {
+  "toolchain_commit": "06cdf6566",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N5072_neg/2026-12-03-lm1909-2a46c084.tests.json"
+ },
+ "label": "Chinese characters near the start of a text (positional, gate-closed leak)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N5072_neg/2026-12-03-lm1909-2a46c084.tests.json",
+   "prereg_commit": "06cdf6566",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": -0.029,
+     "peak": "工业"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.003,
+     "peak": "压力"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.285,
+     "peak": "彩"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": -0.094,
+     "peak": "豪门"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": -0.026,
+     "peak": "年"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.313,
+     "peak": "施"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.812,
+     "peak": "精彩"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": -0.016,
+     "peak": "喜爱"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.04,
+     "peak": " staff"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.036,
+     "peak": " today"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.059,
+     "peak": "umn"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.028,
+     "peak": " wedding"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.05,
+     "peak": " men"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.052,
+     "peak": "ad"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.066,
+     "peak": " replay"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.055,
+     "peak": "i"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.375,
+    "median_fire": -0.007,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "06cdf6566",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "early Chinese text",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags positional (peaks at window position 0) and the gate-closed leak regime (97%); max is only 3.3. Recorded as dense / positional; the test is a best guess.",
+ "selection": "random draw"
+}
