@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-777044c0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N980+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:18:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N980",
+   "pole": "+",
+   "label": "line ends and comments inside indented code blocks (e.g. after '()' at the end of a statement)",
+   "fire": [
+    "def load(path):\n    with open(path) as f:\n        data = f.read()\n        f.close()\n        if not data:\n            return None\n        # parse the header first\n        return parse(data)",
+    "    while True:\n        line = sock.recv()\n        if not line:\n            break\n        buf.append(line)\n        sock.flush()\n        if len(buf) > 10:\n            process(buf)",
+    "    for row in rows:\n        cursor.execute(query, row)\n        conn.commit()\n        # move on to the next batch\n        count += 1\n    return count",
+    "class Worker:\n    def run(self):\n        self.queue.clear()\n        self.start_time = time.time()\n        # wait for jobs\n        while self.active:\n            self.step()",
+    "    proc = subprocess.Popen(cmd)\n    proc.wait()\n    if proc.returncode:\n        log.error('failed')\n        sys.exit(1)\n    # everything ok\n    cleanup()",
+    "    try:\n        resp = session.get(url)\n        resp.raise_for_status()\n        items = resp.json()\n    except Exception:\n        items = []\n    # keep only active items\n    return items",
+    "loop:\n    ldi r16, 0x01\n    out PORTB, r16\n    rcall delay\n    cpi r17, 0x08\n    brne loop\n    ret",
+    "    image = load_image(name)\n    image.resize()\n    if image.width > 800:\n        image.crop()\n        # save a thumbnail\n        image.save(thumb)"
+   ],
+   "quiet": [
+    "To load the file, open it, read the data, close it, and return nothing if it is empty. Otherwise parse the header first and return the result.",
+    "The server keeps reading lines from the socket until none are left, adding each to a buffer and processing the buffer once it holds ten lines.",
+    "For each row, the program runs the query, commits the change, and moves on to the next batch, counting the rows as it goes.",
+    "The worker clears its queue, records the start time, and then keeps stepping through jobs for as long as it is active.",
+    "The script starts a process, waits for it, and logs an error and exits if it failed; otherwise it cleans up.",
+    "The function fetches the address, checks the status, reads the items, and returns an empty list if anything goes wrong.",
+    "The loop loads a value into a register, writes it to the port, waits, compares a counter, and repeats until the counter reaches eight.",
+    "The tool loads the image, resizes it, crops it if it is wider than 800 pixels, and saves a thumbnail."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code line ends",
+ "unit_kind": "contextual",
+ "confidence": 0.2,
+ "notes": "Card: '()\\n', ')\\n', ' #', indentation in Python/assembly code. Probe on short two-line snippets scored only 0.03-0.04, so fire items are longer multi-line code passages (AGENTS.md tip). Low confidence."
+}

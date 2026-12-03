@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-054133db",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N7830-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:18:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N7830",
+   "pole": "-",
+   "label": "dense low-magnitude leak; strongest on word-piece endings such as 'amic' in ceramic and 'ito' in Spanish ejército",
+   "fire": [
+    "She shaped a ceramic bowl on the wheel and glazed it blue.",
+    "The museum displays ceramic tiles from the fifteenth century.",
+    "El ejército llegó a la ciudad al amanecer.",
+    "Engineers tested a new ceramic coating for turbine blades.",
+    "Un soldado del ejército saludó a la multitud.",
+    "The kiln fires ceramic pots at very high temperatures.",
+    "Die Ausstellung zeigt Keramik aus Japan und China.",
+    "The ceramicist sold her vases at the weekend market."
+   ],
+   "quiet": [
+    "She shaped a wooden bowl on the lathe and painted it blue.",
+    "The museum displays woven rugs from the fifteenth century.",
+    "La policía llegó a la ciudad al amanecer.",
+    "Engineers tested a new metal coating for turbine blades.",
+    "Un policía de la ciudad saludó a la multitud.",
+    "The oven bakes bread loaves at very high temperatures.",
+    "Die Ausstellung zeigt Gemälde aus Japan und China.",
+    "The painter sold her canvases at the weekend market."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense; word-piece endings",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags dense (34% of tokens reach 0.1 of a max of 0.26) and gate-closed leak. No single token; best guess is the split word ending 'amic' / 'ito'. Expected to fail; recorded to document density."
+}
