@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-4e614d45",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N1967-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N1967",
+   "pole": "-",
+   "label": "Python 2-style script code: comparison operators, string literals and def/assignment tokens in function bodies",
+   "fire": [
+    "def rename(src, dst):\n    if src==dst and src!='-':\n        print \"nothing to do\"\n        return\n    os.rename(src, dst)",
+    "    return msg\n\n\ndef _make_link(opts, src, dst):\n    os.symlink(src, dst)",
+    "def to_regex(glob):\n    # strip the anchor\n    return fnmatch.translate(glob).rstrip('$').replace('x', 'y')",
+    "    rec = {}\n    for key in keys:\n        val = _get_value(key, node)\n        rec[key] = val",
+    "user@host ~$ ls ..\nbin  docs  src\nuser@host ~$ cd src",
+    "def split_name(name):\n    \"\"\"Split a file name.\n\n    The base does not contain a period.\n    \"\"\"",
+    "if mode!='r' and mode!='w':\n    raise ValueError('bad mode')",
+    "    parts = line.strip().split(',')\n    if parts[0]=='#':\n        continue"
+   ],
+   "quiet": [
+    "The rename function does nothing when the source and destination are the same.",
+    "After returning the message, the script creates a symbolic link.",
+    "The helper converts a glob pattern into a regular expression.",
+    "For each key, the loop extracts a value and stores it in a dictionary.",
+    "Listing the parent folder shows the bin, docs and src directories.",
+    "The function splits a file name; the base never contains a period.",
+    "An error is raised if the mode is neither read nor write.",
+    "Each line is split on commas, and comment lines are skipped."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python script code",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: no single token ('!=', def, rstrip('$', ' =', shell ls). Probe of modern Python snippets stayed near zero, so this is a low-confidence guess; near misses are prose descriptions of the same code."
+}

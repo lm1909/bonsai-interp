@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-390f8c8c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N2144+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N2144",
+   "pole": "+",
+   "label": "position where the next token is 'H' (chemical formulas like + H2O, '2'H2O, mm|Hg)",
+   "fire": [
+    "When methane burns: CH4 + 2O2 -> CO2 + 2H2O.",
+    "The dehydration of ethanol gives ethene: C2H5OH -> C2H4 + H2O.",
+    "Her blood pressure was 140/90 mmHg at the clinic.",
+    "Pulmonary hypertension means a mean pressure above 25 mmHg at rest.",
+    "Zinc reacts with hydrochloric acid: Zn + 2HCl -> ZnCl2 + H2.",
+    "Sodium reacts with water: 2Na + 2H2O -> 2NaOH + H2.",
+    "Neutralization gives salt and water: NaOH + HCl -> NaCl + H2O.",
+    "The normal pressure inside the eye is about 15 mmHg."
+   ],
+   "quiet": [
+    "When methane burns, it releases a large amount of heat and light.",
+    "Ethanol is a clear liquid used in fuel and drinks.",
+    "Her blood pressure was normal at the clinic last week.",
+    "Pulmonary hypertension is a rare disease that strains the heart.",
+    "Calcium carbonate decomposes on heating: CaCO3 -> CaO + CO2.",
+    "Sodium metal is stored under oil in the laboratory.",
+    "Iron rusts slowly in air: 4Fe + 3O2 -> 2Fe2O3.",
+    "The normal pressure inside the eye varies during the day."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "next token is 'H'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks on ' +', '2', ' mm' right before H2O / Hg; output direction promotes 'H' in all its forms. Near misses keep chemistry/medicine and include equations whose next token is not H."
+}
