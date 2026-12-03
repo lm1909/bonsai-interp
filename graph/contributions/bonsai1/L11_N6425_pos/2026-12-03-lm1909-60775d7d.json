@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-60775d7d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N6425+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:09:44+00:00",
+ "recipe": {
+  "toolchain_commit": "dcbafacc6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N6425_pos/2026-12-03-lm1909-60775d7d.tests.json"
+ },
+ "label": "redirect-target tokens in web login and navigation code: 'next' in '?next=' or GET.get('next'), 'back'/'_url' as the page to return to",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N6425_pos/2026-12-03-lm1909-60775d7d.tests.json",
+   "prereg_commit": "dcbafacc6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.741,
+     "peak": "next"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.696,
+     "peak": "next"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.953,
+     "peak": "next"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.442,
+     "peak": "next"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.745,
+     "peak": "next"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.697,
+     "peak": "next"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.375,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.816,
+     "peak": "next"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " +="
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " header"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": "(result"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": "       "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": "node"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " int"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.719,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dcbafacc6",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "login redirect 'next'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: top peaks 'next' in Django '?next=' login URLs, '_back', 'POST', '_url' (success_url, LOGIN_REDIRECT_URL). Probe: \"+ '?next=' +\" 0.69, GET.get('next') 0.44, method == 'POST' 0.28, prose 'next train' 0.00, 'items.next_value' 0.03.",
+ "selection": "random draw"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-67d25acf",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N800-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:09:27+00:00",
+ "recipe": {
+  "toolchain_commit": "dcbafacc6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N800_neg/2026-12-03-lm1909-67d25acf.tests.json"
+ },
+ "label": "word-internal pieces of long German and Russian words split by the tokenizer ('mitzute|ilen', 'Ab|teil|ung', 'свидетель|ств|уют'); a broad, weak, gate-closed unit",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N800_neg/2026-12-03-lm1909-67d25acf.tests.json",
+   "prereg_commit": "dcbafacc6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.349,
+     "peak": "ilen"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.538,
+     "peak": "teil"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.876,
+     "peak": "ств"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.449,
+     "peak": "beit"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.917,
+     "peak": "ств"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.682,
+     "peak": "ilen"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.684,
+     "peak": "teil"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.607,
+     "peak": "ство"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": " tell"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.023,
+     "peak": " health"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " show"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.022,
+     "peak": " among"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " studies"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.006,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.0,
+     "peak": " closed"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.645,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dcbafacc6",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "word-internal pieces",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags broad (1.9% >0.1 max) and gate-closed (-g +u leak 100%); max only 1.16. Peaks on mid-word pieces in German, Russian, Korean, Arabic. Best guess for a dense unit; the + pole ('detailed', Korean 상세, Russian Подробно) is the real feature.",
+ "selection": "random draw"
+}

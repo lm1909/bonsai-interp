@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-7f273148",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N9644-",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:10:13+00:00",
+ "recipe": {
+  "toolchain_commit": "dcbafacc6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N9644_neg/2026-12-03-lm1909-7f273148.tests.json"
+ },
+ "label": "closing brackets and separators that end a cited title, link or table cell (']' after a link title, ' ),' after 'see there', '||' in wiki tables)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N9644_neg/2026-12-03-lm1909-7f273148.tests.json",
+   "prereg_commit": "dcbafacc6",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.071,
+     "peak": "]"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.025,
+     "peak": "ema"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.042,
+     "peak": "||"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.151,
+     "peak": "|"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.023,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.022,
+     "peak": "7"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.598,
+     "peak": " Installing"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.006,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " read"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " fungal"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": " appear"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " share"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.017,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": " guide"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.883,
+    "median_fire": 0.034,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dcbafacc6",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "closing citation bracket",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: no single token ('||' x3, '.', ']', ' ),', ' of', ' default'); look: mixed wiki tables, citations, code. Probe: four attempts at link brackets, 'see there', add_option default and 'Proceedings of' all 0.01-0.02. Best guess; expected to fail.",
+ "selection": "random draw"
+}

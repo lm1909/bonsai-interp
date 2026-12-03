@@ -1,0 +1,154 @@
+{
+ "id": "2026-12-03-lm1909-38576372",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N10556+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:09:36+00:00",
+ "recipe": {
+  "toolchain_commit": "dcbafacc6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N10556_pos/2026-12-03-lm1909-38576372.tests.json"
+ },
+ "label": "the position where a computed or looked-up number begins (the space or first digit of an answer such as 'is 45', or a volume number after a journal name)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N10556_pos/2026-12-03-lm1909-38576372.tests.json",
+   "prereg_commit": "dcbafacc6",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.004,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.024,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.312,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.011,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.265,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.029,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.008,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.003,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": " last"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " platform"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": "8"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " grams"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.008,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " cold"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.797,
+    "median_fire": 0.018,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dcbafacc6",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "start of an answer number",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card: top peaks on digits and spaces before numbers (journal volumes, coordinates, 'you said 45'); output promotes digits 4/9/8, suppresses 6. Probe: 'average of 60 and 30 is 45' 0.76 on the space, 'Journal of Finance, 58' 0.31, other citations 0.03-0.04, ordinary counts 0.01. Weak guess.",
+ "selection": "random draw"
+}
