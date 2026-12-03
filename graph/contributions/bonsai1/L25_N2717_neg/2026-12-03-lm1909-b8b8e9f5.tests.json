@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-b8b8e9f5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N2717-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:55:21+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N2717",
+   "pole": "-",
+   "label": "Python code: the subscript '[' or the argument comma right after an object name ('data[i]', 'getattr(conf, key)')",
+   "fire": [
+    "def total(values):\n    s = 0\n    for i in range(len(values)):\n        s += values[i]\n    return s",
+    "def describe(obj, name):\n    attr = getattr(obj, name)\n    return attr",
+    "rows = load()\nfor row in rows:\n    if row[0] == 'id':\n        continue\n    print(row[1])",
+    "config = read_config()\nport = config['port']\nhost = config['host']",
+    "class Model:\n    def update(self, key):\n        value = self.cache[key]\n        return value",
+    "def setval(conf, key, v):\n    setattr(conf, key, v)\n    return conf",
+    "matrix = build()\nfirst = matrix[0][0]\nlast = matrix[-1][-1]",
+    "if error.message[0:2] == 'u:':\n    handle(error)\nelse:\n    log(error)"
+   ],
+   "quiet": [
+    "def total(values):\n    s = 0\n    for v in values:\n        s += v\n    return s",
+    "def describe(obj):\n    text = str(obj)\n    return text",
+    "rows = load()\nfor row in rows:\n    if row is None:\n        continue\n    print(row)",
+    "config = read_config()\nport = config.port\nhost = config.host",
+    "class Model:\n    def update(self):\n        value = self.compute()\n        return value",
+    "def reset(conf):\n    conf.clear()\n    return conf",
+    "matrix = build()\nfirst = matrix.first()\nlast = matrix.last()",
+    "if error.message.startswith('u:'):\n    handle(error)\nelse:\n    log(error)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code subscript / arg comma",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Probe: getattr(conf, key) 0.37 at ','; my_dict['key'] 0.33 at '['; plain prose ~0."
+}
