@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-89083f4d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N853+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N853",
+   "pole": "+",
+   "label": "' if' opening an indented code line near the start of a document",
+   "fire": [
+    "n = 0\n    if verbose:\n        log(n)",
+    "ok\n   if x > 0:\n        y = x",
+    "1\n    if path is None:\n        return",
+    "done\n   if not items:\n        pass",
+    "x\n    if flag and count:\n        go()",
+    "a = b\n   if a == 3:\n        b = 1",
+    "s\n    if len(s) > 2:\n        t = s",
+    "0\n   if ready:\n        start()"
+   ],
+   "quiet": [
+    "n = 0\n    while verbose:\n        log(n)",
+    "ok\n   for x in xs:\n        y = x",
+    "1\n    return path\n",
+    "done\n   items.clear()\n",
+    "x\n    go(flag, count)\n",
+    "a = b\n   b = a + 3\n",
+    "s\n    t = s[:2]\n",
+    "0\n   start(ready)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "indented 'if' near start",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags positional (top peaks at window position 8, 62% in first 16 tokens); max only 10.4, top tokens ' if' x11. Probe: indented if 0.06, docstring 'Integer' 0.17. Recording position honestly."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-6bddfd02",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N3246-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:14:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N3246",
+   "pole": "-",
+   "label": "'since' introducing the reason in a code comment",
+   "fire": [
+    "rows = fetch()\n# Copy the list here since the caller mutates it\nrows = list(rows)",
+    "def close(self):\n    # Flush first, since the buffer may hold unsent data\n    self.flush()",
+    "# Use a set here since lookups happen in a hot loop\nseen = set()",
+    "cfg = load_config()\n# Must validate now since defaults are filled later\nvalidate(cfg)",
+    "    # Lock is required since several threads share the queue\n    with self.lock:\n        self.q.append(x)",
+    "# Cast to int here since the API returns strings\ncount = int(resp['count'])",
+    "    # Skip empty names since they break the index\n    if not name:\n        continue",
+    "# Sorting is needed since dict order is not guaranteed here\nkeys = sorted(d)"
+   ],
+   "quiet": [
+    "rows = fetch()\n# Copy the list so the caller gets its own\nrows = list(rows)",
+    "def close(self):\n    # Flush the buffer and release the handle\n    self.flush()",
+    "# Use a set for fast lookups in the loop\nseen = set()",
+    "cfg = load_config()\n# Validate the configuration before use\nvalidate(cfg)",
+    "    # Acquire the lock and push onto the queue\n    with self.lock:\n        self.q.append(x)",
+    "# Convert the count field to an integer\ncount = int(resp['count'])",
+    "    # Skip empty names\n    if not name:\n        continue",
+    "# Sort the keys of the dictionary\nkeys = sorted(d)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "'since' in code comment",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card top: so/since/because in Python comments ('We do this here so that', 'Needed since'). Probe: '# We sort here since...' 0.35, prose 'since' 0.008, 'because' in comment 0.09."
+}
