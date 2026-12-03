@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-d249cf01",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N4790-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T16:21:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N4790",
+   "pole": "-",
+   "label": "the inline comment marker '#' (or '%') that follows a code statement on the same line",
+   "fire": [
+    "    total = sum(values)  # I am not sure this handles empty lists\n    return total",
+    "    data = load(path)  # remember to close the file later\n    process(data)",
+    "x = np.zeros(10)  # maybe use ones here instead\nprint(x)",
+    "    count += 1  # this should never go above ten\n    if count > 10:",
+    "    results.append(row)  # TODO: check for duplicates first\n    return results",
+    "    time.sleep(2)  # wait so the server can catch up\n    retry()",
+    "A = eye(3);  % I think this needs to be bigger\nB = A * 2;",
+    "    name = name.strip()  # careful, users type spaces\n    return name"
+   ],
+   "quiet": [
+    "    total = sum(values)\n    return total",
+    "    data = load(path)\n    process(data)",
+    "x = np.zeros(10)\nprint(x)",
+    "    count += 1\n    if count > 10:",
+    "    results.append(row)\n    return results",
+    "    time.sleep(2)\n    retry()",
+    "A = eye(3);\nB = A * 2;",
+    "    name = name.strip()\n    return name"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "inline code comment #",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "The + pole also peaks on ' #'; the - pole's top comments read like the coder's own notes ('I think I don't need this'). Tested at the marker level."
+}
