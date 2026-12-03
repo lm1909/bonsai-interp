@@ -1,0 +1,153 @@
+{
+ "id": "2026-12-03-lm1909-676f5869",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N937+",
+ "contributor": "lm1909",
+ "created": "2026-12-03T19:26:51+00:00",
+ "recipe": {
+  "toolchain_commit": "1102a0432",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N937_pos/2026-12-03-lm1909-676f5869.tests.json"
+ },
+ "label": "the state abbreviation after the city in a US news dateline (DENVER, Colo. —)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N937_pos/2026-12-03-lm1909-676f5869.tests.json",
+   "prereg_commit": "1102a0432",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.408,
+     "peak": " Colo"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.403,
+     "peak": " Ga"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.652,
+     "peak": "W"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.455,
+     "peak": " Wis"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.628,
+     "peak": "la"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.477,
+     "peak": " Ky"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.505,
+     "peak": ".Y"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.505,
+     "peak": "iz"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " thousands"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": "fighters"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " tuition"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " weekend"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " midnight"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " week"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.491,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1102a0432",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "state in news dateline",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card top: ROCHESTER, Minn.; Moorhead, M.N.; FOX 5 NY; MEMPHIS, Tenn.; plus code indices (tzinfo, p1[0]). Probe: 'BOSTON, Mass. —' 0.69 vs Boston in prose 0.00. The code-index side is not tested.",
+ "selection": "random draw"
+}
