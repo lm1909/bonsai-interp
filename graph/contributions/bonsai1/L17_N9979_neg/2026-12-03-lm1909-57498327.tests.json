@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-57498327",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N9979-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:08:17+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N9979",
+   "pole": "-",
+   "label": "unclear; best guess: the method name just after 'def' in Python class code (get..., set..., init...)",
+   "fire": [
+    "class Store:\n    def __init__(self):\n        self.stock = {}\n\n    def getStock(self):\n        return self.stock",
+    "class Player:\n    def __init__(self, name):\n        self.name = name\n\n    def setName(self, name):\n        self.name = name",
+    "class Door:\n    def __init__(self):\n        self.open = False\n\n    def initLock(self):\n        self.lock = None",
+    "class Queue:\n    def __init__(self):\n        self.q = []\n\n    def get_size(self):\n        return len(self.q)",
+    "class Timer:\n    def __init__(self):\n        self.t = 0\n\n    def set_time(self, t):\n        self.t = t",
+    "class Page:\n    def __init__(self):\n        self.title = ''\n\n    def getTitle(self):\n        return self.title",
+    "class Lamp:\n    def __init__(self):\n        self.on = False\n\n    def set_state(self, on):\n        self.on = on",
+    "class Box:\n    def __init__(self):\n        self.items = []\n\n    def get_items(self):\n        return self.items"
+   ],
+   "quiet": [
+    "store = Store()\nstock = store.stock\nprint(stock)",
+    "player = Player('Ann')\nplayer.name = 'Bo'\nprint(player.name)",
+    "door = Door()\ndoor.open = True\nprint(door.open)",
+    "queue = Queue()\nsize = len(queue.q)\nprint(size)",
+    "timer = Timer()\ntimer.t = 10\nprint(timer.t)",
+    "page = Page()\ntitle = page.title\nprint(title)",
+    "lamp = Lamp()\nlamp.on = True\nprint(lamp.on)",
+    "box = Box()\nitems = box.items\nprint(items)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "unclear; name after def",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Top peaks: ' get', '(self', '_set', ' init' after def, and 'John' after a verse number. Probe: 'def get_items' etc. all ~0.12 (peak on ' def'), same as prose; label likely too weak."
+}

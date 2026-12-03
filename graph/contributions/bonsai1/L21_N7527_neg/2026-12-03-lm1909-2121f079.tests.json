@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-2121f079",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N7527-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:08:17+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N7527",
+   "pole": "-",
+   "label": "unclear; best guess: an argument value after a comma or space in code calls (assert(x, 15.), print '%' formatting)",
+   "fire": [
+    "        self.assertAlmostEqual(gain, 12., 0.5)",
+    "        print \"Total: %s\" % total",
+    "        self.assertEqual(count, 42.)",
+    "        print \"Mean: %d\" % mean_val",
+    "        np.testing.assert_allclose(y, 3., rtol=1e-3)",
+    "        msg = \"Loss: %f\" % loss",
+    "        self.assertAlmostEqual(err, 0.25, 2)",
+    "        print \"Name: %s\" % name"
+   ],
+   "quiet": [
+    "        gain = compute_gain(signal)",
+    "        total = sum(values)",
+    "        count = len(items)",
+    "        mean_val = np.mean(data)",
+    "        y = model.predict(x)",
+    "        loss = criterion(out, target)",
+    "        err = abs(a - b)",
+    "        name = user.get_name()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "unclear; code argument",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Top peaks scattered (' ' x6, ' (', 'users', digits, ' %'); no probe sentence reached 0.15 of max. Low-confidence guess recorded for the map."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-86da19b4",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N122+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T21:08:17+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N122",
+   "pole": "+",
+   "label": "the column/position number in a GUI layout call (grid(row=0, column=1), addWidget(w, 0, 2))",
+   "fire": [
+    "        entry.grid(row=1, column=2, sticky='w')",
+    "        self.ok_button.grid(row=3, column=1, pady=4)",
+    "        grid.addWidget(self.age_input, 2, 1)",
+    "        layout.addWidget(QLabel('City'), 4, 2)",
+    "        name_lbl.grid(row=0, column=3, padx=2)",
+    "        form.addWidget(self.zip_edit, 5, 1)",
+    "        cb.grid(row=2, column=1, columnspan=2)",
+    "        self.grid_layout.addWidget(self.btn, 1, 3)"
+   ],
+   "quiet": [
+    "        entry.insert(0, 'default text')",
+    "        self.ok_button.config(width=10, height=2)",
+    "        total = self.age_input + 1",
+    "        layout.setSpacing(4)",
+    "        name_lbl.config(text='Name', fg='red')",
+    "        values = [5, 1, 3]",
+    "        cb.select()  # retry 2 times",
+    "        self.counter = self.counter + 3"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "GUI grid column index",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Top peaks are digits in Tkinter grid(column=N) and Qt addWidget(w, r, c) calls. Probe: 0.58-0.67 there, plain 'x = 1' and range(2) ~0."
+}
