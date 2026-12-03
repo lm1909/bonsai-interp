@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-5ad28b8f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N11812+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T18:55:54+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N11812",
+   "pole": "+",
+   "label": "the first verb (and 'if') of a code docstring describing what a function does ('''Check if…''', '''Divide…''', '''Delete…''')",
+   "fire": [
+    "def is_prime(n):\n    \"\"\"Check if n is a prime number.\"\"\"\n    return all(n % d for d in range(2, n))",
+    "def split(seq, k):\n    \"\"\"Divide seq into k equal parts.\"\"\"\n    size = len(seq) // k",
+    "def remove_user(db, uid):\n    \"\"\"Delete the user with the given id.\"\"\"\n    db.delete(uid)",
+    "class Cache:\n    def has(self, key):\n        \"\"\"Determine if key is stored in the cache.\"\"\"\n        return key in self._d",
+    "def mean(xs):\n    \"\"\"Calculate the average of a list of numbers.\"\"\"\n    return sum(xs) / len(xs)",
+    "def exists(path):\n    \"\"\"Test whether a file exists at path.\"\"\"\n    return os.path.isfile(path)",
+    "def merge(a, b):\n    \"\"\"Combine two sorted lists into one sorted list.\"\"\"\n    out = []",
+    "def validate(form):\n    \"\"\"Verify that all required fields are present.\"\"\"\n    return all(form.values())"
+   ],
+   "quiet": [
+    "def is_prime(n):\n    return all(n % d for d in range(2, n))",
+    "def split(seq, k):\n    size = len(seq) // k\n    return [seq[i:i + size] for i in range(0, len(seq), size)]",
+    "def remove_user(db, uid):\n    db.delete(uid)\n    db.commit()",
+    "class Cache:\n    def has(self, key):\n        return key in self._d",
+    "def mean(xs):\n    total = sum(xs)\n    return total / len(xs)",
+    "def exists(path):\n    import os\n    return os.path.isfile(path)",
+    "def merge(a, b):\n    out = []\n    out.extend(a)\n    out.extend(b)",
+    "def validate(form):\n    values = form.values()\n    return all(values)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "docstring opening verb",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": ""
+}
