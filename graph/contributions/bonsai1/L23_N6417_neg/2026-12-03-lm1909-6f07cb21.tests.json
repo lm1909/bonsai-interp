@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-03-lm1909-6f07cb21",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N6417-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-03T19:31:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N6417",
+   "pole": "-",
+   "label": "the indentation token that starts a statement line inside a Python method body (after a line of arithmetic or a block header)",
+   "fire": [
+    "class Counter:\n    def step(self):\n        total = (self.count * 3 + 7) % 11\n        self.count = total\n        return total",
+    "class Cache:\n    def get(self, key):\n        value = self.store.get(key)\n        if value is None:\n            value = self.load(key)\n        return value",
+    "def mean(xs):\n    s = 0\n    for x in xs:\n        s += x\n    return s / len(xs)",
+    "class Timer:\n    def stop(self):\n        elapsed = time.time() - self.start\n        self.total += elapsed\n        return elapsed",
+    "def clamp(v, lo, hi):\n    if v < lo:\n        v = lo\n    elif v > hi:\n        v = hi\n    return v",
+    "class Node:\n    def depth(self):\n        d = 0\n        while self.parent:\n            d += 1\n        return d",
+    "def area(w, h):\n    a = w * h\n    a = round(a, 2)\n    return a",
+    "class Bank:\n    def deposit(self, amount):\n        self.balance = self.balance + amount\n        self.log.append(amount)\n        return self.balance"
+   ],
+   "quiet": [
+    "counter step: total equals count times three plus seven, modulo eleven, then store and return it.",
+    "cache get: look up the key in the store and load it if it is missing.",
+    "mean of xs: add up every x and divide by the number of items.",
+    "timer stop: compute elapsed time since start and add it to the total.",
+    "clamp v between lo and hi: raise it to lo or lower it to hi if needed.",
+    "node depth: count parents until the root is reached.",
+    "area of w and h: multiply them and round to two places.",
+    "bank deposit: add the amount to the balance and log it."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python indentation",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card peaks on 7-11 space indentation tokens in Python. Probe: Rng.next 0.45, a short method 0.08. Near misses are prose paraphrases (no indentation), so they are easy; weakness is the fire side."
+}
