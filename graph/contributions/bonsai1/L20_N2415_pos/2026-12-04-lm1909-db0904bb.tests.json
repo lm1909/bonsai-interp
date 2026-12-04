@@ -1,0 +1,51 @@
+{
+ "contribution": "2026-12-04-lm1909-db0904bb",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N2415+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:28:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N2415",
+   "pole": "+",
+   "label": "' if' opening a conditional statement in Python code",
+   "fire": [
+    "def clean(rows):\n    out = []\n    for r in rows:\n        if r is None:\n            continue\n        out.append(r)\n    return out",
+    "def load(path):\n    data = read_file(path)\n    if not data:\n        raise ValueError('empty file')\n    return data",
+    "for item in queue:\n    size = len(item)\n    if size > limit:\n        print('too big', size)",
+    "def greet(name=None):\n    if name:\n        return 'Hello ' + name\n    return 'Hello'",
+    "while running:\n    event = poll()\n    if event == 'quit':\n        running = False",
+    "def area(w, h):\n    if w < 0 or h < 0:\n        return 0\n    return w * h",
+    "class Cache:\n    def get(self, key):\n        if key in self.store:\n            return self.store[key]\n        return None",
+    "total = 0\nfor n in numbers:\n    if n % 2 == 0:\n        total += n\nprint(total)"
+   ],
+   "quiet": [
+    "def clean(rows):\n    out = []\n    for r in rows:\n        r = r.strip()\n        out.append(r)\n    return out",
+    "def load(path):\n    data = read_file(path)\n    data = data.lower()\n    return data",
+    "for item in queue:\n    size = len(item)\n    print('size', size)",
+    "def greet(name='friend'):\n    message = 'Hello ' + name\n    return message",
+    "while running:\n    event = poll()\n    handle(event)\n    count += 1",
+    "def area(w, h):\n    result = w * h\n    return result",
+    "class Cache:\n    def get(self, key):\n        value = self.store.get(key)\n        return value",
+    "total = 0\nfor n in numbers:\n    total += n * 2\nprint(total)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Python if statement",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "trigger": {
+  "tokens": [
+   " if"
+  ]
+ }
+}
