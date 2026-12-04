@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-c09845c9",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N11590-",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:08:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N11590",
+   "pole": "-",
+   "label": "dense / positional: weakly on for line breaks and ordinary text; best guess a line break ending a line of prose or code",
+   "fire": [
+    "The store closed at nine.\nThe staff locked the doors and left.",
+    "    x = load(path)\n    return x\n\nprint(result)",
+    "Ingredients:\n- two eggs\n- one cup of flour",
+    "Chapter one ends here.\nChapter two begins with a storm.",
+    "Thanks for reading.\nPlease leave a comment below.",
+    "Title: Annual report\nAuthor: the finance team",
+    "for i in range(3):\n    total += i\nprint(total)",
+    "We arrived late.\nThe hotel had kept our room anyway."
+   ],
+   "quiet": [
+    "The store closed at nine and the staff locked the doors and left.",
+    "The function loads the path and then returns the value to the caller.",
+    "The recipe needs two eggs and one cup of flour, mixed well.",
+    "Chapter one ends here and chapter two begins with a storm.",
+    "Thanks for reading, and please leave a comment below.",
+    "The annual report was written by the finance team this spring.",
+    "The loop adds the numbers from zero to two and prints the total.",
+    "We arrived late, but the hotel had kept our room anyway."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense line-break unit",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags dense (17% of tokens reach 0.1 of max) and the gate-closed regime; top examples are newlines in code and prose. Probe sentences with newlines scored only ~0.1. Expected to fail; recorded to document density."
+}
