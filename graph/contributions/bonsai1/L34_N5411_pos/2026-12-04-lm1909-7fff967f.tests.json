@@ -1,0 +1,47 @@
+{
+ "contribution": "2026-12-04-lm1909-7fff967f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N5411+",
+ "protocol": "quick-8+8@3",
+ "written": "2026-12-04T00:12:12+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N5411",
+   "pole": "+",
+   "label": "first word piece of a capitalized gene / protein / residue abbreviation in biology text ('Sm' in Smad1, 'Gl' in Glu307, 'Sc' in Scn8a)",
+   "fire": [
+    "Without the receptor, cells had lower levels of a protein known as Smad2.",
+    "In the binding pocket, two residues, Glu212 and Asp214, face each other.",
+    "A mutation in the sodium channel gene Scn1a causes severe seizures.",
+    "After stimulation the kinase phosphorylates Erk1 and Erk2.",
+    "Mice lacking Sox9 failed to form cartilage.",
+    "In many tumors, loss of Pten activates the Akt pathway.",
+    "The transcription factor Gata4 is needed for heart development.",
+    "Researchers knocked down Wnt3a in the cultured cells."
+   ],
+   "quiet": [
+    "Without the receptor, cells had lower levels of a key signaling protein.",
+    "In the binding pocket, two acidic residues face each other.",
+    "A mutation in one sodium channel gene causes severe seizures.",
+    "After stimulation the kinase quickly becomes active.",
+    "Mice lacking this factor failed to form cartilage.",
+    "In many tumors, loss of a suppressor activates growth signals.",
+    "One transcription factor is needed for heart development.",
+    "Researchers knocked down the gene in the cultured cells."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code opus-5.5",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "gene/protein symbol piece",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card flags broad (1.3%). Peaks are first pieces of capitalized abbreviations (Sum-itomo, Gl-u, Un-ice-f, Sm-ad, Sc-n8a); output promotes lowercase single letters, i.e. 'continue the word'. Organization names (Unicef, Sumitomo) also fire, so 'biology' may be too narrow."
+}
