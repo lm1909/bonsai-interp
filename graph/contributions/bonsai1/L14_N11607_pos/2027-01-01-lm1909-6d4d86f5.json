@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6d4d86f5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N11607+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:11:39+00:00",
+ "recipe": {
+  "toolchain_commit": "209fecaec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N11607_pos/2027-01-01-lm1909-6d4d86f5.tests.json"
+ },
+ "label": "the word 'downward' (or the verb before it) when a curve or trend line is said to slope or point down; not upward or sideways directions",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N11607_pos/2027-01-01-lm1909-6d4d86f5.tests.json",
+   "prereg_commit": "209fecaec",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.97,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.053,
+     "peak": " three"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.51,
+     "peak": " downward"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.418,
+     "peak": " slopes"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.514,
+     "peak": " downward"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.516,
+     "peak": " slopes"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.565,
+     "peak": " downward"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.117,
+     "peak": " slopes"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.936,
+     "peak": " upward"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.053,
+     "peak": " three"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.408,
+     "peak": " slopes"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.123,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.174,
+     "peak": " runs"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.441,
+     "peak": " slopes"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.192,
+     "peak": " out"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.185,
+     "peak": " upward"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.68,
+    "median_fire": 0.512,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "209fecaec",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "a curve sloping downward",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: no single token (' end' x2, ' over' x2, ' Down' in 'Slopes Downward', ' power', ' the'); max 4.03. Probes: 'demand curve slopes downward' 0.65, 'trend line points downward' 0.47; 'slopes upward' 0.07, 'bends to the right' 0.19, 'rises steeply' 0.14, 'at the end' 0.16, 'over medium heat' 0.18. Two probes are thin support; the card's other top examples are not covered. The - pole is ' relationship' / ' evidence' / ' curve' as nouns.",
+ "selection": "random draw"
+}

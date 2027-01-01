@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b9f5f71f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N9304+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:11:25+00:00",
+ "recipe": {
+  "toolchain_commit": "209fecaec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N9304_pos/2027-01-01-lm1909-b9f5f71f.tests.json"
+ },
+ "label": "dense pole; strongest at the line ends of indented Python code (the newline after a statement), much weaker in ordinary prose",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N9304_pos/2027-01-01-lm1909-b9f5f71f.tests.json",
+   "prereg_commit": "209fecaec",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.119,
+     "peak": "def"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.179,
+     "peak": "for"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.117,
+     "peak": "class"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.18,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.134,
+     "peak": "def"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.153,
+     "peak": ")\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.194,
+     "peak": " raw"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.299,
+     "peak": ":\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.099,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.227,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.098,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.259,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.096,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.279,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.107,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.223,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.562,
+    "median_fire": 0.166,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "209fecaec",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; code line ends",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags dense: 11.3% of tokens reach 0.1 of max; top examples are newlines and '()\\n' in Python (one prose comma). Probes: Python blocks 0.28, 0.36, 0.41; prose 0.07 and 0.09. Registered as dense; the test is my best guess at what drives the strong end.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6f5fb412",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N10143-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:11:10+00:00",
+ "recipe": {
+  "toolchain_commit": "209fecaec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N10143_neg/2027-01-01-lm1909-6f5fb412.tests.json"
+ },
+ "label": "immunogenetic antigen-system terms: anti-Rh, Rhesus, human leukocyte antigen / HLA, major histocompatibility; the card and a probe also show 'equal protection', which this label does not cover",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N10143_neg/2027-01-01-lm1909-6f5fb412.tests.json",
+   "prereg_commit": "209fecaec",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.927,
+     "peak": " antigen"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.971,
+     "peak": " Rh"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.03,
+     "peak": "patibility"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.949,
+     "peak": "LA"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.63,
+     "peak": "hes"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.868,
+     "peak": "patibility"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.73,
+     "peak": " antigen"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.198,
+     "peak": " immun"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.046,
+     "peak": " recipient"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.194,
+     "peak": " eleven"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.14,
+     "peak": " blood"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.026,
+     "peak": "und"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.049,
+     "peak": " cells"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " registry"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "-eight"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.897,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "209fecaec",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Rh / HLA antigen terms",
+ "unit_kind": "sparse feature",
+ "confidence": 0.55,
+ "notes": "Card: very sparse (0.010%); peaks 'hes' x3 (Rhesus), 'LA'/'A' (HLA), ' antigen' x2, ' major' (histocompatibility), but also ' protection' x3 (equal protection) and 'teenth' x3. Probes: anti-Rh 0.70, leukocyte antigen 0.89, histocompatibility 0.85, Rhesus 0.38, equal protection 0.61, Fourteenth Amendment 0.04, control 0.01. I test only the immunology side; the legal trigger is a known second cluster I could not unify.",
+ "selection": "random draw"
+}

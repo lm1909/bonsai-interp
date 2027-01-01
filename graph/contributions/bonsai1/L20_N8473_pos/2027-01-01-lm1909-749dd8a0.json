@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-749dd8a0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N8473+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:11:05+00:00",
+ "recipe": {
+  "toolchain_commit": "209fecaec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N8473_pos/2027-01-01-lm1909-749dd8a0.tests.json"
+ },
+ "label": "dense, low-amplitude pole; weakly strongest at structural tokens of code (assignment ' =', the end of a def line) and CJK clause punctuation",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N8473_pos/2027-01-01-lm1909-749dd8a0.tests.json",
+   "prereg_commit": "209fecaec",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.354,
+     "peak": " return"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.355,
+     "peak": " return"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.152,
+     "peak": " count"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.255,
+     "peak": " return"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.33,
+     "peak": " ="
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.303,
+     "peak": " return"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.224,
+     "peak": " last"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.246,
+     "peak": " return"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.092,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.077,
+     "peak": " door"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.102,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.098,
+     "peak": "He"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.109,
+     "peak": " wide"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.126,
+     "peak": " cliff"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.12,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.096,
+     "peak": " dried"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.279,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "209fecaec",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; code structure tokens",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags dense: 13.9% of tokens reach 0.1 of max, 100% gate-closed echo, max 2.95 (one 'oxide' outlier; ' =' x9 and '，' x6 in the top 32). Probes: a def block 0.22, assignments 0.11, Chinese 0.09-0.14, English prose 0.09-0.12. The test records the density; it is my best guess and will probably fail. The - pole is the clean one (' =' and \"':\" in code).",
+ "selection": "random draw"
+}

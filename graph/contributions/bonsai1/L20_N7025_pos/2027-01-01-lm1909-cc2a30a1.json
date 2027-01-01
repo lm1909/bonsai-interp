@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-cc2a30a1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N7025+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:11:14+00:00",
+ "recipe": {
+  "toolchain_commit": "209fecaec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N7025_pos/2027-01-01-lm1909-cc2a30a1.tests.json"
+ },
+ "label": "the word that 'only' restricts when 'only' comes before the subject (Only the seller knows; only time will tell), and the verb that follows; not 'only' before a verb or 'only once'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N7025_pos/2027-01-01-lm1909-cc2a30a1.tests.json",
+   "prereg_commit": "209fecaec",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.524,
+     "peak": " captain"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.254,
+     "peak": " only"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.142,
+     "peak": " will"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.32,
+     "peak": "iam"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.518,
+     "peak": " landlord"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.15,
+     "peak": " only"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.653,
+     "peak": " surgeon"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.656,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.134,
+     "peak": " only"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.185,
+     "peak": " only"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " repair"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.122,
+     "peak": " only"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.521,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "209fecaec",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "subject focused by 'only'",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks vary (' will' x3, ' seller', ' be', ' Hitler', ' time') but every top example follows 'Only'/'only'. Probes: 0.55-0.81 for Only + subject; same sentence without 'Only' 0.00; 'She only wanted' 0.09; 'only once' 0.10. The - pole is the other side: 'only once', 'only one night'.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-57e0aacb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N7796-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:10:44+00:00",
+ "recipe": {
+  "toolchain_commit": "209fecaec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N7796_neg/2027-01-01-lm1909-57e0aacb.tests.json"
+ },
+ "label": "the word 'youth' as a token or word piece (' youth', ' Youth', You|th, German Jug|end); not other words for young people",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N7796_neg/2027-01-01-lm1909-57e0aacb.tests.json",
+   "prereg_commit": "209fecaec",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.709,
+     "peak": " youth"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.474,
+     "peak": " Youth"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.495,
+     "peak": " youth"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.531,
+     "peak": " Youth"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.54,
+     "peak": " youth"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.683,
+     "peak": " youth"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.564,
+     "peak": " Youth"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.573,
+     "peak": " youth"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": " children"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " summers"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " graduate"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " teenage"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": " decade"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": " student"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " year"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " rural"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.552,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "209fecaec",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "the word 'youth'",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card: 'th' (after You) x11, ' Youth' x8, ' youth' x5, 'end' (Jugend) x4. Probes: ' youth' 0.71 and 0.29, ' Youth' 0.62, ' Jugend' 0.45, 'children' 0.01. The + pole is weak and broad ('outh', niños, boy): related, not tested here.",
+ "selection": "random draw"
+}
