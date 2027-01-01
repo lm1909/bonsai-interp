@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-3359e720",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N3835+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:42:58+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N3835",
+   "pole": "+",
+   "label": "Python else/elif keyword opening a later branch after an earlier if/elif branch",
+   "fire": [
+    "def sign(n):\n    if n > 0:\n        return 'positive'\n    elif n < 0:\n        return 'negative'\n    else:\n        return 'zero'",
+    "if code == 404:\n    raise Exception('Not found')\nelif code == 500:\n    raise Exception('Server error')\nelse:\n    raise Exception('Unknown error')",
+    "def compare(a, b):\n    if a > b:\n        return search(a, b)\n    elif a < b:\n        return search(b, a)\n    elif a == b:\n        return None",
+    "if mode == 'r':\n    handle = open_read(path)\nelif mode == 'w':\n    handle = open_write(path)\nelse:\n    handle = None",
+    "for item in items:\n    if item.kind == 'file':\n        count_files += 1\n    elif item.kind == 'dir':\n        count_dirs += 1\n    else:\n        count_other += 1",
+    "if temp > 30:\n    label = 'hot'\nelif temp > 15:\n    label = 'mild'\nelif temp > 0:\n    label = 'cold'\nelse:\n    label = 'freezing'",
+    "def grade(score):\n    if score >= 90:\n        return 'A'\n    elif score >= 80:\n        return 'B'\n    else:\n        return 'C'",
+    "if key in cache:\n    value = cache[key]\nelif key in disk:\n    value = disk.load(key)\nelse:\n    value = compute(key)"
+   ],
+   "quiet": [
+    "def sign(n):\n    result = abs(n)\n    total = result + 1\n    print(total)\n    return total",
+    "try:\n    data = fetch(url)\nexcept Exception:\n    raise Exception('Server error')",
+    "def compare(a, b):\n    left = search(a, b)\n    right = search(b, a)\n    return left, right",
+    "with open(path, 'r') as handle:\n    text = handle.read()\n    lines = text.splitlines()",
+    "for item in items:\n    count_files += 1\n    names.append(item.name)\n    sizes.append(item.size)",
+    "while temp > 30:\n    temp = cool(temp)\n    steps += 1\nlabel = 'done'",
+    "def grade(score):\n    scaled = score * 1.1\n    rounded = round(scaled)\n    return rounded",
+    "value = cache.get(key)\ncache[key] = value\ndisk.save(key, value)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "later else/elif branch",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Weak in probes (else 0.27); other top examples are repeated parallel lines, so this may be a broader 'next item of a parallel series' unit."
+}
