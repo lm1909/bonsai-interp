@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-15a191fc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N4646+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:29:01+00:00",
+ "recipe": {
+  "toolchain_commit": "7954b08bf",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N4646_pos/2027-01-01-lm1909-15a191fc.tests.json"
+ },
+ "label": "The first token of a company, brand or headquarters-place proper name as it is being introduced in business or trade-press prose (IBM | Soft-Layer, '-- | San Diego, Calif.-based', 'its annual | Zoho-Day'). The output direction suppresses 'product'; business prose about roles and products without a fresh name stays quiet.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N4646_pos/2027-01-01-lm1909-15a191fc.tests.json",
+   "prereg_commit": "7954b08bf",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.187,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.548,
+     "peak": " Vel"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.24,
+     "peak": "Con"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.303,
+     "peak": " Electrical"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.119,
+     "peak": " Stripe"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.051,
+     "peak": " startup"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.288,
+     "peak": " Smart"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.709,
+     "peak": " V"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.176,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.081,
+     "peak": " software"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.022,
+     "peak": " packaging"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " cash"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.037,
+     "peak": " startup"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.054,
+     "peak": " this"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.146,
+     "peak": " trade"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.264,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7954b08bf",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "company/brand name onset",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Probe: ' Soft' (IBM SoftLayer) 0.96, ' San' (San Diego, Calif.-based) 0.78, ' Z' (ZohoDay) 0.68, VDMA sentence 0.34 (peak on ' Engineering'); 'the company's senior vice president' 0.04.",
+ "selection": "random draw"
+}

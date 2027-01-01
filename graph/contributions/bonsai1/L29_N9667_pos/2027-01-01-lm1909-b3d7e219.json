@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b3d7e219",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N9667+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:28:30+00:00",
+ "recipe": {
+  "toolchain_commit": "7954b08bf",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N9667_pos/2027-01-01-lm1909-b3d7e219.tests.json"
+ },
+ "label": "The verbs care / fear / know at a point where a negation is about to follow them ('cared not', 'fear not', 'cared for nobody', 'the world knows not'); output promotes ' not' / ' nothing'. Weaker on the same verbs in plain affirmative use.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N9667_pos/2027-01-01-lm1909-b3d7e219.tests.json",
+   "prereg_commit": "7954b08bf",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.764,
+     "peak": " cared"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.044,
+     "peak": " fear"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.785,
+     "peak": " cared"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.183,
+     "peak": " care"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.456,
+     "peak": " fear"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.22,
+     "peak": " knew"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.757,
+     "peak": " cared"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.026,
+     "peak": " care"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.126,
+     "peak": " thought"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.034,
+     "peak": " tell"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.028,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": " wandered"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.285,
+     "peak": " cares"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.035,
+     "peak": " I"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.774,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7954b08bf",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "care/fear verb before negation",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Probe: 'cared not' 0.88, 'cared about no one' 0.77, 'fear not' 0.71, 'knew not' 0.39, but affirmative 'cared deeply' 0.46 and 'knows the name' 0.10. One affirmative 'care' near miss is included on purpose.",
+ "selection": "random draw"
+}

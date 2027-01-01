@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-abbe7920",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N4126+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:28:39+00:00",
+ "recipe": {
+  "toolchain_commit": "7954b08bf",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N4126_pos/2027-01-01-lm1909-abbe7920.tests.json"
+ },
+ "label": "A short list of tokens, not one pattern: the piece 'st' at the end of 'unbeknownst' and the word ' commentary'. Broad, low-max layer-0 pole; the other top tokens on the card (' teaching', ' arts', ' Conference') barely fire in fresh sentences.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N4126_pos/2027-01-01-lm1909-abbe7920.tests.json",
+   "prereg_commit": "7954b08bf",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.774,
+     "peak": "st"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.195,
+     "peak": " commentary"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.682,
+     "peak": "st"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.271,
+     "peak": " commentary"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.679,
+     "peak": "st"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.119,
+     "peak": " comes"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.665,
+     "peak": "st"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.122,
+     "peak": " commentary"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.141,
+     "peak": " left"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.063,
+     "peak": " radio"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.109,
+     "peak": " clerk"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.071,
+     "peak": "Her"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.061,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.106,
+     "peak": " comes"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.102,
+     "peak": " well"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": "His"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.468,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7954b08bf",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'unbeknownst' / ' commentary'",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card flags the pole broad (1.8% of tokens reach 0.1 of max) and gate-closed (61% echo). Probe: ' commentary' 1.25, unbeknown|st 0.86, ' Conference' 0.11, ' teaching' and ' arts' under 0.08. Kept as a list because I found no shared pattern.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "commentary",
+   "unbeknownst"
+  ]
+ }
+}

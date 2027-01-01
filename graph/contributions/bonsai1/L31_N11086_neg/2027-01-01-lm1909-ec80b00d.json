@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ec80b00d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N11086-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:29:23+00:00",
+ "recipe": {
+  "toolchain_commit": "7954b08bf",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N11086_neg/2027-01-01-lm1909-ec80b00d.tests.json"
+ },
+ "label": "The token just before a verdict on whether a claim, theory or account is credible: 'the story seems | rather improbable', 'is totally | unsupported', 'historically | reliable?', 'strikes me as far|-fetched'. The same intensifiers before a non-epistemic judgment (totally delicious, rather small) stay quiet. The + pole's output promotes 'accurate / appropriate'.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N11086_neg/2027-01-01-lm1909-ec80b00d.tests.json",
+   "prereg_commit": "7954b08bf",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.615,
+     "peak": " seems"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.626,
+     "peak": " completely"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.445,
+     "peak": " historically"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.863,
+     "peak": " far"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.602,
+     "peak": " wholly"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.5,
+     "peak": " highly"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.439,
+     "peak": " simply"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.806,
+     "peak": " appears"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.027,
+     "peak": " rather"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " tower"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.318,
+     "peak": " far"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.08,
+     "peak": " wholly"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.041,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.0,
+     "peak": " town"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " entirely"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.609,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7954b08bf",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pre-verdict on a claim's credibility",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Probe: 'strikes me as far-fetched' 0.90, 'historically reliable?' 0.56, 'seems rather improbable' 0.53, 'totally unsupported' 0.53; 'totally delicious' 0.03, 'seems rather small' 0.03.",
+ "selection": "random draw"
+}

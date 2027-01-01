@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-bf6d84d4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N3046-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:28:53+00:00",
+ "recipe": {
+  "toolchain_commit": "7954b08bf",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N3046_neg/2027-01-01-lm1909-bf6d84d4.tests.json"
+ },
+ "label": "The word piece that directly follows a word-initial capital ' Z' or ' K' (or ' Kr' / ' Kl') token in a name: Z|erg, Z|ord, K|rug|man, K|roll, Kr|ill, Kl|uge. A spelling unit; the + pole takes other pieces after the same letters (Z|el, K|LC).",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N3046_neg/2027-01-01-lm1909-bf6d84d4.tests.json",
+   "prereg_commit": "7954b08bf",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.029,
+     "peak": "erg"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.965,
+     "peak": "ord"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.541,
+     "peak": "ug"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.725,
+     "peak": "ill"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.704,
+     "peak": "roll"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.592,
+     "peak": "uge"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.996,
+     "peak": "erg"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.746,
+     "peak": "roll"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " pract"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.018,
+     "peak": " cousin"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " real"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " sea"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " money"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": " memory"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": "Fans"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " troll"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.736,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7954b08bf",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "piece after initial Z/K",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Probe: Z|ord 1.08, Z|erg 1.02, Kr|ill 0.73, K|roll 0.65, K|rug 0.55; 'Samuelson' control 0.01. Near misses use similar-sounding words that do not start with a split-off Z/K.",
+ "selection": "random draw"
+}
