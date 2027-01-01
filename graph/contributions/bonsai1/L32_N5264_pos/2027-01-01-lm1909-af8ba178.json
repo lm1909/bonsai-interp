@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-af8ba178",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N5264+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:12:47+00:00",
+ "recipe": {
+  "toolchain_commit": "318a8f087",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N5264_pos/2027-01-01-lm1909-af8ba178.tests.json"
+ },
+ "label": "text about clocks, watches, astronomical or navigational instruments and constellations: fires on the comma, article or 'of' just before the next part or item is named",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N5264_pos/2027-01-01-lm1909-af8ba178.tests.json",
+   "prereg_commit": "318a8f087",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.011,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.829,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.361,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.706,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.526,
+     "peak": " no"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.394,
+     "peak": "acting"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.353,
+     "peak": " astronomical"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.053,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.059,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.05,
+     "peak": " door"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.204,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.151,
+     "peak": " had"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.037,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": "His"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.616,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "318a8f087",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "clocks and instruments",
+ "unit_kind": "sparse feature",
+ "confidence": 0.55,
+ "notes": "Card: peaks on ',', ' or', ' of', ' (' in passages about chronometers, theodolites, tower clocks, Polaris; the direction promotes ' stands', ' sit', ' holds'. Probes: instrument and clock sentences 0.43-0.86, constellation sentences 0.68-0.86, watchmaker 0.69; same sentence frames about a bakery 0.00, a castle 0.16, a kitchen display 0.26.",
+ "selection": "random draw"
+}

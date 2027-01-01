@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-769f563d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N4269-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:13:02+00:00",
+ "recipe": {
+  "toolchain_commit": "318a8f087",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N4269_neg/2027-01-01-lm1909-769f563d.tests.json"
+ },
+ "label": "' of' (and the word before the noun) in epic or cosmic phrases: fantasy and game titles of the form 'X of Y' (Wings of Liberty) and descriptions of stellar explosions (wave of gas, burst of radiation); everyday 'cup of coffee' stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N4269_neg/2027-01-01-lm1909-769f563d.tests.json",
+   "prereg_commit": "318a8f087",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.502,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.279,
+     "peak": " called"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.394,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.36,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.242,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.487,
+     "peak": " energetic"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.334,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.438,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": "My"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.01,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " plate"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " up"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.021,
+     "peak": " cut"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " new"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.017,
+     "peak": " bread"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.377,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "318a8f087",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "epic/cosmic 'X of Y'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks on ' of' x6 in 'wave of gas', 'Cauldron of Hell', 'Dragons of Camelot', 'Wings of Liberty', plus ' energetic', ' dragon'. Probes: 'wave of gas' 0.64, 'Dragons of Camelot … Wings of Liberty' 0.60, 'Gears of War' 0.65, 'highly energetic radiation' 0.63, 'burst of radiation' 0.35, 'cloud of ash' 0.29; 'cup of coffee' 0.02, 'pair of shoes' 0.01, 'energetic puppy' 0.01. A list of two contexts: the shared pattern may be 'dramatic large-scale matter or power', not tested here.",
+ "selection": "random draw"
+}

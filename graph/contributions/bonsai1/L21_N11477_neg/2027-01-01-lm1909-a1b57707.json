@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a1b57707",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N11477-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:13:35+00:00",
+ "recipe": {
+  "toolchain_commit": "318a8f087",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N11477_neg/2027-01-01-lm1909-a1b57707.tests.json"
+ },
+ "label": "the point where an exception to a general statement is introduced: 'every/all …, ⟦except⟧ …', 'almost every …, ⟦but⟧ …'; a side trigger is '= True' in Python code",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N11477_neg/2027-01-01-lm1909-a1b57707.tests.json",
+   "prereg_commit": "318a8f087",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.092,
+     "peak": " row"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.066,
+     "peak": " closes"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.515,
+     "peak": " except"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.075,
+     "peak": " except"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.464,
+     "peak": " but"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.344,
+     "peak": " except"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.006,
+     "peak": " one"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.383,
+     "peak": " but"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " taken"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.064,
+     "peak": " close"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.201,
+     "peak": " open"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " next"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " trees"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": "He"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": " few"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.022,
+     "peak": " two"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.218,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "318a8f087",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "exception to a rule",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks on ' True' x7, ' but' x3, ' to', ' might'; the pole's output promotes ' sometimes', ' exceptions', ' occasionally', ' exception'. Probes: 'All …, except the one' 0.50, 'every summer, except 3:' 0.42, 'every year … except 2:' 0.55, 'Almost every bird …, but' 0.56, 'is_saved = True' inside a function 0.50; 'Nearly all …, but a few' 0.24, 'with one exception:' 0.25, 'every day … without fail' 0.22, 'Some …, and a few' 0.02, '= False' 0.05. The code trigger is not tested here.",
+ "selection": "random draw"
+}

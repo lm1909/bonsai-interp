@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-43e4dab3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N6920+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:13:13+00:00",
+ "recipe": {
+  "toolchain_commit": "318a8f087",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N6920_pos/2027-01-01-lm1909-43e4dab3.tests.json"
+ },
+ "label": "the word piece right after an 'O/Or/Kor/lar' onset in a rare split name or word (O|ron|o, Kor|am|angala, Kor|ant|eng, l|aran|jas); the opposite pole is the ' Or' name start itself",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N6920_pos/2027-01-01-lm1909-43e4dab3.tests.json",
+   "prereg_commit": "318a8f087",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.897,
+     "peak": "ron"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.871,
+     "peak": "am"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.796,
+     "peak": "ant"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.808,
+     "peak": "aran"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.68,
+     "peak": "ont"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.123,
+     "peak": "angi"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.887,
+     "peak": "rons"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.803,
+     "peak": "aran"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " cousin"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.03,
+     "peak": " Ind"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " scored"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.01,
+     "peak": " beach"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " led"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.064,
+     "peak": " Coron"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.045,
+     "peak": "pin"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " sugar"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.806,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "318a8f087",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "piece after Or-/Kor- onset",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: peaks on 'ron', 'an', 'aran', 'ant', 'orne' after O/Or/Kor; the - pole is ' Or' starting a surname (one token dominates). Probes: Orono 0.75, Koramangala 0.93, Koranteng 0.90, laranjas 0.94, Koromiko 0.61; Soranzo 0.22, Kolamangala 0.13, Voronin/Goranson 0.09, Coronado/Toronto 0.03, Bangor 0.01, Orpin/Ortega 0.01.",
+ "selection": "random draw"
+}

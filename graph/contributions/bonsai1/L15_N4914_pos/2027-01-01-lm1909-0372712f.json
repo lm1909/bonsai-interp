@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0372712f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N4914+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:14:04+00:00",
+ "recipe": {
+  "toolchain_commit": "318a8f087",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N4914_pos/2027-01-01-lm1909-0372712f.tests.json"
+ },
+ "label": "the word that completes 'getting a body part stuck/caught' (foot ⟦stuck⟧, fingers ⟦caught⟧); broad pole, best guess from its strongest example",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N4914_pos/2027-01-01-lm1909-0372712f.tests.json",
+   "prereg_commit": "318a8f087",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.362,
+     "peak": " stuck"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.53,
+     "peak": " caught"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.592,
+     "peak": " trapped"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.189,
+     "peak": " gap"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.397,
+     "peak": " caught"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.345,
+     "peak": " tangled"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.461,
+     "peak": " stuck"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.593,
+     "peak": " caught"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.149,
+     "peak": " climbed"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.1,
+     "peak": " door"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.189,
+     "peak": " drain"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.104,
+     "peak": " stones"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.208,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.105,
+     "peak": " fence"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.181,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.07,
+     "peak": " slowly"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.977,
+    "median_fire": 0.429,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "318a8f087",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "body part stuck/caught",
+ "unit_kind": "dense / positional",
+ "confidence": 0.25,
+ "notes": "Card flags the pole broad (5.3% of tokens reach 0.1 of max), max only 5.97, top peaks scattered (' stuck', ' promotion', ' navigation', ' pert', ' generations', ' Iraq'). Probes: foot stuck 0.67, fingers caught 0.61; boat traffic 0.28, promotion and pay 0.27, go into Iraq 0.25, future generations 0.20, plain sentences 0.03-0.09. The label covers one strong example family only; the test records the density.",
+ "selection": "random draw"
+}
