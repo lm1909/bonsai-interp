@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-7a89e606",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N8615-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:51:33+00:00",
+ "recipe": {
+  "toolchain_commit": "9c74f15ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N8615_neg/2027-01-01-lm1909-7a89e606.tests.json"
+ },
+ "label": "the slot just before a film, band or game title: separators inside a list of titles, or the word/quote mark that introduces one",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N8615_neg/2027-01-01-lm1909-7a89e606.tests.json",
+   "prereg_commit": "9c74f15ea",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.496,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.292,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.35,
+     "peak": " \""
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.533,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.129,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.149,
+     "peak": " Ring"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.475,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.459,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": " top"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " screen"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " his"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": "Fans"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": "ett"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " ("
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " and"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.404,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9c74f15ea",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before a film/band/game title",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Top examples peak on ',' ' of' ' \"' ' (' right before titles (Bad Brains, Hendrix; Heat, Gone Baby Gone; the movie \"…\"; Steve Morse (Deep Purple)). Probes: a list of films 0.63, a list of bands 0.20, 'the movie \"The Long Goodbye\"' 0.21, a list of fruit 0.00.",
+ "selection": "random draw"
+}

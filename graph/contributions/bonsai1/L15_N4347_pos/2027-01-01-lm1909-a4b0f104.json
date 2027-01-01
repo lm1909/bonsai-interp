@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-a4b0f104",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N4347+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:46+00:00",
+ "recipe": {
+  "toolchain_commit": "9c74f15ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N4347_pos/2027-01-01-lm1909-a4b0f104.tests.json"
+ },
+ "label": "the word that opens a post-nominal modifier (given in, issued by, that will, called) late in a long formal or legal sentence",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N4347_pos/2027-01-01-lm1909-a4b0f104.tests.json",
+   "prereg_commit": "9c74f15ea",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.303,
+     "peak": " produced"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.095,
+     "peak": " district"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.098,
+     "peak": " evidence"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.44,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.1,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.144,
+     "peak": "ending"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.086,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.567,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.039,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.051,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.043,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.025,
+     "peak": " home"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.037,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.037,
+     "peak": " twice"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.048,
+     "peak": " hands"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.041,
+     "peak": " port"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.122,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9c74f15ea",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "late post-nominal modifier",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "No single token on the card. Top examples fire on the first word of a modifier attached to a noun (that will, governs, called, given, associated with, making), always deep in a long sentence. Short probes scored under 0.1; one long legal sentence ('the contract given in evidence') scored 0.40, two long non-legal ones 0.07 and 0.11. Low confidence; near misses are equally long but made of short coordinated clauses.",
+ "selection": "random draw"
+}

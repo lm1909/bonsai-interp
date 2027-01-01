@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-46d79541",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N5755-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:01+00:00",
+ "recipe": {
+  "toolchain_commit": "9c74f15ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N5755_neg/2027-01-01-lm1909-46d79541.tests.json"
+ },
+ "label": "a course or book as an object of study: taught courses in X, upper-level course, course-catalogue entries, 'first book about'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N5755_neg/2027-01-01-lm1909-46d79541.tests.json",
+   "prereg_commit": "9c74f15ea",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.345,
+     "peak": " courses"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.447,
+     "peak": " book"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.475,
+     "peak": " ("
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.434,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.517,
+     "peak": " courses"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.324,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.161,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.417,
+     "peak": " course"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.176,
+     "peak": " club"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.044,
+     "peak": " bakery"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.06,
+     "peak": " hotels"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " reception"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.032,
+     "peak": " photo"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " c"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.425,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9c74f15ea",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "academic courses and books",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Top examples: ' courses', ' course', ' book', '-level', catalogue lines, also Arabic/Chinese/Russian words for books. Probes: 'taught courses in' 0.31, 'first book about' 0.56, a catalogue line 0.42, 'taught children to swim' 0.03. Fairly broad pole (0.48% of tokens above 0.1 of max).",
+ "selection": "random draw"
+}

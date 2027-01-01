@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-a9a1cf8e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N11309+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:52+00:00",
+ "recipe": {
+  "toolchain_commit": "9c74f15ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N11309_pos/2027-01-01-lm1909-a9a1cf8e.tests.json"
+ },
+ "label": "inside a grant or DOI identifier: the letter code and first digit (DK0…, EB0…, GL0…) of a funding award number or journal article id",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N11309_pos/2027-01-01-lm1909-a9a1cf8e.tests.json",
+   "prereg_commit": "9c74f15ea",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.963,
+     "peak": " DK"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.924,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.557,
+     "peak": "MS"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.365,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.702,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.827,
+     "peak": " AI"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.461,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.426,
+     "peak": " EAR"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.097,
+     "peak": " Health"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": " agencies"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.108,
+     "peak": " Foundation"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.069,
+     "peak": " Institute"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " hospitals"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " journal"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " and"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.629,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9c74f15ea",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "grant / DOI identifier",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Top examples peak on '0' or the letter code inside NIH/NSF grant numbers and AGU DOIs; '.zeros' is 10 of the top 32 peaks but weaker. Probes: 'NIH grant DK072345' 1.01, 'np.zeros(10)' 0.19, 'The grant was large' 0.00. The label covers the identifiers, not '.zeros'.",
+ "selection": "random draw"
+}

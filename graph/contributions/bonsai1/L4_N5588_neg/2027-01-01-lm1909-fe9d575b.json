@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-fe9d575b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N5588-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:13+00:00",
+ "recipe": {
+  "toolchain_commit": "9c74f15ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N5588_neg/2027-01-01-lm1909-fe9d575b.tests.json"
+ },
+ "label": "blank-line token (punctuation + two newlines) that ends a docstring, comment or code block inside indented code",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N5588_neg/2027-01-01-lm1909-fe9d575b.tests.json",
+   "prereg_commit": "9c74f15ea",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.372,
+     "peak": " \"\"\"\n\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.081,
+     "peak": "):\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.086,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.112,
+     "peak": "::\n\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.199,
+     "peak": " \"\"\"\n\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.076,
+     "peak": " running"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.172,
+     "peak": "])"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.033,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.087,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.177,
+     "peak": "):\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.075,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.136,
+     "peak": "()\n"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.087,
+     "peak": ")"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.075,
+     "peak": " running"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.126,
+     "peak": "'),"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.028,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.594,
+    "median_fire": 0.099,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9c74f15ea",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "blank line in code",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad (1.3% of tokens above 0.1 of max) with the gate-closed regime at 98%, max only 2.8. Top examples are all tokens ending in two newlines inside indented code or docstrings. Probes: a docstring with blank lines 0.36, a prose colon plus blank line 0.04. Recorded as dense / positional; the test is the best guess at what drives it.",
+ "selection": "random draw"
+}

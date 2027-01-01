@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-98e842e0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N10261-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:51:44+00:00",
+ "recipe": {
+  "toolchain_commit": "9c74f15ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N10261_neg/2027-01-01-lm1909-98e842e0.tests.json"
+ },
+ "label": "the <|endoftext|> document-boundary token",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N10261_neg/2027-01-01-lm1909-98e842e0.tests.json",
+   "prereg_commit": "9c74f15ea",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.182,
+     "peak": "<|endoftext|>"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.05,
+     "peak": " return"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.284,
+     "peak": "<|endoftext|>"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.139,
+     "peak": "<|endoftext|>"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.241,
+     "peak": "<|endoftext|>"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.128,
+     "peak": "<|endoftext|>"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.127,
+     "peak": " -*-\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.124,
+     "peak": "<|endoftext|>"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.02,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.026,
+     "peak": " return"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.021,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.026,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.03,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": "!"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.04,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.134,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9c74f15ea",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "<|endoftext|> token",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "All 32 top examples peak on <|endoftext|> between two corpus documents (up to 32.75). Typed into a sentence the token does fire, but weakly: probes gave 0.16, 0.11 and 0.02 against 0.02 and 0.01 without it. The test therefore probably separates the two sets but may miss the 0.20 median; the near misses are the same texts without the token.",
+ "selection": "random draw"
+}

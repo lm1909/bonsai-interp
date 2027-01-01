@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-153a9cb8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N380+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:51:18+00:00",
+ "recipe": {
+  "toolchain_commit": "9c74f15ea",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N380_pos/2027-01-01-lm1909-153a9cb8.tests.json"
+ },
+ "label": "the first half of a take-away / give-away compound: ' take' or ' give' in noun position where 'away' (or 'home') must follow",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N380_pos/2027-01-01-lm1909-153a9cb8.tests.json",
+   "prereg_commit": "9c74f15ea",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.661,
+     "peak": " take"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.653,
+     "peak": " take"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.709,
+     "peak": " give"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.618,
+     "peak": " take"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.924,
+     "peak": "IVE"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.632,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.403,
+     "peak": " give"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.576,
+     "peak": " take"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " matters"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.056,
+     "peak": " take"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.0,
+     "peak": " free"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.031,
+     "peak": "Please"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " central"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.068,
+     "peak": " COPY"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.015,
+     "peak": " take"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.0,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.643,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9c74f15ea",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before '-away' in compounds",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "The output direction promotes 'away' in every spelling. Top examples: Give-A-Way, GIVEAWAY, take-away, take home messages, explain away. Probes: 'The main take home message' 0.64, 'shy from' 0.29, 'explain away' 0.17, 'right now' 0.16, 'right away' 0.07, verb 'take the second exit' 0.06, 'straight ahead' 0.03, single-token ' giveaway' 0.02. So it is the noun compound, not every 'X away'.",
+ "selection": "random draw"
+}
