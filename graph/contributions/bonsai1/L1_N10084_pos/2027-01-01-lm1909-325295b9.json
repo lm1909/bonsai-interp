@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-325295b9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N10084+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:49:19+00:00",
+ "recipe": {
+  "toolchain_commit": "f2af3f9dc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N10084_pos/2027-01-01-lm1909-325295b9.tests.json"
+ },
+ "label": "The token right after 進 in a traditional-Chinese compound (進度, 進化, 進程); weaker on the piece 'ase' after ' p' in Spanish pasear/Paseo. Broad, gate-closed unit.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N10084_pos/2027-01-01-lm1909-325295b9.tests.json",
+   "prereg_commit": "f2af3f9dc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.446,
+     "peak": "度"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.753,
+     "peak": "度"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.367,
+     "peak": "化的"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.403,
+     "peak": "化"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.817,
+     "peak": "程"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.785,
+     "peak": "程"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.32,
+     "peak": "ar"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.348,
+     "peak": "ase"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.033,
+     "peak": "每個"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": "受到了"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": "歷史"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": "這"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.063,
+     "peak": "了"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": "醫生"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.248,
+     "peak": "ros"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.019,
+     "peak": " cathedral"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.424,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f2af3f9dc",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token after 進; p-ase",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card flags broad (2.4% of tokens at 0.1 of max) and gate-closed. Probe: 進度 0.72, 進化 0.42, pasear/Paseo ~0.33, same sentences without the trigger ~0.03.",
+ "selection": "random draw"
+}

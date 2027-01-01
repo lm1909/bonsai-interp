@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-44f1b2b4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N1610+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:28+00:00",
+ "recipe": {
+  "toolchain_commit": "f2af3f9dc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N1610_pos/2027-01-01-lm1909-44f1b2b4.tests.json"
+ },
+ "label": "The piece 'DR'/'dr' continuing a word after K, G or gg (KDR, GDR, GDRs, Ygg|dr|asil); the whole-word token ' HDR' and other acronym endings ('FR' in EGFR) stay low. A spelling unit.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N1610_pos/2027-01-01-lm1909-44f1b2b4.tests.json",
+   "prereg_commit": "f2af3f9dc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.005,
+     "peak": "DR"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.64,
+     "peak": "DR"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.874,
+     "peak": "dr"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.438,
+     "peak": "DR"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.15,
+     "peak": "DR"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.923,
+     "peak": "dr"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.706,
+     "peak": "DR"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.939,
+     "peak": "DR"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.112,
+     "peak": "FR"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": " bridge"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": " signalling"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": "A"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.036,
+     "peak": " HDR"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " study"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.899,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f2af3f9dc",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "piece 'DR' after K/G",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Probe: KDR 1.24, Yggdrasil 0.91, GDR 0.64, GDRs 0.53; ' HDR' 0.04, EGFR 0.12. Card also shows Arabic 'در', 'fs', 'reg' at lower values.",
+ "selection": "random draw"
+}

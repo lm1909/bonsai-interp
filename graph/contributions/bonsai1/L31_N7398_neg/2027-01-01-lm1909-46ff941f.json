@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-46ff941f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N7398-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:11+00:00",
+ "recipe": {
+  "toolchain_commit": "f2af3f9dc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N7398_neg/2027-01-01-lm1909-46ff941f.tests.json"
+ },
+ "label": "In command-line help text, the separator right after a short option flag and before its long '--flag' form ('-h, --help', '--k and --variance'); more generally a slot where a '+'- or '--'-prefixed token comes next.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N7398_neg/2027-01-01-lm1909-46ff941f.tests.json",
+   "prereg_commit": "f2af3f9dc",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.253,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.4,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.672,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.407,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.557,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.26,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.334,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.224,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.023,
+     "peak": ":"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.147,
+     "peak": "    "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.051,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.047,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": "      "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.367,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f2af3f9dc",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before '--long' option in CLI help",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Probe: '-o, --output' 0.33, '-n, --dry-run' 0.26, '--input and --output' 0.25; 'Tel.: +44' only 0.12-0.14, 'magnitude of +1.5' 0.01, an ingredients list 0.03. The + pole predicts a minus sign before a negative number.",
+ "selection": "random draw"
+}

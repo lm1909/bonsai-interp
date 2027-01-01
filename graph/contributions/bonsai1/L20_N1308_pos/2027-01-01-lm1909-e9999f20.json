@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e9999f20",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N1308+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:49:29+00:00",
+ "recipe": {
+  "toolchain_commit": "f2af3f9dc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N1308_pos/2027-01-01-lm1909-e9999f20.tests.json"
+ },
+ "label": "The second occurrence of a repeated opener in back-to-back parallel sentences, chiefly a spatial one ('Behind the X is a Y. Behind the Y is …'; 'To the left of … To the left of …'): 'the same frame again' (output promotes ' also', ' again').",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N1308_pos/2027-01-01-lm1909-e9999f20.tests.json",
+   "prereg_commit": "f2af3f9dc",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.516,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.276,
+     "peak": " Under"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.991,
+     "peak": " right"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.794,
+     "peak": " Beyond"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.624,
+     "peak": " front"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.71,
+     "peak": " Below"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.601,
+     "peak": " Across"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.575,
+     "peak": "ide"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": " stands"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " village"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.055,
+     "peak": " there"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " floor"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.105,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.005,
+     "peak": " barn"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.613,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f2af3f9dc",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "repeated parallel opener",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Probe: repeated 'To the left' 1.16, 'Above…Above' 0.63, 'Behind…Behind' 0.66; changed second opener 0.03. A repeated sentence-final phrase ('with a limp') did not fire, so the label is limited to openers.",
+ "selection": "random draw"
+}

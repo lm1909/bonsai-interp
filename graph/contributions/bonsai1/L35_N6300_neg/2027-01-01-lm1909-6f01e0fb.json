@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6f01e0fb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N6300-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:45+00:00",
+ "recipe": {
+  "toolchain_commit": "f2af3f9dc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N6300_neg/2027-01-01-lm1909-6f01e0fb.tests.json"
+ },
+ "label": "The token just before the rest of a garment word in a description of what someone wears: ' t' of 't-shirt', the 'h' of 'unders|h|irt', also Russian/Japanese clothing words. The output promotes ' shirt', ' sleeve', ' jacket'. Final-layer prediction of a clothing completion.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N6300_neg/2027-01-01-lm1909-6f01e0fb.tests.json",
+   "prereg_commit": "f2af3f9dc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.738,
+     "peak": " t"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.673,
+     "peak": " t"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.031,
+     "peak": "h"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.459,
+     "peak": " t"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.486,
+     "peak": " t"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.573,
+     "peak": "h"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.452,
+     "peak": " t"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.677,
+     "peak": " t"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.074,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " boy"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.044,
+     "peak": " cotton"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.05,
+     "peak": " t"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.377,
+     "peak": " te"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " muddy"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.109,
+     "peak": "gy"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.097,
+     "peak": " t"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.623,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f2af3f9dc",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "start of a garment word (t-shirt)",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probe: undershirt 1.00 (peak 'h'), t-shirt 0.68 (peak ' t'), 'short white dress' 0.31; salad 0.01, 'wool jacket' 0.13, 'dress shirts' 0.08 (whole-word garments do not fire).",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-19bb9744",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N11293+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:50:15+00:00",
+ "recipe": {
+  "toolchain_commit": "f2af3f9dc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N11293_pos/2027-01-01-lm1909-19bb9744.tests.json"
+ },
+ "label": "Dense, gate-closed unit (44% of tokens reach 0.1 of its max of 0.57). Best guess at what lifts it: the final piece of a noun or name that ends a phrase (Ber|etta, 'crap', 'mat'), with ordinary running text only slightly lower.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N11293_pos/2027-01-01-lm1909-19bb9744.tests.json",
+   "prereg_commit": "f2af3f9dc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.449,
+     "peak": " uncle"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.451,
+     "peak": "!"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.84,
+     "peak": "etta"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.906,
+     "peak": "post"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.384,
+     "peak": " rug"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.426,
+     "peak": " grief"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.822,
+     "peak": "uch"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.372,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.26,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.231,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.333,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.216,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.209,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.334,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.299,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.3,
+     "peak": " can"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.45,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f2af3f9dc",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; phrase-final word pieces",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags dense and gate-closed (echo 100%). Every probe sentence reached 0.34-0.84 of max, so an 8+8 test is not expected to separate; this records the density.",
+ "selection": "random draw"
+}
