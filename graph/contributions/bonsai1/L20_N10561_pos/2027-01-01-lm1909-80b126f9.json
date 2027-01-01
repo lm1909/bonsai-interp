@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-80b126f9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N10561+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:35:35+00:00",
+ "recipe": {
+  "toolchain_commit": "6094642b4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N10561_pos/2027-01-01-lm1909-80b126f9.tests.json"
+ },
+ "label": "two triggers that share no obvious distinction yet: (a) a day adverb (today / yesterday) closing a statement of having only just learned something; (b) ' things' in Gospel-style 'These things ...' scripture",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N10561_pos/2027-01-01-lm1909-80b126f9.tests.json",
+   "prereg_commit": "6094642b4",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.069,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.52,
+     "peak": " today"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.102,
+     "peak": " older"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.652,
+     "peak": " morning"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.188,
+     "peak": " things"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.497,
+     "peak": " disciples"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.57,
+     "peak": " things"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.079,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.072,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.07,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.036,
+     "peak": " bridge"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.089,
+     "peak": " other"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.177,
+     "peak": " left"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.085,
+     "peak": " did"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.071,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.066,
+     "peak": " newspapers"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.844,
+    "median_fire": 0.508,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6094642b4",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'learned that yesterday' / 'These things'",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card: gate-closed regime (83% echo), no dominant token. Probes: 'only learned that yesterday' 0.79, 'These things have I spoken' 0.69, 'found that out today' 0.21, other scripture 0.04-0.24, 'applicable'/'ADVISED' 0.03. A list label, stated as such.",
+ "selection": "random draw"
+}

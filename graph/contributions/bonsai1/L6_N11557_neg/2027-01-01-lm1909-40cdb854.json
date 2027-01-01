@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-40cdb854",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N11557-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:34:29+00:00",
+ "recipe": {
+  "toolchain_commit": "6094642b4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N11557_neg/2027-01-01-lm1909-40cdb854.tests.json"
+ },
+ "label": "French: the token 'en' elided onto a reflexive or object clitic, above all s'en (s'en sortir, s'en aller); n'en and m'en fire less",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N11557_neg/2027-01-01-lm1909-40cdb854.tests.json",
+   "prereg_commit": "6094642b4",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.866,
+     "peak": "'en"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.913,
+     "peak": "'en"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.83,
+     "peak": "'en"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.847,
+     "peak": "'en"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.9,
+     "peak": "’en"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.862,
+     "peak": "’en"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.892,
+     "peak": "'en"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.935,
+     "peak": "'en"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " par"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.165,
+     "peak": "'en"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.109,
+     "peak": "'en"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.062,
+     "peak": "'en"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.416,
+     "peak": "'y"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.408,
+     "peak": "'est"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.079,
+     "peak": " en"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.547,
+     "peak": "'é"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.879,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6094642b4",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "French s'en",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Probes: s'en 0.82-0.96; n'en/m'en 0.60; d'en, qu'en 0.09; l'en 0.16; s'est 0.41 (one near miss keeps s'est on purpose).",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   "'en",
+   "’en"
+  ]
+ }
+}

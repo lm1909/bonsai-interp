@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-56b5cc18",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N684-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:34:50+00:00",
+ "recipe": {
+  "toolchain_commit": "6094642b4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N684_neg/2027-01-01-lm1909-56b5cc18.tests.json"
+ },
+ "label": "the noun that a superlative or ranking phrase is about ('one of the highest rates', 'the largest population', 'some of the best coffee'), where a scope such as 'in the country / in the world' is expected next",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N684_neg/2027-01-01-lm1909-56b5cc18.tests.json",
+   "prereg_commit": "6094642b4",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.734,
+     "peak": " levels"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.304,
+     "peak": "ighest"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.542,
+     "peak": " colony"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.535,
+     "peak": " bread"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.451,
+     "peak": " populations"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.165,
+     "peak": " score"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.284,
+     "peak": " volume"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.546,
+     "peak": " fees"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " rainfall"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.01,
+     "peak": " ended"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.026,
+     "peak": " supports"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.054,
+     "peak": " bread"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " has"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " team"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " handles"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.005,
+     "peak": " halls"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.493,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6094642b4",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "noun after a superlative",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Probes: superlative frames 0.31-0.74; the same nouns after a plain adjective 0.01-0.10. The pole's output promotes ' throughout', ' within', ' in', ' worldwide'.",
+ "selection": "random draw"
+}

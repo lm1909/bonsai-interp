@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-3fc8b2fd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N7138+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:35:22+00:00",
+ "recipe": {
+  "toolchain_commit": "6094642b4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N7138_pos/2027-01-01-lm1909-3fc8b2fd.tests.json"
+ },
+ "label": "the last piece of a rare multi-token surname when the person, already introduced by full name, comes back as the subject at the start of a new line",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N7138_pos/2027-01-01-lm1909-3fc8b2fd.tests.json",
+   "prereg_commit": "6094642b4",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.225,
+     "peak": "n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.023,
+     "peak": " much"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.023,
+     "peak": " stands"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.023,
+     "peak": "mn"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.025,
+     "peak": " hidden"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.02,
+     "peak": " forty"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.03,
+     "peak": " fair"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.023,
+     "peak": " proud"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": "eh"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.024,
+     "peak": " much"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": " stands"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.019,
+     "peak": " surprised"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.027,
+     "peak": " hidden"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " forty"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.028,
+     "peak": " fair"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.017,
+     "peak": " proud"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.602,
+    "median_fire": 0.023,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "6094642b4",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "surname piece, re-mention",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card: gate-closed regime (97% echo), and the corpus max 5.78 is a single outlier ('Klaeh|n|'); the rest of the top examples are 3.2-3.6. Only a rebuilt version of the top example fired in probes (0.39); plain 'Surname said' sentences scored 0.01-0.03. Low confidence.",
+ "selection": "random draw"
+}
