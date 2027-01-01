@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-52ff36a3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N5943-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:32:01+00:00",
+ "recipe": {
+  "toolchain_commit": "f6e2c9184",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N5943_neg/2027-01-01-lm1909-52ff36a3.tests.json"
+ },
+ "label": "the word 'weather' (any case, including 'weathered' and 'Weather' in headings)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N5943_neg/2027-01-01-lm1909-52ff36a3.tests.json",
+   "prereg_commit": "f6e2c9184",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.533,
+     "peak": " weather"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.372,
+     "peak": " weather"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.164,
+     "peak": " weather"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.774,
+     "peak": " weather"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.707,
+     "peak": " Weather"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.493,
+     "peak": " weather"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.449,
+     "peak": " weather"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.715,
+     "peak": " weather"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.066,
+     "peak": " forecast"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.081,
+     "peak": " wind"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": " rain"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " winters"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.041,
+     "peak": " news"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.069,
+     "peak": " temperature"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.079,
+     "peak": " tide"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.305,
+     "peak": " climate"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.513,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6e2c9184",
+  "minutes": 10,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "the word weather",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "Card: top 32 are all weather/Weather tokens. A probe with 'climate' reached 0.31, so one near miss keeps 'climate'.",
+ "selection": "random draw"
+}

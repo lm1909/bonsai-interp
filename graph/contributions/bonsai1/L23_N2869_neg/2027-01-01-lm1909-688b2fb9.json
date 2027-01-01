@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-688b2fb9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N2869-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:33:45+00:00",
+ "recipe": {
+  "toolchain_commit": "f6e2c9184",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N2869_neg/2027-01-01-lm1909-688b2fb9.tests.json"
+ },
+ "label": "a solid body that gets cut into slices or sections (loaf, roast, cake, ingot, a scanned volume); the pole's output promotes 'slice'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N2869_neg/2027-01-01-lm1909-688b2fb9.tests.json",
+   "prereg_commit": "f6e2c9184",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.488,
+     "peak": " carving"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.451,
+     "peak": " loaf"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.569,
+     "peak": " scan"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.15,
+     "peak": " cheese"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.462,
+     "peak": " thick"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.238,
+     "peak": "ami"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.391,
+     "peak": " cylinder"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.227,
+     "peak": "melon"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.046,
+     "peak": " fat"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.136,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": " showed"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.042,
+     "peak": " sat"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.104,
+     "peak": " so"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.01,
+     "peak": " behind"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.106,
+     "peak": " poured"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.031,
+     "peak": " on"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.421,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6e2c9184",
+  "minutes": 12,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "solid thing to be sliced",
+ "unit_kind": "sparse feature",
+ "confidence": 0.55,
+ "notes": "Probes: thickest part of the roast 0.44, loaf 0.46, cake 0.41, MRI scan 0.40, ingot 0.37; soup 0.07. Fire items are new sliceable things not in the card (ham, cheese wheel, salami, watermelon, CT volume, crystal cylinder) and avoid the word slice.",
+ "selection": "random draw"
+}

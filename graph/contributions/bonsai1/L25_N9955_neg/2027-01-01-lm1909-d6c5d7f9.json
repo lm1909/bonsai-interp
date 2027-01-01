@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d6c5d7f9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N9955-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:32:40+00:00",
+ "recipe": {
+  "toolchain_commit": "f6e2c9184",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N9955_neg/2027-01-01-lm1909-d6c5d7f9.tests.json"
+ },
+ "label": "a school-day scene: words around classroom, grade and teacher in a K-12 setting (not the word 'school', which is the + pole)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N9955_neg/2027-01-01-lm1909-d6c5d7f9.tests.json",
+   "prereg_commit": "f6e2c9184",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.926,
+     "peak": " classroom"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.461,
+     "peak": " grade"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.268,
+     "peak": " classroom"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.355,
+     "peak": " teacher"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.507,
+     "peak": " their"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.76,
+     "peak": " grade"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.855,
+     "peak": " grade"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.525,
+     "peak": " classroom"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.216,
+     "peak": " outside"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.11,
+     "peak": " kept"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.129,
+     "peak": " patient"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.051,
+     "peak": " porter"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.081,
+     "peak": " grass"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.143,
+     "peak": " manager"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.05,
+     "peak": " hallway"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.331,
+     "peak": " to"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.516,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6e2c9184",
+  "minutes": 11,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "K-12 classroom scene",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card top examples are function words next to classroom/grade in teacher scenes. Probes: classroom scene 0.49-0.59, grade 0.37, gym assembly 0.41, nurse/ward 0.20. Fairly broad pole (0.77% above 0.1 of max).",
+ "selection": "random draw"
+}

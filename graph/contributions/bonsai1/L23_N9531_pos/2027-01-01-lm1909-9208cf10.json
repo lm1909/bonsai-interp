@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9208cf10",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N9531+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:33:55+00:00",
+ "recipe": {
+  "toolchain_commit": "f6e2c9184",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N9531_pos/2027-01-01-lm1909-9208cf10.tests.json"
+ },
+ "label": "the slot right before a scale value that specifies a group or object: 'of' before degree/magnitude/rank, a group noun before an age or size range",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N9531_pos/2027-01-01-lm1909-9208cf10.tests.json",
+   "prereg_commit": "f6e2c9184",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.436,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.045,
+     "peak": " magnitude"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.123,
+     "peak": " women"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.255,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.577,
+     "peak": " boys"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.034,
+     "peak": " over"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.007,
+     "peak": " found"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.146,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.436,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.027,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.035,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.255,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.576,
+     "peak": " boys"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.015,
+     "peak": " Ohio"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " cluster"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.096,
+     "peak": " to"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.578,
+    "median_fire": 0.135,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6e2c9184",
+  "minutes": 12,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before a degree/age/size specifier",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks on ' of', ' in', ' women', ' those' just before an age, size or degree; the + direction suppresses ' age', ' size', ' level', ' grade', ' depth'. Probes: polynomial of degree 0.40, players in all divisions 0.29, women 35 to 39 0.21, no specifier 0.01. Margins are thin.",
+ "selection": "random draw"
+}
