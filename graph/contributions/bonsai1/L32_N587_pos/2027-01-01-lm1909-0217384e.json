@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-0217384e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N587+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:07:37+00:00",
+ "recipe": {
+  "toolchain_commit": "5b5b32cd7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N587_pos/2027-01-01-lm1909-0217384e.tests.json"
+ },
+ "label": "the function word right before an expected 'Western / the West', in text contrasting Japan, China or Korea with the West",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N587_pos/2027-01-01-lm1909-0217384e.tests.json",
+   "prereg_commit": "5b5b32cd7",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 6,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.675,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.725,
+     "peak": " by"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.328,
+     "peak": " through"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.588,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.63,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.61,
+     "peak": " along"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.819,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.545,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.082,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.725,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.298,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.497,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.629,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.648,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.819,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.545,
+     "peak": " to"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.602,
+    "median_fire": 0.62,
+    "near_misses_at_0.3": 6
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code claude-fable-5-2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5b5b32cd7",
+  "minutes": 93,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before 'Western'",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Output direction promotes Western/West tokens; peaks on the/by/through before 'Western' in East Asia contexts. Probes 0.50-0.72 vs 0.001 for a non-Asian contrast. Near misses keep the East Asian topic and change only the continuation, which the pole cannot see, so some may fire: the claim is about the prediction context.",
+ "selection": "random draw"
+}

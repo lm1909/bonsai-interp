@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-0ca25274",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N1763+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:09:40+00:00",
+ "recipe": {
+  "toolchain_commit": "5b5b32cd7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N1763_pos/2027-01-01-lm1909-0ca25274.tests.json"
+ },
+ "label": "the opening word of a line or field that immediately repeats the opening of the line just before it (boilerplate repeats: 'Suggested Citation: Suggested Citation', 'Related ...' / 'Related ...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N1763_pos/2027-01-01-lm1909-0ca25274.tests.json",
+   "prereg_commit": "5b5b32cd7",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.665,
+     "peak": " Recommended"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.194,
+     "peak": "Popular"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.524,
+     "peak": "uggested"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.257,
+     "peak": "Recent"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.888,
+     "peak": "uggested"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.298,
+     "peak": " index"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.099,
+     "peak": "Featured"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.432,
+     "peak": " Preferred"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.126,
+     "peak": "Keywords"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.125,
+     "peak": "est"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.101,
+     "peak": " study"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.132,
+     "peak": "er"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.108,
+     "peak": "EL"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.173,
+     "peak": "Read"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.096,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.078,
+     "peak": "Preferred"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.365,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code claude-fable-5-2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5b5b32cd7",
+  "minutes": 95,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "repeated line opening",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "No single token on the card; top examples include 'Suggested Citation: S|uggested Citation', 'Related glossary terms / Related software tools', repeated ##### and ***** lines. Probes: Suggested Citation repeat 0.92, Related x3 0.38, repeated star line 0.22, prose 0.08. Pole is fairly broad (0.95% of tokens at 0.1 of max).",
+ "selection": "random draw"
+}

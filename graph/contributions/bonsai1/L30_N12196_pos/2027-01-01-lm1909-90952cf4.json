@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-90952cf4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N12196+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:08:35+00:00",
+ "recipe": {
+  "toolchain_commit": "5b5b32cd7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N12196_pos/2027-01-01-lm1909-90952cf4.tests.json"
+ },
+ "label": "the number slot right after a size cue (measures, grows to, Width:, up to) where a length in feet or metres is expected",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N12196_pos/2027-01-01-lm1909-90952cf4.tests.json",
+   "prereg_commit": "5b5b32cd7",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.904,
+     "peak": " two"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.449,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.548,
+     "peak": ":"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.202,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.345,
+     "peak": " x"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.153,
+     "peak": " four"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.108,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.748,
+     "peak": ":"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.246,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.074,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.01,
+     "peak": " once"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.042,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.021,
+     "peak": " four"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.207,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.086,
+     "peak": "8"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.397,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code claude-fable-5-2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5b5b32cd7",
+  "minutes": 94,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "number before a length unit",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Output direction promotes feet/meter/metre; the - pole promotes mm/ml/cm. Probes: measures one foot 0.58, grows to 3.5 m 0.47, Width: 140cm 0.40; 4 mm 0.009; but 1/4 cup 0.25 and 31 inches 0.27, so other quantities leak. Near misses are numbers that are not lengths.",
+ "selection": "random draw"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-0611a3e2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N6165-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:09:31+00:00",
+ "recipe": {
+  "toolchain_commit": "5b5b32cd7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N6165_neg/2027-01-01-lm1909-0611a3e2.tests.json"
+ },
+ "label": "the predicate word (verb, participle or state) of a terse title-case news headline: Stocks Hit High|s, Housing Starts| Rise, Pilot| Dies",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N6165_neg/2027-01-01-lm1909-0611a3e2.tests.json",
+   "prereg_commit": "5b5b32cd7",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.594,
+     "peak": " Surge"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.481,
+     "peak": " Killed"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.409,
+     "peak": " Missing"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.62,
+     "peak": " Drop"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.511,
+     "peak": "ed"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.751,
+     "peak": " Rise"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.516,
+     "peak": " Rain"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.326,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.092,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.039,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.068,
+     "peak": " factory"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.09,
+     "peak": " bribery"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " month"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " brought"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.035,
+     "peak": "8"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.514,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code claude-fable-5-2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5b5b32cd7",
+  "minutes": 95,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "headline predicate",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Top examples are all headline predicates (Highs, Rise, Killed, Dies, Down, Cold). Probes: headlines 0.57-0.82, the same events in ordinary prose 0.01-0.05. Near misses are the same events as prose sentences.",
+ "selection": "random draw"
+}

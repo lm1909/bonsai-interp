@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-a3875e78",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N8521-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:09:01+00:00",
+ "recipe": {
+  "toolchain_commit": "5b5b32cd7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N8521_neg/2027-01-01-lm1909-a3875e78.tests.json"
+ },
+ "label": "the word ' lot' in 'a lot of' (quantity noun waiting for 'of'), strongest before an abstract load such as pressure or stress",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N8521_neg/2027-01-01-lm1909-a3875e78.tests.json",
+   "prereg_commit": "5b5b32cd7",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.56,
+     "peak": " lot"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.094,
+     "peak": " lot"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.453,
+     "peak": " lot"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.009,
+     "peak": " lot"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.342,
+     "peak": " lot"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.105,
+     "peak": " lot"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.227,
+     "peak": " lot"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.249,
+     "peak": " lot"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": " pressure"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.036,
+     "peak": " strain"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.219,
+     "peak": " too"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.0,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.016,
+     "peak": " knees"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " firm"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.029,
+     "peak": " patience"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " coast"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.238,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code claude-fable-5-2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5b5b32cd7",
+  "minutes": 94,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'lot' in 'a lot of'",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Peak tokens: plenty x11, thousands x4, lot x3, millions, amount; the three strongest 'lot' examples are all 'a lot of pressure'. Probes: a lot of stress 0.39, plenty of room 0.15, sort of 0.04, sentence-initial Thousands 0.001. So the test claims only 'a lot of'; two near misses use 'lot' as a piece of land.",
+ "selection": "random draw"
+}
