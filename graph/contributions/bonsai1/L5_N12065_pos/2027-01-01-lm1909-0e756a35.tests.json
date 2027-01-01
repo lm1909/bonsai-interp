@@ -1,0 +1,53 @@
+{
+ "contribution": "2027-01-01-lm1909-0e756a35",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N12065+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:21:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N12065",
+   "pole": "+",
+   "label": "the word-final pieces 'bridge' and 'berger' as their own token inside a proper name (Tun|bridge, Stur|bridge, Ux|bridge, Huns|berger, Sulz|berger); the whole words ' bridge' and ' burger', and names that are a single token (Cambridge) or end otherwise (Hamburg), stay quiet",
+   "fire": [
+    "My cousin teaches at a small school in Tunbridge Wells.",
+    "Last summer we drove out to Sturbridge to see the old mill.",
+    "The bus from Uxbridge was late again this morning.",
+    "The ferry to Bainbridge Island leaves every hour from the pier.",
+    "The recipe came from Mrs. Hunsberger, who lived next door.",
+    "The editorial was signed by Mr. Sulzberger himself.",
+    "The market in Trowbridge sells cheese on Thursdays.",
+    "The lecture by Dr. Weinberger filled the hall."
+   ],
+   "quiet": [
+    "My cousin teaches at a small school in Cambridge.",
+    "Last summer we drove over the long bridge to see the old mill.",
+    "The bus from Oxford was late again this morning.",
+    "The ferry to the island leaves every hour from the bridge pier.",
+    "The recipe for the burger came from the woman who lived next door.",
+    "The editorial was signed by Mr. Hamilton himself.",
+    "The market in Hamburg sells cheese on Thursdays.",
+    "The lecture by Dr. Goldberg filled the hall."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "name pieces 'bridge'/'berger'",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Card: 'bridge' x15, 'berger' x7, 'burger' x3 of the top 32, all surname or place-name endings. Probes: Uxbridge/Bainbridge 1.01, Tunbridge 0.93, Sturbridge 0.89, Hunsberger 0.83, Weinberger/Trowbridge 0.68, Sulzberger 0.63; ' bridge' 0.05, ' burger' 0.06, Cambridge 0.01, Hamburg 0.01. Early layer, so a token-level label.",
+ "trigger": {
+  "pieces": [
+   "bridge",
+   "berger"
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-2bd5a11a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N5864-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:21:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N5864",
+   "pole": "-",
+   "label": "the token just before a non-ASCII continuation: mostly a French word stem that is its own token right before 'é'/'és' (difficult|és, demand|é, renomm|é, intéress|é), and the slot before a currency sign in a price range ('between £20 and [£]35'); the + pole fires before mangled accents. French without such a stem and ASCII-only English stay quiet",
+   "fire": [
+    "Les petites écoles ont des difficultés à trouver des professeurs de musique.",
+    "Le maire a demandé que la route soit fermée pendant la fête.",
+    "Nous avons écouté un pianiste renommé dans la salle du village.",
+    "Chaque candidat intéressé doit envoyer une lettre avant vendredi.",
+    "A room in the old town usually costs between £60 and £90 a night.",
+    "Malgré les difficultés de la saison, la ferme a vendu tout son lait.",
+    "La voisine a demandé si le train partait encore le matin.",
+    "A second-hand bicycle sells for between £40 and £75 at the market."
+   ],
+   "quiet": [
+    "Les petites écoles cherchent des professeurs de musique pour le printemps.",
+    "Le maire veut que la route soit ouverte pendant la semaine.",
+    "Nous avons vu un pianiste dans la salle du village hier soir.",
+    "Small schools have difficulties finding teachers of music.",
+    "A room in the old town usually costs between sixty and ninety pounds a night.",
+    "La ferme vend tout son lait au village pendant la saison.",
+    "The neighbour demanded to know whether the train still left in the morning.",
+    "A second-hand bicycle sells for forty to seventy-five pounds at the market."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "stem before 'é' / before '£'",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: ' difficult' x2, ' demand' x2, ' appel' x2, 'ilit' x2, all French and all followed by é; one English 'usually between £9500 to £1'. Probes: difficultés 0.36, renommé 0.36, demandé 0.26, 'between £20 and £35' 0.48, 'entre 15 € et 40 €' 0.27; présenté/confirmé 0.05, respecté 0.12, French without the pattern 0.01, English 'difficulties' 0.01. It depends on how the tokenizer splits the word, so some fire items may miss."
+}

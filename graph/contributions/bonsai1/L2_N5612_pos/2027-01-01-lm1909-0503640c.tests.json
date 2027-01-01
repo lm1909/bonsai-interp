@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-0503640c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N5612+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:21:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N5612",
+   "pole": "+",
+   "label": "dense pole (card: 8.5% of tokens reach 0.1 of max, gate-closed regime 96%). Best guess at its strongest driver: the discourse marker ' Well' opening a reply in mid-text ('…? Well, …'), alongside CJK '绝/絶'; the adverb 'well' and a quote-initial 'Well' without the leading space are weak",
+   "fire": [
+    "So how was the trip to the coast? Well, it rained for the first three days.",
+    "Do you think she will take the job? Well, she has not said no yet.",
+    "Why did the bakery close so early? Well, they had sold every loaf by noon.",
+    "Is the new teacher any good? Well, the children seem to like him.",
+    "So what happened to the old piano? Well, we gave it to the school in the end.",
+    "Can you fix the bicycle by Friday? Well, I can try if the parts arrive.",
+    "Did you enjoy the concert last night? Well, the second half was better than the first.",
+    "So who is going to tell him? Well, I suppose it will have to be me."
+   ],
+   "quiet": [
+    "So how was the trip to the coast? Honestly, it rained for the first three days.",
+    "Do you think she will take the job? Perhaps, since she has not said no yet.",
+    "The bakery did well that morning and had sold every loaf by noon.",
+    "The new teacher speaks French well and the children seem to like him.",
+    "So what happened to the old piano? Actually, we gave it to the school in the end.",
+    "The village well was covered with a stone lid until the parts arrived.",
+    "Did you enjoy the concert last night? Yes, the second half was better than the first.",
+    "So who is going to tell him? Probably me, I suppose."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense; ' Well' reply marker",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad and gate-closed; peak tokens ' Well' x15, a byte piece x10, '绝' x4. Probes: '? Well, I liked' 0.47; adverb 'did the job well' 0.12, '\"Well,' (no leading space) 0.06, other sentences 0.08-0.11. Registered as dense / positional; the test records the best guess and may fail on weak near-miss firing."
+}

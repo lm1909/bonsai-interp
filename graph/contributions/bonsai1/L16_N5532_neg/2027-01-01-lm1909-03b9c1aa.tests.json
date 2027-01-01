@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-03b9c1aa",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N5532-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:21:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N5532",
+   "pole": "-",
+   "label": "code with a repeated parallel structure (a list of dicts with the same keys, a run of look-alike assignments, a repeated call): the key/colon or ' =' just before a value that repeats what the earlier copies had ('description': None … 'description': None; .checkLineLayer = True … .checkPolygonLayer = True). One-off code of the same kind stays quiet",
+   "fire": [
+    "FIELDS = [\n    {\n        'name': 'width',\n        'description': None,\n        'isDeprecated': False,\n        'deprecationReason': None,\n    },\n    {\n        'name': 'height',\n        'description': None,\n        'isDeprecated': False,\n        'deprecationReason': None,\n    },\n    {\n        'name': 'depth',\n        'description': None,\n        'isDeprecated': False,\n        'deprecationReason': None,\n    },\n    {\n        'name': 'weight',\n        'description': None,\n        'isDeprecated': False,\n        'deprecationReason': None,\n    },\n]",
+    "        if shape == 'circle':\n            self.panel.showCircleTool = True\n            self.panel.showSquareTool = False\n        elif shape == 'square':\n            self.panel.showCircleTool = False\n            self.panel.showSquareTool = True\n        elif shape == 'triangle':\n            self.panel.showCircleTool = False\n            self.panel.showSquareTool = False\n            self.panel.showTriangleTool = True",
+    "    def test_attach(self):\n        self.flags(disk_type='raw', group='storage')\n        spec = {'volume_mapping': []}\n        server = objects.Server(**self.test_server)\n        self.flags(disk_type='lvm', group='storage')\n        spec = {'volume_mapping': []}\n        server = objects.Server(**self.test_server)\n        self.flags(disk_type='rbd', group='storage')\n        spec = {'volume_mapping': []}",
+    "FIELDS = [\n    {\n        'name': 'red',\n        'default': None,\n        'required': True,\n        'help': None,\n    },\n    {\n        'name': 'green',\n        'default': None,\n        'required': True,\n        'help': None,\n    },\n    {\n        'name': 'blue',\n        'default': None,\n        'required': True,\n        'help': None,\n    },\n    {\n        'name': 'alpha',\n        'default': None,\n        'required': True,\n        'help': None,\n    },\n]",
+    "COLUMNS = {\n    'id': {'nullable': False, 'default': None, 'index': True},\n    'email': {'nullable': False, 'default': None, 'index': True},\n    'phone': {'nullable': False, 'default': None, 'index': True},\n    'city': {'nullable': False, 'default': None, 'index': True},\n}",
+    "        self.ui.enableNorthGate = True\n        self.ui.enableSouthGate = True\n        self.ui.enableEastGate = True\n        self.ui.enableWestGate = True\n        self.ui.enableCentralGate = True",
+    "    if mode == 'fast':\n        return (low, high, flags, steps, None)\n    if mode == 'slow':\n        return (low, high, flags, steps, None)\n    if mode == 'exact':\n        return (low, high, flags, steps, None)",
+    "ARGS = [\n    {'flag': '--input', 'metavar': None, 'required': False, 'choices': None},\n    {'flag': '--output', 'metavar': None, 'required': False, 'choices': None},\n    {'flag': '--format', 'metavar': None, 'required': False, 'choices': None},\n    {'flag': '--level', 'metavar': None, 'required': False, 'choices': None},\n]"
+   ],
+   "quiet": [
+    "FIELD = {\n    'name': 'width',\n    'unit': 'mm',\n    'minimum': 0.5,\n    'label': tr('Width of the panel'),\n    'parser': parse_length,\n}",
+    "        if shape == 'circle':\n            radius = self.panel.read_radius()\n            area = math.pi * radius ** 2\n            self.status.setText(format_area(area))",
+    "    def test_attach(self):\n        path = os.path.join(self.tmpdir, 'disk.img')\n        size = compute_size(path, margin=4096)\n        server = objects.Server(path, size)\n        self.assertEqual(server.disk, path)",
+    "COLOUR = {\n    'name': 'red',\n    'hex': '#cc0000',\n    'weight': 0.3,\n    'alias': lookup('crimson'),\n}",
+    "def connect(host, port):\n    sock = socket.create_connection((host, port), timeout=5)\n    banner = sock.recv(128).decode('ascii')\n    version = banner.split()[1]\n    return sock, version",
+    "        width = self.ui.canvas.width()\n        scale = width / float(self.image.size[0])\n        title = os.path.basename(self.filename)\n        self.ui.setWindowTitle(title)",
+    "    if mode == 'fast':\n        steps = estimate(low, high) // 4\n        result = integrate(low, high, steps)\n        return result",
+    "parser = argparse.ArgumentParser(prog='convert')\nparser.add_argument('--input', type=open)\nargs = parser.parse_args()\ndata = json.load(args.input)\nprint(len(data))"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "repeated-structure value slot (code)",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks on \"':\" '\":' ' =' ',' in Python where the same key/assignment pattern occurred just above. Probes: one-off dict/assignments 0.00-0.01; three repeated dicts 0.51 (peak 'description'), repeated checkXLayer assignments 0.57 (peak ' ='), repeated block_device_mapping line 0.23. Fire items are multi-line passages with the earlier copies included, as AGENTS.md advises for repeat poles."
+}
