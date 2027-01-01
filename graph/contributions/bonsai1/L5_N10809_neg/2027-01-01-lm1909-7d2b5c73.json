@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-7d2b5c73",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N10809-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:18:34+00:00",
+ "recipe": {
+  "toolchain_commit": "3ed5765ee",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N10809_neg/2027-01-01-lm1909-7d2b5c73.tests.json"
+ },
+ "label": "Japanese text: a kanji inside a small set of Sino-Japanese compounds, peaking on 想 in 予想, 由 in 経由, 用 in 起用, 悟 in 覚悟, 案 in 案内",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N10809_neg/2027-01-01-lm1909-7d2b5c73.tests.json",
+   "prereg_commit": "3ed5765ee",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.665,
+     "peak": "想"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.658,
+     "peak": "由"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.511,
+     "peak": "用"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.61,
+     "peak": "悟"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.312,
+     "peak": "案"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.791,
+     "peak": "想"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.584,
+     "peak": "由"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.617,
+     "peak": "悟"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.068,
+     "peak": "夏"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.017,
+     "peak": "って"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.04,
+     "peak": "に"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.06,
+     "peak": "めて"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.087,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.071,
+     "peak": "りました"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.049,
+     "peak": "荷"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.071,
+     "peak": "られない"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.613,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "3ed5765ee",
+  "minutes": 99,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "kanji in 予想/経由/起用/覚悟/案内",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "L5 pole, max 1.99, gate-closed regime dominates. A list and said so: probes gave 覚悟 0.66, 予想 0.63, 経由 0.61, 起用 0.40, 案内 0.37, kana-only sentence 0.14. Whether other kanji compounds fire as well is not tested here.",
+ "selection": "random draw"
+}

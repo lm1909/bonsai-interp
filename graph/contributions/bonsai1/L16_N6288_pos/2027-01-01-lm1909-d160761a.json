@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-d160761a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N6288+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:18:31+00:00",
+ "recipe": {
+  "toolchain_commit": "3ed5765ee",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N6288_pos/2027-01-01-lm1909-d160761a.tests.json"
+ },
+ "label": "The first digit(s) of the long numeric tail of a DOI or PMID in a reference (doi:10.1080/07303084.2007.[1]0598002, PMID [5]086042)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N6288_pos/2027-01-01-lm1909-d160761a.tests.json",
+   "prereg_commit": "3ed5765ee",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.584,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.621,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.679,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.538,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.578,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.564,
+     "peak": "/"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.654,
+     "peak": "6"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.433,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.082,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.088,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.105,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.158,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.091,
+     "peak": "L"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.189,
+     "peak": "):"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.102,
+     "peak": "):"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.099,
+     "peak": "2"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.581,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "3ed5765ee",
+  "minutes": 99,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "digit in DOI/PMID number tail",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Gate-closed regime dominates and the pole is weak (max 4.3). The top two examples are Quranic 'sun and moon' / 'heavens and earth', but fresh scripture sentences probed only 0.10-0.12, while a DOI tail probed 0.71; many mid-rank examples are DOI/PMID digits. So the label follows the DOI side and is likely partial.",
+ "selection": "random draw"
+}
