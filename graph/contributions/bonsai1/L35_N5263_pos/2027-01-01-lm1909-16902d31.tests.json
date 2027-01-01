@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-16902d31",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N5263+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:33:26+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N5263",
+   "pole": "+",
+   "label": "first byte of a Chinese/Japanese word that starts after a space (token ' �'): a new phrase beginning after a break in CJK news or listing text",
+   "fire": [
+    "本报讯 期待多年的地铁新线昨天正式开通， 预计每天运送乘客三十万人次。",
+    "駅前に新しいパン屋がオープン! 同店では 限定のクロワッサンも販売します。",
+    "- 01 台北市長昨晚宣布 停課一天 民眾反應不一",
+    "イベントは来月も開催します。 詳細は公式サイトをご覧ください。",
+    "新华社消息 经过三年建设的大桥今天通车， 预计可缩短行车时间四十分钟。",
+    "春の花まつり開催中! 4/1～5/6 京都市立植物園 入場無料",
+    "- 02 颱風逼近 氣象局發布 陸上警報 各地嚴防豪雨",
+    "お問い合わせは 電話またはメールで 受け付けております。 担当者より ご連絡します。"
+   ],
+   "quiet": [
+    "期待多年的地铁新线昨天正式开通，每天运送乘客三十万人次。",
+    "駅前に新しいパン屋がオープンし、限定のクロワッサンも販売しています。",
+    "台北市長昨晚宣布停課一天，民眾對此反應不一。",
+    "イベントは来月も開催しますので、公式サイトをご覧ください。",
+    "经过三年建设的大桥今天通车，行车时间可缩短四十分钟。",
+    "京都市立植物園では春の花まつりを開催しており、入場は無料です。",
+    "颱風逼近，氣象局已經發布陸上警報，各地嚴防豪雨。",
+    "お問い合わせは電話またはメールで受け付けており、担当者よりご連絡します。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "space-initial CJK word start",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: 16 of the top 32 peaks are the byte-fragment tokens ' �'/'�', all at a CJK word that follows a space or break. Near misses are the same kind of CJK sentences written without any internal space."
+}
