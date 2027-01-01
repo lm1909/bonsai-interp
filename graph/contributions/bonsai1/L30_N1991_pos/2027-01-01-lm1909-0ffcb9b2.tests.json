@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-0ffcb9b2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N1991+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:19:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L30/N1991",
+   "pole": "+",
+   "label": "the determiner or modifier slot right after a verb of deepening or gaining (deepen our, further our, gain a thorough) where 'understanding' is the expected next word; fires on that slot token, before the noun appears",
+   "fire": [
+    "The new telescope data should greatly improve our understanding of how galaxies form.",
+    "Her fieldwork helped to further our understanding of migration in the region.",
+    "Studies like this one advance our understanding of how memory works.",
+    "The course is designed so that students gain a thorough understanding of contract law.",
+    "These fossils have enriched our understanding of early mammals.",
+    "The interviews were meant to broaden our understanding of rural poverty.",
+    "Reading the original letters will deepen your understanding of the period.",
+    "The seminar aims to enhance our understanding of how markets fail."
+   ],
+   "quiet": [
+    "The new telescope data arrived late because a storm closed our observatory for a week.",
+    "Her fieldwork took her far from our village and deep into the region.",
+    "Studies like this one cost our department a great deal of money.",
+    "The course is designed so that students write a thorough essay on contract law.",
+    "These fossils were found behind our farmhouse by two early risers.",
+    "The interviews were held in our kitchen because of the rural setting.",
+    "Reading the original letters will take your whole afternoon.",
+    "The seminar meets in our library whenever the markets are closed."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "slot before 'understanding'",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks ' to', ' our', ' a', ' common', ' thorough' each just before understand(ing); the opposite pole fires on the understand stem itself and the output direction concerns ' understanding'. Probe: 'deepen our understanding' 0.54 and 'deepen our knowledge' 0.54 (same peak on ' our', so it is the slot, not the noun), 'a thorough understanding' 0.34, 'come to understand' 0.14. Near misses keep 'our'/'a thorough' after verbs that do not lead to 'understanding'."
+}

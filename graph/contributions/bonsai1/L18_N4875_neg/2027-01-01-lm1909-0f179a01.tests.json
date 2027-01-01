@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-0f179a01",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N4875-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:19:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N4875",
+   "pole": "-",
+   "label": "the closing quote-bracket `']` of a string-key subscript in code (row['price'], config['beta1']), i.e. the token that closes a quoted dictionary key",
+   "fire": [
+    "for row in rows:\n    total += row['price'] * row['qty']\n    names.append(row['name'])",
+    "state['step'] += 1\nstate['m'] = beta * state['m'] + (1 - beta) * grad",
+    "u = index[edge['source']]\nv = index[edge['target']]\ngraph.add_edge(u, v)",
+    "if user['role'] == 'admin' and not user['locked']:\n    grant(user['id'])",
+    "lat = payload['coords']['lat']\nlon = payload['coords']['lon']",
+    "sizes = [f['size'] for f in listing['files'] if f['kind'] == 'blob']",
+    "record['updated'] = now\nrecord['count'] = record['count'] + 1",
+    "width = opts['width'] if opts['scale'] else defaults['width']"
+   ],
+   "quiet": [
+    "for row in rows:\n    total += row.price * row.qty\n    names.append(row.name)",
+    "state.step += 1\nstate.m = beta * state.m + (1 - beta) * grad",
+    "u = index.get(edge.source)\nv = index.get(edge.target)\ngraph.add_edge(u, v)",
+    "if user.role == ADMIN and not user.locked:\n    grant(user.id)",
+    "lat = payload.coords.lat\nlon = payload.coords.lon",
+    "sizes = [f.size for f in listing.files if f.kind == BLOB]",
+    "record.updated = now\nrecord.count = record.count + 1",
+    "width = opts.width if opts.scale else defaults.width"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "closing '] of dict key",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks \"']\" x6, '%' x5, '__' x5, '()' x4, closing quotes: closers of a bracketed or quoted unit, with \"']\" the top code case. Probe: row['price'] lines 0.34; '12%' 0.15, '__init__' 0.12, '()' 0.15, closing curly quote 0.06. Only the subscript reading reached the bar, so that is the label; it covers one part of a broader 'closer' pole. Near misses are the same code with attribute access or .get()."
+}

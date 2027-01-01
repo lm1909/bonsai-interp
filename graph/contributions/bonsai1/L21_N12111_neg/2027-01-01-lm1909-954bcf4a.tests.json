@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-954bcf4a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N12111-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:19:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N12111",
+   "pole": "-",
+   "label": "in code, the first word of a snake_case identifier passed as a value or argument right after a related name (value.name, value|_description; range|_start, range_end)",
+   "fire": [
+    "log.info('{0}: {1}'.format(field.name, field_description))",
+    "span = '%s-%s/%s' % (chunk_start, chunk_end - 1, total)",
+    "frappe.db.set_value('Invoice Item', d.name, 'paid_amt', paid_amt)",
+    "return Response({'id': doc_id, 'body': page_content})",
+    "size = (offset_end - offset_start) * block_size",
+    "writer.writerow([user.name, user_email, user_role])",
+    "self.update(item.key, 'stock_qty', stock_qty, commit=True)",
+    "msg = '[{0}] {1}'.format(event.code, event_message)"
+   ],
+   "quiet": [
+    "The field has a name and a short description in the log.",
+    "The chunk runs from the start to the end of the total span.",
+    "The paid amount on each invoice item is set once a day.",
+    "The response carries the document and the content of the page.",
+    "The size is the number of blocks between the two offsets.",
+    "Each row lists the name, email and role of one user.",
+    "The stock quantity for an item is updated after every sale.",
+    "Each event is reported with its code and a short message."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "identifier stem in arguments",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card FLAG broad: 2.9% of tokens reach 0.1 of max, so near misses will often fire weakly; peaks are spread over indentation, digits and identifier pieces (' value', '_start', ' size', ' billed', ' source'). Probe of the identifier guess was weak: 0.17, 0.15, 0.04, 0.06; prose 0.03. Recorded as a dense unit with a best guess at what drives it; the test is expected to fail."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7e82d7f1",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N10083-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:19:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N10083",
+   "pole": "-",
+   "label": "the colon-newline that ends an `if` header (or similar block opener) nested several levels deep inside a Python function body; the opposite pole takes the `):` newline of a def line",
+   "fire": [
+    "def clean(rows):\n    out = []\n    for row in rows:\n        for cell in row:\n            if cell is None:\n                continue\n            out.append(cell)\n    return out\n",
+    "class Reader:\n    def read(self, path):\n        with open(path) as fh:\n            for line in fh:\n                if line.startswith('#'):\n                    continue\n                self.lines.append(line)\n",
+    "def count(words):\n    seen = {}\n    for w in words:\n        if w:\n            if w not in seen:\n                seen[w] = 0\n            seen[w] += 1\n    return seen\n",
+    "def main():\n    try:\n        for name in names:\n            if name == '':\n                return None\n            if len(name) > 40:\n                name = name[:40]\n    finally:\n        close()\n",
+    "class Queue:\n    def drain(self):\n        while self.items:\n            item = self.items.pop()\n            if item.done:\n                continue\n            if item.retries == 0:\n                self.fail(item)\n",
+    "def scan(tree):\n    for node in tree:\n        for child in node.children:\n            if child.kind == 'leaf':\n                yield child\n            elif child.kind == 'ref':\n                yield child.target\n",
+    "def send(batch):\n    with lock:\n        for msg in batch:\n            if msg.size > LIMIT:\n                raise ValueError(msg)\n            if not msg.body:\n                continue\n            sock.write(msg.body)\n",
+    "class Grid:\n    def fill(self, value):\n        for y in range(self.h):\n            for x in range(self.w):\n                if self.mask[y][x]:\n                    self.cells[y][x] = value\n"
+   ],
+   "quiet": [
+    "rows = load(path)\nout = flatten(rows)\nout = drop_none(out)\nprint(len(out))\nsave(out, target)\n",
+    "class Reader:\n    def read(self, path):\n        return open(path).read()\n\n    def name(self):\n        return self.path\n",
+    "words = text.split()\nseen = Counter(words)\ntop = seen.most_common(10)\nprint(top)\n",
+    "names = fetch_names()\nnames = sorted(names)\nshort = names[:40]\nclose()\n",
+    "if ready:\n    start()\n",
+    "leaves = collect(tree, 'leaf')\nrefs = collect(tree, 'ref')\ntargets = resolve(refs)\n",
+    "def send(batch):\n    return sock.write(pack(batch))\n\ndef recv(n):\n    return unpack(sock.read(n))\n",
+    "grid = Grid(8, 8)\ngrid.fill(0)\ngrid.show()\nprint(grid.w, grid.h)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "nested if-header newline",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks ':\\n', '\\n', ')\\n' ending if/with lines at deep indentation; the + pole is the '):\\n' of def headers. Probe: a def > with > for > if block 0.81 (peak on the first nested if's \" '':\\n\"); a top-level for > if 0.08; def-only code 0.01; flat assignments 0.00; prose with a colon 0.00. Near misses are flat code, def-only code and one shallow if."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-ff5394fe",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N3221-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:19:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L8/N3221",
+   "pole": "-",
+   "label": "the verb stem inside a noun+verb compound just before its -er / -ing suffix (meat eat|ers, chart-t|opping, guns|ling|ers, do-good|ers); the pole's output promotes 'ers' / 'ing'",
+   "fire": [
+    "Unlike their cousins, these dinosaurs were plant eaters with flat teeth.",
+    "The band released two chart-topping albums in the nineties.",
+    "The saloon was a favourite haunt of gunslingers and card sharps.",
+    "The mayor dismissed the protesters as naive do-gooders.",
+    "The salon attracted poets, free-thinkers and a few radicals.",
+    "Sharks are not the mindless man eaters of the films.",
+    "The campaign turned nasty once the mudslingers got involved.",
+    "The magazine printed a list of table-topping clubs from each league."
+   ],
+   "quiet": [
+    "Unlike their cousins, these dinosaurs would eat plants with flat teeth.",
+    "The band released two albums that topped the chart in the nineties.",
+    "The saloon was a favourite haunt of men who carried guns and cards.",
+    "The mayor dismissed the protesters as people who meant to do good.",
+    "The salon attracted poets who liked to think freely, and a few radicals.",
+    "Sharks in the films eat every man who swims past.",
+    "The campaign turned nasty once both sides began to sling mud.",
+    "The magazine printed a list of clubs at the top of each league table."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "compound stem before -ers/-ing",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: peaks '-good', ' t', ' hug', 'uck', '-t', ' eat', 'ling', 'ink' inside agentive or participial compounds; the output direction on this pole promotes 'ers', 'ing', 'ators'. Probe: 'meat eaters' 0.76, 'chart-topping' 0.92, 'gunslingers' 0.75, 'do-gooders' 0.97; 'award winning' 0.09 (' winning' is one token, so no exposed stem), 'eat meat' 0.01, 'topped the chart' 0.03. Fires only where the tokenizer splits the stem from the suffix. Near misses use the same words as plain verb phrases."
+}

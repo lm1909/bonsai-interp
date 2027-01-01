@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-d6350024",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N1263+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:19:55+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L8/N1263",
+   "pole": "+",
+   "label": "authorship / package-metadata identifier in source code (__author__, author=, author_email, author_name, setAuthor), strongest on the author field; not the word 'author' in prose",
+   "fire": [
+    "import os\n\n__author__ = \"Maria Keller\"\n__license__ = \"BSD\"\n",
+    "setup(\n    name='tinycache',\n    author='Omar Haddad',\n    url='https://example.org/tinycache',\n)",
+    "meta = {'title': title, 'author_email': 'dev@example.org'}",
+    "for c in repo.commits:\n    print(c.sha, c.author_name, c.message)",
+    "doc = Document()\ndoc.setAuthor(\"Report Generator\")\ndoc.save(path)",
+    "\"\"\"Utility helpers.\"\"\"\n__author__ = 'tkowalski'\nimport sys\n",
+    "entry = Entry(title=row[0], author=row[1], year=int(row[2]))",
+    "info = pdf.getDocumentInfo()\nprint(info.author, info.title)"
+   ],
+   "quiet": [
+    "The author of the report, Maria Keller, declined to comment on the licence.",
+    "plot(\n    xs,\n    ys,\n    color='red',\n    linewidth=2,\n)",
+    "point = {'x': left, 'y': top, 'radius': 4.5}",
+    "for c in shapes.circles:\n    print(c.x, c.y, c.radius)",
+    "img = Image()\nimg.resize(640, 480)\nimg.save(path)",
+    "Several authors wrote to the editor after the review was published.",
+    "total = Decimal(row[0]) * int(row[1]) + int(row[2])",
+    "rows = table.fetchAll()\nprint(len(rows), rows[0])"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "author field in code",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks 'author', '_name', ' author', 'copyright', 'Author', '_email' in code metadata. Probe: __author__ 0.74, setup(author=, author_email=) 0.93, commit.author_name 1.05; prose 'The author of the novel' 0.08; but setup(version=, license=) 0.46 and __copyright__ 0.44, so neighbouring metadata keys fire at about half strength. Near misses: prose about authors and ordinary code without metadata keys."
+}
