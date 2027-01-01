@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-7ca2745f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N9879+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:26+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N9879_pos/2027-01-01-lm1909-7ca2745f.tests.json"
+ },
+ "label": "the word-initial token ' Gen' / ' gen' / ' Generation' (Gen Z, Gen X, gen-iuses, Generation), i.e. the spelled string 'gen' as its own piece; longer words such as 'General' or 'genetic' are other tokens",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N9879_pos/2027-01-01-lm1909-7ca2745f.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.776,
+     "peak": " Gen"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.646,
+     "peak": " Gen"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.9,
+     "peak": "i"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.767,
+     "peak": " Generation"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.79,
+     "peak": " Gen"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.768,
+     "peak": " Generation"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.729,
+     "peak": " gen"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.666,
+     "peak": " Gen"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " shoppers"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " parents"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.232,
+     "peak": " genetic"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " Hope"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.053,
+     "peak": " General"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " le"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.067,
+     "peak": " gentle"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": "ennial"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.768,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' Gen' / ' gen' / ' Generation'",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: ' Gen' x8, ' gen' x7, ' Generation' x4 of the top 32; in several top examples the marked token is the piece right after a G/gen start (gen[i]uses, G[ens]cher). Probe: geniuses 0.87, Gen Z 0.73, Generation 0.80, ' genus' 0.22, 'General' 0.09. Near misses 3, 5 and 7 carry other gen- tokens on purpose.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " Gen",
+   " gen",
+   " Generation",
+   "Gen"
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-f51fe36a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N10539+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:01+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N10539_pos/2027-01-01-lm1909-f51fe36a.tests.json"
+ },
+ "label": "doing something in the manner laid down by an authority: 'as prescribed / as directed' (take the medication as prescribed by your doctor), peaking on 'as' or the participle; the - pole fires on 'follow(s)', so both poles concern conforming to a given pattern",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N10539_pos/2027-01-01-lm1909-f51fe36a.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.534,
+     "peak": " prescribed"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.489,
+     "peak": " directed"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.789,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.159,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.201,
+     "peak": " prescribed"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.216,
+     "peak": " directed"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.661,
+     "peak": " prescribed"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.495,
+     "peak": " directed"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.11,
+     "peak": "Take"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.026,
+     "peak": "er"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": " father"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.055,
+     "peak": " if"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.018,
+     "peak": " less"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.01,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.032,
+     "peak": " but"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": " afterwards"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.492,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'as prescribed / directed'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card top examples: 'take medications [as] prescribed', 'only [for] the indication prescribed', 'medications [as] directed', 'should [be] in a logical order'. Probe: 'as prescribed by your doctor' 0.61 (peak ' prescribed'), 'in the order listed' 0.33, 'purpose intended' 0.15, 'as shown in the diagram' 0.06, 'as a nurse' 0.01. So the medication/instruction case is the strong one; near misses 3 and 6 use 'prescribed' as a plain verb to separate the word from the construction.",
+ "selection": "random draw"
+}

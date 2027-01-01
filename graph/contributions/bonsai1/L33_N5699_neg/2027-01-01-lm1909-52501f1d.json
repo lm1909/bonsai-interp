@@ -1,0 +1,160 @@
+{
+ "id": "2027-01-01-lm1909-52501f1d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N5699-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:09+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N5699_neg/2027-01-01-lm1909-52501f1d.tests.json"
+ },
+ "label": "the word-piece ' pur' opening purist / puritan words (purists, puritanical); not 'pure', 'purple', 'purposes' or 'pursue', which are other tokens",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N5699_neg/2027-01-01-lm1909-52501f1d.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.259,
+     "peak": " pur"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.199,
+     "peak": " pur"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.571,
+     "peak": " pur"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.609,
+     "peak": " pur"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.33,
+     "peak": " pur"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.226,
+     "peak": " pur"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.368,
+     "peak": " pur"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.548,
+     "peak": " pur"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": "azz"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " fans"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " beans"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " corrected"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": " last"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " sole"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "ikers"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.349,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' pur' of purist/puritan",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: ' pur' x20, 'pur' x4 of the top 32, one token dominates; five of the top six are purists/puritan. The output direction of this pole suppresses ' pure', ' purely', ' purity' (the + pole promotes them), so at the piece ' pur' it seems to steer the completion away from 'pure'. Probe: purists 0.48, puritan 0.38; purposes, purple/pursued, pure all below 0.01.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " pur",
+   "pur",
+   " Pur"
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-737313c8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N4332+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:20+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N4332_pos/2027-01-01-lm1909-737313c8.tests.json"
+ },
+ "label": "a named holder of a high British-style military rank or title: fires on the rank or the name that follows it ('General Colin Campbell', 'Field Marshal', 'Major-General Sir John ...', 'Lord ...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N4332_pos/2027-01-01-lm1909-737313c8.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.383,
+     "peak": " Sir"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.042,
+     "peak": " Marshal"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.546,
+     "peak": " Sir"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.237,
+     "peak": " Herbert"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.412,
+     "peak": " Col"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.404,
+     "peak": " Sir"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.445,
+     "peak": " Charles"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.754,
+     "peak": " Ma"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.029,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " named"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.054,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.106,
+     "peak": " Col"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.174,
+     "peak": "E"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.161,
+     "peak": " g"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.428,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "General / Field Marshal + name",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card top examples: 'General [Colin] Campbell', 'Major-General Sir John [Br]ind', 'Lieutenant[-General] Alan Brooke', 'Lord [Mer]sey', 'the title [Mar]quis', 'London[:] HM Stationery Office'. Probe: a sentence with General + Field Marshal 0.84 (peak ' Marshal'), 'Major-General Sir John' 0.44, 'Marquis of Ash' 0.28, 'Lord Pemberton' 0.12, a civilian name 0.00. Military officers are the strong case; peerage alone is weak. Near misses keep the war topic or a named civilian.",
+ "selection": "random draw"
+}

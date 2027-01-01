@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-20476141",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N10448-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:39+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N10448_neg/2027-01-01-lm1909-20476141.tests.json"
+ },
+ "label": "a size/age stem that is continued by a suffix: ' size' in 'sizeable' and Russian ' возраст' (возрасте, возрастать); the plain words 'size' and 'age' are weak. Multilingual pole, label is a partial list",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N10448_neg/2027-01-01-lm1909-20476141.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.689,
+     "peak": " size"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.742,
+     "peak": " size"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.6,
+     "peak": " size"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.618,
+     "peak": " size"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.508,
+     "peak": " возраст"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.219,
+     "peak": " возраст"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.726,
+     "peak": " возраст"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.355,
+     "peak": " возраст"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " profit"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.032,
+     "peak": " hall"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.034,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.023,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.069,
+     "peak": "ок"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.141,
+     "peak": "ок"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.086,
+     "peak": "сти"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": "кие"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.609,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' size'(able) / ' возраст'",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: ' size' x9, Arabic 'ري' x4, ' возраст' x2, ' Size' x2, ' age' x2, plus Korean and Chinese (上升, rise) examples, so the pole is multilingual and about magnitude/age/growth words. Probe: 'sizeable' 0.69, 'В возрасте' 0.51, but 'the size of' 0.09, 'the age of' 0.12, 'font Size' 0.12. I could not find the shared pattern; this tests the two triggers I could confirm.",
+ "selection": "random draw"
+}

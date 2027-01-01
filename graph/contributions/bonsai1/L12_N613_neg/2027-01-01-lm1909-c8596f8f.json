@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-c8596f8f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N613-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:36+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N613_neg/2027-01-01-lm1909-c8596f8f.tests.json"
+ },
+ "label": "the standard of a 'smaller / less than' comparison: the words opening what something small is measured against ('tiny compared [with] ...', 'less than [it would] ...', 'a fraction of what ...'); the same frame with 'more / bigger' stays quiet (the + pole's top examples are the 'more than / exceeding that of' side)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N613_neg/2027-01-01-lm1909-c8596f8f.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.681,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.618,
+     "peak": " he"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.539,
+     "peak": " spends"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.626,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.47,
+     "peak": " might"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.573,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.763,
+     "peak": " would"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.666,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": " large"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.014,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": " times"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.246,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.026,
+     "peak": " more"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " more"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.622,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "standard of a 'less than' comparison",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: - pole peaks on ' to', ' as', ' with', ' it' after 'small compared', 'less than', 'exposed'; + pole peaks on ' of', ' the', ' I' after 'more than', 'exceeding that', 'double that', 'five times as big as'. So the two poles look like the two directions of one comparison. Probe: 'tiny compared with' 0.60, 'far less than it would' 0.72, 'a fraction of what ...' 0.45; the 'huge' and 'far more than' twins 0.02-0.03. Near misses are the 'greater' twins of the fire sentences.",
+ "selection": "random draw"
+}

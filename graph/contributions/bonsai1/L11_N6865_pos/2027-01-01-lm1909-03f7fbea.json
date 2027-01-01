@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-03f7fbea",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N6865+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:42+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N6865_pos/2027-01-01-lm1909-03f7fbea.tests.json"
+ },
+ "label": "inside the statement of a maths word problem: fires once a given quantity has been stated in exercise style ('The average age of a class of 35 students [is] 15', 'A car travels at 65 miles per hour[.]'); ordinary prose with the same nouns or numbers stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N6865_pos/2027-01-01-lm1909-03f7fbea.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.235,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.459,
+     "peak": " does"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.625,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.646,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.28,
+     "peak": " numbers"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.504,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.598,
+     "peak": " Its"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.038,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.06,
+     "peak": " players"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.04,
+     "peak": " children"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.091,
+     "peak": " packed"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.07,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.565,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.101,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.307,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.611,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "maths word-problem givens",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: no single token ('.', ' the', ' is', ' How'); all six top examples are textbook word problems, peaking where the given has just been stated. The - pole peaks at the question part of the same problems (' then', ' what', ' How', '.calculate'), so the unit seems to separate the givens from the ask. Probe: three word problems 0.63-0.99, a deposit/interest problem 0.37; narrative with the same nouns 0.02-0.07.",
+ "selection": "random draw"
+}

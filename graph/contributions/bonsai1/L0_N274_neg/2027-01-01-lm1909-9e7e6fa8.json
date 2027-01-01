@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-9e7e6fa8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N274-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:26:55+00:00",
+ "recipe": {
+  "toolchain_commit": "44f9a103a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N274_neg/2027-01-01-lm1909-9e7e6fa8.tests.json"
+ },
+ "label": "a short list of tokens at the embedding level: ' Clem' (Clemens, Clemson), ' waitress', ' Croat', ' wilt'; weak pole (max 0.54) and broad",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N274_neg/2027-01-01-lm1909-9e7e6fa8.tests.json",
+   "prereg_commit": "44f9a103a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.035,
+     "peak": "Last"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.877,
+     "peak": " Clem"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.684,
+     "peak": " Clem"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.511,
+     "peak": " waitress"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.599,
+     "peak": " waitress"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.51,
+     "peak": " waitress"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.535,
+     "peak": " Croat"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.615,
+     "peak": " wilt"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.206,
+     "peak": " Auburn"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.09,
+     "peak": " carp"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.096,
+     "peak": " cashier"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.081,
+     "peak": " counted"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.093,
+     "peak": " dry"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.567,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "44f9a103a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' Clem' / ' waitress' tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Layer 0, so tested as bare tokens. Card flags the pole broad (1.2% of tokens reach 0.1 of max) and the top-32 peaks are mostly a broken-byte token plus ' Clem', 'acobian', ' wilt', ' Croat', ' waitress'. Probe: Clemens 0.85, waitress 0.66, Croatans 0.46, 'Jacobian' peaked on ' Jacob' at 0.36; a control sentence reached 0.21. It is a list, not a distinction: I found no shared pattern.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " Clem",
+   " waitress",
+   " Croat",
+   " wilt"
+  ]
+ }
+}
