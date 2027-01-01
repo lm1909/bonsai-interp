@@ -1,0 +1,57 @@
+{
+ "contribution": "2027-01-01-lm1909-f8f8f2ef",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N2140+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N2140",
+   "pole": "+",
+   "label": "'percent' / 'percentage' / '%' used as a relative measure ('as a percentage of', '% of income', 'percent change'); absolute amounts and a bare figure like '40%' stay quiet. The opposite pole fires where the text turns to absolute terms",
+   "fire": [
+    "Military outlays are usually expressed as a percentage of national income.",
+    "Tuition as % of family earnings has doubled since 1980.",
+    "The chart gives the percent change in rainfall from one decade to the next.",
+    "Debt is measured as a percentage of the total value of the firm.",
+    "Each nutrient is listed as a percent of the recommended daily amount.",
+    "The council reports waste recycled as a percentage of all waste collected.",
+    "Fuel cost as % of revenue fell for the third year.",
+    "Growth is shown as the percentage change over the same month last year."
+   ],
+   "quiet": [
+    "Military outlays are usually expressed in billions of euros.",
+    "Tuition for a family of four has doubled since 1980.",
+    "The chart gives the rainfall in millimetres for each decade.",
+    "Debt is measured in dollars at the end of the year.",
+    "Each nutrient is listed in milligrams on the label.",
+    "The council reports waste recycled in tonnes each month.",
+    "Roughly 30% of the drivers were late on Monday.",
+    "Growth is shown as the number of new jobs added since last year."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "percent as relative measure",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: ' percentage' x8, ' percent' x5, ' per' x3, '%' x2, 'relative' x2; the - pole peaks before 'absolute' and the output direction suppresses 'absolute'. Probes: 'as a percentage of' 0.65, 'as % of' 0.73, 'percent change' 0.49, 'larger percent of' 0.20; 'in millions of dollars' 0.01, 'per thousand' 0.03, '40% of the voters' 0.11.",
+ "trigger": {
+  "words": [
+   "percent",
+   "percentage"
+  ],
+  "tokens": [
+   " %",
+   "%"
+  ]
+ }
+}

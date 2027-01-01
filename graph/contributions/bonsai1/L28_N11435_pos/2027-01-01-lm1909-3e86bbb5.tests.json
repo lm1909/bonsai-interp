@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-3e86bbb5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N11435+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N11435",
+   "pole": "+",
+   "label": "In code, an equality operator ('==' / '!=') at the point where the compared value is a sentinel or empty literal (-1 after .find(), '' after .strip()); the same operators before 0, a named string or another variable, and the '> 0' test (the opposite pole), stay quiet",
+   "fire": [
+    "def has_space(title):\n    if title.find(' ') != -1:\n        return True\n    return False",
+    "def locate(text, mark):\n    idx = text.find(mark)\n    if idx == -1:\n        return None\n    return idx",
+    "def is_blank(row):\n    if row.strip() == '':\n        return True\n    return False",
+    "def tidy(label):\n    if label.strip() != '':\n        return label.strip()\n    return 'none'",
+    "def has_slash(path):\n    if path.find('/') != -1:\n        return True\n    return False",
+    "def split_at(line, sep):\n    cut = line.find(sep)\n    if cut == -1:\n        return line\n    return line[:cut]",
+    "def default_title(title):\n    if title.strip() == '':\n        title = 'untitled'\n    return title",
+    "def missing(word, page):\n    if page.find(word) == -1:\n        return True\n    return False"
+   ],
+   "quiet": [
+    "def has_items(cart):\n    if len(cart) > 0:\n        return True\n    return False",
+    "def is_zero(total):\n    if total == 0:\n        return True\n    return False",
+    "def is_owner(user):\n    if user.role == 'owner':\n        return True\n    return False",
+    "def matches(left, right):\n    if left.key == right.key:\n        return True\n    return False",
+    "def double(value):\n    result = value * 2\n    return result + 1",
+    "def is_draft(post):\n    if post.status != 'published':\n        return True\n    return False",
+    "def longer(a, b):\n    if len(a) > len(b):\n        return a\n    return b",
+    "def add_tax(price, rate):\n    tax = price * rate\n    return price + tax"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "== / != before -1 or ''",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' !=' x4, ' ==' x3, ' is' x2, ' not' x2 before -1, '' and None; also symbols inside regex character classes. The - pole is ' >' before 0 and the output direction suppresses 'zero'/'0'. Probes: '.find(' ') != -1' 0.43, '== -1' 0.54, '.strip() == \\'\\'' 0.35, '!= \"\"' 0.23, '.index() != -1' 0.19, 'is not None' 0.15; '== 0' 0.03, '== \\'admin\\'' 0.01, 'a.id == b.id' 0.02, '> 0' 0.01. A regex character class reached 0.80 and is not covered by this label."
+}

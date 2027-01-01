@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-f8a97b41",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N2516-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N2516",
+   "pole": "-",
+   "label": "Dense pole (15.8% of tokens reach 0.1 of max). Best guess at what drives it most: explanatory connectives in technical prose and code comments ('so that', 'in fact', ', where', 'which means', 'and then')",
+   "fire": [
+    "The buffer is flushed on every write so that no data is lost when the process crashes.",
+    "In fact, the two columns are merged before the table is saved to disk.",
+    "Each entry is a tuple, where the first item is the key and the second is the weight.",
+    "The index is rebuilt at night, which means that the morning queries run faster.",
+    "We first normalise the scores and then drop the rows that fall below the threshold.",
+    "The timeout is doubled after each failure so that the server is never flooded with retries.",
+    "In fact, the parser accepts both tabs and spaces as separators in the header line.",
+    "Every node stores a pair, where the left value is the parent and the right value is the depth."
+   ],
+   "quiet": [
+    "Green apples, ripe pears, a melon and a bunch of grapes.",
+    "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday.",
+    "Red socks, a wool hat, two scarves and a raincoat.",
+    "Berlin, Oslo, Lisbon, Dublin, Athens, Warsaw.",
+    "Old boots, a torn map, a compass and a flask.",
+    "Copper, iron, zinc, nickel, silver, tin.",
+    "Fresh bread, salted butter, honey and a pot of tea.",
+    "Oak, birch, maple, willow, cedar, elm."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "explanatory connectives (dense)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags dense and gate-closed (leak regime 100%). Probes: plain filler sentences reached 0.19 and a list reached 0.05-0.08, while connective sentences reached 0.15-0.59, with peaks often on '.', ',' or ' the' rather than the connective. Registered to record the density honestly; expected to fail."
+}
