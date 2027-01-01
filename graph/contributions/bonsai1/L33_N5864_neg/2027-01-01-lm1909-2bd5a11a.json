@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2bd5a11a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N5864-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:45:59+00:00",
+ "recipe": {
+  "toolchain_commit": "67e766743",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N5864_neg/2027-01-01-lm1909-2bd5a11a.tests.json"
+ },
+ "label": "the token just before a non-ASCII continuation: mostly a French word stem that is its own token right before 'é'/'és' (difficult|és, demand|é, renomm|é, intéress|é), and the slot before a currency sign in a price range ('between £20 and [£]35'); the + pole fires before mangled accents. French without such a stem and ASCII-only English stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N5864_neg/2027-01-01-lm1909-2bd5a11a.tests.json",
+   "prereg_commit": "67e766743",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.34,
+     "peak": " difficult"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.133,
+     "peak": " ferm"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.376,
+     "peak": "omm"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.334,
+     "peak": " intéress"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.37,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.549,
+     "peak": " difficult"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.184,
+     "peak": " demand"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.424,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": "ch"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " la"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " pian"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " difficulties"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " room"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " vend"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": " market"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.355,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "67e766743",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "stem before 'é' / before '£'",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: ' difficult' x2, ' demand' x2, ' appel' x2, 'ilit' x2, all French and all followed by é; one English 'usually between £9500 to £1'. Probes: difficultés 0.36, renommé 0.36, demandé 0.26, 'between £20 and £35' 0.48, 'entre 15 € et 40 €' 0.27; présenté/confirmé 0.05, respecté 0.12, French without the pattern 0.01, English 'difficulties' 0.01. It depends on how the tokenizer splits the word, so some fire items may miss.",
+ "selection": "random draw"
+}

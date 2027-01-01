@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-0e756a35",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N12065+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:47:16+00:00",
+ "recipe": {
+  "toolchain_commit": "67e766743",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N12065_pos/2027-01-01-lm1909-0e756a35.tests.json"
+ },
+ "label": "the word-final pieces 'bridge' and 'berger' as their own token inside a proper name (Tun|bridge, Stur|bridge, Ux|bridge, Huns|berger, Sulz|berger); the whole words ' bridge' and ' burger', and names that are a single token (Cambridge) or end otherwise (Hamburg), stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N12065_pos/2027-01-01-lm1909-0e756a35.tests.json",
+   "prereg_commit": "67e766743",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.867,
+     "peak": "bridge"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.865,
+     "peak": "bridge"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.048,
+     "peak": "bridge"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.29,
+     "peak": "bridge"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.854,
+     "peak": "berger"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.704,
+     "peak": "berger"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.757,
+     "peak": "bridge"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.125,
+     "peak": "berger"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": "My"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": " bridge"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": " morning"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.044,
+     "peak": " bridge"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.058,
+     "peak": " burger"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " Mr"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.008,
+     "peak": " sells"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " hall"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.805,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "67e766743",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "name pieces 'bridge'/'berger'",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Card: 'bridge' x15, 'berger' x7, 'burger' x3 of the top 32, all surname or place-name endings. Probes: Uxbridge/Bainbridge 1.01, Tunbridge 0.93, Sturbridge 0.89, Hunsberger 0.83, Weinberger/Trowbridge 0.68, Sulzberger 0.63; ' bridge' 0.05, ' burger' 0.06, Cambridge 0.01, Hamburg 0.01. Early layer, so a token-level label.",
+ "selection": "random draw",
+ "trigger": {
+  "pieces": [
+   "bridge",
+   "berger"
+  ]
+ }
+}

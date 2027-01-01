@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-40f51bad",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N5264-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:45:31+00:00",
+ "recipe": {
+  "toolchain_commit": "67e766743",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N5264_neg/2027-01-01-lm1909-40f51bad.tests.json"
+ },
+ "label": "a concessive set-up: the point where the writer concedes something or sets a just-mentioned thing aside before the main claim, typically a sentence-opening 'While'/'although' clause after a description, or 'we won't deal with those here'; temporal 'while' stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N5264_neg/2027-01-01-lm1909-40f51bad.tests.json",
+   "prereg_commit": "67e766743",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.175,
+     "peak": " While"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.25,
+     "peak": " those"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.199,
+     "peak": " While"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.297,
+     "peak": " those"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.566,
+     "peak": " While"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.046,
+     "peak": " although"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.434,
+     "peak": " those"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.374,
+     "peak": " While"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.037,
+     "peak": " sail"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " letter"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.025,
+     "peak": " while"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.026,
+     "peak": " account"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": " dialect"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " thick"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.273,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "67e766743",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "concessive set-up (While/although)",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: ' While' x7, ' although' x5, ' while' x3, '.' x5; the + pole fires before 'but' and promotes ' but'/' However'. Probes were weak: sentence-initial concessive 'While' 0.33 and 0.18, 'We won't deal with those' 0.44, 'although' 0.08-0.14, temporal 'while' 0.01. The median may fall under 0.20.",
+ "selection": "random draw"
+}

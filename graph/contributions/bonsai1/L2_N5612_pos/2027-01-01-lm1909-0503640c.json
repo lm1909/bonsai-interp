@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0503640c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N5612+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:47:12+00:00",
+ "recipe": {
+  "toolchain_commit": "67e766743",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N5612_pos/2027-01-01-lm1909-0503640c.tests.json"
+ },
+ "label": "dense pole (card: 8.5% of tokens reach 0.1 of max, gate-closed regime 96%). Best guess at its strongest driver: the discourse marker ' Well' opening a reply in mid-text ('…? Well, …'), alongside CJK '绝/絶'; the adverb 'well' and a quote-initial 'Well' without the leading space are weak",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N5612_pos/2027-01-01-lm1909-0503640c.tests.json",
+   "prereg_commit": "67e766743",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.468,
+     "peak": " Well"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.397,
+     "peak": " Well"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.426,
+     "peak": " Well"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.541,
+     "peak": " Well"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.484,
+     "peak": " Well"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.361,
+     "peak": " Well"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.389,
+     "peak": " Well"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.419,
+     "peak": " Well"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.086,
+     "peak": "ained"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.078,
+     "peak": " job"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.066,
+     "peak": " morning"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.129,
+     "peak": " well"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.106,
+     "peak": " end"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.105,
+     "peak": " parts"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.099,
+     "peak": " half"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.042,
+     "peak": " to"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.422,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "67e766743",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; ' Well' reply marker",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad and gate-closed; peak tokens ' Well' x15, a byte piece x10, '绝' x4. Probes: '? Well, I liked' 0.47; adverb 'did the job well' 0.12, '\"Well,' (no leading space) 0.06, other sentences 0.08-0.11. Registered as dense / positional; the test records the best guess and may fail on weak near-miss firing.",
+ "selection": "random draw"
+}

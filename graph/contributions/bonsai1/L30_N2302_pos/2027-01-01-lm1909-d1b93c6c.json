@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d1b93c6c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N2302+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:46:39+00:00",
+ "recipe": {
+  "toolchain_commit": "67e766743",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N2302_pos/2027-01-01-lm1909-d1b93c6c.tests.json"
+ },
+ "label": "Olympic Games context away from medal-winning: the history and organisation of the Games (ancient Olympia and 776 BC, the 1896 revival, Coubertin, the committee), firing on ordinary tokens (' at', a date digit, ' the') once the Olympic topic is set. Its - pole is the medal side (' gold', ' won', ' silver') and medal sentences stay quiet here",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N2302_pos/2027-01-01-lm1909-d1b93c6c.tests.json",
+   "prereg_commit": "67e766743",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.871,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.671,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.273,
+     "peak": " Pierre"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.94,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.666,
+     "peak": " one"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.559,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.625,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.383,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " sprint"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.0,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " brought"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.118,
+     "peak": " sacred"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.091,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " Greek"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.645,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "67e766743",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Olympics history, not medals",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: all top examples are Olympic text with no shared token; the - pole peaks on ' gold'/' won'/' silver' and the + output direction suppresses gold/medal/bronze. Probes: 'first Olympic Games … 776 BC at Olympia' 0.82, 'modern Olympics began in 1896' 0.71, 'revived by Pierre de Coubertin' 0.67, 'festival … at Olympia' 0.56, IOC 0.27, protest to the jury 0.28; Olympic gold medal 0.00, silver medal at the Olympics 0.00, non-Olympic history 0.00, World Cup 0.07.",
+ "selection": "random draw"
+}
