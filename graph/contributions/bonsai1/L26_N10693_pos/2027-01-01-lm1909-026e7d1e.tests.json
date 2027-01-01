@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-026e7d1e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N10693+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:49:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N10693",
+   "pole": "+",
+   "label": "two token triggers: the comma-plus-newline that ends one item of a multi-line argument or list (',\\n'), and the word-start piece ' dist' (distutils, Spanish 'distinción')",
+   "fire": [
+    "result = client.send(\n    payload,\n    timeout=30,\n    retries=3,\n)",
+    "parser.add_argument(\n    '--output',\n    default='out.txt',\n    help='where to write',\n)",
+    "model = Sequential([\n    Dense(64, activation='relu'),\n    Dropout(0.5),\n    Dense(10),\n])",
+    "settings = dict(\n    host=args.host,\n    port=args.port,\n    debug=False,\n)",
+    "- Hartley JR,\n- Osei PK,\n- Lindqvist M,\n- Okafor T.\nSleep and learning in adolescents. 2011.",
+    "response = requests.post(\n    url,\n    json=body,\n    headers=headers,\n)",
+    "#!/usr/bin/env python\n# Setup file for the plotting tools\n\nfrom distutils.core import setup\nimport glob",
+    "import os\nimport sys\nfrom distutils import sysconfig\n\nprefix = sysconfig.get_python_lib()"
+   ],
+   "quiet": [
+    "result = client.send(payload, timeout=30, retries=3)\nprint(result.status)",
+    "parser.add_argument('--output', default='out.txt', help='where to write')\nargs = parser.parse_args()",
+    "model = Sequential()\nmodel.add(Dense(64))\nmodel.add(Dropout(0.5))\nmodel.add(Dense(10))",
+    "settings = dict(host=args.host, port=args.port, debug=False)\nserver.configure(settings)",
+    "Hartley JR and Osei PK and Lindqvist M and Okafor T.\nSleep and learning in adolescents. 2011.",
+    "response = requests.post(url, json=body, headers=headers)\nresponse.raise_for_status()",
+    "#!/usr/bin/env python\n# Setup file for the plotting tools\n\nfrom setuptools import setup\nimport glob",
+    "import os\nimport sys\nfrom pathlib import Path\n\nprefix = Path(sys.prefix) / 'lib'"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "',\\n' item break; ' dist'",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card only. Peak tokens of the top 32: ',\\n' x10, ' dist' x7, \"',\\n\" x5, ' Dist' x4, ' DIST' x1; activations near the max of 258 for both. No shared pattern between the two is visible from the card, so the label stays a list. Six fire items test the comma-newline, two test ' dist'. Near misses are the same code with the items on one line or with no trailing comma, and imports of other modules. The opposite pole fires on a bare newline before a closing bracket."
+}

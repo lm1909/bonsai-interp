@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-71569424",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N8121-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:49:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N8121",
+   "pole": "-",
+   "label": "the identifier pieces 'null' and '_none' inside code names (os.devnull, test_..._none)",
+   "fire": [
+    "    with open(os.devnull, 'w') as sink:\n        subprocess.call(cmd, stdout=sink)",
+    "    def test_lookup_returns_none(self):\n        self.assertIsNone(cache.get('missing'))",
+    "    out = open(os.devnull, 'wb')\n    proc = subprocess.Popen(args, stderr=out)",
+    "def test_parse_header_with_none():\n    assert parse_header(None) == {}",
+    "        fnull = open(os.devnull, 'r')\n        result = runner.run(stdin=fnull)",
+    "    def test_default_timeout_is_none(self):\n        self.assertEqual(client.timeout, None)",
+    "logfile = os.devnull if quiet else 'build.log'\nhandle = open(logfile, 'a')",
+    "  def test_empty_batch_not_none_fails(self):\n    with self.assertRaises(ValueError):"
+   ],
+   "quiet": [
+    "    with open(os.curdir, 'w') as sink:\n        subprocess.call(cmd, stdout=sink)",
+    "    def test_lookup_returns_value(self):\n        self.assertTrue(cache.get('present'))",
+    "    out = open(tmp_path, 'wb')\n    proc = subprocess.Popen(args, stderr=out)",
+    "def test_parse_header_with_dict():\n    assert parse_header({}) == {}",
+    "        fin = open(input_path, 'r')\n        result = runner.run(stdin=fin)",
+    "    def test_default_timeout_is_ten(self):\n        self.assertEqual(client.timeout, 10)",
+    "logfile = 'quiet.log' if quiet else 'build.log'\nhandle = open(logfile, 'a')",
+    "  def test_empty_batch_zero_size_fails(self):\n    with self.assertRaises(ValueError):"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "'null' / '_none' in identifiers",
+ "unit_kind": "lexical",
+ "confidence": 0.3,
+ "notes": "Card only. The card flags this pole broad (8.1% of tokens reach 0.1 of max) with the gate-closed regime dominating (leak 98%) and a max of only 0.30; its + pole is flagged dense. Peak tokens of the top 32: 'null' x6, '_none' x4, ' Lowe' x3, 'brush' x2. This is a best guess at the strongest tokens; a fail here would mostly record the breadth."
+}
