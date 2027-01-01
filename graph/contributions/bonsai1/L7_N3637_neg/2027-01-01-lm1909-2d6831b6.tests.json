@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-2d6831b6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N3637-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:04:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L7/N3637",
+   "pole": "-",
+   "label": "the last subword piece of a rare proper name or acronym that the tokenizer splits (IPB|ES, Pils|ner, Locarn|o, Limog|es)",
+   "fire": [
+    "The treaty was signed in the town of Bregenz two years later.",
+    "They poured a glass of Riesling for each guest.",
+    "The study was funded by the agency known as UNESCAP last spring.",
+    "Her grandmother was born near Szeged in the south.",
+    "The cheese is made in the village of Gruyeres every summer.",
+    "The conference moved to Vaduz after the first meeting.",
+    "He worked for many years at the institute called CIRAD in the tropics.",
+    "The old tram still runs through Olomouc on Sundays."
+   ],
+   "quiet": [
+    "The treaty was signed in the town of Paris two years later.",
+    "They poured a glass of water for each guest.",
+    "The study was funded by the agency known as NASA last spring.",
+    "Her grandmother was born near London in the south.",
+    "The cheese is made in the village hall every summer.",
+    "The conference moved to Chicago after the first meeting.",
+    "He worked for many years at the institute with extraordinary thoroughness.",
+    "The old tram still runs unpredictably on Sundays."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "final piece of a split rare name",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Probes: IPBES 0.94, Pilsner 0.71, Locarno 0.68, Limoges 0.63 (peak on the final piece each time). Two near misses use long ordinary words that also split into pieces, to check that the name matters and not only the split. The fire names are untested guesses at how the tokenizer splits them."
+}

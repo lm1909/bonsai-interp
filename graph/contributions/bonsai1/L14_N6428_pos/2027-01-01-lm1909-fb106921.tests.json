@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-fb106921",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N6428+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:04:28+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N6428",
+   "pole": "+",
+   "label": "the comparison operators ' !=' and ' ==' inside a code condition",
+   "fire": [
+    "def same_shape(x, y):\n    if x.rows != y.rows:\n        raise ValueError('rows differ')\n    return True",
+    "for item in queue:\n    if item.owner == user.name:\n        item.release()\n    count += 1",
+    "def verify(reply):\n    if reply.status != 200:\n        log.warning('bad reply')\n        return None\n    return reply.body",
+    "while index < len(words):\n    if words[index] == target:\n        break\n    index += 1",
+    "def compare(old, new):\n    if old.version != new.version:\n        return 'changed'\n    return 'same'",
+    "for row in table:\n    if row.key == wanted_key:\n        matches.append(row)\n    seen += 1",
+    "def guard(buffer, limit):\n    if buffer.length != limit:\n        raise IndexError('wrong length')\n    return buffer",
+    "if args.mode == default_mode:\n    run_default(args)\nelse:\n    run_custom(args)"
+   ],
+   "quiet": [
+    "def same_shape(x, y):\n    rows = x.rows + y.rows\n    print('rows counted')\n    return rows",
+    "for item in queue:\n    owner = item.owner\n    item.release()\n    count += 1",
+    "def verify(reply):\n    status = reply.status\n    log.warning('reply seen')\n    return reply.body",
+    "while index < len(words):\n    word = words[index]\n    index += 1",
+    "def compare(old, new):\n    version = old.version + new.version\n    return version",
+    "for row in table:\n    key = row.key\n    matches.append(row)\n    seen += 1",
+    "def guard(buffer, limit):\n    length = buffer.length * limit\n    return buffer",
+    "mode = args.mode\nrun_default(args)\nrun_custom(args)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "!= and == in conditions",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Weak pole (max 5.0, 22% echo regime). Card: ' !=' x5 and ' ==' x4 of top 32, the rest scattered (' no', ' current', ' itself'). Probe: a != / == snippet reached only 0.27 and plain assignments 0.07, so this may hold narrowly or fail."
+}
