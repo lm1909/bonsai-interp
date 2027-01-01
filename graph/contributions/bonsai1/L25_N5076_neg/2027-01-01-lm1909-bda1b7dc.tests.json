@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-bda1b7dc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N5076-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:44:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N5076",
+   "pole": "-",
+   "label": "the first byte-piece of a CJK character in the Unicode block U+6000-60FF (heart-radical characters sharing the UTF-8 prefix E6 80-83: 怪 性 思 情 想 悪 恋), mid-sentence; also the token ' Val'",
+   "fire": [
+    "昨日の映画には大きな怪獣が出てきました。",
+    "彼女は明るい性格で、誰とでもすぐに友達になります。",
+    "子供のころの思い出を祖母が話してくれました。",
+    "その町の人々はとても情が深いと言われています。",
+    "这个周末我很想去海边散步。",
+    "今年の冬は悪い風邪がはやっています。",
+    "二人は高校のときに恋をして、十年後に結婚しました。",
+    "他说话的时候总是带着很深的感情。"
+   ],
+   "quiet": [
+    "昨日の映画には大きな船が出てきました。",
+    "彼女は明るい声で、誰とでもすぐに話します。",
+    "子供のころの写真を祖母が見せてくれました。",
+    "その町の人々はとても心が広いと言われています。",
+    "这个周末我很忙，要去海边工作。",
+    "今年の冬は強い風がよく吹いています。",
+    "二人は高校のときに出会い、十年後に結婚しました。",
+    "他说话的时候一直带着很大的声音。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "CJK U+60xx first piece (怪 性 情 思)",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card peaks: ' Val' x10, partial-byte pieces x9, '情' x2, '的情' x2; the characters behind the partial pieces (性, 怪, 思, 情, 想) all lie in U+6000-60FF. Probe: '- 怪獣' 0.95, '情熱' 0.68, ' Val d'Isere' 0.50, 'Val Kilmer' 0.42; a sentence-initial 想 gave only 0.09; Japanese without these characters 0.00. Near misses keep Japanese/Chinese text, some with heart-radical characters outside the block (心, 忙, 感, 意)."
+}
