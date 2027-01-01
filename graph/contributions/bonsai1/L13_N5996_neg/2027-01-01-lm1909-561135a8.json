@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-561135a8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N5996-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:39:34+00:00",
+ "recipe": {
+  "toolchain_commit": "e9c4a8867",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N5996_neg/2027-01-01-lm1909-561135a8.tests.json"
+ },
+ "label": "the closing noun of a best-performer award phrase: 'player of the match / game / tournament / series', 'man of the match' (a '.get' accessor in code also fires)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N5996_neg/2027-01-01-lm1909-561135a8.tests.json",
+   "prereg_commit": "e9c4a8867",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.73,
+     "peak": " match"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.789,
+     "peak": " match"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.098,
+     "peak": " tournament"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.409,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.615,
+     "peak": " match"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.04,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.381,
+     "peak": ".get"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.744,
+     "peak": " match"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.015,
+     "peak": " goalkeeper"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.033,
+     "peak": " century"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.061,
+     "peak": " fit"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.019,
+     "peak": " rookie"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.043,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.103,
+     "peak": " ="
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.032,
+     "peak": " young"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.512,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e9c4a8867",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "player of the match",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card top 32: '.get' x10, plus 'player of the game/tournament', 'my favourite', 'note of'. Probe: player of the match 0.72, man of the match 0.56, player of the year 0.36, .get 0.21-0.55, MVP of the game 0.16, employee of the month 0.11, goal of the season 0.02, 'in the match' 0.03. The award phrase and '.get' are two sub-triggers; I could not name one pattern behind both, so this is a list and likely partial coverage.",
+ "selection": "random draw"
+}
