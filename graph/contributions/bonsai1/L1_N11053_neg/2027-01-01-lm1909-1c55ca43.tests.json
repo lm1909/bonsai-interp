@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-1c55ca43",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N11053-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:26+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N11053",
+   "pole": "-",
+   "label": "The piece right after a single capital letter that starts a line or document (I|rr|itated, R|ide, R|ise): second token of a word split after its first letter. Dense pole (23% of tokens reach 0.1 of max)",
+   "fire": [
+    "The road was closed.\nIrrigation crews worked through the night.",
+    "The vote was over.\nRiders gathered at the gate before dawn.",
+    "Rising prices worried the whole village.",
+    "The shop was empty.\nIrregular hours had driven the customers away.",
+    "Riding lessons start again on Monday.",
+    "The lamp went out.\nIrritable and tired, she went to bed.",
+    "Risen bread was cooling on the table.",
+    "The bell rang.\nIrrelevant notes were cleared from the desk."
+   ],
+   "quiet": [
+    "The road was closed.\nRepair crews worked through the night.",
+    "The vote was over.\nPeople gathered at the gate before dawn.",
+    "Higher prices worried the whole village.",
+    "The shop was empty.\nShort hours had driven the customers away.",
+    "Swimming lessons start again on Monday.",
+    "The lamp went out.\nGrumpy and tired, she went to bed.",
+    "Fresh bread was cooling on the table.",
+    "The bell rang.\nOld notes were cleared from the desk."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "piece after initial capital",
+ "unit_kind": "dense / positional",
+ "confidence": 0.4,
+ "notes": "Card flags both poles dense (23.3% and 15.8%) and gate-closed; max is only 0.24. Peaks 'rr', 'ise', 'ide' after a line-initial 'I' / 'R'. Probe: Irritated 0.93, Ride 0.90, Rise 0.85, but 'Annoyed' at the same position 0.52 and an ordinary sentence 0.16, so near misses will fire; recorded mainly to document the density."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-99eaed27",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N11385+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:26+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N11385",
+   "pole": "+",
+   "label": "Python: the ' print' that opens a status-message statement after a finished block of code (and the opening quote of such a user-facing message string)",
+   "fire": [
+    "    with open(out_path, 'wb') as handle:\n        pickle.dump(results, handle)\n\n    print(\"saving results...\")\n    return results\n",
+    "conn.commit()\ncursor.close()\nconn.close()\n\nprint('finished')\n",
+    "    worker.running = False\n    monitor.running = False\n\n    print(\"Shutting down...\")\n    sys.exit(0)\n",
+    "    totals = compute_totals(rows)\n    write_csv(totals, target)\n\n    print(\"\\n*** Building the summary table...\")\n    build_summary(totals)\n",
+    "for name in names:\n    cache[name] = fetch(name)\n\nprint(\"all names fetched\")\n",
+    "    model.fit(train_x, train_y)\n    model.save(model_dir)\n\n    print(\"training complete\")\n    return model\n",
+    "    server.bind((host, port))\n    server.listen(5)\n\n    print(\"waiting for connections...\")\n    while True:\n        handle(server.accept())\n",
+    "shutil.rmtree(build_dir)\nos.makedirs(build_dir)\n\nprint('cleaned build directory')\n"
+   ],
+   "quiet": [
+    "    with open(out_path, 'wb') as handle:\n        pickle.dump(results, handle)\n\n    count = len(results)\n    return results\n",
+    "conn.commit()\ncursor.close()\nconn.close()\n\nfinished = True\n",
+    "    worker.running = False\n    monitor.running = False\n\n    time.sleep(2)\n    sys.exit(0)\n",
+    "    totals = compute_totals(rows)\n    write_csv(totals, target)\n\n    summary = build_summary(totals)\n    return summary\n",
+    "for name in names:\n    cache[name] = fetch(name)\n\nfetched = sorted(cache)\n",
+    "    model.fit(train_x, train_y)\n    model.save(model_dir)\n\n    score = model.evaluate(test_x, test_y)\n    return model\n",
+    "    server.bind((host, port))\n    server.listen(5)\n\n    clients = []\n    while True:\n        handle(server.accept())\n",
+    "shutil.rmtree(build_dir)\nos.makedirs(build_dir)\n\nbuild_ready = os.path.isdir(build_dir)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "print status message",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' print' peaks 12 of top 32, plus opening quotes of message strings. A short probe snippet with print scored only 0.09, so the fire items copy the card's shape (finished block, blank line, print of a status message). Near misses are the same code with a non-print statement in that slot."
+}

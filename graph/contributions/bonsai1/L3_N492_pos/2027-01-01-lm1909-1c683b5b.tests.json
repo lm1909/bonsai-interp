@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-1c683b5b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N492+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:26+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N492",
+   "pole": "+",
+   "label": "Stand-alone single-letter tokens, above all Cyrillic one-letter words and labels (' В', ' Н', ' У', 'а)' as a list letter); very weak pole with a single outlier at the top",
+   "fire": [
+    "Мы приехали поздно, и В доме уже никого не было.",
+    "На схеме показаны насос (а) и клапан (б) новой системы.",
+    "Она спросила, был ли У него ключ от этой двери.",
+    "Автор статьи Н. В. Петров работал тогда на заводе.",
+    "Брат сказал, что В городе сегодня очень холодно.",
+    "На рисунке видны корпус (а) и крышка (б) прибора.",
+    "Он не знал, что У соседа есть старая лодка.",
+    "Письмо подписал В. Н. Орлов, директор школы."
+   ],
+   "quiet": [
+    "Мы приехали поздно, когда дома уже никого не было.",
+    "На схеме показаны насос и клапан новой системы.",
+    "Она спросила, нашел ли он ключ от этой двери.",
+    "Автор статьи Николай Петров работал тогда на заводе.",
+    "Брат сказал, что город сегодня очень холодный.",
+    "На рисунке видны корпус и крышка прибора.",
+    "Он не знал, что сосед купил старую лодку.",
+    "Письмо подписал Виктор Орлов, директор школы."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "lone Cyrillic letters",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: gate-closed (echo) regime, 0.000% of tokens reach 0.3 of max, peaks on one-letter tokens (' Н', ' В', 'а', ' e', 'V', ' У'). Probe reached only 0.18 on a capital ' В' mid-sentence and 0.04 or less otherwise, so I expect the median fire to miss 0.20. Recorded as the best reading of a pole that is nearly silent outside one outlier."
+}

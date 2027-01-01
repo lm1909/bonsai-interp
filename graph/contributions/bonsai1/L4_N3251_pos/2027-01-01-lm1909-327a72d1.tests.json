@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-327a72d1",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N3251+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:26+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N3251",
+   "pole": "+",
+   "label": "Japanese mid-word kana pieces でき (できる / できない) and かれ (書かれ, 置かれ) and Korean 이 / 사이; a broad, low-amplitude early-layer pole",
+   "fire": [
+    "この店では新鮮な魚を買うことができます。",
+    "その手紙は百年前に書かれたものです。",
+    "時間がなくて宿題ができなかった。",
+    "机の上に置かれた本は先生のものです。",
+    "できれば明日までに返事をください。",
+    "この歌は多くの人に聞かれている。",
+    "彼は三つの言葉を話すことができる。",
+    "壁に描かれた絵はとても古い。"
+   ],
+   "quiet": [
+    "この店では新鮮な魚を毎朝売っています。",
+    "その手紙は百年前のものだと言われます。",
+    "時間がなくて宿題を忘れてしまった。",
+    "机の上にある本は先生のものです。",
+    "明日までに返事を送ってください。",
+    "この歌は多くの人に愛されています。",
+    "彼は三つの言葉を毎日勉強します。",
+    "壁にある絵はとても古いものです。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Japanese でき / かれ pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card flags the + pole broad (6.7% of tokens reach 0.1 of max) and gate-closed; peaks 'でき' x6, '이' x6, 'かれ' x2. Probe: でき 0.85, かれ 0.74, Korean 사이 0.60, a Japanese sentence without those pieces 0.14, English 0.06. Near misses are Japanese sentences on the same subjects without でき or かれ. The - pole of the unit is dense (19.9%)."
+}
