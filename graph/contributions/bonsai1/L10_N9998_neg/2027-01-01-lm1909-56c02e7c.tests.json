@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-56c02e7c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N9998-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:05+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N9998",
+   "pole": "-",
+   "label": "GUI widget / layout class names in UI-toolkit code (wx.Panel, gtk.Viewport, GridSizer, Popup); quiet in non-GUI code",
+   "fire": [
+    "        self.frame = wx.Frame(None, title='Demo')\n        sizer = wx.BoxSizer(wx.VERTICAL)\n        self.frame.SetSizer(sizer)",
+    "        scrolled = gtk.ScrolledWindow()\n        scrolled.add(self.treeview)\n        self.window.add(scrolled)",
+    "        layout = QtGui.QGridLayout()\n        layout.addWidget(self.button, 0, 0)\n        self.setLayout(layout)",
+    "        self.toolbar = Gtk.Toolbar()\n        self.notebook = Gtk.Notebook()\n        box.pack_start(self.toolbar, False, False, 0)",
+    "        dialog = wx.Dialog(self, -1, 'Settings')\n        panel = wx.Panel(dialog)\n        dialog.ShowModal()",
+    "        self.splitter = QtGui.QSplitter(self)\n        self.splitter.addWidget(self.sidebar)\n        self.splitter.addWidget(self.editor)",
+    "        frame = tk.Frame(root)\n        frame.grid(row=0, column=0)\n        label = tk.Label(frame, text='Name')",
+    "        self.statusbar = gtk.Statusbar()\n        vbox = gtk.VBox(False, 0)\n        vbox.pack_end(self.statusbar, False, False, 0)"
+   ],
+   "quiet": [
+    "        self.conn = sqlite3.connect('demo.db')\n        cursor = self.conn.cursor()\n        cursor.execute(query)",
+    "        handle = open(self.path)\n        lines = handle.readlines()\n        handle.close()",
+    "        matrix = numpy.zeros((3, 3))\n        matrix[0, 0] = self.scale\n        self.result = matrix.sum()",
+    "        self.logger = logging.getLogger('demo')\n        self.logger.setLevel(logging.INFO)\n        self.logger.info('started')",
+    "        reply = requests.get(self.url, timeout=5)\n        payload = reply.json()\n        return payload['items']",
+    "        self.lock = threading.Lock()\n        self.queue = collections.deque()\n        self.queue.append(job)",
+    "        parser = argparse.ArgumentParser()\n        parser.add_argument('--name')\n        args = parser.parse_args()",
+    "        self.start = time.time()\n        digest = hashlib.md5(data)\n        return digest.hexdigest()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "GUI widget class names",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: Flex, Dojo, grid, gridSizer, Revealer, Grid widget, Viewport, Popup, wx.Panel; gate-closed regime dominates. Probes: wx.Panel/GridSizer code 0.56, gtk.Viewport 0.60, prose 'works well with Dojo and Flex' 0.57; non-GUI code 0.06, 'power grid' 0.07."
+}

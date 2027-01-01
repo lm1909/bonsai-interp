@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-8a56862a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N7106+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:05+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N7106",
+   "pole": "+",
+   "label": "line end in indented Python source after which indentation follows: the '):' newline that closes a def/class header (also a sentence-final period inside a docstring or comment)",
+   "fire": [
+    "import os\n\nclass Cache(object):\n    def __init__(self, root):\n        self.root = root",
+    "def read_config(path, strict=False):\n    with open(path) as handle:\n        return handle.read()",
+    "class Worker(Thread):\n    def run(self):\n        self.queue.join()",
+    "    def close(self):\n        self.sock.close()\n        self.sock = None",
+    "def mean(values):\n    total = sum(values)\n    return total / len(values)",
+    "class Point(object):\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y",
+    "    def render(self, context):\n        template = self.get_template()\n        return template.render(context)",
+    "def main(argv=None):\n    args = parse_args(argv)\n    return run(args)"
+   ],
+   "quiet": [
+    "The cache lives in the root folder (see below). It is cleared every night.",
+    "He read the config twice (just to be sure). Nothing in it looked wrong.",
+    "root = os.getcwd()\ncache = os.path.join(root, 'cache')\nprint(cache)",
+    "total = sum(values)\nmean = total / len(values)\nprint(mean)",
+    "The workers joined the queue (all nine of them). Then they waited.",
+    "x = 3\ny = 4\nprint(x * x + y * y)",
+    "The template is rendered once per request (or less). Results are stored.",
+    "args = sys.argv[1:]\nname = args[0]\nprint(name.upper())"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "def/class header line end",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks on '.' / '.\\n\\n' in docstrings and '):\\n' after class/def; output direction promotes runs of spaces. Probes: def/class header 0.47-0.49, comment period 0.32, prose periods 0.19, flat code 0.10."
+}

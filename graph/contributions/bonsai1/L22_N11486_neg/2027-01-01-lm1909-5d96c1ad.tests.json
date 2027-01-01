@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-5d96c1ad",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N11486-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:05+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N11486",
+   "pole": "-",
+   "label": "the end of an item in a list of alternatives, right before ', or …' closes the list (peak on the comma or on ' or'); quiet for the same list joined by 'and'",
+   "fire": [
+    "The rash may appear on both arms, on one arm, or only on the wrist.",
+    "Such people either never notice, never ask, or simply pretend not to see.",
+    "The handle can be made of wood, of bone, or of hard plastic.",
+    "Patients may forget recent events, lose older memories, or both.",
+    "The cells show a single large nucleus, two small nuclei, or none at all.",
+    "He might have missed the train, lost his ticket, or just changed his mind.",
+    "The fault could lie in the wiring, in the switch, or in the bulb itself.",
+    "Debtors may try to hide, to change their names, or to leave the country."
+   ],
+   "quiet": [
+    "The rash appeared on both arms, on one leg, and later on the wrist.",
+    "Such people always notice, always ask, and never pretend not to see.",
+    "The handle was made of wood, with a ring of bone and a cap of plastic.",
+    "Patients forgot recent events, and they lost older memories as well.",
+    "The cells show a single large nucleus, a thick wall, and many granules.",
+    "He missed the train, lost his ticket, and then changed his mind.",
+    "The fault was found in the wiring, and the switch and the bulb were fine.",
+    "Debtors tried to hide, changed their names, and then left the country."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "list item before ', or'",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ',' x21 of top 32, all directly before 'or'; this pole's output promotes ' or', ' either'. Probes were uneven: 'do not know, do not care, or' 0.75, 'one hand, or just' 0.38, 'by cash, by card, or' 0.08; 'and' lists 0.02-0.08, but one 'and even' sentence 0.34 on a later token."
+}
