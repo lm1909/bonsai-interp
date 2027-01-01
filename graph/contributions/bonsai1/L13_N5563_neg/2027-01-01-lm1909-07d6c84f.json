@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-07d6c84f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N5563-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:25:19+00:00",
+ "recipe": {
+  "toolchain_commit": "0489f3c4a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N5563_neg/2027-01-01-lm1909-07d6c84f.tests.json"
+ },
+ "label": "injury-grade modifiers: '-degree' in 'second-degree / third-degree burns' and 'ised' in 'bruised'; part of a wider, unclear pole that also fires on 'keep notes' and 'course content'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N5563_neg/2027-01-01-lm1909-07d6c84f.tests.json",
+   "prereg_commit": "0489f3c4a",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.763,
+     "peak": "-degree"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.191,
+     "peak": "ised"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.522,
+     "peak": "-degree"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.282,
+     "peak": "ised"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.541,
+     "peak": "-degree"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.203,
+     "peak": " bru"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.551,
+     "peak": "-degree"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.601,
+     "peak": "ised"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.646,
+     "peak": " deep"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.086,
+     "peak": " broken"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.147,
+     "peak": "er"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.128,
+     "peak": " cracked"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.028,
+     "peak": " painful"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.142,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.15,
+     "peak": " inhal"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.316,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.844,
+    "median_fire": 0.532,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0489f3c4a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'-degree' burns, 'bruised'",
+ "unit_kind": "unclear",
+ "confidence": 0.35,
+ "notes": "Card has no single token (ised, course, in, notes, -degree, درس). Probes: 'keep notes' 0.64, 'second-degree burns' 0.63, 'MIT course content' 0.60, 'third-degree burns' 0.46, 'bruised heel' 0.44, 'lecture notes' 0.37, 'a swollen knee' 0.31, 'apples were bruised' 0.30, 'first-degree murder' 0.21; 'took careful notes during the lecture' 0.08, 'course materials' 0.07, 'keep receipts' 0.06. I could not find one distinction that covers study notes and injuries, so this tests only the injury part and is partial at best; near misses may leak.",
+ "selection": "random draw"
+}

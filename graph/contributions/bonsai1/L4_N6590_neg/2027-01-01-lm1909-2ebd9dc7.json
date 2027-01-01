@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2ebd9dc7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N6590-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:24:49+00:00",
+ "recipe": {
+  "toolchain_commit": "0489f3c4a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N6590_neg/2027-01-01-lm1909-2ebd9dc7.tests.json"
+ },
+ "label": "a byte-fragment token inside certain characters that the tokenizer splits into raw bytes: the emoji 🥰 and the kanji 瀬; not whole-token emoji (😅, ❤️) or common kanji",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N6590_neg/2027-01-01-lm1909-2ebd9dc7.tests.json",
+   "prereg_commit": "0489f3c4a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.991,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.905,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.031,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.989,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.715,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.587,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.589,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.683,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " sent"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.01,
+     "peak": "ma"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": " keys"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " read"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": "きました"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": "います"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": "近く"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "になります"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.81,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0489f3c4a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "byte fragments of 🥰 / 瀬",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: all 32 top peaks are '�' (partial UTF-8) tokens: 🥰, mojibake, a rare Hangul syllable, 瀬名, n̪. Probes: 🥰 0.98, 瀬 0.65, n̪ 0.43; 🥺 0.22, 🧡 0.14, 🦊 0.14, ɻ/ʈ 0.12; 😅, 🚚, 🤔, ❤️ and 憂鬱/麒麟 under 0.02. So it is specific byte sequences, not every split character; I test the two strongest ones and did not work out which byte is shared.",
+ "selection": "random draw"
+}

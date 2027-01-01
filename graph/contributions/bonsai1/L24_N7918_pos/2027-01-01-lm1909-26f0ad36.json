@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-26f0ad36",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N7918+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:25:12+00:00",
+ "recipe": {
+  "toolchain_commit": "0489f3c4a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N7918_pos/2027-01-01-lm1909-26f0ad36.tests.json"
+ },
+ "label": "the word just before a research verb or noun of understanding is due: 'scientists were ⟦finally⟧ able to study', 'to ⟦better⟧ understand', 'our ⟦knowledge⟧ of', 'monitor ⟦and⟧ predict'; output promotes study / understanding / monitoring",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N7918_pos/2027-01-01-lm1909-26f0ad36.tests.json",
+   "prereg_commit": "0489f3c4a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.579,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.536,
+     "peak": " better"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.41,
+     "peak": " our"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.41,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.29,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.746,
+     "peak": " better"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.709,
+     "peak": " our"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.466,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.352,
+     "peak": " pay"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.129,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.293,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.113,
+     "peak": " feed"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.29,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.167,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.487,
+     "peak": " to"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.898,
+    "median_fire": 0.501,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0489f3c4a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before 'understand/study'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: and, our, now, better, to, have in research prose; logit effect promotes study, understanding, monitoring, uncover. Probes: 'were finally able to study' 0.39, 'monitor and predict' 0.39, 'our knowledge' 0.23, 'To better understand' 0.23, 'now exploring' 0.10; lab purchases 0.08, 'To better season the stew' 0.09. Fire values sit close to the 0.20 line, so this may fall short.",
+ "selection": "random draw"
+}
