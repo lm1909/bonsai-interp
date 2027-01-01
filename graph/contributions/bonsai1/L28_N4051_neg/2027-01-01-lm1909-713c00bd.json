@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-713c00bd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N4051-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:02:51+00:00",
+ "recipe": {
+  "toolchain_commit": "a3295868b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N4051_neg/2027-01-01-lm1909-713c00bd.tests.json"
+ },
+ "label": "a digit or separator inside the version/model number of a named computing platform or API (Windows Server 201|2, Solaris 1|1, v2016_12|_01, ec2-23-2|2, s|3|90); ordinary counts and years stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N4051_neg/2027-01-01-lm1909-713c00bd.tests.json",
+   "prereg_commit": "a3295868b",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.566,
+     "peak": " R"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.831,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.802,
+     "peak": "_"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.675,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.409,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.55,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.857,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.157,
+     "peak": "_"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": " import"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": "srv"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.012,
+     "peak": " last"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.008,
+     "peak": "6"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.06,
+     "peak": "models"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.621,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a3295868b",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "digit inside a platform version id",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: digits and '_' inside s390, Solaris 11, azure v2016_12_01, Server 2012 R2, ec2 hostnames. Probes: Server 2012 R2 / Solaris 11 1.16, azure v2018_10_01 0.71, ec2 hostname 0.71, s390 0.48; '2012 boxes and 11 crates' 0.03. Near misses keep the numbers as plain quantities or dates.",
+ "selection": "random draw"
+}

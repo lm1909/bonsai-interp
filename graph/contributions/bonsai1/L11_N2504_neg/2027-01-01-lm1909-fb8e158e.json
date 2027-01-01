@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-fb8e158e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N2504-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:01:49+00:00",
+ "recipe": {
+  "toolchain_commit": "a3295868b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N2504_neg/2027-01-01-lm1909-fb8e158e.tests.json"
+ },
+ "label": "geometric overlap/intersection being talked about or computed: ' overlap', ' intervals', 'intersects', ' geometries', ' Polygon' in interval- or shape-overlap contexts (prose or code)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N2504_neg/2027-01-01-lm1909-fb8e158e.tests.json",
+   "prereg_commit": "a3295868b",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.44,
+     "peak": " overlap"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.714,
+     "peak": " intervals"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.794,
+     "peak": " overlap"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.426,
+     "peak": " intersect"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.518,
+     "peak": ".geometry"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.619,
+     "peak": " overlaps"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.317,
+     "peak": " polygon"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.158,
+     "peak": " segments"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.057,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.317,
+     "peak": " start"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": " =="
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.033,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " price"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.062,
+     "peak": " its"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": " up"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " same"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.977,
+    "median_fire": 0.479,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a3295868b",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "interval / shape overlap",
+ "unit_kind": "sparse feature",
+ "confidence": 0.75,
+ "notes": "Card: ' geomet', 'sects', 'Polygon', ' intervals', ' overlap'; output suppresses ' overlap', ' overlapping', ' intersection', ' segments'. Probes: rectangles overlap 0.96, overlapping intervals 1.02, shapely intersects 0.57; 'two strings match' 0.04, 'sort the numbers' 0.01. Near misses keep the algorithm/code style with non-geometric operations.",
+ "selection": "random draw"
+}

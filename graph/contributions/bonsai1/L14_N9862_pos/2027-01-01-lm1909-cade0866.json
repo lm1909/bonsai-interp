@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-cade0866",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N9862+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:03:08+00:00",
+ "recipe": {
+  "toolchain_commit": "a3295868b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N9862_pos/2027-01-01-lm1909-cade0866.tests.json"
+ },
+ "label": "Chinese formal prose: a noun that sits inside a long noun compound as modifier of the head that follows (低风速|研发|领域, 大功率LED|部分, 季军|得|主); low confidence and weak in probes",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N9862_pos/2027-01-01-lm1909-cade0866.tests.json",
+   "prereg_commit": "a3295868b",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.114,
+     "peak": "多项"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.084,
+     "peak": "电池"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.08,
+     "peak": "别"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.562,
+     "peak": "意见"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.009,
+     "peak": "企业"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.108,
+     "peak": "的"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.265,
+     "peak": "得"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.07,
+     "peak": "高度"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.023,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.066,
+     "peak": "伞"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.076,
+     "peak": "星期"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.033,
+     "peak": "，"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.017,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.055,
+     "peak": "饭"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": "起来"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.019,
+     "peak": "公园"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.096,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a3295868b",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Chinese compound-internal noun",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: no single token; Chinese '研发', '部分', '得', '意见' inside long official/business sentences, plus English ' side' (side effects), ' per' (periphery), ' use'. Probes never passed 0.21 of max (得主 0.19-0.20, 地方意见 0.21, 研发领域 0.13, side effects 0.13; plain Chinese 0.02-0.04). Expect a fail on magnitude; near misses are simple Chinese sentences without stacked noun compounds.",
+ "selection": "random draw"
+}

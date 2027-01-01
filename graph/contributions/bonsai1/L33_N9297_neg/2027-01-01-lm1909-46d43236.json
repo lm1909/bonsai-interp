@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-46d43236",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N9297-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:02:38+00:00",
+ "recipe": {
+  "toolchain_commit": "a3295868b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N9297_neg/2027-01-01-lm1909-46d43236.tests.json"
+ },
+ "label": "the slot right before a word that sums up someone's outlook or temperament (a bitter|, cynical view; I'm | an optimist; just | as obnoxious); low confidence",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N9297_neg/2027-01-01-lm1909-46d43236.tests.json",
+   "prereg_commit": "a3295868b",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.373,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.722,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.357,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.244,
+     "peak": " an"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.837,
+     "peak": " or"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.334,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.766,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.335,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.132,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.352,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": "Too"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.104,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.047,
+     "peak": " an"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.365,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a3295868b",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "slot before an outlook/temperament word",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: ' a', ' an', ',', ' as', ' or', ' most' before cynical / obnoxious / optimist / quibbler; the + pole is trappers and frontier hunters. Probes: 'a bitter, cynical outlook' 0.59, 'I'm an optimist … a dreamer' 0.62, 'just as obnoxious' 0.28, 'arrogant and dismissive' 0.30; but 'a suspicious, distrustful person' 0.15, 'a pessimist' 0.13; neutral controls 0.01-0.14. Best guess at a real but narrow pattern; may fail on magnitude.",
+ "selection": "random draw"
+}

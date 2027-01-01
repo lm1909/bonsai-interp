@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9b60ab55",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N6047+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:01:08+00:00",
+ "recipe": {
+  "toolchain_commit": "a3295868b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N6047_pos/2027-01-01-lm1909-9b60ab55.tests.json"
+ },
+ "label": "the envy word family: the token ' envy' or the suffix piece after ' env' in enviable / envious / envied (not other env- words such as environment or envelope)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N6047_pos/2027-01-01-lm1909-9b60ab55.tests.json",
+   "prereg_commit": "a3295868b",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.837,
+     "peak": " envy"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.945,
+     "peak": "iable"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.7,
+     "peak": "vious"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.641,
+     "peak": "ied"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.841,
+     "peak": " envy"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.947,
+     "peak": "iable"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.722,
+     "peak": "vious"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.763,
+     "peak": " envy"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " colleagues"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " garden"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.021,
+     "peak": " envelope"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " quar"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " environment"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " sailors"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " engineers"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.8,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a3295868b",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "envy / enviable / envious",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "Card: peaks ' envy', 'iable', 'vious', 'ied'. Probes: envy 0.76, enviable 0.93, envious 0.69; envelope/environment, jealousy and reliable/viable/navy all ~0. Near misses keep the jealousy meaning without the word, or keep env-/-iable/-vy spellings without envy.",
+ "selection": "random draw"
+}
