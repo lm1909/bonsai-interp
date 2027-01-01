@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a6ad5b08",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N4685+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:37:18+00:00",
+ "recipe": {
+  "toolchain_commit": "1a859b59c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N4685_pos/2027-01-01-lm1909-a6ad5b08.tests.json"
+ },
+ "label": "A word piece at a doubled consonant in a rare name or word: the piece that completes or holds the double letter (Brem|mer, Kat|te|gat, RE|DD, ' fatt'|est); not the single-consonant spelling",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N4685_pos/2027-01-01-lm1909-a6ad5b08.tests.json",
+   "prereg_commit": "1a859b59c",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.857,
+     "peak": "mer"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.917,
+     "peak": "te"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.824,
+     "peak": " fatt"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.272,
+     "peak": "D"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.814,
+     "peak": "te"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.002,
+     "peak": " wanted"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.99,
+     "peak": "mer"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.905,
+     "peak": " fatt"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.003,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": " still"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.002,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.001,
+     "peak": " doubled"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.001,
+     "peak": " reached"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.002,
+     "peak": " wanted"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.001,
+     "peak": " quoted"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.002,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.841,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a859b59c",
+  "minutes": 12,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "doubled-consonant piece",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: 'te' x4, Arabic shadda x4, ' fatt' x2, 'DD', 'so' (Wis|so|f), 'м' (Мухам|м|ад), 'mer' (Brem|mer). Probe: Bremmer 0.86, Kattegat 0.85, fattest 0.83, REDD 0.35, Palmer 0.00, Muhammad 0.04 (one token 'hammad', no split at the double). Depends on how the tokenizer splits each word, which was not checked for the new words.",
+ "selection": "random draw"
+}

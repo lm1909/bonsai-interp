@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d68f4198",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N6000+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:26+00:00",
+ "recipe": {
+  "toolchain_commit": "1a859b59c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N6000_pos/2027-01-01-lm1909-d68f4198.tests.json"
+ },
+ "label": "Stance / hedge phrases that frame a claim rather than state it: ' perhaps', 'for the most part', 'it should be said', 'to me' (peak on the phrase's last word); not the same words in literal use",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N6000_pos/2027-01-01-lm1909-d68f4198.tests.json",
+   "prereg_commit": "1a859b59c",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.214,
+     "peak": " perhaps"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.656,
+     "peak": " part"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.632,
+     "peak": " said"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.391,
+     "peak": " me"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.298,
+     "peak": " perhaps"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.442,
+     "peak": " part"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.546,
+     "peak": " said"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.391,
+     "peak": " me"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " traffic"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.015,
+     "peak": " largest"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " said"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.118,
+     "peak": "She"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.025,
+     "peak": " return"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " second"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": " team"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " leads"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.416,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a859b59c",
+  "minutes": 11,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "hedge / stance phrases",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' perhaps' x6, ' said' x3, ' part' x2, 'Sometimes' x2, 'To me'. Probe: 'most part' 0.66, 'should be said' 0.55, 'To me' 0.39, 'perhaps' 0.38, plain sentence 0.01. Three near misses use ' part', ' said', ' me' literally (word without the meaning); the pole is early (L5) so these may leak.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-113e7419",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N3453+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:37:46+00:00",
+ "recipe": {
+  "toolchain_commit": "1a859b59c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N3453_pos/2027-01-01-lm1909-113e7419.tests.json"
+ },
+ "label": "The token ' However' opening a sentence (lower-case mid-sentence ' however' also fires, more weakly); not other contrastive openers such as Nevertheless, But, Still, Yet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N3453_pos/2027-01-01-lm1909-113e7419.tests.json",
+   "prereg_commit": "1a859b59c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.602,
+     "peak": " However"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.694,
+     "peak": " However"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.544,
+     "peak": " However"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.589,
+     "peak": " However"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.678,
+     "peak": " However"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.6,
+     "peak": " However"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.61,
+     "peak": " However"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.566,
+     "peak": " However"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": " Nevertheless"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.037,
+     "peak": " But"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.0,
+     "peak": " phone"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.038,
+     "peak": " Yet"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.0,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " first"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.0,
+     "peak": " works"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " so"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.601,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a859b59c",
+  "minutes": 13,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token ' However'",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "Card: ' However' x23, 'However' x9 (one token dominates). Probe: '. However,' 0.69, mid-sentence ', however,' 0.45, 'Nevertheless' 0.09, 'But' 0.00, 'Still' 0.00.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d38cca68",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N186+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:36:47+00:00",
+ "recipe": {
+  "toolchain_commit": "1a859b59c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N186_pos/2027-01-01-lm1909-d38cca68.tests.json"
+ },
+ "label": "The first piece of a capitalized place, base or community name right after 'at' / 'the' / 'of' (at ' Fort' Dix, the ' Am'|ish, the ' Neh'|oiden course); not a common noun in the same slot",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N186_pos/2027-01-01-lm1909-d38cca68.tests.json",
+   "prereg_commit": "1a859b59c",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.536,
+     "peak": " Fort"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.27,
+     "peak": " Am"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.239,
+     "peak": " Fort"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.321,
+     "peak": "am"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.295,
+     "peak": " Am"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.309,
+     "peak": " Fort"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.413,
+     "peak": " Yam"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.613,
+     "peak": " Fort"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": "She"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.0,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.055,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.057,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.0,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.315,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a859b59c",
+  "minutes": 12,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "start of proper place name",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' Fort' x4, ' Am' x2, ' Yam' x2, ' George', ' M' after 'at' / 'the' / 'of'. Probe: 'at Fort Bragg' 0.63, 'the Nehoiden' 0.44, 'the Amish' 0.41, 'of Amici's' 0.27, common-noun version 0.01.",
+ "selection": "random draw"
+}

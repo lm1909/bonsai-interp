@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b2298484",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N690+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:36:21+00:00",
+ "recipe": {
+  "toolchain_commit": "1a859b59c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N690_pos/2027-01-01-lm1909-b2298484.tests.json"
+ },
+ "label": "The first piece of a split past-tense verb of creasing or burrowing after its subject: brow ' fur'|rowed, forehead ' cre'|ased, ' bur'|rowed, ' ref'|illed; strongest for a face wrinkling",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N690_pos/2027-01-01-lm1909-b2298484.tests.json",
+   "prereg_commit": "1a859b59c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.209,
+     "peak": " fur"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.743,
+     "peak": " cre"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.67,
+     "peak": " fur"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.727,
+     "peak": " cre"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.139,
+     "peak": " fur"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.559,
+     "peak": " cre"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.579,
+     "peak": " bur"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.485,
+     "peak": " ref"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.154,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.476,
+     "peak": " forehead"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.02,
+     "peak": " squ"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.199,
+     "peak": " he"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.095,
+     "peak": " father"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": "'s"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.699,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a859b59c",
+  "minutes": 11,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "brow furrowed / creased",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' sw' x7, ' ref', ' dis', ' shr', ' cre', ' fur', ' bur'; top examples are forehead creased, brow furrowed, mites burrowed, chambers refilled. Probe: 'brow furrowed' 1.23, 'forehead creased' 0.94, 'had refilled' 0.37, 'face fell' 0.22, 'had swollen' 0.04, control 0.25 (on ' and'). Near misses keep brow / forehead / fur and drop the split verb.",
+ "selection": "random draw"
+}
