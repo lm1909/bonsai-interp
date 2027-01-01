@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-069fd0da",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N9827-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T03:01:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N9827",
+   "pole": "-",
+   "label": "the first piece of a word that the tokenizer splits right after a bracket, slash or space, so the rest of the word is forced ('(K|iller Whale', ' N|iveau', ' on|_delete', Japanese ネ|ック)",
+   "fire": [
+    "The largest dolphin is the orca (Killer Whale), which hunts in family groups.",
+    "    owner = models.ForeignKey(User, on_delete=models.CASCADE)\n    created = models.DateTimeField()",
+    "Mit diesem Kurs bringen Sie Ihr Englisch auf ein neues Niveau.",
+    "Visitors may see a seal, a penguin or an orca/Killer whale from the deck.",
+    "    author = models.ForeignKey(Author, on_delete=models.SET_NULL, null=True)",
+    "Das Hotel bietet Komfort auf hohem Niveau zu einem fairen Preis.",
+    "携帯やカードに便利なネックストラップを多数ご紹介しています。",
+    "The zoo's newest sign reads: Orcinus orca (Killer Whale), found in every ocean."
+   ],
+   "quiet": [
+    "The largest dolphin is the orca, which hunts in family groups.",
+    "    owner = models.CharField(max_length=40)\n    created = models.DateTimeField()",
+    "Mit diesem Kurs wird Ihr Englisch in kurzer Zeit viel besser.",
+    "Visitors may see a seal, a penguin or a large whale from the deck.",
+    "    author = models.CharField(max_length=80, null=True)",
+    "Das Hotel bietet viel Komfort zu einem fairen Preis.",
+    "携帯やカードに便利な商品を多数ご紹介しています。",
+    "The zoo's newest sign reads: this animal is found in every ocean."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "word-initial split piece",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card only. No single token (' on' x5, ' N' x2, 'ネ' x2, '/K'); 0.9% of tokens reach 0.1 of max. Low-confidence guess at a final-layer spelling unit."
+}
