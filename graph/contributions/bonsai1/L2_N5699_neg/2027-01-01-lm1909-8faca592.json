@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-8faca592",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N5699-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:15:30+00:00",
+ "recipe": {
+  "toolchain_commit": "0fc4c5541",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N5699_neg/2027-01-01-lm1909-8faca592.tests.json"
+ },
+ "label": "the tokens ' headlines' and 'lining' in 'headlining' (news/billing sense of head-line); weak broad unit, also fires on scattered Chinese/Arabic pieces",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N5699_neg/2027-01-01-lm1909-8faca592.tests.json",
+   "prereg_commit": "0fc4c5541",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.224,
+     "peak": " headlines"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.652,
+     "peak": " headlines"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.759,
+     "peak": "lining"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.512,
+     "peak": " headlines"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.739,
+     "peak": "lining"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.391,
+     "peak": " headlines"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.845,
+     "peak": "lining"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.316,
+     "peak": " headlines"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.108,
+     "peak": " after"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.141,
+     "peak": " when"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.107,
+     "peak": " month"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.064,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " jacket"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.058,
+     "peak": " reached"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.081,
+     "peak": "Two"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.057,
+     "peak": " spring"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.582,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0fc4c5541",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "headlines / headlining",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "card flags the pole broad (1.8% of tokens at 0.1 of max); the English trigger is expected to cover only part of it",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "headlines",
+   "headlining"
+  ]
+ }
+}
