@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-0bd855a0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N6201-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N6201",
+   "pole": "-",
+   "label": "' with' opening a Python context-manager statement at the start of an indented line (with self.assertRaises(...):)",
+   "fire": [
+    "    def check_negative_price(self):\n        item = Item(name=\"lamp\", price=5)\n\n        with self.assertRaises(ValueError):\n            item.set_price(-1)\n",
+    "    def test_query_count(self):\n        user = User.objects.first()\n        cache.clear()\n\n        with self.assertNumQueries(3):\n            user.get_groups()\n",
+    "def read_settings(path):\n    settings = {}\n\n    with open(path) as handle:\n        for line in handle:\n            key, value = line.split(\"=\")\n            settings[key] = value\n    return settings\n",
+    "    def test_timeout_is_reported(self):\n        client = Client(host=\"localhost\")\n\n        with mock.patch.object(client, \"send\") as send:\n            client.ping()\n",
+    "    def update_balance(self, amount):\n        account = self.account\n\n        with self.lock:\n            account.balance += amount\n",
+    "    def test_missing_key(self):\n        store = Store()\n        store.put(\"a\", 1)\n\n        with pytest.raises(KeyError):\n            store.get(\"b\")\n",
+    "def export_rows(rows, target):\n    count = len(rows)\n\n    with open(target, \"w\") as out:\n        for row in rows:\n            out.write(row)\n    return count\n",
+    "    def test_login_denied(self):\n        session = Session(user=None)\n\n        with self.assertRaises(Forbidden) as ctx:\n            session.open_admin()\n"
+   ],
+   "quiet": [
+    "    def check_negative_price(self):\n        item = Item(name=\"lamp\", price=5)\n\n        item.set_price(3)\n        self.assertEqual(item.price, 3)\n",
+    "    def test_query_count(self):\n        user = User.objects.first()\n        cache.clear()\n\n        groups = user.get_groups()\n        self.assertEqual(len(groups), 3)\n",
+    "def read_settings(path):\n    settings = {}\n\n    handle = open(path)\n    for line in handle:\n        key, value = line.split(\"=\")\n        settings[key] = value\n    return settings\n",
+    "    def test_timeout_is_reported(self):\n        client = Client(host=\"localhost\")\n\n        result = client.ping()\n        self.assertFalse(result.ok)\n",
+    "    def update_balance(self, amount):\n        account = self.account\n\n        if amount > 0:\n            account.balance += amount\n",
+    "    def test_missing_key(self):\n        store = Store()\n        store.put(\"a\", 1)\n\n        value = store.get(\"a\")\n        assert value == 1\n",
+    "def export_rows(rows, target):\n    count = len(rows)\n\n    for row in rows:\n        target.write(row)\n    return count\n",
+    "    def test_login_denied(self):\n        session = Session(user=None)\n\n        try:\n            session.open_admin()\n        except Forbidden:\n            pass\n"
+   ]
+  }
+ ],
+ "predictions": "5-6/8 fire, 0-2 near misses; may fail on a thin margin",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "Python 'with' statement",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' with' x9 of top 32, all line-initial 'with self.assert...' in Python tests; other peaks are line-initial code tokens (' f', ' params') and a few prose nouns (' clerk'). Probe: with-statement 0.46, same function without it 0.24-0.26 (peak on ' test' in the def line), so the margin is thin."
+}

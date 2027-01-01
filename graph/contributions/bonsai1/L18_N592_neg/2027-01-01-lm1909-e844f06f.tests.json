@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-e844f06f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N592-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N592",
+   "pole": "-",
+   "label": "the verb 'is'/'are' right after the subject inside an if-clause ('if that is ...', 'if you are ...')",
+   "fire": [
+    "We could meet at the station instead, if that is more convenient for you.",
+    "Hello Priya, if you are planning to repaint the kitchen I would sand the walls first.",
+    "Tell the nurse at once if the pain is worse in the morning.",
+    "You should call the bank today if you are worried about the payment.",
+    "Nobody will mind if that is all you can afford this month.",
+    "My advice, if you are new to sailing, is to start on a small lake.",
+    "We will cancel the picnic if the forecast is wrong again.",
+    "Please tell me honestly if these shoes are too bright for a funeral."
+   ],
+   "quiet": [
+    "We could meet at the station instead, since that is more convenient for you.",
+    "Hello Priya, I hear you are planning to repaint the kitchen next month.",
+    "Tell the nurse at once, because the pain is worse in the morning.",
+    "You should call the bank today, as you are worried about the payment.",
+    "Nobody will mind, and that is all you can afford this month.",
+    "My advice, now that you are new to sailing, is to start on a small lake.",
+    "We will cancel the picnic when the forecast is wrong again.",
+    "Please believe me, these shoes are too bright for a funeral."
+   ]
+  }
+ ],
+ "predictions": "7/8 fire, 0 near misses",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "copula in an if-clause",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: ' is' x11 and ' are' x5 of the top 32, almost all after 'if that / if you / If these ...'. Probes: 'if that is' 0.61, 'if you are' 0.94, 'If these early results are' 0.29; the same sentences with because / I heard / When scored 0.01-0.03. Near misses keep the sentence and swap only the conjunction."
+}

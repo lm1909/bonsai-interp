@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-c847d2e3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N722-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N722",
+   "pole": "-",
+   "label": "unclear; best guess: the token that resumes a sentence right after a person's death is stated with an age or year ('died of tuberculosis at 23[,]', 'who died in 1723 [(]', 'committed suicide on 4 July; [he]')",
+   "fire": [
+    "The painter Anselm Rohde, a pupil of the Dresden school, caught typhus on a journey to Naples and died there at 31, but his unfinished altarpiece was completed by his students.",
+    "Records show that Margaret and Edward Lyle were the children of the miller, born in 1702 and 1705 respectively. Edward, who died in 1761 (his will survives in the county archive), left the mill to a nephew.",
+    "Jonas Hartmann (1921-1994), a Swiss novelist who wrote mostly about mountain villages, was killed in a climbing accident on 9 August; he was 73.",
+    "The poet spent her last years in a rented room in Lisbon, where she died of pneumonia at 58, and her notebooks were sold to pay the landlord.",
+    "According to legend the old king quarrelled with the priests of the island, and when he refused to pay the tribute he was killed and buried beneath the temple steps.",
+    "Thomas Whitcombe, who had served as vicar for forty years, died in 1812 (his memorial is in the north aisle), and the parish passed to his curate.",
+    "Livia Orsini (c. 1480-1521), a Florentine noblewoman known for her letters, lost two sons to the plague. She herself died of the fever at 41, though some say she was poisoned.",
+    "The explorer fell ill on the return voyage and died at sea on 3 March; he was only 36. His journals were published by his widow."
+   ],
+   "quiet": [
+    "The painter Anselm Rohde, a pupil of the Dresden school, travelled to Naples and stayed there a year, but his unfinished altarpiece was completed by his students.",
+    "Records show that Margaret and Edward Lyle were the children of the miller, born in 1702 and 1705 respectively. Edward later rented the mill to a nephew and moved to the coast.",
+    "Jonas Hartmann, a Swiss novelist who wrote mostly about mountain villages, spent every August climbing with friends near his home.",
+    "The poet spent her last years in a rented room in Lisbon, where she taught French to children, and her notebooks were sold to a collector.",
+    "According to legend the old king quarrelled with the priests of the island, and when he agreed to pay the tribute they built a temple in his honour.",
+    "Thomas Whitcombe, who had served as vicar for forty years, retired to a cottage near the church, and the parish passed to his curate.",
+    "Livia Orsini, a Florentine noblewoman known for her letters, raised two sons in the city. She herself wrote almost daily to her sister in Rome.",
+    "The explorer felt well on the return voyage and wrote at sea every morning. His journals were published by his widow."
+   ]
+  }
+ ],
+ "predictions": "expect a fail: fire items below 0.2",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "unclear (after a stated death?)",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: no dominant token (' invention' x2, ' to', ',', ' order', ' in', ' ('); top examples mix biography ('died ... at 23[,]', 'died in 1723 [(]', 'committed suicide on 4 July;[ he]', 'he was killed[ and] buried'), shop terms, and Python ('print[(\"]', 'setLevel[(level]'). Probes of the death reading in one-sentence form scored only 0.08-0.13, and the other probes 0.05-0.08: nothing I wrote fired it. This test retries the death reading with longer passages; it is a recorded guess, and I expect it to fail. The + pole is clearer (' in' before a depiction medium: 'in blog photos', 'in the fantasies of')."
+}

@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-417f0e19",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N11814+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N11814",
+   "pole": "+",
+   "label": "the first object noun in a two-part frame where a second complement must follow: 'made [filing taxes] a simple job', 'save your [team] hours', 'went [from] X to Y'",
+   "fire": [
+    "The new bridge made crossing the river a matter of minutes for the farmers.",
+    "A clear timetable will save your staff days of confusion every month.",
+    "The long drought made growing wheat an impossible task in the valley.",
+    "The invention of the printing press made copying books a cheap and quick affair.",
+    "Hiring a guide can spare your family hours of waiting at the border.",
+    "In one season the club went from losing every match to winning the league.",
+    "The heavy snow made reaching the hut a dangerous climb for the rescue team.",
+    "Within a year the town went from exporting coal to importing it."
+   ],
+   "quiet": [
+    "The new bridge was finished in a matter of months by the farmers.",
+    "A clear timetable hangs on the wall of the staff room every month.",
+    "The long drought ended and wheat grew again in the valley.",
+    "The invention of the printing press was a cheap and quick way to spread news.",
+    "A guide met the family at the border after hours of waiting.",
+    "In one season the club lost every match and still kept its coach.",
+    "The heavy snow covered the hut and the rescue team waited below.",
+    "Within a year the town stopped exporting coal altogether."
+   ]
+  }
+ ],
+ "predictions": "median fire about 0.25-0.35; may hold narrowly or fail on strength",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "object awaiting 2nd complement",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card flag: broad (1.1% of tokens reach 0.1 of max). Top examples: 'save your [company] worry', 'made describing [sentences] simpler', 'make their altered [version] proprietary', 'made solving [algorithms] an ideal task', 'went [from] circling ... to'. Probes were modest: 'made filing taxes a simple job' 0.35, 'save your team hours' 0.22, 'went from ... to' 0.38, 'declared the contract void' 0.03; plain sentences 0.01-0.07. Many other top examples (' administration', ' cats', ' Abdullah') do not fit, so this likely covers only part of a broad pole."
+}

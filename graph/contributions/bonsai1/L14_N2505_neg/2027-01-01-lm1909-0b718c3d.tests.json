@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-0b718c3d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N2505-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N2505",
+   "pole": "-",
+   "label": "in Python code, the first piece of a snake_case variable name when a variable assigned a few lines earlier is used again, strongest right after 'if'",
+   "fire": [
+    "def parse(line):\n    clean_line = line.strip()\n    if clean_line == \"\":\n        return None\n    return clean_line.split(\",\")\n",
+    "def fetch(url):\n    raw_reply = http_get(url)\n    if raw_reply is None:\n        raise IOError(url)\n    return raw_reply.body\n",
+    "    def start(self):\n        old_state = self.state\n        self.state = \"running\"\n        if old_state == \"stopped\":\n            self.notify()\n",
+    "def total(prices):\n    tax_rate = lookup_rate()\n    subtotal = sum(prices)\n    if tax_rate > 0:\n        subtotal = subtotal * (1 + tax_rate)\n    return subtotal\n",
+    "    def save(self, record):\n        saved_copy = self.db.insert(record)\n        if saved_copy:\n            self.cache[record.id] = saved_copy\n",
+    "def find_user(name):\n    user_row = table.get(name)\n    if user_row is not None:\n        return user_row[\"email\"]\n    return \"\"\n",
+    "def resize(image, width):\n    scale_factor = width / image.width\n    if scale_factor < 1:\n        image = image.shrink(scale_factor)\n    return image\n",
+    "    def close(self):\n        open_files = self.list_files()\n        if open_files:\n            for handle in open_files:\n                handle.close()\n"
+   ],
+   "quiet": [
+    "def parse(line):\n    return line.strip().split(\",\")\n\ndef join(parts):\n    return \",\".join(parts)\n",
+    "def fetch(url):\n    return http_get(url).body\n\ndef ping(url):\n    return http_get(url).status\n",
+    "    def start(self):\n        self.state = \"running\"\n        self.notify()\n\n    def stop(self):\n        self.state = \"stopped\"\n",
+    "def total(prices):\n    return sum(prices)\n\ndef average(prices):\n    return sum(prices) / len(prices)\n",
+    "    def save(self, record):\n        self.db.insert(record)\n        self.cache.clear()\n        return True\n",
+    "def find_user(name):\n    return table.get(name)\n\ndef all_users():\n    return table.values()\n",
+    "def resize(image, width):\n    return image.shrink(width)\n\ndef rotate(image, angle):\n    return image.turn(angle)\n",
+    "    def close(self):\n        self.flush()\n        self.handle.close()\n        self.closed = True\n"
+   ]
+  }
+ ],
+ "predictions": "6-7/8 fire, 0-1 near misses",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "reused snake_case variable",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card flag: broad (1.0% of tokens reach 0.1 of max). All top examples are Python, peaking on the first piece of a compound identifier being referenced again (' created'_layer, 'if raw_pose', 'if os_size', 'if use_global...', 'rx_queue.put', 'if err_orig'). Probes: 'raw_text = ...; if raw_text' 0.70; a function that re-uses 'new_items' without 'if' 0.33 (peak on ' ='); functions with no local variable 0.16; English prose with the same words 0.01. Near misses are Python of the same kind with no assigned-then-reused compound name."
+}

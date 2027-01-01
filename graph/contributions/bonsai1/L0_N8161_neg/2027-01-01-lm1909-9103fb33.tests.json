@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-9103fb33",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N8161-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N8161",
+   "pole": "-",
+   "label": "weak, broad layer-0 leak pole; best guess at what drives it: the tokens ' regained' and ' Islanders'",
+   "fire": [
+    "By the second lap the young driver had regained the lead from his rival.",
+    "Once the fever broke, my uncle slowly regained his appetite.",
+    "The army crossed the river and regained control of the northern towns.",
+    "It took the singer a moment before she regained her voice.",
+    "Last night the Islanders scored twice in the final period.",
+    "Many fans think the Islanders need a better goalie this season.",
+    "On Tuesday the Islanders traded their captain for two draft picks.",
+    "After the storm the Islanders rebuilt the harbour wall by hand."
+   ],
+   "quiet": [
+    "By the second lap the young driver had taken the lead from his rival.",
+    "Once the fever broke, my uncle slowly finished his soup.",
+    "The army crossed the river and took control of the northern towns.",
+    "It took the singer a moment before she found her voice.",
+    "Last night the Rangers scored twice in the final period.",
+    "Many fans think the Penguins need a better goalie this season.",
+    "On Tuesday the Canucks traded their captain for two draft picks.",
+    "After the storm the villagers rebuilt the harbour wall by hand."
+   ]
+  }
+ ],
+ "predictions": "fire items 0.4-0.6, near misses around 0.2; could hold or fail on leaking near misses",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "dense leak; ' regained'",
+ "unit_kind": "dense / positional",
+ "confidence": 0.3,
+ "notes": "Card flags: broad (5.9% of tokens reach 0.1 of max), gate-closed leak regime 93%, max only 0.35. Top tokens are a mixed bag (Arabic pieces, ' regained', ' Islanders', 'imit', ' wild'). Probes: ' regained' 0.56, ' Islanders' 0.46, ' wild' 0.30, unrelated near miss 0.21. The test records the density honestly; the + pole of this unit is a clean ' faith' token."
+}

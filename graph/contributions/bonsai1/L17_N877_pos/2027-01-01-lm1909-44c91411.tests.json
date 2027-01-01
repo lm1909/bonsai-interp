@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-44c91411",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N877+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N877",
+   "pole": "+",
+   "label": "the person or place an action is aimed at, as the object of 'at' / 'against' after a verb of staring or attacking ('staring at [me]', 'march against our [city]')",
+   "fire": [
+    "The old dog lay under the table for an hour, gazing sadly at me over its paws.",
+    "When spring came the northern tribes resolved to ride against our town with all their horsemen.",
+    "Every child in the waiting room turned around and stared straight at me in silence.",
+    "The general warned that the enemy fleet would soon sail against our harbour from the east.",
+    "From the back row of the theatre two strangers kept glaring angrily at me during the speech.",
+    "After the harvest failed, the hill clans chose to make war against our village and burn the granary.",
+    "The owl sat on the fence post at dusk, blinking slowly at me through the rain.",
+    "The rebels gathered their spears and prepared to advance against our fortress before dawn."
+   ],
+   "quiet": [
+    "The old dog lay under the table for an hour, sleeping soundly with its head on its paws.",
+    "When spring came the northern tribes resolved to plant barley and mend all their fences.",
+    "Every child in the waiting room sat quietly and read a comic in silence.",
+    "The general warned that the winter would soon arrive and freeze the roads in the east.",
+    "From the back row of the theatre two strangers kept whispering angrily during the speech.",
+    "After the harvest failed, the hill clans chose to move south and sell their cattle.",
+    "The owl sat on the fence post at dusk, blinking slowly while the rain fell.",
+    "The rebels gathered their spears and prepared to sleep in the hills before dawn."
+   ]
+  }
+ ],
+ "predictions": "6/8 fire ('at me' items stronger than 'against our X'), 0 near misses",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "target of 'at' / 'against'",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: no dominant token; top examples 'staring longingly at [me]', 'destroy [Poe]', 'march against our [city]', 'send ... servants to [Pennsylvania]', 'speeding past our [school]', 'greater than [John]', plus code literals ('ham', 'Spain'). Probes: 'staring hopefully at me' 0.69, 'march against our city' 0.37, 'to Pennsylvania' 0.12, 'taller than John' 0.13, no target 0.06-0.08. So the target-of-hostile-or-fixed-attention reading fits better than any complement noun; the code-literal examples are not covered. The - pole peaks on the second party of a relation ('belongs to the United [States]', 'beat the 49[ers]')."
+}

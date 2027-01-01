@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-01-lm1909-4be13168",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N4829-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:40:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N4829",
+   "pole": "-",
+   "label": "first-aid instructions telling a helper what to do with an ill or fainting person, strongest at the body-position step (lie down, raise the legs, elevate)",
+   "fire": [
+    "If a person looks pale and dizzy, have them lie down and lift their feet a little.",
+    "When someone faints in a hot room, lay them on their back and raise the legs above the chest.",
+    "For a bad nosebleed, sit the child upright and lean the head slightly forward.",
+    "If the victim is in shock, help them lie flat and cover them with a blanket.",
+    "After a bee sting that causes swelling, elevate the arm and keep the person still.",
+    "If your friend feels light-headed after giving blood, get them to lie down and loosen their collar.",
+    "When a runner collapses from the heat, move them into the shade and raise their feet.",
+    "If an elderly person feels weak after standing up, help them sit down and give them sips of water."
+   ],
+   "quiet": [
+    "If a person looks pale and dizzy, they may simply have skipped breakfast that day.",
+    "When the cat is tired in a hot room, it will lie on its back and stretch its legs.",
+    "A bad nosebleed in a child is rarely a sign of any serious illness.",
+    "After the long hike we wanted to lie flat on the grass and look at the clouds.",
+    "A bee sting that causes swelling is usually treated by the school nurse.",
+    "My friend likes to lie down on the sofa and read after lunch.",
+    "Runners often collapse from the heat in the final miles of a summer marathon.",
+    "Elderly people who feel weak after standing up often have low blood pressure."
+   ]
+  }
+ ],
+ "predictions": "7-8/8 fire, 0-1 near misses",
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "first-aid positioning advice",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks ' the' (after 'Raise'/'elevate'), ' lie' x5 (lie down), ' upright', all in first-aid or patient-care advice; the + pole is 'without [a prescription]' and promotes doctor/prescription, and the - pole's reversed output promotes ' lie', ' head', ' position', ' elev'. Probes: 'help them lie down and raise the legs' 1.26; a first-aid instruction with no posture word ('give them water and call a doctor') still 0.96; 'The cat likes to lie down' 0.02. So the context (instructing care for a sick person) carries it, not the word 'lie'. Near misses are split between non-medical 'lie' and medical statements that give no instruction."
+}
