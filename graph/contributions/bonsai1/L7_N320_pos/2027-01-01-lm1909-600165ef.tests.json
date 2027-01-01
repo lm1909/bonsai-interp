@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-600165ef",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N320+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:51:22+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L7/N320",
+   "pole": "+",
+   "label": "the token 'M' as the last letter of a capital-letter abbreviation ('NT|M' nontuberculous mycobacteria, 'HT|M' Health Technical Memorandum)",
+   "fire": [
+    "Doctors in the clinic isolated NTM from the sputum of eleven patients.",
+    "It is hard to tell true NTM lung disease from simple contamination.",
+    "The pipework was installed according to HTM 02-01 and inspected twice.",
+    "Her thesis examined the clinical relevance of NTM in rural hospitals.",
+    "Every ward must follow the guidance in HTM 04-01 on water safety.",
+    "Among the 300 controls only two had NTM in any sample.",
+    "The engineer checked the drawings against HTM 03-01 for ventilation.",
+    "Treatment of NTM infection usually lasts more than a year."
+   ],
+   "quiet": [
+    "Doctors in the clinic isolated MRSA from the wounds of eleven patients.",
+    "It is hard to tell true COPD from simple seasonal bronchitis.",
+    "The pipework was installed according to BS 7671 and inspected twice.",
+    "Her thesis examined the clinical relevance of HPV in rural hospitals.",
+    "Every ward must follow the guidance in ISO 9001 on record keeping.",
+    "Among the 300 controls only two had HIV in any sample.",
+    "The engineer checked the drawings against DIN 1946 for ventilation.",
+    "Treatment of RSV infection usually lasts less than a fortnight."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "final 'M' of acronym (NTM)",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card only. 'M' is 8 of the top 32 and 'MM' 2 more; five of the top six are 'NT|M'. Very sparse pole. Fire items assume 'NTM' and 'HTM' split before the M; the tokenizer split was not checked. Near misses are abbreviations in the same sentences that end in another letter."
+}
