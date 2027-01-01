@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7ff4cead",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N10052+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:14:07+00:00",
+ "recipe": {
+  "toolchain_commit": "ea6210629",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N10052_pos/2027-01-01-lm1909-7ff4cead.tests.json"
+ },
+ "label": "' for' opening the loop clause of a list/dict comprehension that is wrapped onto its own continuation line ('[make()\\n    for _ in range(n)]')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N10052_pos/2027-01-01-lm1909-7ff4cead.tests.json",
+   "prereg_commit": "ea6210629",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.766,
+     "peak": ")]"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.783,
+     "peak": " range"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.335,
+     "peak": ")]"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.029,
+     "peak": " reader"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.063,
+     "peak": " key"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.261,
+     "peak": " range"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.043,
+     "peak": "              "
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.11,
+     "peak": " range"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": "List"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.041,
+     "peak": "(size"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.026,
+     "peak": "(dtype"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": " reader"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.113,
+     "peak": "(keys"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": ".num"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.018,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": "()\n"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.185,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea6210629",
+  "minutes": 9,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "wrapped comprehension 'for'",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: no single token (' for' x3, ' in' x2, ' of' x2; top example is a wrapped list comprehension); output suppresses ' each', ' multiple', ' levels', ' per', ' layers'. Probes: wrapped comprehension 0.73 on ' for'; one-line comprehensions 0.04; 'to each subsequent page,' 0.38; 'for more than 15 years' 0.28. The prose cases suggest something broader (repetition over a series) that I did not pin down. Near misses include plain for-statements.",
+ "selection": "random draw"
+}

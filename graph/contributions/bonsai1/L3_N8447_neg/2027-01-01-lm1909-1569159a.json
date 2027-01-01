@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1569159a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N8447-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:12:26+00:00",
+ "recipe": {
+  "toolchain_commit": "ea6210629",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N8447_neg/2027-01-01-lm1909-1569159a.tests.json"
+ },
+ "label": "the Japanese counter character '回' ('times': 三回, 今回, 次回) - best guess for a broad, weak early-layer pole (' quite' also fires)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N8447_neg/2027-01-01-lm1909-1569159a.tests.json",
+   "prereg_commit": "ea6210629",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.663,
+     "peak": "回"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.307,
+     "peak": "回"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.106,
+     "peak": "彼"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.615,
+     "peak": "回"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.209,
+     "peak": "で"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.255,
+     "peak": "出"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.433,
+     "peak": "回"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.05,
+     "peak": "同じ"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.12,
+     "peak": "映"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.238,
+     "peak": "かれ"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.106,
+     "peak": "彼"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.209,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.273,
+     "peak": "で"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.249,
+     "peak": "出"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.126,
+     "peak": "日"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": "同じ"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.719,
+    "median_fire": 0.281,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea6210629",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Japanese 回 (times)",
+ "unit_kind": "unclear",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad (6.3% of tokens reach 0.1 of max, max only 0.25) and gate-closed leak 97%; top peaks '回' x5 and Arabic 'ص' x6. Probes: Japanese 回 0.63 and 0.68, the same sentence with 度 0.11, Chinese 回到 0.05, English ' quite' 0.35-0.43, ' apples' 0.22. Expect weak near-miss firing; the label is a token-level guess, not the pole's whole meaning.",
+ "selection": "random draw"
+}

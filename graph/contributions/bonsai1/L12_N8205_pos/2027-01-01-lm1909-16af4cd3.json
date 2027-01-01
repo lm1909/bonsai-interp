@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-16af4cd3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N8205+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:13:26+00:00",
+ "recipe": {
+  "toolchain_commit": "ea6210629",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N8205_pos/2027-01-01-lm1909-16af4cd3.tests.json"
+ },
+ "label": "the head noun of a bare two-noun topic phrase that opens a text ('Wind energy', 'Ant control', 'Tax law'): second token of the document, an abstract head after a modifier noun",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N8205_pos/2027-01-01-lm1909-16af4cd3.tests.json",
+   "prereg_commit": "ea6210629",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.353,
+     "peak": " quality"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.168,
+     "peak": " insurance"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.864,
+     "peak": " pain"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.441,
+     "peak": " control"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.269,
+     "peak": " power"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.26,
+     "peak": " differs"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.318,
+     "peak": " disease"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.111,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.077,
+     "peak": " has"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.072,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.145,
+     "peak": " pain"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.08,
+     "peak": " weeds"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.188,
+     "peak": " cheaper"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.162,
+     "peak": " differ"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.108,
+     "peak": " say"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.337,
+     "peak": " are"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.293,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea6210629",
+  "minutes": 9,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "text-initial compound head",
+ "unit_kind": "dense / positional",
+ "confidence": 0.5,
+ "notes": "Card flags the pole positional (top peaks cluster at window position 1). Top examples are the second word of a text: insurance| product, Hand| pain, Ant| control, Wind| energy. Probes: Ant control 1.18, Hand pain 0.87, Tax law 0.80, Wind energy 0.61 at the start, but 'The wind energy sector' still 0.57 and mid-sentence 'how wind energy' 0.30; 'Garden pests' 0.15, 'Energy from wind' 0.21, 'Pain in the hand' 0.14. The trigger has to be near the start because position is part of the claim.",
+ "selection": "random draw"
+}

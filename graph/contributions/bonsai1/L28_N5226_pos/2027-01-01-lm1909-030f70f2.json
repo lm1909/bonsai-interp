@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-030f70f2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N5226+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:14:24+00:00",
+ "recipe": {
+  "toolchain_commit": "ea6210629",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N5226_pos/2027-01-01-lm1909-030f70f2.tests.json"
+ },
+ "label": "the stem tokens ' apprec' / ' appreh' / ' compreh' of a word split before its suffix (appreciative, apprehensive, comprehensible); whole-token 'appreciate' and 'comprehensive' are silent",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N5226_pos/2027-01-01-lm1909-030f70f2.tests.json",
+   "prereg_commit": "ea6210629",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.853,
+     "peak": " apprec"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.892,
+     "peak": " apprec"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.854,
+     "peak": " apprec"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.771,
+     "peak": " apprec"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.321,
+     "peak": " appreh"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.276,
+     "peak": " appreh"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.471,
+     "peak": " compreh"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.831,
+     "peak": " apprec"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " whole"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " thankful"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " nurses"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": "Many"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": "ible"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " statistics"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.801,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea6210629",
+  "minutes": 10,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "stem ' apprec' (appreciative)",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card: ' apprec' x15, ' Apprec' x4, ' compreh' x4, ' appreh' x3 of top 32; the - pole is other split stems before -ity (Da|up|hin, ins|ip|idity). Probes: appreciative 0.82, comprehensible 0.46, apprehensive 0.38; 'appreciate', 'grateful', 'comprehensive' all < 0.01. A spelling-unit pole: it needs the stem to be its own token.",
+ "selection": "random draw"
+}
