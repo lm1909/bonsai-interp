@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-c000466e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N10497+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:18+00:00",
+ "recipe": {
+  "toolchain_commit": "21bc5de02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N10497_pos/2027-01-01-lm1909-c000466e.tests.json"
+ },
+ "label": "the last piece of a German compound noun in official or address text (-gericht, -amt, -straße, -kunde)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N10497_pos/2027-01-01-lm1909-c000466e.tests.json",
+   "prereg_commit": "21bc5de02",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.463,
+     "peak": "icht"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.293,
+     "peak": "amt"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.249,
+     "peak": "straße"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.584,
+     "peak": "unde"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.426,
+     "peak": "icht"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.573,
+     "peak": "amt"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.063,
+     "peak": "itz"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.639,
+     "peak": "icht"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.174,
+     "peak": " Köln"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.072,
+     "peak": "itag"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.103,
+     "peak": "en"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.017,
+     "peak": "Er"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.043,
+     "peak": "ern"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.089,
+     "peak": " See"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.073,
+     "peak": " alte"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.036,
+     "peak": "en"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.518,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "21bc5de02",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "German compound ending",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Probes: -gericht 0.45-0.61, -straße 0.70, everyday German 0.04; an English sentence about a Hamburg court reached 0.25, so the near misses stay German.",
+ "selection": "random draw"
+}

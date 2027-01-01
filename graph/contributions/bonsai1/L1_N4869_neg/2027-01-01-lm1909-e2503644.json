@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-e2503644",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N4869-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:45:49+00:00",
+ "recipe": {
+  "toolchain_commit": "21bc5de02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N4869_neg/2027-01-01-lm1909-e2503644.tests.json"
+ },
+ "label": "a word-internal piece 'ugg' / 'ym' / 'yn' right after a one-letter capital at the start of a name (Duggan, Nymark, Wynwood)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N4869_neg/2027-01-01-lm1909-e2503644.tests.json",
+   "prereg_commit": "21bc5de02",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.588,
+     "peak": "an"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.819,
+     "peak": "ym"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.388,
+     "peak": " Wyn"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.663,
+     "peak": "ugg"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.132,
+     "peak": "man"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.818,
+     "peak": "ugg"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.109,
+     "peak": " Wy"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.086,
+     "peak": " Sym"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.038,
+     "peak": " Cork"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.123,
+     "peak": "mark"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.048,
+     "peak": " band"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.126,
+     "peak": " Hawkins"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " novel"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.05,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.03,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.488,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "21bc5de02",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "ugg/ym/yn after capital",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad (2.1% of tokens at 0.1 of max) and all gate-closed leak; max only 0.78. Probes: Duggan 0.77, Nymark 0.84, Wynwood 0.33, Dyed 0.30. Depends on how the tokenizer splits the names.",
+ "selection": "random draw"
+}

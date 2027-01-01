@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-178c4efd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N753-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:23+00:00",
+ "recipe": {
+  "toolchain_commit": "21bc5de02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N753_neg/2027-01-01-lm1909-178c4efd.tests.json"
+ },
+ "label": "Python code: the ' if' of a conditional expression (value if cond else other) and the bracket that closes a call just before it",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N753_neg/2027-01-01-lm1909-178c4efd.tests.json",
+   "prereg_commit": "21bc5de02",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.45,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.377,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.446,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.218,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.417,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.451,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.49,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.413,
+     "peak": " if"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.056,
+     "peak": ".id"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.113,
+     "peak": "()\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.047,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.084,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.033,
+     "peak": "       "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.047,
+     "peak": " order"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.034,
+     "peak": " return"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.05,
+     "peak": ","
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.431,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "21bc5de02",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "ternary ' if' in Python",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Probes: ternary passage 0.42 (peak ' if'), plain 'if not ...(path):' passage 0.13. Many top scan examples peak on a closing bracket at a line end with no ternary, so the label covers only part of the pole.",
+ "selection": "random draw"
+}

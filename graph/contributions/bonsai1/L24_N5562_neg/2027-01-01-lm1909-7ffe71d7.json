@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-7ffe71d7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N5562-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:11+00:00",
+ "recipe": {
+  "toolchain_commit": "21bc5de02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N5562_neg/2027-01-01-lm1909-7ffe71d7.tests.json"
+ },
+ "label": "' at' opening a 'then' time phrase: 'at the time', 'at that time', 'at the moment'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N5562_neg/2027-01-01-lm1909-7ffe71d7.tests.json",
+   "prereg_commit": "21bc5de02",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.358,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.396,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.24,
+     "peak": " that"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.508,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.459,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.023,
+     "peak": " sale"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.176,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.227,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.125,
+     "peak": " Europe"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.27,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.056,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.407,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": " mayor"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": " sale"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.176,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " under"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.773,
+    "median_fire": 0.299,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "21bc5de02",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'at the time'",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Probes: 'available at the time' 0.55, 'at that point' 0.24, locative 'at the station at noon' 0.01. The output direction suppresses 'then' in several languages.",
+ "selection": "random draw"
+}

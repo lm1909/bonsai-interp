@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-492d3a85",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N9148+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:44:50+00:00",
+ "recipe": {
+  "toolchain_commit": "21bc5de02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N9148_pos/2027-01-01-lm1909-492d3a85.tests.json"
+ },
+ "label": "biography text at the point where a school or institution name is due (after 'attended', 'degree from', 'at' + institution)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N9148_pos/2027-01-01-lm1909-492d3a85.tests.json",
+   "prereg_commit": "21bc5de02",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.504,
+     "peak": " attended"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.681,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.163,
+     "peak": " Columbia"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.091,
+     "peak": " Vanderbilt"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.087,
+     "peak": " completed"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.411,
+     "peak": " Wake"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.245,
+     "peak": " W"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.041,
+     "peak": " Lind"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.019,
+     "peak": " Har"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.074,
+     "peak": " taught"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.027,
+     "peak": " welcome"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.019,
+     "peak": " completed"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " pitcher"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " Lind"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.204,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "21bc5de02",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "school name due",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Weak in probes (0.15-0.28); the top examples also include ' W' name starts and German 'bew'. Expect a fail or a bare pass.",
+ "selection": "random draw"
+}
