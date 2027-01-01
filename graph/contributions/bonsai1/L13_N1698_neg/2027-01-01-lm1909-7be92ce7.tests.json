@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7be92ce7",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N1698-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:50:29+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N1698",
+   "pole": "-",
+   "label": "code: the opening ` ('` of a tuple row in a multi-line list of tuples (strongest on the first row after `[`)",
+   "fire": [
+    "COLORS = [\n    ('red', '#ff0000'),\n    ('green', '#00ff00'),\n    ('blue', '#0000ff'),\n]\n",
+    "urlpatterns = [\n    ('home', views.home),\n    ('about', views.about),\n]\n",
+    "STATUS_CHOICES = [\n    ('draft', 'Draft'),\n    ('published', 'Published'),\n]\n",
+    "steps = [\n    ('scale', StandardScaler()),\n    ('model', Ridge()),\n]\n",
+    "fields = [\n    ('title', str),\n    ('year', int),\n    ('rating', float),\n]\n",
+    "latex_documents = [\n    ('index', 'manual.tex', 'User Manual', 'The Team', 'manual'),\n]\n",
+    "routes = [\n    ('/login', LoginHandler),\n    ('/logout', LogoutHandler),\n]\n",
+    "weekdays = [\n    ('mon', 'Monday'),\n    ('tue', 'Tuesday'),\n    ('wed', 'Wednesday'),\n]\n"
+   ],
+   "quiet": [
+    "COLORS = [\n    'red',\n    'green',\n    'blue',\n]\n",
+    "urlpatterns = {\n    'home': views.home,\n    'about': views.about,\n}\n",
+    "STATUS_DRAFT = 'draft'\nSTATUS_PUBLISHED = 'published'\n",
+    "scaler = StandardScaler()\nmodel = Ridge()\nmodel.fit(X, y)\n",
+    "class Film:\n    title = ''\n    year = 0\n    rating = 0.0\n",
+    "project = 'manual'\nauthor = 'The Team'\nmaster_doc = 'index'\n",
+    "def login(request):\n    user = request.user\n    return render(request, 'login.html')\n",
+    "weekdays = {\n    'mon': 'Monday',\n    'tue': 'Tuesday',\n    'wed': 'Wednesday',\n}\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "tuple row opener",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Probe: list-of-tuples blocks 0.20-0.47 at ` ('`; also 'getopt.get|opt' 0.66 and top examples with index '1'/'0' in brackets, which this label does not cover. Plain lists, dicts and calls ~0.02."
+}
