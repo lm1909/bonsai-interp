@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-fd6db00d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N11494-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:06+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N11494_neg/2027-01-01-lm1909-fd6db00d.tests.json"
+ },
+ "label": "a change of state being checked or tracked: 'changed' / 'updated' / 'moved' in a condition (whether X was changed, if it has changed)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N11494_neg/2027-01-01-lm1909-fd6db00d.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.576,
+     "peak": " changed"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.324,
+     "peak": " changed"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.152,
+     "peak": " modified"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.222,
+     "peak": " changed"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.206,
+     "peak": " updated"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.094,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.071,
+     "peak": " changed"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.303,
+     "peak": " changed"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.032,
+     "peak": " sends"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.032,
+     "peak": "Let"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.035,
+     "peak": " document"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.045,
+     "peak": ")"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.038,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.028,
+     "peak": " Lisbon"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " write"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.053,
+     "peak": " whether"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.214,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "checking whether X changed",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' moved', ' update', ' removed', ' changing', ' changed' in code comments about detecting a change; the + pole's output promotes ' update', ' continuously'. Probe: 'whether the password was changed' 0.56, 'if it has changed' 0.48, comment 'whether the file was moved' 0.39, but 'moved to Ohio' 0.05. Near misses keep the check/condition frame with a non-change predicate, or use 'moved' for relocation.",
+ "selection": "random draw"
+}

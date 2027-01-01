@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ccf56aa2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N920-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:46+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N920_neg/2027-01-01-lm1909-ccf56aa2.tests.json"
+ },
+ "label": "a token that joins a dot (or the start of a suffix) to the first capitals of an ALL-CAPS name: '.SIG' in signal.SIGKILL, '.PR' in X.PRIMARY, '.EX' in X.EXE, 'SEC' in DNSSEC",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N920_neg/2027-01-01-lm1909-ccf56aa2.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.245,
+     "peak": ".SIG"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.321,
+     "peak": ".PR"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.128,
+     "peak": ".SIG"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.214,
+     "peak": ".EX"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.006,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.005,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.006,
+     "peak": "   "
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.719,
+    "median_fire": 0.061,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'.SIG' / '.PR' caps-opening token",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: gate-closed regime 96%, max only 2.78; the + pole already holds 'a later piece of an ALL-CAPS constant identifier', and this pole peaks on the opening piece ('.PR', '.SIG', '.EX', '_F', '(LP'). Probe: '.PR' 0.64, '.SIG' 0.47, '.EX' 0.19, 'SEC' 0.68; lowercase versions and 'DEFAULT_FEE' about 0. Near misses are the same lines in lowercase, or ALL-CAPS constants with no dot before them. Tokenisation of the new names was not checked.",
+ "selection": "random draw"
+}

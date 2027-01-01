@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-f1a7f2bb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N7106-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:36:05+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N7106_neg/2027-01-01-lm1909-f1a7f2bb.tests.json"
+ },
+ "label": "the ordinal or possessive right before an expected spouse word in family history ('children by his first ___ wife', 'her second ___ husband')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N7106_neg/2027-01-01-lm1909-f1a7f2bb.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.477,
+     "peak": " second"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.391,
+     "peak": " first"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.091,
+     "peak": " first"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.29,
+     "peak": " third"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.05,
+     "peak": " second"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.171,
+     "peak": " first"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.086,
+     "peak": " second"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.088,
+     "peak": " first"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.185,
+     "peak": " second"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " her"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " graduate"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": " his"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": "After"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": " trustees"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.086,
+     "peak": " second"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " year"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.898,
+    "median_fire": 0.131,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before expected 'wife'/'husband'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' his', ' first', ' second', ' their' right before wife / wives / fiancee; the + pole promotes ' couple'. Probe: 'two sons by his first' 0.86 whether 'wife' or something else followed (the pole predicts, it does not read the spouse word), 'his girlfriend' 0.23, but plain 'his wife' and 'her husband' 0.01. So the test uses the genealogical 'by his/her first/second' frame; near misses use ordinals and possessives where no spouse is expected.",
+ "selection": "random draw"
+}

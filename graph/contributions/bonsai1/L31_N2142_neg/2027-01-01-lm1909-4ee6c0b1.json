@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-4ee6c0b1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N2142-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:58+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N2142_neg/2027-01-01-lm1909-4ee6c0b1.tests.json"
+ },
+ "label": "the number (or 'degrees') right before a Celsius unit: the model expects '°C' / 'Celsius' next",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N2142_neg/2027-01-01-lm1909-4ee6c0b1.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.092,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.124,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.227,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.512,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.403,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.301,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.124,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.141,
+     "peak": " degrees"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.186,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.056,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.022,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.04,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.301,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": " "
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.852,
+    "median_fire": 0.184,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "number before °C",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: digits and ' degrees' just before '°C', 'C' or the Russian for degrees; the + pole's output promotes 'F' tokens, so this pole pushes away from F. Probe: '8 °C' 0.45, '38.5°C' 0.36, 'degrees Celsius' 0.20; '350 degrees Fahrenheit' 0.04, plain lengths and angles 0.02, but one °F storage sentence reached 0.30. Near misses are Fahrenheit temperatures and non-temperature quantities.",
+ "selection": "random draw"
+}

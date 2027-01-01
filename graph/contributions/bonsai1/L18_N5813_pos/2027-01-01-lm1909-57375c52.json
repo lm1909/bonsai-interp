@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-57375c52",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N5813+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:36:22+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N5813_pos/2027-01-01-lm1909-57375c52.tests.json"
+ },
+ "label": "a weak pole, guess: the verb right after 'actually' that states what really occurs ('actually happens')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N5813_pos/2027-01-01-lm1909-57375c52.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.293,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.018,
+     "peak": "Few"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.046,
+     "peak": " crash"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.032,
+     "peak": " how"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.12,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.021,
+     "peak": " falls"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.026,
+     "peak": " could"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.029,
+     "peak": " happens"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.418,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.019,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.039,
+     "peak": " restart"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.027,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.09,
+     "peak": "Despite"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.015,
+     "peak": "able"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.04,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.031,
+     "peak": " sequel"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.5,
+    "median_fire": 0.03,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "verb after 'actually' (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card: max only 5.59, regimes split 53/47, no shared token (' things', ' happens', ' disclosed', ' results'); the - pole is ' what' / ' actually' in 'what X and what actually Y', and this pole's output suppresses ' actual', ' actually', ' reality'. Probe: 'actually happens' 0.59, 'state results' 0.40, 'disclosed herein for illustration' 0.34, 'order of things' 0.04. The label covers only the first of these. Near misses describe the same events without 'actually'.",
+ "selection": "random draw"
+}

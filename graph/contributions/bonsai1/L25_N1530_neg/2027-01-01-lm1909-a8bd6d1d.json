@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a8bd6d1d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N1530-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:32+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N1530_neg/2027-01-01-lm1909-a8bd6d1d.tests.json"
+ },
+ "label": "the predicate that says what a study population or sample is made up of ('the study population was …', 'the sample consisted of …')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N1530_neg/2027-01-01-lm1909-a8bd6d1d.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.502,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.473,
+     "peak": " all"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.713,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.623,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.291,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.502,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.578,
+     "peak": " included"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.397,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.08,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": " given"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.023,
+     "peak": " district"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " sample"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.021,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.083,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " at"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.502,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "makeup of a study population",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: 'populations such as', 'The population was 500', 'The study population was composed of', a Chinese 'set of all c points', and code unpacking; the pole's output promotes ' all', ' entire', ' set', ' eligible'. Probe: 'The study population was drawn from' 0.68, 'The sample consisted of' 0.29, 'such as' only 0.10 and 0.00, 'The population of the town' 0.08. Near misses keep 'population', 'sample' and 'study' without defining the group's membership.",
+ "selection": "random draw"
+}

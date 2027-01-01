@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-111152b9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N5215-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:22+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N5215_neg/2027-01-01-lm1909-111152b9.tests.json"
+ },
+ "label": "the name word right after 'Cape' in a place name (Cape May, Cape Horn, Cape Town); also some mid-word pieces (Padu|ca|h, Pink|ies)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N5215_neg/2027-01-01-lm1909-111152b9.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.257,
+     "peak": " Cod"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.19,
+     "peak": "eral"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.304,
+     "peak": " Bre"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.33,
+     "peak": " H"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.241,
+     "peak": " Verde"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.333,
+     "peak": " Ann"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.165,
+     "peak": " Fear"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.149,
+     "peak": " Wrath"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " Island"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " dawn"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": "ermen"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.037,
+     "peak": " Arthur"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.021,
+     "peak": "ties"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " Desert"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " lined"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": "ale"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.249,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "name after 'Cape'",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: 'Cape May' x3, 'Cape Race', plus word pieces. Probe: Cape May 0.64, Cape Town 0.51, Cape Horn 0.46; ' May' as the month 0.004, 'Point Reyes' 0.02; the pieces 'ca' in Paducah 1.09 and 'ies' in Pinkies 0.69 also fire, which the Cape label does not explain. The test is of the Cape context only, with new capes. Near misses use other two-word place names and the common noun 'cape'.",
+ "selection": "random draw"
+}

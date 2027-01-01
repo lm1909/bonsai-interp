@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-656823e8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N2977-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:36:15+00:00",
+ "recipe": {
+  "toolchain_commit": "caf4c945a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N2977_neg/2027-01-01-lm1909-656823e8.tests.json"
+ },
+ "label": "' clear' / ' clarify' in the sense of making something explicit ('be clear about', 'let's clarify'), not 'clear' as empty or transparent",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N2977_neg/2027-01-01-lm1909-656823e8.tests.json",
+   "prereg_commit": "caf4c945a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.772,
+     "peak": " clear"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.581,
+     "peak": " clarify"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.389,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.379,
+     "peak": "?"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.814,
+     "peak": " clear"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.397,
+     "peak": " clear"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.251,
+     "peak": " clarify"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.495,
+     "peak": " clear"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.021,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " whole"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": " clear"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.087,
+     "peak": " clear"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " glass"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": " contract"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.035,
+     "peak": " meant"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.434,
+     "peak": " before"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.446,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "caf4c945a",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'clear' = make explicit",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' clear' x10, ' clarify' x5 in 'be clear about', 'let's be clear', 'let's clarify'; the + pole's output suppresses ' clarify', ' expectations', ' misunderstand'. Probe: 'be clear about' 1.07, 'clarify' 0.47; 'The sky was clear' 0.01, 'clear the table' 0.10; but paraphrases without the word leaked ('be honest about' 0.36, 'Let me repeat what' 0.40). Near misses: five use 'clear' in another sense, three keep the explicitness meaning without the word, so the test can fail on the paraphrases.",
+ "selection": "random draw"
+}
