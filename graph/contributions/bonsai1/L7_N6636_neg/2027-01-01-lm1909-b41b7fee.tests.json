@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b41b7fee",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N6636-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:20:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L7/N6636",
+   "pole": "-",
+   "label": "event / listener identifiers in event-handling code (e.g. '_event' inside a method name, ' listener'); the top examples also include capital-letter acronym tails in code ('WM' of NWM, 'I' of COI), which this test does not cover",
+   "fire": [
+    "def on_click(self, widget):\n    event = self.queue.get_event_by_id(widget.event_id)\n    self.dispatch_event(event)",
+    "class Recorder:\n    def load(self, handle):\n        return self.db.get_event_from_handle(handle)",
+    "def test_event_id_default():\n    \"\"\"Check the event_id helper in event_from_notes.\"\"\"\n    assert make_event_id() is not None",
+    "for ref in person.event_ref_list:\n    event = database.get_event_from_handle(ref.ref)\n    print(event.date)",
+    "button.add_event_listener('click', handler)\nbutton.remove_event_listener('click', handler)",
+    "def register(self, listener):\n    # a listener receives every event the bus emits\n    self.listeners.append(listener)",
+    "def poll(self):\n    next_event = self.pending_events.pop(0)\n    self.handle_event(next_event)",
+    "class KeyHandler:\n    def process_event(self, event):\n        if event.type == KEY_DOWN:\n            self.keys.add(event.key)"
+   ],
+   "quiet": [
+    "def on_save(self, widget):\n    record = self.queue.get_record_by_id(widget.record_id)\n    self.write_record(record)",
+    "class Recorder:\n    def load(self, handle):\n        return self.db.get_person_from_handle(handle)",
+    "def test_user_id_default():\n    \"\"\"Check the user_id helper in user_from_notes.\"\"\"\n    assert make_user_id() is not None",
+    "for ref in person.note_ref_list:\n    note = database.get_note_from_handle(ref.ref)\n    print(note.text)",
+    "The fundraising event on Friday evening raised money for the new library roof.",
+    "def register(self, plugin):\n    # a plugin receives every file the loader finds\n    self.plugins.append(plugin)",
+    "def poll(self):\n    next_item = self.pending_items.pop(0)\n    self.handle_item(next_item)",
+    "class Matrix:\n    def process_row(self, row):\n        if row.size == WIDTH:\n            self.rows.add(row.index)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "event identifiers in code",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: no single token. Probe: code with get_event_from_handle 0.44, prose 'charity event' 0.01, acronym tails 0.5-0.7. Tested here as the event-in-code reading only; the acronym reading is untested."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7f687c8e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N11418-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:20:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N11418",
+   "pole": "-",
+   "label": "the word-initial fragment token ' c' when it begins a longer word completed by later pieces (c|ataracts, c|left, Spanish c|ónica), chiefly in medical text; Arabic 'ك' / ' الك' fragments behave the same way; not other c- words that tokenise differently and not the stand-alone letter C",
+   "fire": [
+    "My grandfather had surgery last spring to remove cataracts from his left eye.",
+    "The charity pays for operations on children born with a cleft lip.",
+    "Long exposure to bright sunlight can lead to cataracts later in life.",
+    "The toddler's barking cough turned out to be croup, the nurse said.",
+    "People with celiac disease must avoid bread made from wheat.",
+    "The vet found a cataract forming in the old dog's right eye.",
+    "Speech therapy often follows the repair of a cleft palate.",
+    "Diabetes raises the risk of cataracts and other eye problems."
+   ],
+   "quiet": [
+    "My grandfather had surgery last spring to remove a tumour from his left lung.",
+    "The charity pays for operations on children born with a heart defect.",
+    "Long exposure to bright sunlight can lead to skin damage later in life.",
+    "The toddler's barking cough turned out to be a cold, the nurse said.",
+    "People with a nut allergy must avoid bread made with almonds.",
+    "The vet found a cyst forming in the old dog's right ear.",
+    "Speech therapy often follows a stroke or a head injury.",
+    "Diabetes raises the risk of glaucoma and other eye problems."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "word-start fragment ' c'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: ' c' x14, ' الك' x5, 'ك' x3, ' C' x3. Probe: c|ataracts 0.54, c|ónica 0.53, c|left 0.40; c|umin in a recipe 0.14, stand-alone 'C' / 'c' 0.11, glaucoma 0.08, ' cyst' / ' ca|uterized' 0.01. Tokenisation checked without scoring: cataract(s), cleft, croup and celiac all begin with the piece ' c'. Whether the pole is the fragment or the following continuation is not separated by this test."
+}
