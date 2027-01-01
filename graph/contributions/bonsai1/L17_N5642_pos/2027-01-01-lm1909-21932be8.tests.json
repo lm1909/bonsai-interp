@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-21932be8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N5642+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:15:46+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N5642",
+   "pole": "+",
+   "label": "hard-wrapped text whose sentences run across fixed-width line breaks (licence comment blocks, wrapped prose): fires around the mid-sentence line break; quiet on the same text on a single line",
+   "fire": [
+    "# Permission is hereby granted, free of charge, to any person obtaining a copy\n# of this software and associated documentation files, to deal in the Software\n# without restriction, including without limitation the rights to use, copy,\n# modify, merge, publish and distribute copies of the Software.",
+    "The shell is oval\nin outline, the length of the upper\nvalve being slightly greater\nthan that of the lower one.",
+    "# Redistribution and use in source and binary forms, with or without\n# modification, are permitted provided that the following conditions are\n# met: redistributions of source code must retain the above copyright\n# notice and this list of conditions.",
+    "The river rises\nin the northern hills, the course of its\nfirst twenty miles being much steeper\nthan that of the lower valley.",
+    "    # The cache is flushed whenever the number of pending\n    # writes exceeds the limit, so that a crash can lose at\n    # most one batch of records and never a partial\n    # record.",
+    "The leaves are narrow\nat the base, the margin of the upper\nthird being more deeply toothed\nthan that of the lower part.",
+    "/* This library is distributed in the hope that it will be useful, but\n * without any warranty; without even the implied warranty of fitness\n * for a particular purpose. See the licence text for more\n * details. */",
+    "The tower stands\non a low mound, the walls of the two\nlower storeys being considerably thicker\nthan those of the belfry above."
+   ],
+   "quiet": [
+    "Permission is granted, free of charge, to any person obtaining a copy of this software, to use, copy, modify, merge and publish copies of it.",
+    "The shell is oval in outline, the length of the upper valve being slightly greater than that of the lower one.",
+    "Redistribution in source and binary forms is permitted provided that the copyright notice and the list of conditions are retained.",
+    "The river rises in the northern hills, the course of its first twenty miles being much steeper than that of the lower valley.",
+    "The cache is flushed whenever the number of pending writes exceeds the limit, so that a crash can lose at most one batch of records.",
+    "The leaves are narrow at the base, the margin of the upper third being more deeply toothed than that of the lower part.",
+    "This library is distributed in the hope that it will be useful, but without any warranty of fitness for a particular purpose.",
+    "The tower stands on a low mound, the walls of the two lower storeys being considerably thicker than those of the belfry above."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "hard-wrapped line breaks",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: peaks on '\\n' and on words at wrapped line ends in comment boxes and fixed-width prose. Probes: a 4-line wrapped GPL comment 0.29, wrapped anatomy prose 0.26, the same prose unwrapped 0.01, unwrapped licence sentence 0.02, a single line break 0.03. Weak (about 0.3 of max), so the median may miss."
+}

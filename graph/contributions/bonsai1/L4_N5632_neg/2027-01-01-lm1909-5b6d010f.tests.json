@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-5b6d010f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N5632-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:15:46+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N5632",
+   "pole": "-",
+   "label": "dense unit; best guess at its strongest driver: the token ' night' as the second word of a time collocation ('last night', 'all night')",
+   "fire": [
+    "The power went out last night during the storm.",
+    "We drove all night to reach the coast by dawn.",
+    "She called me late last night with the news.",
+    "The bakery stays open all night on Fridays.",
+    "Two windows were broken last night on Elm Street.",
+    "The baby cried all night and nobody slept.",
+    "It snowed heavily last night across the valley.",
+    "The band played all night for the wedding guests."
+   ],
+   "quiet": [
+    "The power went out yesterday during the storm.",
+    "We drove for hours to reach the coast by dawn.",
+    "She called me this morning with the news.",
+    "The bakery stays open late on Fridays.",
+    "Two windows were broken on Tuesday on Elm Street.",
+    "The baby cried for hours and nobody slept.",
+    "It snowed heavily in January across the valley.",
+    "The band played loudly for the wedding guests."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense; ' night'",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags the pole dense (15.6% of tokens reach 0.1 of max, max only 1.14, gate-closed leak regime 100%). Top examples: ' night' x10, also ' bet' (best bet), ' dog' (hot dog). Probes: 'last night' 0.78, 'all night' 0.58, 'best bet' 0.78, 'hot dog' 0.44, but also 'last week' 0.44. The test records the density; near misses that swap ' night' for another time word will probably fire too."
+}

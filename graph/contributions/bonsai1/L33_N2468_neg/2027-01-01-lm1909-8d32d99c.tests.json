@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-8d32d99c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N2468-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:15:46+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N2468",
+   "pole": "-",
+   "label": "the last digit of a game score used as a modifier right before the result noun ('a 24-10 loss', 'a 31-17 victory'); weaker on negative modifiers before loss/defeat; quiet on scores that do not modify a noun",
+   "fire": [
+    "The Wildcats closed out the road trip with a 5-2 loss to the Mariners.",
+    "Junior guard Lena Ortiz scored 19 points in a 68-54 win over Central.",
+    "The visitors never recovered and slipped to a 4-1 defeat in the rain.",
+    "Boston ended its slump on Friday with a 7-3 victory at Fenway.",
+    "The Eagles wasted an early lead in a 28-21 loss to their rivals.",
+    "Her hat trick carried the Royals to a 6-2 win on opening night.",
+    "The Colts were embarrassed at home in a 42-14 defeat to Denver.",
+    "Two late goals gave the Rovers a 3-1 victory in the cup tie."
+   ],
+   "quiet": [
+    "The Wildcats closed out the road trip by losing 5-2 on Thursday night.",
+    "Junior guard Lena Ortiz scored 19 points as Central lost 68-54.",
+    "The visitors never recovered and the match finished 4-1.",
+    "Boston ended its slump on Friday, beating the Yankees at Fenway.",
+    "The office is open 9-5 on weekdays and closed at the weekend.",
+    "Her hat trick carried the Royals to the top of the league table.",
+    "Tickets for children aged 6-12 are half price at the gate.",
+    "Two late goals put the Rovers ahead, and the final score was 3-1."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "score before result noun",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: '17-8 loss', '0-2 start', 'crushing defeat', 'worst'. Probes: '24-10 loss' 0.92, '24-10 win' 0.80, '31-17 victory' and '31-17 defeat' both 0.63, but 'won 31-17 on Saturday' 0.09 and 'score was 31-17' 0.05. So the trigger is the attributive score slot, not losing as such."
+}
