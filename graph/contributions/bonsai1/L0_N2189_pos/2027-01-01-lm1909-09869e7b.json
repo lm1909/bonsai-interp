@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-09869e7b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N2189+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:47:32+00:00",
+ "recipe": {
+  "toolchain_commit": "b413ced19",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N2189_pos/2027-01-01-lm1909-09869e7b.tests.json"
+ },
+ "label": "the Cyrillic token 'ен' as a word-internal piece (чер|ен|ки, причин|ен, ступ|ен|чатый), not other pieces containing those letters (лен, ден, енный)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N2189_pos/2027-01-01-lm1909-09869e7b.tests.json",
+   "prereg_commit": "b413ced19",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.796,
+     "peak": "ен"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.819,
+     "peak": "ен"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.759,
+     "peak": "ен"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.772,
+     "peak": "ен"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.656,
+     "peak": "ен"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.624,
+     "peak": "ен"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.544,
+     "peak": "ен"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.541,
+     "peak": "ен"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.059,
+     "peak": "ной"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.122,
+     "peak": " никто"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.108,
+     "peak": "ени"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.231,
+     "peak": "строен"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.538,
+     "peak": "лен"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.336,
+     "peak": "ден"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.311,
+     "peak": "енный"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.207,
+     "peak": " уверен"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.708,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b413ced19",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token 'ен'",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Layer-0 token pole; 30 of the top 32 peak on 'ен'. Probes: черенки 0.85, причинен 0.86, ненавидит 0.74; sentences without the token 0.05-0.08. All items were checked with the tokenizer: every fire item has a standalone 'ен' piece, no near miss has one.",
+ "selection": "random draw"
+}

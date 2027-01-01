@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-3415ba8e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N11787-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:47:08+00:00",
+ "recipe": {
+  "toolchain_commit": "b413ced19",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N11787_neg/2027-01-01-lm1909-3415ba8e.tests.json"
+ },
+ "label": "in code, the minus sign opening the second negative number of a pair that bounds a range (bounding boxes, longitude/latitude filters)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N11787_neg/2027-01-01-lm1909-3415ba8e.tests.json",
+   "prereg_commit": "b413ced19",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.853,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.779,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.678,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.864,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.604,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.989,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.647,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.816,
+     "peak": " -"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": "("
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.015,
+     "peak": " >"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.039,
+     "peak": " >"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.017,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.099,
+     "peak": " <"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.029,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " >"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " ="
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.797,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b413ced19",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "second negative bound in code",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Probes: QgsRectangle(-105, 31, -93, 40) 0.96, pandas lat filter 0.57, 'lon > -90.5 and lon < -80.2' 0.42 (peak ' -'); '(-120, 30, -105, 42)' only 0.16; B.C. year ranges 0.14-0.29 (peaks on a digit or '.C'); A.D. range 0.00, score '12-7 to 15-9' 0.00. Near misses are code with positive pairs or a single negative.",
+ "selection": "random draw"
+}

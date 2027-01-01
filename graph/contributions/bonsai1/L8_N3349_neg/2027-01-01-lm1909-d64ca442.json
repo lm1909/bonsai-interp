@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d64ca442",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N3349-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:46:50+00:00",
+ "recipe": {
+  "toolchain_commit": "b413ced19",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N3349_neg/2027-01-01-lm1909-d64ca442.tests.json"
+ },
+ "label": "names of jazz and Latin dance-music styles (jazz, jazzy, swing as music, salsa, samba, rumba, bossa nova), not rock, classical, folk or electronic genres",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N3349_neg/2027-01-01-lm1909-d64ca442.tests.json",
+   "prereg_commit": "b413ced19",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.427,
+     "peak": " jazz"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.593,
+     "peak": " salsa"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.619,
+     "peak": "amba"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.401,
+     "peak": "umba"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.037,
+     "peak": "az"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.617,
+     "peak": "ie"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.481,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.693,
+     "peak": " salsa"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.058,
+     "peak": "ies"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": " marches"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.168,
+     "peak": "z"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " added"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.091,
+     "peak": " swing"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.04,
+     "peak": " quart"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.029,
+     "peak": " rock"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.605,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b413ced19",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "jazz / Latin dance genres",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Probes: jazz 0.48, salsa 0.50, samba 0.55, rumba 0.46; bebop/ragtime 0.33, blues 0.31 (left out of both sets); playground swing 0.05, metal/punk 0.02, Beethoven 0.07, folk/techno/opera 0.10. Tokenizer: j|az|zy, boss|a, s|amba, r|umba; ' jazz', ' swing', ' salsa' are whole tokens.",
+ "selection": "random draw"
+}

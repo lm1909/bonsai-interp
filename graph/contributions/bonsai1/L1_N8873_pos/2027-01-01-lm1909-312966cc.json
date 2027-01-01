@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-312966cc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N8873+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:45:49+00:00",
+ "recipe": {
+  "toolchain_commit": "b413ced19",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N8873_pos/2027-01-01-lm1909-312966cc.tests.json"
+ },
+ "label": "the ending piece (-aron, -arse, -ando) right after the Spanish verb stem 'inici' (iniciar, to begin); not the preterite 'inició' and not other begin verbs",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N8873_pos/2027-01-01-lm1909-312966cc.tests.json",
+   "prereg_commit": "b413ced19",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.383,
+     "peak": "aron"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.505,
+     "peak": "arse"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.572,
+     "peak": "ando"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.832,
+     "peak": "aron"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.246,
+     "peak": "arse"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.206,
+     "peak": "ando"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.702,
+     "peak": "aron"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.651,
+     "peak": "arse"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " negoci"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.01,
+     "peak": "án"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " México"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.016,
+     "peak": " comenz"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": "ó"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": "Much"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " sur"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " momento"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.538,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b413ced19",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "ending after Spanish 'inici'",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Probes: iniciaron 0.59, iniciarse 0.61, iniciando 0.56; inició 0.01-0.02, comenzaron/empezaron 0.01. The card's CJK 'start' pieces (動, 启动) read 0.07 in one mixed-language probe and are not tested here. Gate-closed regime dominates (93% echo), so the pole is rarely open.",
+ "selection": "random draw"
+}

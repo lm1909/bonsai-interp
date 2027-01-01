@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-668b7b83",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N10375-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:46:01+00:00",
+ "recipe": {
+  "toolchain_commit": "b413ced19",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N10375_neg/2027-01-01-lm1909-668b7b83.tests.json"
+ },
+ "label": "the word naming a person's credential or background: 'backgrounds in', 'degree in', 'college coursework', 'former'/'ex-' + role (what someone is or must be by training, office or past role)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N10375_neg/2027-01-01-lm1909-668b7b83.tests.json",
+   "prereg_commit": "b413ced19",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.901,
+     "peak": " backgrounds"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.543,
+     "peak": " degree"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.255,
+     "peak": " former"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.696,
+     "peak": " ex"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.5,
+     "peak": " backgrounds"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.445,
+     "peak": " college"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.114,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.619,
+     "peak": " former"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.012,
+     "peak": " shows"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " tea"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " college"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.008,
+     "peak": " paper"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " eight"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.522,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b413ced19",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "credential / background word",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Probes: backgrounds 0.96, ex-Marine 0.94, degree 0.70, college coursework 0.52, former+title 0.40; 'background' of a painting 0.01, temperature 'degree' 0.01, 'reliable workers' 0.10. A list of cues with one reading (qualification of a person); the near misses reuse the same words in other senses.",
+ "selection": "random draw"
+}
