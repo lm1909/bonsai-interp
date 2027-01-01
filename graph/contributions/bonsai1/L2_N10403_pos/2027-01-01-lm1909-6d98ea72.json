@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6d98ea72",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N10403+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:27:03+00:00",
+ "recipe": {
+  "toolchain_commit": "c803540ec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N10403_pos/2027-01-01-lm1909-6d98ea72.tests.json"
+ },
+ "label": "the token ' control' / ' controlled' (command or regulation sense: 'take control', 'controlled trial')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N10403_pos/2027-01-01-lm1909-6d98ea72.tests.json",
+   "prereg_commit": "c803540ec",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.384,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.749,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.949,
+     "peak": " controlled"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.529,
+     "peak": " control"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.513,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.451,
+     "peak": " control"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.267,
+     "peak": " controlled"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.711,
+     "peak": " control"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.07,
+     "peak": " finally"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.031,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.291,
+     "peak": " experiment"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.31,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.053,
+     "peak": " northern"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.066,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.121,
+     "peak": " group"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": " temperature"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.521,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c803540ec",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token ' control'",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card flags the pole broad (1.9% of tokens reach 0.1 of max, 36% echo regime); ' control' x5 in the top 32 but also Korean syllables and 'ing' of 'Guarding'. Probe: 'manual control' 0.88, 'controlled trial' 0.78, but 'pest control company' 0.10 and ' guarding' 0.68, so the token alone is not the whole story.",
+ "selection": "random draw"
+}

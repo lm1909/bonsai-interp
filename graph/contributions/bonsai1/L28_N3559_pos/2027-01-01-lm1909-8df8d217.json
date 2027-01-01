@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-8df8d217",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N3559+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:28:17+00:00",
+ "recipe": {
+  "toolchain_commit": "c803540ec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N3559_pos/2027-01-01-lm1909-8df8d217.tests.json"
+ },
+ "label": "function word before a field-specific noun phrase in formal research or institutional prose ('cooperation in astronomical research', 'and Other Eye Disorders', 'for the benefit of shipping')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N3559_pos/2027-01-01-lm1909-8df8d217.tests.json",
+   "prereg_commit": "c803540ec",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.07,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.073,
+     "peak": " Other"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.256,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.073,
+     "peak": " between"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.142,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.087,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.309,
+     "peak": " Other"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.04,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " noisy"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " your"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": " collects"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": " table"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.013,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " played"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.08,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c803540ec",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "unclear: research-prose function words",
+ "unit_kind": "unclear",
+ "confidence": 0.1,
+ "notes": "Card: no single token (' a', ' of', ' and', ' other', ' modern'); output suppresses domain adjectives (' medical', ' financial', ' linguistic'). Probe: six sentences built on the top examples all scored under 0.07 of max, so I could not reproduce the pole. The test records this best guess; I expect it to fail.",
+ "selection": "random draw"
+}

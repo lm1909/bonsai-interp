@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9d1be5dd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N9482+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:26:45+00:00",
+ "recipe": {
+  "toolchain_commit": "c803540ec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N9482_pos/2027-01-01-lm1909-9d1be5dd.tests.json"
+ },
+ "label": "manner adverb or reduced conjunction directly before a past participle of doing/handling ('well done', 'badly made', 'if used', 'when handled'); promotes ' done', ' handled', ' executed'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N9482_pos/2027-01-01-lm1909-9d1be5dd.tests.json",
+   "prereg_commit": "c803540ec",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.909,
+     "peak": " well"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.315,
+     "peak": " well"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.429,
+     "peak": " badly"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.215,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.284,
+     "peak": " well"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.033,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.676,
+     "peak": " poorly"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.487,
+     "peak": " well"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.258,
+     "peak": " really"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " second"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " again"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " lasted"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " her"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " nearly"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.372,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c803540ec",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "adverb before 'done'-type participle",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' well' x8, ' when' x5, ' if' x5 in top 32, all right before a participle. Probe: 'well done' 0.63, 'badly cooked' 0.47, 'if used' 0.41; 'when the train would' 0.00, but 'can when applied' only 0.04 and sentence-initial 'Well,' 0.20.",
+ "selection": "random draw"
+}

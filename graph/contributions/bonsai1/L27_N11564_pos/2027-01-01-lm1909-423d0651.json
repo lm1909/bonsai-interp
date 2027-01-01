@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-423d0651",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N11564+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:29:03+00:00",
+ "recipe": {
+  "toolchain_commit": "c803540ec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N11564_pos/2027-01-01-lm1909-423d0651.tests.json"
+ },
+ "label": "the word expressing a return to one's place: ' back' in 'got back from', ' home' after arrive/come, ' returned'/' returning' of a person; the - pole is 'during' (an ongoing activity), so the neuron separates 'after coming back' from 'while in progress'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N11564_pos/2027-01-01-lm1909-423d0651.tests.json",
+   "prereg_commit": "c803540ec",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.831,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.639,
+     "peak": " home"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.118,
+     "peak": " returned"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.706,
+     "peak": " returning"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.664,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.789,
+     "peak": " home"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.277,
+     "peak": " returned"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.689,
+     "peak": " back"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.069,
+     "peak": " just"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.194,
+     "peak": " finally"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.03,
+     "peak": " war"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.203,
+     "peak": " camp"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.383,
+     "peak": " office"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": " home"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.14,
+     "peak": " just"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.676,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c803540ec",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "returning / getting back home",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: ' home' x9, ' back' x6, ' returning' x5, ' return' x4, ' returned' x3 and Chinese '放学(回来)'; output promotes ' from', ' after', suppresses ' during'. Probe: 'got back from' 0.91, 'arrived home' 0.84, 'returning to their village' 0.66; 'hurt his back' 0.00, 'a new home' 0.07.",
+ "selection": "random draw"
+}

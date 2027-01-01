@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-17e23f10",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N4476-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:28:51+00:00",
+ "recipe": {
+  "toolchain_commit": "c803540ec",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N4476_neg/2027-01-01-lm1909-17e23f10.tests.json"
+ },
+ "label": "the second word of a few fixed two-word names: ' State' after 'Kent' (Kent State), ' scan' after 'bone', ' storm' after 'dust'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N4476_neg/2027-01-01-lm1909-17e23f10.tests.json",
+   "prereg_commit": "c803540ec",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.956,
+     "peak": " State"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.957,
+     "peak": " State"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.663,
+     "peak": " scan"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.894,
+     "peak": " State"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.369,
+     "peak": " storm"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.679,
+     "peak": " scan"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.91,
+     "peak": " State"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.406,
+     "peak": " storm"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " State"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.081,
+     "peak": " County"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.032,
+     "peak": " test"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.045,
+     "peak": " State"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " thick"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.078,
+     "peak": " marrow"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " library"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": " deep"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.786,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c803540ec",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'State' in 'Kent State' (+ bone scan)",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: ' State' x4 (all 'Kent State'), ' storm' x3, ' scan' x1 among mixed peaks; very sparse (0.012%). Probe: 'Kent State' 0.91, 'bone scan' 0.65, 'dust storm' 0.39; 'Ohio State' 0.00, 'The State of Ohio' 0.01, 'Kent College' 0.22. A list: I found no shared pattern beyond 'completes a specific collocation'.",
+ "selection": "random draw"
+}
