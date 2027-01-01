@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-295d0ccb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N7276+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:58:54+00:00",
+ "recipe": {
+  "toolchain_commit": "8920bbc5f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N7276_pos/2027-01-01-lm1909-295d0ccb.tests.json"
+ },
+ "label": "stovetop heating steps in recipes: 'in a saucepan', 'over low heat', 'bring to a boil', 'reduce', 'remove from the heat' (also Spanish and French)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N7276_pos/2027-01-01-lm1909-295d0ccb.tests.json",
+   "prereg_commit": "8920bbc5f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.854,
+     "peak": " low"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.767,
+     "peak": " reduce"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.732,
+     "peak": "pan"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.663,
+     "peak": " low"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.148,
+     "peak": "go"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.802,
+     "peak": "ition"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.822,
+     "peak": " high"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.971,
+     "peak": " heat"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.016,
+     "peak": " butter"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.083,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.022,
+     "peak": " cream"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.007,
+     "peak": " salt"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.045,
+     "peak": " un"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": "sez"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.082,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.812,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8920bbc5f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "recipe stovetop heating",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: ' heat' x7, ' over' x5, 'pan' x4 (saucepan), ' reduce', 'go' (fuego), ebullición/ébullition. Consistent cooking-on-heat context across languages.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0692925b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N1117+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:58:34+00:00",
+ "recipe": {
+  "toolchain_commit": "8920bbc5f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N1117_pos/2027-01-01-lm1909-0692925b.tests.json"
+ },
+ "label": "the upper bound of a reported statistical interval: the token inside the second number of a confidence interval or range ('95% CI 0.63 to 1.00', '13.69–25.14')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N1117_pos/2027-01-01-lm1909-0692925b.tests.json",
+   "prereg_commit": "8920bbc5f",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.122,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.277,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.18,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.887,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.289,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.528,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.768,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.233,
+     "peak": "7"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " study"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " over"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.408,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8920bbc5f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "CI upper bound",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card says ' least' x19 dominates the top 32, but the six strongest examples are all confidence-interval upper bounds, and probing showed 'at least' 0.07 versus a 95% CI 0.38 and a plain range 0.21. Labelled on the interval context; the ' least' share of the top examples is not explained by this label.",
+ "selection": "random draw"
+}

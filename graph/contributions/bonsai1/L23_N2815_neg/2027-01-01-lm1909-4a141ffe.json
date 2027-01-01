@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-4a141ffe",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N2815-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:59:05+00:00",
+ "recipe": {
+  "toolchain_commit": "8920bbc5f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N2815_neg/2027-01-01-lm1909-4a141ffe.tests.json"
+ },
+ "label": "the designated use of money: 'used', 'spent' or 'use' when funds, grants or proceeds are said to be used for a purpose (the funds will be used to…, can only be spent on…)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N2815_neg/2027-01-01-lm1909-4a141ffe.tests.json",
+   "prereg_commit": "8920bbc5f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.628,
+     "peak": " will"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.912,
+     "peak": " spent"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.433,
+     "peak": " will"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.886,
+     "peak": " be"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.764,
+     "peak": " spent"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.707,
+     "peak": " used"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.606,
+     "peak": " spent"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.686,
+     "peak": " used"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.101,
+     "peak": " used"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.032,
+     "peak": " spent"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.163,
+     "peak": " used"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.054,
+     "peak": " used"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": " used"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " spent"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": " used"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.697,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8920bbc5f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "how funds are used",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' used' x8, ' be' x4, ' funds' x3, ' use', ' funding', ' spent'; output direction suppresses ' used', ' funds', ' earm', '用途'. Probe: 'grant money can only be spent on' 1.02, 'hammer is used to drive nails' 0.00.",
+ "selection": "random draw"
+}

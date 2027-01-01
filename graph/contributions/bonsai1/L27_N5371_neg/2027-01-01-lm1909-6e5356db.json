@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6e5356db",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N5371-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:57:57+00:00",
+ "recipe": {
+  "toolchain_commit": "8920bbc5f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N5371_neg/2027-01-01-lm1909-6e5356db.tests.json"
+ },
+ "label": "the range connector between two numbers ('1 to 8', '2 through 7'), where the next token is the upper end of an enumerated range",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N5371_neg/2027-01-01-lm1909-6e5356db.tests.json",
+   "prereg_commit": "8920bbc5f",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.779,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.417,
+     "peak": " through"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.324,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.087,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.461,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.558,
+     "peak": " through"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.327,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.388,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": " bolt"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": " again"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " second"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.047,
+     "peak": " relay"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " table"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " order"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.402,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8920bbc5f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "numeric range connector",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' to' x6, ' through', ' #' in '#11 through #7', '1 to 3'. Probe: '1 to 16' 0.71, '4 through 9' 0.47, '2 through 5' 0.35, non-range 'to/through' 0.01; an unrelated ' kitchen' hit 0.46 is not covered.",
+ "selection": "random draw"
+}

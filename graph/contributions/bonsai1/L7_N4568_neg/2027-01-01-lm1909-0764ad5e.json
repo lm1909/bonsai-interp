@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0764ad5e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N4568-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:58:08+00:00",
+ "recipe": {
+  "toolchain_commit": "8920bbc5f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N4568_neg/2027-01-01-lm1909-0764ad5e.tests.json"
+ },
+ "label": "the suffix token that completes a word begun by 'Spart-' or 'spand-': Spartacus, Russian Спартак, spandrel (not Sparta itself)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N4568_neg/2027-01-01-lm1909-0764ad5e.tests.json",
+   "prereg_commit": "8920bbc5f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.123,
+     "peak": "acus"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.847,
+     "peak": "acus"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.098,
+     "peak": "acus"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.584,
+     "peak": "ак"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.602,
+     "peak": "ак"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.619,
+     "peak": "ак"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.67,
+     "peak": "rel"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.691,
+     "peak": "rel"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.068,
+     "peak": "rac"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": "-H"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.033,
+     "peak": "arta"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " иг"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.026,
+     "peak": "пед"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": "а"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " filled"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.019,
+     "peak": " slab"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.68,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8920bbc5f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Spart-/spand- completions",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: 'ак' x4 after Спарт, 'acus' after Spart, 'rel' after spand. Probe: Spartacus 1.02, spandrel 0.86, Спартак 0.66, Sparta 0.05, Florida/Hialeah 0.02.",
+ "selection": "random draw"
+}
