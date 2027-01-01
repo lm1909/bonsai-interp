@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a3436f73",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N2966+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:25:47+00:00",
+ "recipe": {
+  "toolchain_commit": "019009d05",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N2966_pos/2027-01-01-lm1909-a3436f73.tests.json"
+ },
+ "label": "the word piece immediately before '-sight(ed)': ' fores'|ight, ' short'|-sighted, near|sighted, far|sighted (predicts 'sight'); quiet on the same pieces before other endings (forest, short-term, far-reaching)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N2966_pos/2027-01-01-lm1909-a3436f73.tests.json",
+   "prereg_commit": "019009d05",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.833,
+     "peak": " fores"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.443,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.4,
+     "peak": "ars"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.71,
+     "peak": " fores"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.287,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.353,
+     "peak": "s"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.902,
+     "peak": " fores"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.357,
+     "peak": "-s"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.554,
+     "peak": " remarkable"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.401,
+     "peak": " short"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.065,
+     "peak": " forget"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.06,
+     "peak": " little"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " who"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.211,
+     "peak": " far"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.421,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "019009d05",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "piece before -sight(ed)",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Card: ' fores' x5, '-s' x5, ' short' x4, 'ars', ' far'; output promotes ' vision', ' sight', ' fores'. Probes: foresight 0.76, short-sighted 0.85, nearsighted 0.54; forest 0.00, short-term 0.02, hindsight 0.03.",
+ "selection": "random draw"
+}

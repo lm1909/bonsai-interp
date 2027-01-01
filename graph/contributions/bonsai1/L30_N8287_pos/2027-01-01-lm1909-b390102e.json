@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b390102e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N8287+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:25:55+00:00",
+ "recipe": {
+  "toolchain_commit": "019009d05",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N8287_pos/2027-01-01-lm1909-b390102e.tests.json"
+ },
+ "label": "formal aviation / Air Force training and certification titles (Airman certificate, Undergraduate Pilot Training, Airframe and Powerplant, AF manuals): fires on a capitalised piece inside the title; quiet on the same words in lower-case ordinary use",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N8287_pos/2027-01-01-lm1909-b390102e.tests.json",
+   "prereg_commit": "019009d05",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.025,
+     "peak": "man"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.314,
+     "peak": " Force"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.446,
+     "peak": " Power"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.632,
+     "peak": " instrument"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.739,
+     "peak": "man"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.313,
+     "peak": " Under"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.85,
+     "peak": "man"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.388,
+     "peak": "6"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.064,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.108,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " repairs"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.024,
+     "peak": " home"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.058,
+     "peak": " swimming"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.031,
+     "peak": " undergraduate"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.045,
+     "peak": "Pass"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.539,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "019009d05",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "aviation credential titles",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card has no single token ('Under'|graduate Pilot Training, ' AF'|M, Air|'man' certificate, ' Home'|less Children Nutrition Program). Probes: 'Airman Medical Certificate' 0.96, 'Airframe and Powerplant certificate' 0.53, 'Undergraduate Pilot Training at ... Air Force Base' 0.42, 'AFM 11-2' 0.35, 'Undergraduate Research Program' 0.32; lower-case 'airman' 0.02-0.04, 'fireman' 0.01. A guess at a context; weak evidence.",
+ "selection": "random draw"
+}

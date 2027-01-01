@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-dd9e1780",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N10925-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:26:55+00:00",
+ "recipe": {
+  "toolchain_commit": "019009d05",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N10925_neg/2027-01-01-lm1909-dd9e1780.tests.json"
+ },
+ "label": "the stem-final syllable of the first verb in a Korean or Japanese compound verb of sudden motion or completion (달려|오다, 터져|버리다, 빠져|들다, 飛び|込む, 駆け|つける), just before the second verb",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N10925_neg/2027-01-01-lm1909-dd9e1780.tests.json",
+   "prereg_commit": "019009d05",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.979,
+     "peak": "려"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.419,
+     "peak": "져"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.63,
+     "peak": "져"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.728,
+     "peak": "려"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.734,
+     "peak": "飛び"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.676,
+     "peak": "け"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.77,
+     "peak": "飛び"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.622,
+     "peak": "み"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.027,
+     "peak": "를"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.153,
+     "peak": "어"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.07,
+     "peak": " 좋아"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.158,
+     "peak": "히"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.104,
+     "peak": "とな"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": "働"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": "に"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.063,
+     "peak": "前に"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.702,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "019009d05",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "KO/JA compound-verb stem",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: '져' x5, '아' x4, 'び' x3, '려' x2, 'け' x2, 'み' x2, each the linking syllable before a second verb. Probes: 달려와서 0.76, 駆けつけた 0.75, 飛び込んだ 0.65, 터져버렸다 0.63, 빠져들었다 0.44; plain sentences 0.00-0.01 except '학교에 갔다' 0.30 (peak on '에').",
+ "selection": "random draw"
+}
