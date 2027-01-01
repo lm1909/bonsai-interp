@@ -1,0 +1,52 @@
+{
+ "contribution": "2027-01-01-lm1909-18804043",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N5239+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N5239",
+   "pole": "+",
+   "label": "The token '.db' in a dotted code path ('django.db.models', 'self.db.query')",
+   "fire": [
+    "from django.db import connection\n\ncursor = connection.cursor()",
+    "user = models.ForeignKey(to='auth.User', on_delete=django.db.models.deletion.CASCADE)",
+    "'name': ('django.db.models.fields.TextField', [], {'blank': 'True'}),",
+    "import app.db.session as session\n\nsession.open()",
+    "from django.db.models import Q, Count\n\nqs = Book.objects.filter(Q(pages__gt=100))",
+    "result = self.db.query('SELECT id FROM users')\nself.db.close()",
+    "'created': ('django.db.models.fields.DateTimeField', [], {'auto_now_add': 'True'}),",
+    "from flask import current_app\n\nrows = current_app.db.execute(sql)"
+   ],
+   "quiet": [
+    "from django.urls import path\n\nurlpatterns = [path('', views.index)]",
+    "user = models.ForeignKey(to='auth.User', on_delete=models.CASCADE)",
+    "'name': ('rest_framework.fields.CharField', [], {'blank': 'True'}),",
+    "import app.cache.session as session\n\nsession.open()",
+    "from django.contrib import admin\n\nadmin.site.register(Book)",
+    "result = self.client.query('SELECT id FROM users')\nself.client.close()",
+    "The database stores one row per user in the accounts table.",
+    "from flask import current_app\n\nrows = current_app.config.get('ROWS')"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "token '.db'",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: '.db' x25 of the top 32 (django.db.models...), gate-closed regime (-x- echo 98%), max 2.95. Probes: '.db' 0.17-0.40 (lowest for a 'users.db' filename), '.http' 0.02, 'os.path' 0.02, ' database' 0.05, ' DB' 0.00. The fire level is modest, so the median may sit close to the 0.20 threshold. The - pole is ' database' / 'data base'.",
+ "trigger": {
+  "tokens": [
+   ".db"
+  ]
+ }
+}

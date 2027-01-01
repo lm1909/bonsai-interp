@@ -1,0 +1,54 @@
+{
+ "contribution": "2027-01-01-lm1909-5c703a6b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N4773+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N4773",
+   "pole": "+",
+   "label": "A scattered set of tokens with no pattern found: ' thirds', ' spread', ' Alps' (also 'ifth', ' #', ' floor' in probes)",
+   "fire": [
+    "Nearly two thirds of the students passed the exam.",
+    "The disease is wide spread across the southern farms.",
+    "We spent a week skiing in the Alps last winter.",
+    "Water covers about two thirds of the planet.",
+    "News of the fire spread through the village overnight.",
+    "The train tunnel runs beneath the Alps into Italy.",
+    "He gave away two thirds of his fortune.",
+    "The vines had spread over the whole garden wall."
+   ],
+   "quiet": [
+    "Nearly half of the students passed the exam.",
+    "The disease is common across the southern farms.",
+    "We spent a week skiing in Colorado last winter.",
+    "Water covers most of the planet.",
+    "News of the fire reached the village overnight.",
+    "The train tunnel runs beneath the river into Italy.",
+    "He gave away most of his fortune.",
+    "The vines had grown over the whole garden wall."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' thirds' / ' spread' / ' Alps'",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad and gate-closed (-x- echo 100%), max only 0.12. Probes: ' thirds' 0.86-0.88, ' Alps' 0.88, ' spread' 0.34-0.94, but also ' floor' 0.71 and ' quarters' 0.37 in near-miss style sentences, so other tokens fire it too. This is a list, not a distinction; I could not find what the tokens share.",
+ "trigger": {
+  "tokens": [
+   " thirds",
+   " spread",
+   " Alps"
+  ]
+ }
+}

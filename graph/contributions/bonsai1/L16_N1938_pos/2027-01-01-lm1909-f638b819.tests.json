@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-f638b819",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N1938+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N1938",
+   "pole": "+",
+   "label": "Best guess only: a JSON key string inside an indented docstring code-block ('\"text\": \"...\"'); the card shows no shared trigger and probes found nothing above 0.1 of max",
+   "fire": [
+    "    Response body:\n\n        .. code-block:: json\n\n             {\n               \"text\": \"...\"\n             }\n    \"\"\"\n",
+    "    Sample payload:\n\n        .. code-block:: json\n\n             {\n               \"id\": \"...\",\n               \"text\": \"...\"\n             }\n    \"\"\"\n",
+    "    Request format:\n\n        .. code-block:: json\n\n             {\n               \"title\": \"...\"\n             }\n    \"\"\"\n",
+    "    The server answers with:\n\n        .. code-block:: json\n\n             {\n               \"text\": \"...\",\n               \"lang\": \"...\"\n             }\n    \"\"\"\n",
+    "    Output:\n\n        .. code-block:: json\n\n             {\n               \"message\": \"...\"\n             }\n    \"\"\"\n",
+    "    Example reply:\n\n        .. code-block:: json\n\n             {\n               \"id\": \"...\"\n             }\n    \"\"\"\n",
+    "    Stored record:\n\n        .. code-block:: json\n\n             {\n               \"text\": \"...\",\n               \"author\": \"...\"\n             }\n    \"\"\"\n",
+    "    Expected input:\n\n        .. code-block:: json\n\n             {\n               \"label\": \"...\",\n               \"text\": \"...\"\n             }\n    \"\"\"\n"
+   ],
+   "quiet": [
+    "The response body is a JSON object with one text field.",
+    "The sample payload carries an id and a text string.",
+    "The request format is a plain object with a title.",
+    "The server answers with the text and its language code.",
+    "The output is a short message in plain English.",
+    "The example reply contains only the numeric id.",
+    "The stored record keeps the text together with its author.",
+    "The expected input is a label followed by the text."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "unclear (weak, broad)",
+ "unit_kind": "unclear",
+ "confidence": 0.1,
+ "notes": "Card flags the pole broad (3.4% of tokens reach 0.1 of max) and gate-closed (-x- echo 89%); max is only 3.33 and the top examples share no token or context ('text', 'na', ' Water', 'D', ' instructors'). Two probe rounds, including near copies of the top examples, stayed under 0.10. Expected to fail; registered to record that honestly."
+}

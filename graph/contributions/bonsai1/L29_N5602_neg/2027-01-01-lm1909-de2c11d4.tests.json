@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-de2c11d4",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N5602-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N5602",
+   "pole": "-",
+   "label": "The token right before a two-digit year abbreviation: the apostrophe in a class year (\"Sarah Kim '09\") and ' FY' in a fiscal year ('FY15'); it anticipates the year digits",
+   "fire": [
+    "Our guest speaker, Mark Dolan '07, now runs a bakery in Tucson.",
+    "The company expects higher margins in FY18 thanks to the new plant.",
+    "The scholarship was endowed by Priya Nair '94 in honor of her mother.",
+    "Capital spending is budgeted at forty million for FY21 and beyond.",
+    "Co-captains Ellen Park '16 and Joe Ruiz '17 led the rowing team.",
+    "Auditors reviewed the accounts for FY09 before the merger.",
+    "The alumni magazine profiled Tom Becker '83, a retired judge.",
+    "Headcount grew slowly during FY12 despite the hiring freeze."
+   ],
+   "quiet": [
+    "Our guest speaker, Mark Dolan, now runs a bakery in Tucson.",
+    "The company expects higher margins next year thanks to the new plant.",
+    "The scholarship was called the 'Nair Prize' in honor of her mother.",
+    "Capital spending is budgeted at forty million for the fiscal year and beyond.",
+    "Co-captains Ellen Park and Joe Ruiz led the rowing team to 16 wins.",
+    "Auditors reviewed all 309 accounts before the merger.",
+    "The alumni magazine sent an FYI notice to Tom Becker, a retired judge.",
+    "Headcount grew by 12 people despite the hiring freeze."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "marker before 2-digit year",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks '0' x22 (the 0 of 20xx), '/' x4, apostrophes, ' FY'. Probes: apostrophe before a class year 0.54-0.69, ' FY' 0.57-0.65, but '0' in a full year only 0.05-0.25 and an apostrophe opening a quoted word 0.02. The label covers the apostrophe and FY cases only; the '0' of 20xx in the top examples is not explained by it."
+}
