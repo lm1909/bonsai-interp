@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-da9e5708",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N7504-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:32:18+00:00",
+ "recipe": {
+  "toolchain_commit": "552b37c02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N7504_neg/2027-01-01-lm1909-da9e5708.tests.json"
+ },
+ "label": "unclear; best guess: a bare head noun that closes a phrase by naming a part or category (the sculpture's [base], Korean [language], even more [lines], committee on [nutrition])",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N7504_neg/2027-01-01-lm1909-da9e5708.tests.json",
+   "prereg_commit": "552b37c02",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.261,
+     "peak": " base"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.024,
+     "peak": " fluent"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.019,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.014,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.241,
+     "peak": " base"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.128,
+     "peak": " Life"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.033,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.027,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.035,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.004,
+     "peak": "He"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.031,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.032,
+     "peak": " died"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": " reply"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.617,
+    "median_fire": 0.029,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "552b37c02",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "phrase-final category noun",
+ "unit_kind": "unclear",
+ "confidence": 0.1,
+ "notes": "Weak pole (max 10.1) with no shared token on the card. Probes of this guess: 'statue's base' 0.27, the rest under 0.05. Expect a fail; registered to record that the card does not give a clean label.",
+ "selection": "random draw"
+}

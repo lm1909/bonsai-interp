@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-c8e4b83a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N4788+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:32:32+00:00",
+ "recipe": {
+  "toolchain_commit": "552b37c02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N4788_pos/2027-01-01-lm1909-c8e4b83a.tests.json"
+ },
+ "label": "skin and pigmentation context (dermatology: melanoma, moles, dark spots, pigment, sunburn); the output direction promotes ' skin', ' pigment', ' melan', ' dermat'; other medical specialties do not fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N4788_pos/2027-01-01-lm1909-c8e4b83a.tests.json",
+   "prereg_commit": "552b37c02",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.614,
+     "peak": " melan"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.853,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.677,
+     "peak": " out"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.492,
+     "peak": " dermat"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.258,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.266,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.511,
+     "peak": " that"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.389,
+     "peak": " dermat"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " been"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " m"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": " skull"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.032,
+     "peak": " prone"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " fat"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.025,
+     "peak": " specialist"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.502,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "552b37c02",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "skin / dermatology context",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Probes: melanoma, skin-lightening and pigment sentences 0.53-0.97; matched cardiology and cholesterol sentences under 0.02.",
+ "selection": "random draw"
+}

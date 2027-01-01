@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-266b939d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N2573-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:32:19+00:00",
+ "recipe": {
+  "toolchain_commit": "552b37c02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N2573_neg/2027-01-01-lm1909-266b939d.tests.json"
+ },
+ "label": "an auxiliary or copula (' is', ' are', ' was', ' should') in inverted position right after a fronted phrase: 'In what ways is…', 'To what extent was…', 'Not only are…', 'When should…'; the same verbs in normal subject-verb order do not fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N2573_neg/2027-01-01-lm1909-266b939d.tests.json",
+   "prereg_commit": "552b37c02",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.751,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.661,
+     "peak": " were"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.752,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.328,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.633,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.651,
+     "peak": " should"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.455,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.892,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " coward"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.0,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.0,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " noon"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": " fish"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " tomatoes"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.0,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.656,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "552b37c02",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "inverted auxiliary after fronting",
+ "unit_kind": "contextual",
+ "confidence": 0.8,
+ "notes": "Probes: inverted ' is' / ' are' / ' was' 0.65-0.78; the same content in declarative order 0.00.",
+ "selection": "random draw"
+}

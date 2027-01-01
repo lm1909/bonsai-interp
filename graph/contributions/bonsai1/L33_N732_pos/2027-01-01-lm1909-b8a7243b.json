@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-b8a7243b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N732+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:31:29+00:00",
+ "recipe": {
+  "toolchain_commit": "552b37c02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N732_pos/2027-01-01-lm1909-b8a7243b.tests.json"
+ },
+ "label": "a word-opening fragment token that leaves the word unfinished: ' sh', '-s', '-h', ' unh' (sh|rouded, self-s|ufficient, long-h|aul, unh|inged); whole-word tokens of similar words do not fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N732_pos/2027-01-01-lm1909-b8a7243b.tests.json",
+   "prereg_commit": "552b37c02",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.669,
+     "peak": " sh"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.258,
+     "peak": " sh"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.455,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.272,
+     "peak": "-s"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.501,
+     "peak": "-h"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.123,
+     "peak": "-h"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.159,
+     "peak": " unh"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.014,
+     "peak": " spent"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " independent"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.01,
+     "peak": " far"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " teenagers"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " everyone"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " spent"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.265,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "552b37c02",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split word-start sh/-s/-h/unh",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Probes: ' sh' 0.61, '-s' 0.70, '-h' 0.61, ' unh' 0.51; matched sentences without a split under 0.02. Test words were checked against the tokenizer. The card also shows Cyrillic 'ас' (x5), which I did not probe, so the declared trigger covers only the Latin fragments. The - pole fires on ' reass', ' Ins', 'Ass' before -essment/-pection: the other side looks like 'fragment that opens an assessment/inspection word'.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " sh",
+   "-s",
+   "-h",
+   " unh"
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e24749a7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N10557-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:30:45+00:00",
+ "recipe": {
+  "toolchain_commit": "552b37c02",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N10557_neg/2027-01-01-lm1909-e24749a7.tests.json"
+ },
+ "label": "association-football (soccer) reporting: the words leading into a club + position/player mention ('signing of', 'on-loan', 'The former … forward', line-ups); not other sports or non-sport news",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N10557_neg/2027-01-01-lm1909-e24749a7.tests.json",
+   "prereg_commit": "552b37c02",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.483,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.48,
+     "peak": " midfielder"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.376,
+     "peak": " The"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.279,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.071,
+     "peak": " Cancel"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.332,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.273,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.501,
+     "peak": " forward"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": " signing"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " rookie"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.065,
+     "peak": " guard"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": " string"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.109,
+     "peak": " field"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " has"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.354,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "552b37c02",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "soccer club/player reporting",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probes: soccer transfer and match sentences 0.23-0.50; the same frames for basketball 0.06, politics and business under 0.01. The + pole is also sport-related (footballer, hurling), so this is one side of a within-sport distinction I have not pinned down.",
+ "selection": "random draw"
+}
