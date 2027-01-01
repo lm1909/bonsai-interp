@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-bda1b7dc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N5076-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:56:08+00:00",
+ "recipe": {
+  "toolchain_commit": "8dcd8195a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N5076_neg/2027-01-01-lm1909-bda1b7dc.tests.json"
+ },
+ "label": "the first byte-piece of a CJK character in the Unicode block U+6000-60FF (heart-radical characters sharing the UTF-8 prefix E6 80-83: 怪 性 思 情 想 悪 恋), mid-sentence; also the token ' Val'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N5076_neg/2027-01-01-lm1909-bda1b7dc.tests.json",
+   "prereg_commit": "8dcd8195a",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.01,
+     "peak": "怪"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.02,
+     "peak": "性格"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.003,
+     "peak": "思い出"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.592,
+     "peak": "情"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.003,
+     "peak": "我很"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.007,
+     "peak": "風"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.114,
+     "peak": "結"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.05,
+     "peak": "的感情"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": "映"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": "声"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": "写"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.144,
+     "peak": "心"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": "我很"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": "今年"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.144,
+     "peak": "結"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": "声音"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.547,
+    "median_fire": 0.015,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8dcd8195a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "CJK U+60xx first piece (怪 性 情 思)",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card peaks: ' Val' x10, partial-byte pieces x9, '情' x2, '的情' x2; the characters behind the partial pieces (性, 怪, 思, 情, 想) all lie in U+6000-60FF. Probe: '- 怪獣' 0.95, '情熱' 0.68, ' Val d'Isere' 0.50, 'Val Kilmer' 0.42; a sentence-initial 想 gave only 0.09; Japanese without these characters 0.00. Near misses keep Japanese/Chinese text, some with heart-radical characters outside the block (心, 忙, 感, 意).",
+ "selection": "random draw"
+}

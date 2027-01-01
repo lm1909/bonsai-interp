@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-63cfdeb8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N4334-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:55:18+00:00",
+ "recipe": {
+  "toolchain_commit": "8dcd8195a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N4334_neg/2027-01-01-lm1909-63cfdeb8.tests.json"
+ },
+ "label": "the predicate word right after a negation: 'wasn't| able', 'doesn't| matter', 'not| allowed' (strongest on ' able'; the same word without the negation stays quiet)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N4334_neg/2027-01-01-lm1909-63cfdeb8.tests.json",
+   "prereg_commit": "8dcd8195a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.889,
+     "peak": " able"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.809,
+     "peak": " able"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.891,
+     "peak": " matter"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.572,
+     "peak": " allowed"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.871,
+     "peak": " able"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.592,
+     "peak": " matter"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.833,
+     "peak": " able"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.537,
+     "peak": " allowed"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.15,
+     "peak": " able"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.069,
+     "peak": " able"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.079,
+     "peak": " matter"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.112,
+     "peak": " allowed"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.152,
+     "peak": " able"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.093,
+     "peak": " matter"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.257,
+     "peak": " able"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.16,
+     "peak": " stay"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.821,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8dcd8195a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "word after n't / not (able, matter)",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' able' x25, ' matter' x6, ' allowed' x1, all after a negation; flagged broad (1.1% reach 0.1 of max). Probe: 'wasn't able' 0.89, 'were able' 0.09, 'doesn't matter' 0.59, 'not allowed' 0.53, 'didn't manage' 0.47.",
+ "selection": "random draw"
+}

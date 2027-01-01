@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-41d52b01",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N5335-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:56:16+00:00",
+ "recipe": {
+  "toolchain_commit": "8dcd8195a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N5335_neg/2027-01-01-lm1909-41d52b01.tests.json"
+ },
+ "label": "the last piece of a Latin genus name in natural-history text (Dendro|ica, Darlington|ia, Ment|ha, F|icus, Sal|via)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N5335_neg/2027-01-01-lm1909-41d52b01.tests.json",
+   "prereg_commit": "8dcd8195a",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.113,
+     "peak": "ula"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.546,
+     "peak": "as"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.284,
+     "peak": "ium"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.109,
+     "peak": "us"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.159,
+     "peak": "ora"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.027,
+     "peak": "um"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.154,
+     "peak": "onia"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.051,
+     "peak": "erc"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " their"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.014,
+     "peak": " feed"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " grows"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.018,
+     "peak": " seen"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.01,
+     "peak": " rushes"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " shaded"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " its"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.134,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8dcd8195a",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "end of a Latin genus name",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks are the suffix pieces 'ia', 'ica', 'us', 'ella', 'ha' of genus names in botany and zoology text (one '.gov' outlier). Probe: 'Salvia' 0.94, 'the genus Sarracenia' 0.17, no genus name 0.01. Two near misses keep a Latin-looking '-ia' word that is not a genus.",
+ "selection": "random draw"
+}

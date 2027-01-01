@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-38b18c91",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N4453+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:55:44+00:00",
+ "recipe": {
+  "toolchain_commit": "8dcd8195a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N4453_pos/2027-01-01-lm1909-38b18c91.tests.json"
+ },
+ "label": "the last word of a long subject phrase that contains its own clause, right before the main verb: 'The mouthparts that they use to kill their prey| are ...'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N4453_pos/2027-01-01-lm1909-38b18c91.tests.json",
+   "prereg_commit": "8dcd8195a",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.631,
+     "peak": " rivers"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.286,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.265,
+     "peak": " anymore"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.391,
+     "peak": " grain"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.329,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.28,
+     "peak": " bread"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.691,
+     "peak": " reputation"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.332,
+     "peak": "unes"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.011,
+     "peak": " rely"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": " trouble"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": " still"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.044,
+     "peak": " bas"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " guide"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " kne"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.023,
+     "peak": " reputation"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.005,
+     "peak": " up"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.331,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8dcd8195a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "end of heavy subject, before main verb",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: no single token; peaks ('prey', 'classroom', 'study', 'anymore', a closing quote, a comma) each close a long subject just before 'is/are'. Probe: 0.53, 0.27, 0.48 on three new heavy subjects; 0.08 and 0.01 when the same content is a plain clause.",
+ "selection": "random draw"
+}
