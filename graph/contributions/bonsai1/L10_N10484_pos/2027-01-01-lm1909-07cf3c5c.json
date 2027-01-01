@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-07cf3c5c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N10484+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:09:21+00:00",
+ "recipe": {
+  "toolchain_commit": "ddbccad24",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N10484_pos/2027-01-01-lm1909-07cf3c5c.tests.json"
+ },
+ "label": "early-childhood age ranges: 'from birth to', 'under' fives, ages in ' months' (for children)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N10484_pos/2027-01-01-lm1909-07cf3c5c.tests.json",
+   "prereg_commit": "ddbccad24",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.633,
+     "peak": " birth"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.492,
+     "peak": " birth"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.791,
+     "peak": " months"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.321,
+     "peak": " months"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.39,
+     "peak": " under"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.605,
+     "peak": " birth"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.398,
+     "peak": " months"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.553,
+     "peak": " under"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.151,
+     "peak": " nursery"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.085,
+     "peak": " public"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.121,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.259,
+     "peak": " toddlers"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " children"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.356,
+     "peak": " babies"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.265,
+     "peak": " infants"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.1,
+     "peak": " in"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.522,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ddbccad24",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "early-childhood age range",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Near misses keep the children/nursery topic and drop the age range.",
+ "selection": "random draw"
+}
