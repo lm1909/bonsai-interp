@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b6c9c841",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N4170+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:18:53+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N4170",
+   "pole": "+",
+   "label": "the full stop that ends a prose sentence before the next sentence or line (dense pole)",
+   "fire": [
+    "The ferry leaves at noon from the old harbour.\nTickets are sold at the kiosk.",
+    "Her brother had a fair claim to the farm. But more than that, he had the keys.",
+    "The lake is about two miles wide and ringed by pines. The wind there changes quickly.",
+    "Ask your pharmacist if the rash does not fade.\nHow to store the cream",
+    "A licence is needed to fish in the reservoir.\nBoats can be hired at the dam.",
+    "The committee met on Tuesday and approved the budget. Work will start in March.",
+    "The bakery opens at six and sells out by nine. Regulars know to come early.",
+    "The castle was rebuilt after the fire of 1820.\nGuided tours run every hour."
+   ],
+   "quiet": [
+    "The ferry leaves at noon from the old harbour and tickets are sold at the kiosk",
+    "Her brother had a fair claim to the farm, but more than that, he had the keys",
+    "The lake, about two miles wide and ringed by pines, has wind that changes quickly",
+    "Ask your pharmacist if the rash does not fade and how to store the cream",
+    "A licence is needed to fish in the reservoir, and boats can be hired at the dam",
+    "The committee met on Tuesday, approved the budget and agreed to start work in March",
+    "The bakery opens at six, sells out by nine and regulars know to come early",
+    "The castle, rebuilt after the fire of 1820, has guided tours that run every hour"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "sentence-final full stop",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags the pole dense (18.7% of tokens reach 0.1 of max) with a gate-closed echo regime of 100%; the top examples peak on '.' and '.\\n'. In 6 probes the full stop never was the peak (peaks 0.10-0.23 on ordinary words). This test records the density honestly and is expected to fail."
+}

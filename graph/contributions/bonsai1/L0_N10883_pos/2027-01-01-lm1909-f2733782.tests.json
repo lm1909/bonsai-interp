@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-f2733782",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N10883+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:18:53+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N10883",
+   "pole": "+",
+   "label": "the hiragana み where it is its own token (書いて|み|よう, 住|み|やすい, 身だしな|み), not where it is merged into a longer piece (みたい, 休み)",
+   "fire": [
+    "この町は静かで、とても住みやすいと思います。",
+    "来年は日記を書いてみようと考えています。",
+    "彼女は小さな笑みを浮かべて手を振った。",
+    "泥棒は夜中に絵を盗み出した。",
+    "実際に行ってみれば、その良さが分かるでしょう。",
+    "この機械の仕組みを先生が説明してくれた。",
+    "彼は言ってみれば、チームの心臓のような存在だ。",
+    "面接の前には身だしなみを整えておきましょう。"
+   ],
+   "quiet": [
+    "この町は静かで、とても暮らしやすいと思います。",
+    "来年は日記を書きたいと考えています。",
+    "週末は海を見てみたいと思っています。",
+    "休みの日には楽しみにしていた本を読みます。",
+    "彼女は小さく手を振って帰っていった。",
+    "この料理は私の好みの味です。",
+    "泥棒は夜中に絵を持ち去った。",
+    "足の痛みが強いので病院へ行きます。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "token み alone",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: 'み' is the peak in 21 of the top 32. Probes: 身だしな|み 0.76; merged みました 0.00, 読み 0.02. The card flags the pole broad (1.2% of tokens reach 0.1 of max). Near misses keep the topic and contain み only inside merged pieces, or not at all."
+}
