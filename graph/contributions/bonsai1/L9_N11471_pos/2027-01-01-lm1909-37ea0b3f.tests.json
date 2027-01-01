@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-37ea0b3f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N11471+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:20:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L9/N11471",
+   "pole": "+",
+   "label": "'css' as an identifier or file extension inside code or markup (css = [], main.css, text/css)",
+   "fire": [
+    "    scripts = []\n    css = []\n    for f in files:\n        css.append(f)",
+    "<head>\n<link rel=\"stylesheet\" href=\"theme/site.css\">\n</head>",
+    "def build(page):\n    html = render(page)\n    css = load_styles(page)\n    return html, css",
+    "    paths = {\n        'js': 'static/app.js',\n        'css': 'static/app.css',\n    }",
+    "import os\n\ncss_dir = os.path.join(base, 'css')\nfiles = os.listdir(css_dir)",
+    "<style type=\"text/css\">\nbody { margin: 0; }\n</style>",
+    "    response = client.get('/assets/print.css')\n    assert response.status_code == 200",
+    "const css = require('./styles/layout.css');\nmodule.exports = css;"
+   ],
+   "quiet": [
+    "    scripts = []\n    images = []\n    for f in files:\n        images.append(f)",
+    "<head>\n<script src=\"theme/site.js\"></script>\n</head>",
+    "def build(page):\n    html = render(page)\n    data = load_tables(page)\n    return html, data",
+    "    paths = {\n        'js': 'static/app.js',\n        'img': 'static/logo.png',\n    }",
+    "import os\n\nlog_dir = os.path.join(base, 'logs')\nfiles = os.listdir(log_dir)",
+    "<script type=\"text/javascript\">\nvar margin = 0;\n</script>",
+    "    response = client.get('/assets/print.pdf')\n    assert response.status_code == 200",
+    "const fs = require('fs');\nmodule.exports = fs;"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "css in code",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card flags the gate-closed regime (78% echo) and a low max (5.16). Top examples: ' css' variable, '.css' paths, <style>. Probes: '.css' in a link tag 0.92, 'css = []' 0.56; 'css' in prose 0.09; the same code with other names 0.03."
+}
