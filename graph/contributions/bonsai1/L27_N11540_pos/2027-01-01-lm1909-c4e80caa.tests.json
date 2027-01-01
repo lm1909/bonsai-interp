@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-c4e80caa",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N11540+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:21:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N11540",
+   "pole": "+",
+   "label": "the first digit of a threshold value after 'higher than' in a clinical reading (blood pressure higher than 1|60 mm Hg); weak elsewhere; the - pole is the lower side ('below', 'less than', 'as low as')",
+   "fire": [
+    "Adults with a diastolic pressure higher than 95 mm Hg were referred to the clinic.",
+    "Patients whose systolic pressure was higher than 150 mm Hg received the second drug.",
+    "Children with a fasting glucose higher than 126 mg/dL were tested again.",
+    "Men with a resting pulse higher than 110 beats per minute were excluded.",
+    "Anyone with a temperature higher than 39 degrees was kept overnight.",
+    "Women with a cholesterol level higher than 240 mg/dL were offered statins.",
+    "Those with a systolic reading higher than 180 mm Hg were admitted at once.",
+    "Infants with a bilirubin level higher than 15 mg/dL were given light therapy."
+   ],
+   "quiet": [
+    "Adults with a diastolic pressure lower than 95 mm Hg were sent home from the clinic.",
+    "Patients whose systolic pressure was below 150 mm Hg stayed on the first drug.",
+    "Children with a fasting glucose under 126 mg/dL were not tested again.",
+    "Men with a resting pulse lower than 110 beats per minute were included.",
+    "Anyone with a temperature below 39 degrees was sent home.",
+    "Women with a cholesterol level lower than 240 mg/dL were given diet advice.",
+    "Those with a systolic reading as low as 80 mm Hg were admitted at once.",
+    "Infants with a bilirubin level less than 15 mg/dL were sent home."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "number after 'higher than'",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: peaks ' ' x11 and digits, in 'greater than 500', 'higher than 110 mm Hg', 'largest range is 6', range ends; output promotes ' descending', ' reverse' and suppresses ' minimum', ' ascending'. Probes were weak: 'higher than 160 mm Hg' 0.31, 'higher than 140' 0.21; 'greater than 500 units' 0.02, 'above 120 km/h' 0.05, 'more than 300' 0.00, 'less than 500' 0.00, ranges 0.07-0.09. An upper-versus-lower distinction is what the two poles and the logit effect suggest, but only the clinical 'higher than' form fired in probes."
+}

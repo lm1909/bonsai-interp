@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-03d20eb9",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N5404+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:21:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L30/N5404",
+   "pole": "+",
+   "label": "a token just before the text trails off: the object noun in an '-ing X...' progress message (print(\"Parsing stations data...\")) and ' just' in 'I just [broke down / went to pieces]'; output suppresses the ellipsis token itself",
+   "fire": [
+    "print(\"Reading sensor log...\")\nlog = read_log(path)",
+    "print(\"Parsing order table...\")\ntable = parse(raw)",
+    "print(\"Saving result file...\")\nsave(result, out_path)",
+    "print(\"Checking input data...\")\ncheck(data)",
+    "When the doctor told us, I just fell to my knees and cried.",
+    "He walked in with the flowers and I just burst into tears.",
+    "They read her name out and she just stood there shaking.",
+    "I opened the letter and I just lost it completely."
+   ],
+   "quiet": [
+    "print(\"Sensor log was read.\")\nlog = read_log(path)",
+    "print(\"Order table parsed\")\ntable = parse(raw)",
+    "print(\"Result file saved.\")\nsave(result, out_path)",
+    "print(\"Input data is valid\")\ncheck(data)",
+    "When the doctor told us, I thanked him and drove home.",
+    "He walked in with the flowers and I put them in a vase.",
+    "They read her name out and she walked up to the stage.",
+    "I opened the letter and I read it twice at the table."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before a trailing-off / '...'",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: no single token (' just' x4, ' stations', ' file', ' ago'); output suppresses '...', '…'. Probes: print(\"Fetching user records...\") 0.63, print(\"Loading config file...\") 0.46, logger.info(\"Downloading model weights...\") 0.29, 'I just fell apart' 0.45, 'I just broke down' 0.43; print(\"Loaded config file.\") 0.06, echo \"Cleaning build directory...\" 0.09, 'A long time ago, in' 0.01. Two triggers that I join by the ellipsis; the list may be all that holds."
+}

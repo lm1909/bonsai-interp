@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-3d0bb3d2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N1213+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:21:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N1213",
+   "pole": "+",
+   "label": "broad low-level unit; best guess from the card: the sentence-final period that ends a line or paragraph ('.' followed by a newline)",
+   "fire": [
+    "The bus left the station a few minutes late.\nMost of the seats were already taken by students.",
+    "Pour the batter into the tin and smooth the top.\nBake it for forty minutes on the middle shelf.",
+    "The museum opened a new wing last spring.\nIt holds paintings from the nineteenth century.",
+    "Our cat sleeps by the window all afternoon.\nShe only wakes up when the children come home.",
+    "The engineers tested the bridge for three weeks.\nThey found no cracks in any of the cables.",
+    "Rain fell on the valley for most of the night.\nBy morning the stream had doubled in width.",
+    "The library closes early during the summer months.\nBooks can still be returned through the slot outside.",
+    "He packed two shirts and an old map.\nThe train to the coast left before sunrise."
+   ],
+   "quiet": [
+    "The bus left the station a few minutes late, and most of the seats were already taken by students",
+    "Pour the batter into the tin, smooth the top and bake it for forty minutes on the middle shelf",
+    "The museum opened a new wing last spring that holds paintings from the nineteenth century",
+    "Our cat sleeps by the window all afternoon and only wakes up when the children come home",
+    "The engineers tested the bridge for three weeks and found no cracks in any of the cables",
+    "Rain fell on the valley for most of the night, so by morning the stream had doubled in width",
+    "The library closes early during the summer months, but books can still be returned through the slot outside",
+    "He packed two shirts and an old map before the train to the coast left at sunrise"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense; line-final period?",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags it broad (6.9% of tokens reach 0.1 of max, max only 2.84, gate-closed regime 100%); top 32 peak on '.\\n' x20. But probes gave 0.23 on ' on' whether or not the text had a period or a newline, so this test is expected to fail; it records the density."
+}

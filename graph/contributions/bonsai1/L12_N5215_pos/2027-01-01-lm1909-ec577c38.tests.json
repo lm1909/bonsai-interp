@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-ec577c38",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N5215+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:21:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N5215",
+   "pole": "+",
+   "label": "in statistical or numerical-computing text, the token that names a derived quantity or transform being applied (standard deviation of the longest run, Cos|ine drift model, exp(-…), 'amplitude of'); the - pole is the word 'distribution(s)' / '_dist'",
+   "fire": [
+    "The standard deviation of the longest waiting time is roughly the square root of n.",
+    "The expected length of the longest gap grows like the log of the sample size.",
+    "window = Enum(\"Cosine\", \"Gaussian\", \"Flat\")",
+    "weights = np.exp(-dist ** 2 / scale)  # amplitude of each kernel term",
+    "The variance of the largest order statistic shrinks as one over n squared.",
+    "kernel = Choice(\"Sine\", \"Cosine\", \"Ramp\")",
+    "decay = torch.exp(-rate * t)  # amplitude of the damped component",
+    "The standard error of the shortest interval is about one over the log of q."
+   ],
+   "quiet": [
+    "The opening hours of the longest pier are printed on the sign by the gate.",
+    "The owner of the longest boat in the harbour lives above the bakery.",
+    "colour = Enum(\"Crimson\", \"Teal\", \"Ivory\")",
+    "names = sorted(guests)  # order of each table card",
+    "The garden of the largest house on the street is open on Sundays.",
+    "pet = Choice(\"Rabbit\", \"Parrot\", \"Turtle\")",
+    "label = title.upper()  # heading of the printed page",
+    "The keeper of the shortest lighthouse is said to be the oldest on the coast."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "stat/numeric transform terms",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: no single token ('.exp' x3, ' of' x2, '_norm' x2, ' amplitude', 'imization'). Probes: 'standard deviation of the longest streak' 0.60, Enum(\"Cosine\", ...) 0.39, np.exp(-x ** 2) 0.27, 'antilog can be taken of' 0.18; 'normal distribution with unit variance' 0.07, non-technical 0.03. A loose context label; I could not find one trigger."
+}
