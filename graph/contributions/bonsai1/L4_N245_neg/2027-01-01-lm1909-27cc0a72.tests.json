@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-27cc0a72",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N245-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:05:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N245",
+   "pole": "-",
+   "label": "hash-algorithm names: the tokens ' SHA' / ' sha' / 'HA' (SHA1, SHA256, sha512) and the '5' of md5 / MD5",
+   "fire": [
+    "The installer verifies each package against its SHA256 digest.",
+    "Older certificates signed with SHA1 are no longer trusted by browsers.",
+    "Passwords were stored as unsalted MD5 strings in the old database.",
+    "import hashlib\nh = hashlib.sha512(payload).hexdigest()",
+    "The release notes list an MD5 value for every download.",
+    "Git identifies each commit by the SHA1 of its contents.",
+    "key = hashlib.md5(url.encode()).hexdigest()",
+    "The token is signed using HMAC with SHA384 by default."
+   ],
+   "quiet": [
+    "The installer verifies each package against its GPG signature.",
+    "Older certificates signed with 1024-bit RSA are no longer trusted by browsers.",
+    "Passwords were stored as plain Base64 strings in the old database.",
+    "import zlib\nh = zlib.compress(payload).hex()",
+    "The release notes list an AES key length for every build.",
+    "Git identifies each branch by the name of its ref.",
+    "key = base64.b64encode(url.encode()).decode()",
+    "The token is encrypted using RSA with OAEP padding by default."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "SHA / MD5 hash names",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card: 'HA' x12, '5' x8 (after md/MD), ' SHA' x6, ' sha' x2. Probe: SHA256 0.72, SHA1 0.77, md5 0.80 and 0.45, .sha256 0.66; RSA 0.01, 'Shakira' 0.00. Leak to the topic word: 'CRC checksum' 0.41 (peak ' checksum'), so the near misses keep the crypto / integrity topic without a hash name. The + pole is a weak gate-closed echo on ' shaft' and '_key' (max 1.66)."
+}

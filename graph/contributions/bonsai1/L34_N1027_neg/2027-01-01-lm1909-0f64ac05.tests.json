@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-0f64ac05",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N1027-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:05:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N1027",
+   "pole": "-",
+   "label": "the token just before an expected leg/hip-region body-part word (fore|lock, fore|legs, one | leg, left | hip, cattle | bone): predicts a limb or hip word next",
+   "fire": [
+    "The mare reared up and pawed the air with her forelegs.",
+    "The groom caught the pony by the forelock and led it out.",
+    "The heron stood on one leg in the shallow water.",
+    "The X-ray showed a hairline fracture in her left hip.",
+    "Hop ten times on one leg, then switch to the other.",
+    "The vet found swelling in the calf's left hind leg.",
+    "The needle was carved from reindeer bone and polished smooth.",
+    "The wrestler shifted his weight from one leg to the other and lunged."
+   ],
+   "quiet": [
+    "The mare reared up and pawed the air with a loud foreboding snort.",
+    "The groom caught the pony by surprise and led it out.",
+    "The heron stood on one side of the shallow pond.",
+    "The X-ray showed a hairline crack in the left panel.",
+    "Hop ten times on one square, then move to the next.",
+    "The vet found the calf's left ear tag in the straw.",
+    "The needle was carved from reindeer country driftwood and polished smooth.",
+    "The speaker shifted the topic from one tax to the other and sighed."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before leg/hip word",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks on '-', ' fore', newline, quotes - the token before 'wingspan', 'flanks', 'forelock', 'one-leg', 'bone'; the - pole's output promotes ' hip', ' leg', ' fem', ' hips' (the + pole suppresses them and fires on Spanish 'de cadera'). Probe: 'by the fore|lock' 0.81, 'from one | leg' 0.77, 'cattle | bone' 0.68, 'its left | hip' 0.44, 'his | thigh' 0.29, 'the right | knee' 0.21; 'Turn left at the corner' 0.00, 'left wall' 0.08."
+}

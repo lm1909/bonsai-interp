@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-12c91970",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N2726-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:05:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N2726",
+   "pole": "-",
+   "label": "negating word-pieces that build a longer word: ' not' as the first piece of German 'notwendig(e)' and the CJK token '不可' ('not-able'); plain English ' not' and German 'nicht' stay quiet",
+   "fire": [
+    "Wir glauben, dass eine gründliche Prüfung der Unterlagen notwendig ist.",
+    "Die Meinung des Autors ist nicht notwendigerweise die Meinung des Verlags.",
+    "Für diese Reise sind keine besonderen Impfungen notwendig, sagte der Arzt.",
+    "Der Vorstand hält die notwendigen Änderungen für dringend.",
+    "法院认为该项请求缺乏依据，因此宣布这一部分不可受理。",
+    "セール品につき、お客様都合による返品不可となっております。",
+    "对古人来说，大海的另一边是一个完全不可知的世界。",
+    "開封後の商品は交換不可とさせていただきます。"
+   ],
+   "quiet": [
+    "Wir glauben, dass eine gründliche Prüfung der Unterlagen sinnvoll ist.",
+    "Die Meinung des Autors ist nicht immer die Meinung des Verlags.",
+    "Für diese Reise sind keine besonderen Impfungen vorgesehen, sagte der Arzt.",
+    "Der Vorstand hält die geplanten Änderungen für dringend.",
+    "法院认为该项请求依据充分，因此宣布这一部分予以受理。",
+    "セール品につき、お客様都合による返品も承っております。",
+    "对古人来说，大海的另一边不是一个熟悉的世界。",
+    "The opened goods are not eligible and we do not exchange them."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' not'(wendig) / 不可 piece",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: '不可' x11, ' not' x7 (all German not|wendig), ' 없' x7; gate-closed leak regime 97%, max 3.09. The + pole is German ' nicht', so the unit as a whole marks non-English negation, with the two poles on different tokens. Probe: 'nicht notwendigerweise' 0.83, 返品不可 0.74, 申诉不可受理 0.39, 'Es ist notwendig' 0.21; English 'does not' 0.05, 'did not' 0.00, 不是 -0.01, Korean 없 0.11-0.13 (too weak to include). Early layer, so tested as bare tokens in context."
+}

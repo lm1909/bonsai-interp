@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-2a879c04",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N12084-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:05:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N12084",
+   "pole": "-",
+   "label": "the word-start fragment ' cl' when the tokenizer splits a rarer cl- word (cl|unky, cl|umps, cl|od, cl|audication); whole-token cl- words (clumsy, clergy, class, clear) stay quiet",
+   "fire": [
+    "After ten minutes of walking, the claudication in his legs returned.",
+    "The laptop felt clunky next to the newer models.",
+    "Break up any clumps of flour before adding the milk.",
+    "The plough turned up heavy clods of wet clay.",
+    "Her hair had clumped together in the rain.",
+    "The old elevator clunked to a halt between floors.",
+    "Most of the songs are great, but there are two clunkers on the album.",
+    "He kicked a clod across the furrow and kept walking."
+   ],
+   "quiet": [
+    "After ten minutes of walking, the cramp in his legs returned.",
+    "The laptop felt clumsy next to the newer models.",
+    "Break up any classes of flour before adding the milk.",
+    "The plough turned up heavy clay and wet cloth.",
+    "Her hair had clearly grown longer in the rain.",
+    "The old elevator climbed slowly and closed its doors.",
+    "Most of the songs are great, but there are two classics on the album.",
+    "He kicked a clock across the floor and kept walking."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' cl' word-start fragment",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: ' cl' x17 of top 32, also ' w' x7. Probe: claudication 0.83, clod 0.74, clumpy 0.70, clunker 0.47, but clomped 0.18, clavicle 0.15, cloying 0.07; clumsy/clergy/class (single tokens) <0.1. Strongest on cl+u/o/au continuations (clunk-, clump-, clod, claud-), so the fire items use those. ' w' fragments (wry/wobbly 0.53) also fire and are not tested here."
+}

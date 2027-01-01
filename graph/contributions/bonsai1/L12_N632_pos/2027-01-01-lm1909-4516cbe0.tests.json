@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-4516cbe0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N632+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:05:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N632",
+   "pole": "+",
+   "label": "dictionary / vocabulary talk: the words ' Dictionary', ' dictionaries', ' vocabulary', ' words' (as items of a language) and grammar terms like ' conjugations'",
+   "fire": [
+    "She checked the spelling in the Merriam-Webster Dictionary before printing.",
+    "By age six, most children know several thousand words of their language.",
+    "Reading widely is the best way to build vocabulary in a second language.",
+    "The library keeps its dictionaries and grammar books on the top shelf.",
+    "Latin verbs are grouped into four conjugations and nouns into five declensions.",
+    "The phrase first appeared in the Dictionary of American Regional English.",
+    "The quiz tests vocabulary as well as the meanings of idioms.",
+    "Each lesson introduces twenty new words and two irregular conjugations."
+   ],
+   "quiet": [
+    "She checked the schedule in the Merriam-Webster office before printing.",
+    "By age six, most children own several thousand toys of their own.",
+    "Walking daily is the best way to build stamina in a second season.",
+    "The library keeps its atlases and train timetables on the top shelf.",
+    "Roman roads are grouped into four districts and bridges into five regions.",
+    "The recipe first appeared in the Cookbook of American Regional Cuisine.",
+    "The quiz tests geography as well as the capitals of nations.",
+    "Each lesson introduces twenty new maps and two unusual islands."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dictionary & vocabulary words",
+ "unit_kind": "sparse feature",
+ "confidence": 0.3,
+ "notes": "Card: very sparse (0.013% of tokens reach 0.1 of max); the max of 19.62 is one outlier on code ('Ei(' in a sympy assert), the next examples are 6.6-8.3 on ' Dictionary', ' words', ' vocabulary', 'long conjugations'. The - pole is the same topic on different tokens ('how do you say', ' express', ' concept', ' for' in 'word for'): + seems to be the lexicon as a thing, - the act of putting something into words. Probe: all on-topic sentences 0.10-0.24 (short conjugations 0.24, Oxford English Dictionary 0.20, vocabulary 0.18), off-topic 0.00-0.02, and the code outlier did not reproduce (0.04). Expect separation but a median under 0.20: likely fails on strength because the scale is set by the outlier."
+}
