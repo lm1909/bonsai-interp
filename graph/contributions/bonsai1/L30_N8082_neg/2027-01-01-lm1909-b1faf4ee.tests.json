@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-b1faf4ee",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N8082-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:34:54+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L30/N8082",
+   "pole": "-",
+   "label": "a colon whose content continues on the same line: ':' introducing an inline list or answer ('The results: 42% said…', 'in the following ways: summary, assessment…')",
+   "fire": [
+    "The survey asked which pet people preferred, and the results: 48% chose dogs, 39% chose cats and the rest had no view.",
+    "The first few prime numbers are easy to remember: 2, 3, 5, 7, 11 and 13.",
+    "Students responded to the essay in the following ways: summary, criticism, comparison and personal reflection.",
+    "When the alarm sounds, which of these are you most likely to do: leave at once, finish your work, or wait for others?",
+    "The recipe needs only four ingredients: flour, butter, sugar and a pinch of salt.",
+    "Consider the sequence of numbers whose squares end in the digit six: 4, 6, 14, 16, 24 and so on.",
+    "How much of a normal shift does the driver spend: sitting, lifting, or walking between stops?",
+    "The committee reached three conclusions: the bridge is safe, the road needs repair, and the toll should end."
+   ],
+   "quiet": [
+    "The survey asked which pet people preferred, and 48% chose dogs while 39% chose cats and the rest had no view.",
+    "The first few prime numbers, such as 2, 3, 5, 7, 11 and 13, are easy to remember.",
+    "Students responded to the essay with summary, criticism, comparison and personal reflection.",
+    "When the alarm sounds, most people leave at once, though a few finish their work or wait for others.",
+    "The recipe needs only flour, butter, sugar and a pinch of salt.",
+    "The numbers 4, 6, 14, 16 and 24 all have squares that end in the digit six.",
+    "The driver spends most of a normal shift sitting, with some lifting and walking between stops.",
+    "The committee concluded that the bridge is safe, that the road needs repair, and that the toll should end."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "colon before inline list",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card only. 26 of the top 32 peaks are ':'. This pole's output direction suppresses ':\\n' and promotes a plain continuation, while the + pole sits on the word before a colon that ends the line. Near misses say the same thing with no colon."
+}
