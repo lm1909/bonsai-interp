@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-4de3b17d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N6576+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:47:35+00:00",
+ "recipe": {
+  "toolchain_commit": "c127a920e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N6576_pos/2027-01-01-lm1909-4de3b17d.tests.json"
+ },
+ "label": "the point where a repetition is about to be named: asking someone to say it again, doing something a second time or over again (the output promotes 'repeat', 'twice')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N6576_pos/2027-01-01-lm1909-4de3b17d.tests.json",
+   "prereg_commit": "c127a920e",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.887,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.181,
+     "peak": " said"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.821,
+     "peak": " over"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.739,
+     "peak": " it"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.298,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.747,
+     "peak": " fourth"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.158,
+     "peak": " thing"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.193,
+     "peak": " twice"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.081,
+     "peak": " I"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.095,
+     "peak": " often"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.242,
+     "peak": " I"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.104,
+     "peak": " back"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.297,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.235,
+     "peak": " she"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.061,
+     "peak": "se"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.027,
+     "peak": " go"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.743,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c127a920e",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "about to repeat / do twice",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "card only; activation peaks on the token just before the repetition word, so fire items keep that word in place",
+ "selection": "random draw"
+}

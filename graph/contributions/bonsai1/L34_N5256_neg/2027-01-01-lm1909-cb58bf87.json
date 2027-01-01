@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-cb58bf87",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N5256-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:46:45+00:00",
+ "recipe": {
+  "toolchain_commit": "c127a920e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N5256_neg/2027-01-01-lm1909-cb58bf87.tests.json"
+ },
+ "label": "a word-initial G/g piece (or Korean 가) that starts a longer word the model must finish, e.g. 'G'+'erald', ' g'+'aff'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N5256_neg/2027-01-01-lm1909-cb58bf87.tests.json",
+   "prereg_commit": "c127a920e",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.486,
+     "peak": " g"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.492,
+     "peak": " G"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.254,
+     "peak": " G"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.076,
+     "peak": " Ga"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.222,
+     "peak": " Ger"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.21,
+     "peak": " g"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.087,
+     "peak": " G"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.494,
+     "peak": " 가"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.057,
+     "peak": " rig"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.067,
+     "peak": "igm"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.088,
+     "peak": " Pe"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.187,
+     "peak": " R"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.096,
+     "peak": " fil"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": "ist"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.027,
+     "peak": "사는"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.238,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c127a920e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "word-initial G piece",
+ "unit_kind": "lexical",
+ "confidence": 0.3,
+ "notes": "card only; the + pole also peaks on G pieces, so the split between the poles is unclear from the card",
+ "selection": "random draw"
+}

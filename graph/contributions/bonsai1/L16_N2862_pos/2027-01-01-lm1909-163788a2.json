@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-163788a2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N2862+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:45:50+00:00",
+ "recipe": {
+  "toolchain_commit": "c127a920e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N2862_pos/2027-01-01-lm1909-163788a2.tests.json"
+ },
+ "label": "the first piece of a check name right after 'pylint: disable=' in a Python comment (invalid-name, useless-…, undefined-…, no-member)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N2862_pos/2027-01-01-lm1909-163788a2.tests.json",
+   "prereg_commit": "c127a920e",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.939,
+     "peak": "invalid"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.698,
+     "peak": "undefined"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.857,
+     "peak": "less"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.438,
+     "peak": "=no"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.923,
+     "peak": "invalid"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.621,
+     "peak": "=b"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.538,
+     "peak": "unused"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.946,
+     "peak": "invalid"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.037,
+     "peak": "(__"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.015,
+     "peak": "(self"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.017,
+     "peak": "):\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.053,
+     "peak": " urllib"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " name"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.126,
+     "peak": " E"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.028,
+     "peak": " arguments"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.225,
+     "peak": ".matrix"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.777,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c127a920e",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pylint disable check name",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "card only; near misses keep the code and swap the pylint comment for another comment (noqa, type: ignore, prose)",
+ "selection": "random draw"
+}
