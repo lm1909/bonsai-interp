@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-7e3afdc6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N633-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T03:04:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N633",
+   "pole": "-",
+   "label": "opening of a file or module description in a code docstring ('This file implements', 'Changes:') (best guess; top examples are mixed)",
+   "fire": [
+    "class GridView(Widget):\n    \"\"\"This file implements the grid view widget used by the editor.\"\"\"",
+    "# parser.py\n\"\"\"This file contains the tokenizer and the recursive descent parser.\"\"\"",
+    "__doc__ = \"\"\"Logging helpers.\n\nChanges: we now rotate the log files every night.\n\"\"\"",
+    "class MenuBar(Frame):\n    \"\"\"This file implements the menu bar and its keyboard shortcuts.\"\"\"",
+    "# network.py\n\"\"\"This file defines the socket wrappers used by the client.\"\"\"",
+    "__doc__ = \"\"\"Caching layer.\n\nChanges: we now expire entries after ten minutes.\n\"\"\"",
+    "class TreeView(Widget):\n    \"\"\"This file implements the tree view widget for the file browser.\"\"\"",
+    "# storage.py\n\"\"\"This file provides the database session and the models.\"\"\""
+   ],
+   "quiet": [
+    "class GridView(Widget):\n    def resize(self, width, height):\n        self.width = width",
+    "# parser.py\ndef parse(tokens):\n    return build_tree(tokens, 0)",
+    "__version__ = \"2.4.1\"\n\nLOG_DIR = \"/var/log/app\"\nMAX_FILES = 7",
+    "class MenuBar(Frame):\n    def add_item(self, name, callback):\n        self.items[name] = callback",
+    "# network.py\ndef connect(host, port):\n    return socket.create_connection((host, port))",
+    "CACHE_SECONDS = 600\n\ndef expire(entries, now):\n    return [e for e in entries if e.time > now]",
+    "class TreeView(Widget):\n    def expand(self, node):\n        node.open = True",
+    "# storage.py\ndef save(session, model):\n    session.add(model)\n    session.commit()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "docstring self-description",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card shows no single token and no clear context: an Arabic clitic, ' showing', 'photo', ' file' in 'This file implements', 'Changes:', ' current'. The top example (19.75) is far above the rest (about 11-12). The test records a best guess from two of the code examples."
+}

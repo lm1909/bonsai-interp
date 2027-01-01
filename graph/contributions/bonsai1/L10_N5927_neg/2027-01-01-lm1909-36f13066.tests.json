@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-36f13066",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N5927-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T03:04:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N5927",
+   "pole": "-",
+   "label": "heap or priority-queue code: tokens introducing what goes on the heap ('heapq with (', 'heappush(fringe,(', 'priority queue')",
+   "fire": [
+    "import heapq\n\ndist = {}  # final distances\nfringe = []  # use heapq with (distance, node) tuples\nheapq.heappush(fringe, (0, source))",
+    "def test_pop_on_empty_raises():\n    \"\"\"Test pop method on new priority queue raises error.\"\"\"\n    from priorityq import PriorityQ",
+    "import heapq\n\nqueue = []  # heapq with (priority, task) pairs\nfor task in tasks:\n    heapq.heappush(queue, (task.priority, task))",
+    "while fringe:\n    (d, v) = heapq.heappop(fringe)\n    for w in graph[v]:\n        heapq.heappush(fringe, (d + cost[v][w], w))",
+    "class PriorityQueue:\n    \"\"\"A priority queue built on heapq with (priority, item) entries.\"\"\"\n    def __init__(self):\n        self.heap = []",
+    "import heapq\n\nopen_set = []  # heapq with (f_score, position) tuples\nheapq.heappush(open_set, (0, start))",
+    "def push(self, item, priority):\n    \"\"\"Insert item into the priority queue.\"\"\"\n    heapq.heappush(self.heap, (priority, item))",
+    "events = []  # a heapq with (time, event) tuples\nheapq.heappush(events, (now + delay, callback))\nwhen, event = heapq.heappop(events)"
+   ],
+   "quiet": [
+    "import json\n\ndist = {}  # final distances\nnames = []  # list of node names\nnames.append(source)",
+    "def test_read_on_empty_raises():\n    \"\"\"Test read method on new config file raises error.\"\"\"\n    from settings import Config",
+    "import random\n\ndeck = []  # cards as strings\nfor card in cards:\n    deck.append(card.name)",
+    "while lines:\n    line = lines.pop()\n    for word in line.split():\n        counts[word] = counts.get(word, 0) + 1",
+    "class Inventory:\n    \"\"\"A simple inventory built on a dict of names and counts.\"\"\"\n    def __init__(self):\n        self.items = {}",
+    "import math\n\npoints = []  # coordinates as floats\npoints.append(math.sqrt(x * x + y * y))",
+    "def add(self, item, label):\n    \"\"\"Insert item into the lookup table.\"\"\"\n    self.table[label] = item",
+    "seen = set()  # names already printed\nseen.add(user.name)\nif other.name in seen:\n    print(other.name)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "heap / priority queue code",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: very sparse pole (0.005% above 0.1 of max); the four strongest examples are all heapq or priority-queue code, then a drop from 19 to 10 on unrelated prose. Near misses are similar Python with lists, dicts and sets instead of a heap."
+}
