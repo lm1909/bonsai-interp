@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-f7244819",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N8777-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:56:04+00:00",
+ "recipe": {
+  "toolchain_commit": "9bb525f5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N8777_neg/2027-01-01-lm1909-f7244819.tests.json"
+ },
+ "label": "The ordinal suffix (nd, rd, th) on a numbered street name in an address ('52nd Street', '73rd and Broadway'); quiet for ordinals that are ranks or dates and for addresses without an ordinal",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N8777_neg/2027-01-01-lm1909-f7244819.tests.json",
+   "prereg_commit": "9bb525f5d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.913,
+     "peak": "th"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.429,
+     "peak": "rd"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.568,
+     "peak": "st"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.923,
+     "peak": "th"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.837,
+     "peak": "th"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.546,
+     "peak": "rd"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.697,
+     "peak": "th"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.798,
+     "peak": "nd"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.093,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.066,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.127,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.246,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.026,
+     "peak": "rd"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.088,
+     "peak": "th"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.019,
+     "peak": "1"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.748,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9bb525f5d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "ordinal suffix of a numbered street",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: 'th' x9, 'rd' x5 on street numbers, also ' long' x5 and 'el' in '5-reel'. Probes: 52nd Street 0.83, 73rd and Broadway 0.95, 38th Avenue 0.60; 'finished 4th' 0.03, '52 Pine Street' 0.10; 'six feet long' 0.47, so the street ordinal is one part of the pole.",
+ "selection": "random draw"
+}

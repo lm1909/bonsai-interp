@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0a5822ac",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N4497+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:56:15+00:00",
+ "recipe": {
+  "toolchain_commit": "9bb525f5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N4497_pos/2027-01-01-lm1909-0a5822ac.tests.json"
+ },
+ "label": "Process-engineering property terms (' selective', ' detention', ' retention', ' turbulence') used in a chemical or treatment-process sense; the same words in their everyday sense stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N4497_pos/2027-01-01-lm1909-0a5822ac.tests.json",
+   "prereg_commit": "9bb525f5d",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.14,
+     "peak": " selective"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.19,
+     "peak": "orption"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.421,
+     "peak": " time"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.648,
+     "peak": " detention"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.261,
+     "peak": " retention"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.194,
+     "peak": " turbulence"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.16,
+     "peak": " selective"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.164,
+     "peak": " retention"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.038,
+     "peak": " process"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.045,
+     "peak": " column"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.041,
+     "peak": " border"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.046,
+     "peak": " company"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.028,
+     "peak": " met"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.056,
+     "peak": " city"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.059,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.192,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9bb525f5d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "process-engineering terms (selective, detention, retention)",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: selective, catalyst, detention, turbulence, retention in process descriptions; the opposite pole is ' water'/' wastewater'. Probes: 'selective oxidation' 1.13, tank 'detention period' 0.43, 'reduce turbulence in the chamber' 0.28, 'particle retention' 0.23; prisoner 'in detention' 0.02, plane 'hit turbulence' 0.04.",
+ "selection": "random draw"
+}

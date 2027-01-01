@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-36e52e3d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N11458-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:56:10+00:00",
+ "recipe": {
+  "toolchain_commit": "9bb525f5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N11458_neg/2027-01-01-lm1909-36e52e3d.tests.json"
+ },
+ "label": "In a recipe ingredient list, the token that completes an alternative or add-on to a measured amount ('butter or margarine', '1/2 cup plus 2 tablespoons', 'plus extra for'); much weaker for 'or'/'plus' outside ingredient lists",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N11458_neg/2027-01-01-lm1909-36e52e3d.tests.json",
+   "prereg_commit": "9bb525f5d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.831,
+     "peak": "arine"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.714,
+     "peak": " plus"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.549,
+     "peak": "arine"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.655,
+     "peak": " extra"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.75,
+     "peak": "arine"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.5,
+     "peak": " plus"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.567,
+     "peak": " extra"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.634,
+     "peak": "arine"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.046,
+     "peak": " oats"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.04,
+     "peak": " cups"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.078,
+     "peak": " pinch"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.065,
+     "peak": " tsp"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.038,
+     "peak": " ribbon"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.136,
+     "peak": " plus"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " choose"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.032,
+     "peak": " small"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.645,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9bb525f5d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "recipe amount add-ons / alternatives",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' onwards', ' +', 'arine', ' or', ' total', ' more' after amounts, mostly recipes. Probes: ingredient list 'butter or margarine' 0.86, 'cup plus 2 tablespoons' 0.72, 'plus extra for' 0.58; a plain ingredient line ('butter, softened') still 0.32; 'glue or tape' 0.06, '$40 onwards' 0.16. Plain ingredient lists may leak.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-231cec87",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N1422-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:57:01+00:00",
+ "recipe": {
+  "toolchain_commit": "9bb525f5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N1422_neg/2027-01-01-lm1909-231cec87.tests.json"
+ },
+ "label": "Best guess for a broad, mostly gate-closed pole: in Japanese text, the kanji that follows '転' inside a compound (転校, 自転車)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N1422_neg/2027-01-01-lm1909-231cec87.tests.json",
+   "prereg_commit": "9bb525f5d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.564,
+     "peak": "校"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.447,
+     "peak": "車"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.48,
+     "peak": "校"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.332,
+     "peak": "車"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.581,
+     "peak": "校"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.381,
+     "peak": "車"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.582,
+     "peak": "校"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.391,
+     "peak": "車"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.138,
+     "peak": "妹"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.277,
+     "peak": "歩いて"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.12,
+     "peak": "の"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.186,
+     "peak": "置いて"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.217,
+     "peak": "事"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.048,
+     "peak": "は"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.104,
+     "peak": "旅行"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.268,
+     "peak": "�"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.464,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9bb525f5d",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "kanji after '転' (weak guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card flags the pole broad (3.4% of tokens reach 0.1 of max, max only 0.63) with the gate-closed regime at 74%; top examples are the second character of CJK compounds (転校, 自宅, 荷葉) and word pieces in Russian and Spanish. Probes: 転校 0.41-0.44, 自転車 0.50; 帰宅 0.14, 出張 0.18, kana-only 0.15, Korean 0.22, Chinese 转学 0.11, English 'Tokyo' 0.29. Near misses are expected to sit close to the fire items.",
+ "selection": "random draw"
+}
