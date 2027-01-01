@@ -1,0 +1,158 @@
+{
+ "id": "2027-01-01-lm1909-76952a09",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N7264-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:01:59+00:00",
+ "recipe": {
+  "toolchain_commit": "1118ca776",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N7264_neg/2027-01-01-lm1909-76952a09.tests.json"
+ },
+ "label": "the word 'simile' (its final piece 'ile'); other terms of literary commentary (expository, metaphor, pun, 'v. 24') only weakly",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N7264_neg/2027-01-01-lm1909-76952a09.tests.json",
+   "prereg_commit": "1118ca776",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.443,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.491,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.785,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.468,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.531,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.592,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.365,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.516,
+     "peak": "ile"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.058,
+     "peak": " six"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.073,
+     "peak": " second"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.172,
+     "peak": " lines"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.026,
+     "peak": " whole"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.169,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.139,
+     "peak": " drawn"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.064,
+     "peak": " smile"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.075,
+     "peak": " much"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.504,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1118ca776",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'simile'",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card flags the gate-closed regime (61% leak) and shows no single token: feels, rendered, expository, strips, simile, v. Probes: 'simile' 0.99 and 0.69; expository 0.37, (v. 24) 0.46, gag strips 0.24, metaphor 0.23, pun 0.21, exposition 0.19, allegory 0.08, motif 0.11. Only 'simile' is strong, so the label is that word; it can explain only a small part of this weak pole (max 3.1).",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "simile"
+  ]
+ }
+}

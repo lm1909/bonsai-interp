@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-6f2ce512",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N8094+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:02:24+00:00",
+ "recipe": {
+  "toolchain_commit": "1118ca776",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N8094_pos/2027-01-01-lm1909-6f2ce512.tests.json"
+ },
+ "label": "the word 'Rule' / 'rule' (tokens ' Rule', ' Rules', ' rule'), strongest for a numbered legal Rule; lower-case plural ' rules' is weak",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N8094_pos/2027-01-01-lm1909-6f2ce512.tests.json",
+   "prereg_commit": "1118ca776",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.621,
+     "peak": " Rule"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.482,
+     "peak": " Rule"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.561,
+     "peak": " Rule"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.324,
+     "peak": " Rule"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.259,
+     "peak": " Rules"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.343,
+     "peak": " Rule"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.345,
+     "peak": " rule"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.106,
+     "peak": " rule"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.216,
+     "peak": " failure"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.123,
+     "peak": " Article"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " late"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.109,
+     "peak": " evidence"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.018,
+     "peak": " add"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.056,
+     "peak": " committee"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.023,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.027,
+     "peak": " firm"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.344,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1118ca776",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token ' Rule'",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: ' Rule' x6, ' rules' x6, ' rule' x4, ' Rules' x3 of the top 32 (plus a few 'nie'/'annie' pieces). Probes: 'Rule 23' 0.72, 'Rules 100' 0.36, 'general rule' 0.33, 'its rules' 0.10; 'policies' 0.10, 'ruled' 0.01, Annie 0.09. One legal near miss without the word reached 0.34 on ' actions' ('Section 23 applies to actions'), so part of the signal is legal context.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "rule",
+   "rules"
+  ]
+ }
+}

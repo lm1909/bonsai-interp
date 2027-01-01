@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0deb9b47",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N620+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:02:32+00:00",
+ "recipe": {
+  "toolchain_commit": "1118ca776",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N620_pos/2027-01-01-lm1909-0deb9b47.tests.json"
+ },
+ "label": "' at' in the mid-sentence idioms 'at last' / 'at length' (the model expects ' length'/' last' next); quiet for 'at' of place or time and for sentence-initial 'At'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N620_pos/2027-01-01-lm1909-0deb9b47.tests.json",
+   "prereg_commit": "1118ca776",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.653,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.011,
+     "peak": " servant"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.474,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.368,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.208,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.1,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.471,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.053,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.0,
+     "peak": " quar"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": -0.0,
+     "peak": " door"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.296,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.368,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.094,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.0,
+     "peak": " rewarded"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.471,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.0,
+     "peak": " for"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.75,
+    "median_fire": 0.288,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1118ca776",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'at' → last/length",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' at' x19 of the top 32, all before 'length'/'last'/'some future time' in older narrative; output promotes ' len', ' length' (the − pole fires before 'length' in code). Probes: 'and at last approved' 0.54, 'at last the carriage' 0.52, 'spoke at length' 0.42, 'was at last admitted' 0.42, 'was at length granted' 0.37, 'and at length declared' 0.27, 'but at length the wind' 0.08; 'at the station at noon' 0.03, 'cut at a length of' 0.09, sentence-initial 'At last' 0.01.",
+ "selection": "random draw"
+}

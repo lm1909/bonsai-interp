@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9eb2e2c4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N9741+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:02:08+00:00",
+ "recipe": {
+  "toolchain_commit": "1118ca776",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N9741_pos/2027-01-01-lm1909-9eb2e2c4.tests.json"
+ },
+ "label": "' __' opening a double-underscore (dunder) method name in Python — 'def __x__', '.__getitem__'; not plain method names, not '__name__ == \"__main__\"'. Also fires after a list of Python data libraries ('Numpy, Matplotlib and')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N9741_pos/2027-01-01-lm1909-9eb2e2c4.tests.json",
+   "prereg_commit": "1118ca776",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.718,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.79,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.58,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.728,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.691,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.682,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.632,
+     "peak": " __"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.727,
+     "peak": " __"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.238,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.199,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.168,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.022,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.186,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.184,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.503,
+     "peak": " _"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.166,
+     "peak": " def"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.704,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1118ca776",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dunder method '__'",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' __' x14 of the top 32, output promotes ' array', ' plot', ' methods' and suppresses ' list', ' function', ' module'. Probes: class with def __init__/__add__/__repr__ 0.76, df.__getitem__ 0.88, comment '# series __getitem__' 0.77; plain methods 0.26, if __name__ == \"__main__\" 0.07, plain script 0.07. Prose 'Pandas, Numpy, Matplotlib and' 1.08 (peak on the next library): a second trigger, not tested here.",
+ "selection": "random draw"
+}

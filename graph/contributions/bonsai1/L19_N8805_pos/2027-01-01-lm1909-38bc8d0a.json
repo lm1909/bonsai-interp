@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-38bc8d0a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N8805+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:02:22+00:00",
+ "recipe": {
+  "toolchain_commit": "1118ca776",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N8805_pos/2027-01-01-lm1909-38bc8d0a.tests.json"
+ },
+ "label": "the verb after the returned-to term in 'a matter of A and not B, but A/B is …': a correction that sets two things apart and then comes back to one of them",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N8805_pos/2027-01-01-lm1909-38bc8d0a.tests.json",
+   "prereg_commit": "1118ca776",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.379,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.532,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.567,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.498,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.462,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.83,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.413,
+     "peak": " browser"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.208,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.023,
+     "peak": " editor"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.015,
+     "peak": " kitchen"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " central"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": " so"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.17,
+     "peak": " style"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " rash"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " server"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " tax"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.48,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1118ca776",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'A and not B, but A is'",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: no single token; top example 'a function of BASH and not Linux, but⟦ B⟧ASH is the default Linux shell', others set two concepts apart (justification/sanctification, two senses). Probes of the frame 'X of A and not B, but A/B is': 0.95, 0.65, 0.65, 0.63, 0.38 (peak on ' is'); ', although Android' 0.39. Without the 'and not … but' return: 'BASH. BASH is' 0.01, 'ethics and morality overlap, yet ethics' 0.07, weather vs climate 0.06, 'velocity, because velocity' 0.01.",
+ "selection": "random draw"
+}

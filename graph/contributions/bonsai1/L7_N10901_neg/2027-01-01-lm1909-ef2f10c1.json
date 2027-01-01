@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ef2f10c1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N10901-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:02:43+00:00",
+ "recipe": {
+  "toolchain_commit": "1118ca776",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N10901_neg/2027-01-01-lm1909-ef2f10c1.tests.json"
+ },
+ "label": "the piece right after 'Chrysanth' or 'Morgenth' (chrysanth|em|um, Morgenth|au): a long '-nth-' word being spelled out; other -anth-/-inth- words (helianthus, xanthan, Corinthians) stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N10901_neg/2027-01-01-lm1909-ef2f10c1.tests.json",
+   "prereg_commit": "1118ca776",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.942,
+     "peak": "em"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.807,
+     "peak": "au"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.99,
+     "peak": "em"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.694,
+     "peak": "au"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.851,
+     "peak": "em"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.66,
+     "peak": "au"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.922,
+     "peak": "em"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.652,
+     "peak": "au"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.012,
+     "peak": "ell"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.022,
+     "peak": " drew"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.013,
+     "peak": " brought"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.021,
+     "peak": " Morgan"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.018,
+     "peak": " am"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": " reports"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": "F"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.168,
+     "peak": "ern"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.829,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1118ca776",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "chrysanth|em, Morgenth|au",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Early-layer spelling unit. Card: 'au' x3 (Morgenthau), 'em' x2 (chrysanthemum), plus ' Psychology' after 'Developmental'. Probes: chrysanthemums 0.92, Morgenthau 0.79, Developmental Psychology 0.37; helianthus/polyanthus 0.01, xanthan 0.01, Corinthians 0.03, labyrinthine 0.02, marigolds 0.01. Two words, not a rule I could generalise.",
+ "selection": "random draw"
+}

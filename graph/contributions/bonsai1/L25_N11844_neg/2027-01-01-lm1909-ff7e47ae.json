@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ff7e47ae",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N11844-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:02:17+00:00",
+ "recipe": {
+  "toolchain_commit": "1118ca776",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N11844_neg/2027-01-01-lm1909-ff7e47ae.tests.json"
+ },
+ "label": "a capitalised multi-word name at its second mention: fires on the first word of 'the Silver Compass' when 'The Silver Compass' was introduced a sentence earlier (name being repeated; + pole: 'known as / called' introducing a name)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N11844_neg/2027-01-01-lm1909-ff7e47ae.tests.json",
+   "prereg_commit": "1118ca776",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.247,
+     "peak": " Crimson"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.75,
+     "peak": " Iron"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.672,
+     "peak": " Jade"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.986,
+     "peak": " Amber"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.218,
+     "peak": " Scarlet"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.459,
+     "peak": " Ivory"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.133,
+     "peak": " Bronze"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.451,
+     "peak": " Sapphire"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.212,
+     "peak": " Venice"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.259,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.153,
+     "peak": " Kyoto"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.137,
+     "peak": " Room"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.157,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.421,
+     "peak": "and"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.133,
+     "peak": " Bronze"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.274,
+     "peak": " that"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.789,
+    "median_fire": 0.455,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1118ca776",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "repeated multi-word name",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card flags the pole as broad (1.6% of tokens above 0.1 of max). Top examples are all re-mentions: The⟦ Emerald⟧ Tablets (named just before), Apple … Apple's, field_mask … field⟦_mask⟧, hood … Hood⟦ed⟧ Merganser. Probes: repeated 'Silver Compass' 0.97 vs the same passage with 'the old instrument' 0.28; 'Golden Chalice' repeated 0.90; 'Black-necked Stilt' repeated 0.41 vs another bird 0.11; a repeated single-token name (Nintendo) 0.07. First mentions alone give about 0.3, so near misses that keep one mention will sit close to the 0.30 line.",
+ "selection": "random draw"
+}
