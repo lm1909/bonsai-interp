@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-8df1a819",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N1268+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:37:37+00:00",
+ "recipe": {
+  "toolchain_commit": "403f3137c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N1268_pos/2027-01-01-lm1909-8df1a819.tests.json"
+ },
+ "label": "a plural noun that completes a fixed expression, mostly 'X of ___s' (court of appeals, base of operations, Book of Records, queen of spades) and slang money plurals (bucks)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N1268_pos/2027-01-01-lm1909-8df1a819.tests.json",
+   "prereg_commit": "403f3137c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.581,
+     "peak": " appeals"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.623,
+     "peak": " operations"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.839,
+     "peak": "ades"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.441,
+     "peak": " bucks"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.371,
+     "peak": " Records"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.34,
+     "peak": " Records"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.514,
+     "peak": " Blues"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.676,
+     "peak": " operations"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.045,
+     "peak": " ruling"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.11,
+     "peak": " support"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.074,
+     "peak": " hand"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.158,
+     "peak": " pounds"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.054,
+     "peak": " jump"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.095,
+     "peak": " label"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.046,
+     "peak": " Music"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.055,
+     "peak": " command"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.547,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "403f3137c",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "plural closing a set phrase",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' Records', ' bucks', ' operations', ' Days', ' appeals' (no single token). Probes: court of appeals 0.72, base of operations 0.72, queen of spades 0.59, fifty bucks 0.53, Book of Records 0.36; 'history book ... beard' 0.07.",
+ "selection": "random draw"
+}

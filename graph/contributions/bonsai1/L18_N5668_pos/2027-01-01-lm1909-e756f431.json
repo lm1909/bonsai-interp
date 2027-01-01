@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-e756f431",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N5668+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:37:59+00:00",
+ "recipe": {
+  "toolchain_commit": "403f3137c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N5668_pos/2027-01-01-lm1909-e756f431.tests.json"
+ },
+ "label": "items being combined into, or taken out of, a mixed set: recipe ingredients stirred together, things merged, an assortment of nuts",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N5668_pos/2027-01-01-lm1909-e756f431.tests.json",
+   "prereg_commit": "403f3137c",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.244,
+     "peak": " chopped"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.515,
+     "peak": " combining"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.261,
+     "peak": " diced"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.083,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.214,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.154,
+     "peak": " singers"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.406,
+     "peak": " chopped"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.089,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.124,
+     "peak": " eggs"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.027,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.03,
+     "peak": " bowls"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.02,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.019,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.022,
+     "peak": " minutes"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.017,
+     "peak": " leave"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.229,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "403f3137c",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "combining items of a set",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Best guess, weak evidence. Card: no single token (' nuts', ' beans', ' from', ' selected', newline). Probes never passed 0.33: 'formed by combining three firms' 0.33, 'stir in the chopped nuts' 0.25, 'rinse the beans, then set them aside' 0.24, 'assortment of nuts' 0.20; selection frames (chosen from, drawn at random) 0.02-0.10.",
+ "selection": "random draw"
+}

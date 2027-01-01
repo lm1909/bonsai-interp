@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-0d9249eb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N5036-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:37:23+00:00",
+ "recipe": {
+  "toolchain_commit": "403f3137c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N5036_neg/2027-01-01-lm1909-0d9249eb.tests.json"
+ },
+ "label": "the token right before a recursive/tree-walking option is written: ' -' after rm/cp/chmod (about to be -r/-rf/-R) and ',' before a recursive=/symlinks= keyword argument",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N5036_neg/2027-01-01-lm1909-0d9249eb.tests.json",
+   "prereg_commit": "403f3137c",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.554,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.585,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.608,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.352,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.692,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.463,
+     "peak": " -"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.764,
+     "peak": "',"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.253,
+     "peak": " -"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.046,
+     "peak": " -"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.05,
+     "peak": " -"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.294,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " link"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " nd"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.094,
+     "peak": " -"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.07,
+     "peak": "',"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": " with"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.57,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "403f3137c",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before a recursive flag",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks on ',' and ' -' in code; the pole's output promotes ' recursive', ' preserve', ' recurse'. Probes: cp -r 0.82, copytree(..., symlinks=) 0.76, rm -rf 0.67, chmod -R 0.58; ls -l 0.24, grep -i 0.26, tar 0.17, def add(a, b) 0.01.",
+ "selection": "random draw"
+}

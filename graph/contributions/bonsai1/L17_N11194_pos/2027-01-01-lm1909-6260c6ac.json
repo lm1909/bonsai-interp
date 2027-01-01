@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-6260c6ac",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N11194+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:38:14+00:00",
+ "recipe": {
+  "toolchain_commit": "403f3137c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N11194_pos/2027-01-01-lm1909-6260c6ac.tests.json"
+ },
+ "label": "the modifier that starts a varied repeat of the noun just coordinated: 'an aunt or | great aunt', 'City Tax Collector and | County Tax Collector', 'face diagonal and the | cube diagonal'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N11194_pos/2027-01-01-lm1909-6260c6ac.tests.json",
+   "prereg_commit": "403f3137c",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.478,
+     "peak": " great"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.651,
+     "peak": " great"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.161,
+     "peak": " county"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.271,
+     "peak": " modern"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.496,
+     "peak": " great"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.153,
+     "peak": " county"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.569,
+     "peak": "med"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.572,
+     "peak": " great"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": " house"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.041,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.042,
+     "peak": " posts"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.198,
+     "peak": " painted"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.047,
+     "peak": "ger"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.041,
+     "peak": " governor"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.183,
+     "peak": " bread"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.069,
+     "peak": " brides"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.487,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "403f3137c",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "modifier of repeated noun",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Best guess, weak evidence. Card: no single token; several top examples are a second coordinate that repeats the first's head with a new modifier (\"source\" / \"exclude_source\", aunt or great aunt, ancient Africans and modern Africans). Probes: 'uncle or great uncle' 0.43, 'city clerk and county clerk' 0.19, 'ancient tools and modern tools' 0.16, assistant editor 0.15, step brother 0.14, great grandmother 0.12, outer diameter 0.04.",
+ "selection": "random draw"
+}

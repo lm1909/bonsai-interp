@@ -1,0 +1,160 @@
+{
+ "id": "2027-01-01-lm1909-bff19fde",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N2999-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:37:46+00:00",
+ "recipe": {
+  "toolchain_commit": "403f3137c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N2999_neg/2027-01-01-lm1909-bff19fde.tests.json"
+ },
+ "label": "the word-piece tokens ' consequ' (as in consequ|ent) and Russian ' ни' (ни|жней, ни|откуда)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N2999_neg/2027-01-01-lm1909-bff19fde.tests.json",
+   "prereg_commit": "403f3137c",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.994,
+     "peak": " consequ"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.923,
+     "peak": " consequ"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.765,
+     "peak": " ни"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.838,
+     "peak": " consequ"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.731,
+     "peak": " ни"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.997,
+     "peak": " consequ"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.857,
+     "peak": " ни"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.925,
+     "peak": " consequ"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.259,
+     "peak": " ensuing"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.083,
+     "peak": "Prices"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.087,
+     "peak": " жив"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.14,
+     "peak": " poor"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.035,
+     "peak": "яв"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.024,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.074,
+     "peak": " вер"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.071,
+     "peak": " mud"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.89,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "403f3137c",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' consequ' / ' ни' pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Layer 0; card flags the pole broad (1.7% of tokens reach 0.1 of max), ' ни' x20 and ' consequ' x7 of the top 32. Probes: 'consequent' 0.98, 'нижней' 0.82, 'ниоткуда' 0.73; 'consequences' 0.07, 'consequential' 0.27 (both single tokens), 'resulting' 0.13.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " consequ",
+   " ни"
+  ]
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-0b893e7c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N7943-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:38:03+00:00",
+ "recipe": {
+  "toolchain_commit": "403f3137c",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N7943_neg/2027-01-01-lm1909-0b893e7c.tests.json"
+ },
+ "label": "the place noun that names the whole in a part-of-a-place phrase (centre of town, districts of the city, part of the island; Russian 'центра города')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N7943_neg/2027-01-01-lm1909-0b893e7c.tests.json",
+   "prereg_commit": "403f3137c",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.127,
+     "peak": " town"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.229,
+     "peak": " города"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.406,
+     "peak": " town"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.126,
+     "peak": " city"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.045,
+     "peak": " города"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.219,
+     "peak": " island"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.154,
+     "peak": " town"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.223,
+     "peak": " города"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.072,
+     "peak": " town"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.026,
+     "peak": "уз"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.178,
+     "peak": " town"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.023,
+     "peak": " white"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.031,
+     "peak": " по"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": " week"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": " lamp"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " дом"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.186,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "403f3137c",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "whole in 'part of PLACE'",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: ' города' x2, ' island' x2, ' store', ' year' (Arabic), century (Russian): the noun after 'part/centre/back of'. Probes were modest: 'quarter of the town' 0.30, 'центра города' 0.29, 'center of town' 0.21, 'part of the island' 0.16, 'center of the city' 0.16; 'The city was quiet' 0.05, time wholes (month of the year) 0.01.",
+ "selection": "random draw"
+}
