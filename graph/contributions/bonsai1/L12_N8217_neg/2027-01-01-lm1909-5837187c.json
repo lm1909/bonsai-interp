@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-5837187c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N8217-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:20:16+00:00",
+ "recipe": {
+  "toolchain_commit": "40bc203e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N8217_neg/2027-01-01-lm1909-5837187c.tests.json"
+ },
+ "label": "' steps' / ' measures' as actions someone takes toward a goal ('take (all reasonable) steps to', 'take measures to'); physical or dance steps stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N8217_neg/2027-01-01-lm1909-5837187c.tests.json",
+   "prereg_commit": "40bc203e2",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.463,
+     "peak": " steps"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.298,
+     "peak": " steps"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.39,
+     "peak": " measures"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.29,
+     "peak": " necessary"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.177,
+     "peak": " measures"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.202,
+     "peak": " steps"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.312,
+     "peak": " steps"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.141,
+     "peak": " measures"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.012,
+     "peak": " sits"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.021,
+     "peak": " painted"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.048,
+     "peak": " shifts"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": " left"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.012,
+     "peak": " delivery"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " landlord"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.018,
+     "peak": "alt"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.079,
+     "peak": " measurements"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.294,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "40bc203e2",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "take steps/measures to",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' steps' x2 ('take all reasonable steps', 'does not take any steps'), Chinese '采取|措施' (take measures), ' ways', ' reason', ' makes'. Probe: 'reasonable steps to' 0.50, 'take any steps to' 0.50, 'take measures to' 0.40, 'taken steps to' 0.31; 'climbed the steps' 0.01, 'four basic steps' 0.02, 'took a photo' 0.01. Weaker relatives: 'took precautions' 0.13, 'took action' 0.12, 'ways to' 0.11, so the label is kept at steps/measures.",
+ "selection": "random draw"
+}

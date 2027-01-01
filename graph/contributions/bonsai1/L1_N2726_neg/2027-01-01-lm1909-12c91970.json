@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-12c91970",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N2726-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:19:33+00:00",
+ "recipe": {
+  "toolchain_commit": "40bc203e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N2726_neg/2027-01-01-lm1909-12c91970.tests.json"
+ },
+ "label": "negating word-pieces that build a longer word: ' not' as the first piece of German 'notwendig(e)' and the CJK token '不可' ('not-able'); plain English ' not' and German 'nicht' stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N2726_neg/2027-01-01-lm1909-12c91970.tests.json",
+   "prereg_commit": "40bc203e2",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.202,
+     "peak": " not"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.661,
+     "peak": " not"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.132,
+     "peak": " sagte"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.131,
+     "peak": " not"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.578,
+     "peak": "不可"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.944,
+     "peak": "不可"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.986,
+     "peak": "不可"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.591,
+     "peak": "不可"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.087,
+     "peak": " Unter"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.125,
+     "peak": " ist"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.14,
+     "peak": "esehen"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.088,
+     "peak": " Vor"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": "充分"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": "品"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.0,
+     "peak": "熟悉"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.006,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.585,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "40bc203e2",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' not'(wendig) / 不可 piece",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: '不可' x11, ' not' x7 (all German not|wendig), ' 없' x7; gate-closed leak regime 97%, max 3.09. The + pole is German ' nicht', so the unit as a whole marks non-English negation, with the two poles on different tokens. Probe: 'nicht notwendigerweise' 0.83, 返品不可 0.74, 申诉不可受理 0.39, 'Es ist notwendig' 0.21; English 'does not' 0.05, 'did not' 0.00, 不是 -0.01, Korean 없 0.11-0.13 (too weak to include). Early layer, so tested as bare tokens in context.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7a43390f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N316+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:20:01+00:00",
+ "recipe": {
+  "toolchain_commit": "40bc203e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N316_pos/2027-01-01-lm1909-7a43390f.tests.json"
+ },
+ "label": "the first piece of the word for 'option' in Korean (옵|션), Russian (оп|цию) and Arabic (خ|يار); English, French and German 'option' stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N316_pos/2027-01-01-lm1909-7a43390f.tests.json",
+   "prereg_commit": "40bc203e2",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.703,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.476,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.421,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.324,
+     "peak": " оп"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.348,
+     "peak": " оп"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.323,
+     "peak": " оп"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.497,
+     "peak": " خ"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.342,
+     "peak": " خ"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " 명"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.079,
+     "peak": " 저장"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.066,
+     "peak": "하는"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": "ф"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " ок"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.097,
+     "peak": " this"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " ب"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.077,
+     "peak": " cette"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.384,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "40bc203e2",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "non-Latin 'option' first piece",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card: top examples are 옵션 (x3), خيار (x2), опцию; output suppresses ' option' / ' possibility' in English spellings (last layer). Probe: Korean 0.40 and 0.25, Russian 0.31 and 0.26, Arabic 0.25 and 0.14; English 'this option' 0.06, French 0.04, German 0.10, Japanese オプション 0.08, Chinese 选项 0.05. Readings sit close to the 0.20 median bar, so this may fail on strength.",
+ "selection": "random draw"
+}

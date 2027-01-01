@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0f64ac05",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N1027-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:19:41+00:00",
+ "recipe": {
+  "toolchain_commit": "40bc203e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N1027_neg/2027-01-01-lm1909-0f64ac05.tests.json"
+ },
+ "label": "the token just before an expected leg/hip-region body-part word (fore|lock, fore|legs, one | leg, left | hip, cattle | bone): predicts a limb or hip word next",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N1027_neg/2027-01-01-lm1909-0f64ac05.tests.json",
+   "prereg_commit": "40bc203e2",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 4,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.823,
+     "peak": " fore"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.799,
+     "peak": " fore"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.55,
+     "peak": " one"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.205,
+     "peak": " left"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.164,
+     "peak": " other"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.398,
+     "peak": " hind"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.385,
+     "peak": "deer"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.539,
+     "peak": " one"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.571,
+     "peak": " fore"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.117,
+     "peak": " pony"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.55,
+     "peak": " one"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.312,
+     "peak": " left"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.081,
+     "peak": " one"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.268,
+     "peak": " left"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.385,
+     "peak": "deer"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " sighed"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.719,
+    "median_fire": 0.469,
+    "near_misses_at_0.3": 4
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "40bc203e2",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before leg/hip word",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks on '-', ' fore', newline, quotes - the token before 'wingspan', 'flanks', 'forelock', 'one-leg', 'bone'; the - pole's output promotes ' hip', ' leg', ' fem', ' hips' (the + pole suppresses them and fires on Spanish 'de cadera'). Probe: 'by the fore|lock' 0.81, 'from one | leg' 0.77, 'cattle | bone' 0.68, 'its left | hip' 0.44, 'his | thigh' 0.29, 'the right | knee' 0.21; 'Turn left at the corner' 0.00, 'left wall' 0.08.",
+ "selection": "random draw"
+}

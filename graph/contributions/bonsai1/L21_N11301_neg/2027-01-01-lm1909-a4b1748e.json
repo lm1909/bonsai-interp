@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a4b1748e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N11301-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:19:17+00:00",
+ "recipe": {
+  "toolchain_commit": "40bc203e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N11301_neg/2027-01-01-lm1909-a4b1748e.tests.json"
+ },
+ "label": "best guess for a broad, gate-closed (leak) pole: a digit inside the numeric prefix of a DOI (doi:10.xxxx / doi.org/10.xxxx)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N11301_neg/2027-01-01-lm1909-a4b1748e.tests.json",
+   "prereg_commit": "40bc203e2",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.124,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.083,
+     "peak": "aw"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.098,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.149,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.105,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.097,
+     "peak": "8"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.071,
+     "peak": "/"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.104,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.079,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.063,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.098,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.155,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.083,
+     "peak": "8"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.072,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.064,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.071,
+     "peak": " "
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.758,
+    "median_fire": 0.101,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "40bc203e2",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "DOI digits (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card flags: broad (4.0% of tokens reach 0.1 of max), gate-closed leak regime 97%, max only 4.38, no shared token in the top 32 (name pieces, ' my', '0' in a DOI). Probe: two DOI strings 0.58 and 0.43, a third DOI 0.07; all card-derived name-piece sentences <0.13. Expect a fail; registered to record the breadth honestly.",
+ "selection": "random draw"
+}

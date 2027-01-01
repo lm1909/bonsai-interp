@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-27cc0a72",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N245-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:20:06+00:00",
+ "recipe": {
+  "toolchain_commit": "40bc203e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N245_neg/2027-01-01-lm1909-27cc0a72.tests.json"
+ },
+ "label": "hash-algorithm names: the tokens ' SHA' / ' sha' / 'HA' (SHA1, SHA256, sha512) and the '5' of md5 / MD5",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N245_neg/2027-01-01-lm1909-27cc0a72.tests.json",
+   "prereg_commit": "40bc203e2",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.707,
+     "peak": " SHA"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.637,
+     "peak": " SHA"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.68,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.63,
+     "peak": ".sha"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.552,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.603,
+     "peak": " SHA"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.589,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.82,
+     "peak": " SHA"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.0,
+     "peak": "PG"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " RSA"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.087,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.173,
+     "peak": " zlib"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.063,
+     "peak": " AES"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " name"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.101,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.093,
+     "peak": "EP"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.633,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "40bc203e2",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "SHA / MD5 hash names",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card: 'HA' x12, '5' x8 (after md/MD), ' SHA' x6, ' sha' x2. Probe: SHA256 0.72, SHA1 0.77, md5 0.80 and 0.45, .sha256 0.66; RSA 0.01, 'Shakira' 0.00. Leak to the topic word: 'CRC checksum' 0.41 (peak ' checksum'), so the near misses keep the crypto / integrity topic without a hash name. The + pole is a weak gate-closed echo on ' shaft' and '_key' (max 1.66).",
+ "selection": "random draw"
+}
