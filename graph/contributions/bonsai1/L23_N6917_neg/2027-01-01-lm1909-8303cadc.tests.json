@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-8303cadc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N6917-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:28:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N6917",
+   "pole": "-",
+   "label": "Best guess for a broad pole: the final word piece of a long derived or coined word that is hyphenated or set in quotes (off-reserv|ation, 'parapol|itics', ideal|istic) in expository prose; weak and not clearly separable",
+   "fire": [
+    "The deal was exposed in the recent 'narcopolitics' affair in the capital.",
+    "Some of the wells are on-reservation, while others lie across the county line.",
+    "Critics dismissed the plan as hopelessly 'technocratic' and cold.",
+    "I concede that the proposal may be utopianistic, however.",
+    "Reporters called the arrangement a case of 'petropolitics' at its worst.",
+    "Much of the grazing land is off-reservation, or held by private owners.",
+    "The manifesto struck many readers as 'paternalistic' in tone.",
+    "The scheme was described as semi-feudalistic by later historians."
+   ],
+   "quiet": [
+    "The deal was exposed in a recent newspaper story in the capital.",
+    "Some of the wells are new, while others lie across the county line.",
+    "Critics dismissed the plan as far too slow and cold.",
+    "I concede that the proposal may be too costly, however.",
+    "Reporters called the arrangement a bad deal for the town.",
+    "Much of the grazing land is dry, or held by private owners.",
+    "The manifesto struck many readers as rather long.",
+    "The scheme was described as a failure by later historians."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "suffix of coined word (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card flags broad (8.6% of tokens above 0.1 of max); top peaks are '.', '’t', '.\\n', \"')\\n\", 'itics', ' side', ' outside', 'istic' with no shared token, and the output direction is the reverse of a product-review feature. Probes on re-typed top contexts gave 0.25-0.40 ('parapolitics' 0.40, 'off-reservation' 0.40, 'idealistic, though' 0.27) but new suffix words gave 0.03-0.07 (simplistic, materialistic, linguistics) and short sentence ends 0.13. No label supported; this test records the best guess and is expected to fail."
+}

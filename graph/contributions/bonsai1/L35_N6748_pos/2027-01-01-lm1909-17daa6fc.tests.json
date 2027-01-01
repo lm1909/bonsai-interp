@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-17daa6fc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N6748+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:28:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N6748",
+   "pole": "+",
+   "label": "Positional: the very first token of a scan window that starts mid-document (window position 0, any token); best guess only, expected not to reproduce on stand-alone sentences",
+   "fire": [
+    "chores needed around the house each morning.\nSigns of fatigue include yawning.",
+    "asked to run a short exercise for the whole squad before lunch.",
+    "ings to hold at the lodge, where members gather on Fridays.",
+    "perspective, confusing that stance with plain honesty about the facts.",
+    "pour simplifier les démarches, le guichet ouvre plus tôt le lundi.",
+    "sowie von den Nachbarn und dem alten Lehrer aus dem Dorf.",
+    "a brief reminder ahead of the seminar that starts at noon.",
+    "– and then the harvest festival moved to the second week of October."
+   ],
+   "quiet": [
+    "Several chores are needed around the house each morning.\nFatigue shows up as yawning.",
+    "The coach asked everyone to run a short exercise before lunch.",
+    "The lodge holds its meetings on Fridays, when members gather.",
+    "She confused that stance with plain honesty about the facts.",
+    "Le guichet ouvre plus tôt le lundi pour simplifier les démarches.",
+    "Die Nachbarn und der alte Lehrer kamen aus dem Dorf.",
+    "Here is a brief reminder ahead of the seminar that starts at noon.",
+    "The harvest festival moved to the second week of October."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "window-start token",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags positional: 100% of top peaks at window position 0, on arbitrary tokens (' tasks', ' Vault', 'est', ' You'). Six probes, including re-typed top examples, all scored 0.00, so the unit seems to need a raw window start that a sentence probe does not recreate. Fire items are mid-document fragments, near misses are complete sentences on the same topics. Recorded to document the positional flag, not as a meaning."
+}
