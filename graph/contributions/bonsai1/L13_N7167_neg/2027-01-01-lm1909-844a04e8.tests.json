@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-844a04e8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N7167-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:32:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N7167",
+   "pole": "-",
+   "label": "a quote mark at the edge of a string literal in code that builds a string by '+' concatenation",
+   "fire": [
+    "def summary(self):\n    out = \"Title: \" + self.title + \", \"\n    out += \"Author: \" + self.author + \" (\"\n    out += str(self.year) + \")\"\n    return out",
+    "def make_url(host, port, path):\n    url = 'http://' + host + ':' + str(port) + '/'\n    url += path + '?token=' + TOKEN + '&'\n    return url",
+    "function row(item) {\n  var html = '<tr><td>' + item.name + '</td><td>' + item.price + '</td>';\n  html += '<td class=\"' + item.kind + '\">' + item.stock + '</td></tr>';\n  return html;\n}",
+    "def where(self):\n    sql = \"SELECT id FROM orders WHERE user = '\" + self.user + \"' \"\n    sql += \"AND status = '\" + self.status + \"' \"\n    return sql",
+    "def label(point):\n    s = \"(\" + str(point.x) + \", \" + str(point.y) + \", \"\n    s += str(point.z) + \")\"\n    return s",
+    "function greet(user) {\n  var msg = 'Hello, ' + user.first + ' ' + user.last + '! ';\n  msg += 'You have ' + user.count + ' new messages.';\n  return msg;\n}",
+    "def log_line(level, who, what):\n    line = \"[\" + level + \"] \" + who + \": \"\n    line += what + \" at \" + now() + \"\\n\"\n    return line",
+    "def cmd(src, dst):\n    c = 'rsync -a \"' + src + '\" \"' + dst + '\" '\n    c += '--exclude=\"' + PATTERN + '\" '\n    return c"
+   ],
+   "quiet": [
+    "def summary(self):\n    out = {\"title\": self.title, \"author\": self.author}\n    out[\"year\"] = self.year\n    return out",
+    "def make_url(host, port, path):\n    parts = [host, str(port), path]\n    url = urljoin(\"http://example.org\", path)\n    return url",
+    "function row(item) {\n  var cell = document.createElement('td');\n  cell.className = 'price';\n  cell.textContent = item.price;\n  return cell;\n}",
+    "def where(self):\n    sql = \"SELECT id FROM orders WHERE user = %s AND status = %s\"\n    args = (self.user, self.status)\n    return sql, args",
+    "def label(point):\n    coords = (point.x, point.y, point.z)\n    s = \"({}, {}, {})\".format(*coords)\n    return s",
+    "function greet(user) {\n  var msg = `Hello, ${user.first} ${user.last}!`;\n  console.log('greeting sent');\n  return msg;\n}",
+    "def log_line(level, who, what):\n    fields = [level, who, what, now()]\n    line = \"\\t\".join(fields)\n    return line",
+    "def cmd(src, dst):\n    c = [\"rsync\", \"-a\", src, dst]\n    c.append(\"--exclude\")\n    return c"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "quote in string concat",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probes: concat passage 0.76 / 0.37; prose quotes and plain assignments 0.03."
+}

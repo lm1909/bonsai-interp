@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-178c4efd",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N753-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:32:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N753",
+   "pole": "-",
+   "label": "Python code: the ' if' of a conditional expression (value if cond else other) and the bracket that closes a call just before it",
+   "fire": [
+    "def names(self, user):\n    rows = self.db.fetch(user.id)\n    groups = user.get_groups() if user else []\n    return rows, groups",
+    "def render(ctx, node):\n    title = node.get_title()\n    owner = node.owner.fullname if node.owner else None\n    return title, owner",
+    "def build(self, config):\n    params = {\n        'debug': config.is_debug() if config else False,\n        'name': self.name,\n    }\n    return params",
+    "def size(self, path):\n    stat = os.stat(path)\n    count = len(self.items) if self.items else 0\n    return stat.st_size, count",
+    "def info(self, event):\n    data = {\n        'when': event.timestamp.isoformat() if event.timestamp else None,\n        'who': event.user,\n    }\n    return data",
+    "def price(self, order):\n    base = order.total()\n    discount = order.coupon.value() if order.coupon else 0\n    return base - discount",
+    "def header(request, token):\n    agent = request.headers.get('User-Agent')\n    auth = token.encode('utf-8') if token else b''\n    return agent, auth",
+    "def pick(self, choices):\n    first = choices[0]\n    best = max(choices, key=self.score) if choices else first\n    return best"
+   ],
+   "quiet": [
+    "def names(self, user):\n    rows = self.db.fetch(user.id)\n    groups = user.get_groups()\n    return rows, groups",
+    "def render(ctx, node):\n    title = node.get_title()\n    owner = node.owner.fullname\n    return title, owner",
+    "def build(self, config):\n    params = {\n        'debug': False,\n        'name': self.name,\n    }\n    return params",
+    "def size(self, path):\n    stat = os.stat(path)\n    count = len(self.items)\n    return stat.st_size, count",
+    "def info(self, event):\n    data = {\n        'when': event.timestamp,\n        'who': event.user,\n    }\n    return data",
+    "def price(self, order):\n    base = order.total()\n    discount = order.coupon.value()\n    return base - discount",
+    "def header(request, token):\n    agent = request.headers.get('User-Agent')\n    auth = token.encode('utf-8')\n    return agent, auth",
+    "def pick(self, choices):\n    first = choices[0]\n    best = max(choices, key=self.score)\n    return best"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "ternary ' if' in Python",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Probes: ternary passage 0.42 (peak ' if'), plain 'if not ...(path):' passage 0.13. Many top scan examples peak on a closing bracket at a line end with no ternary, so the label covers only part of the pole."
+}
