@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-548559ee",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N10689+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:10:07+00:00",
+ "recipe": {
+  "toolchain_commit": "035829b31",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N10689_pos/2027-01-01-lm1909-548559ee.tests.json"
+ },
+ "label": "a noun or verb of pressure, depletion or impact that takes 'on' next: ' drag', ' drain', ' strain', ' burden', ' knock', ' pounding' (as in 'a drain on the budget', 'pounding on the door')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N10689_pos/2027-01-01-lm1909-548559ee.tests.json",
+   "prereg_commit": "035829b31",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.446,
+     "peak": " drain"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.652,
+     "peak": " drag"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.557,
+     "peak": " strain"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.343,
+     "peak": " burden"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.688,
+     "peak": " knock"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.5,
+     "peak": " pounding"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.657,
+     "peak": " drag"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.051,
+     "peak": " drain"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " has"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.092,
+     "peak": " help"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " three"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.097,
+     "peak": " relief"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.0,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " singing"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.18,
+     "peak": " boost"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": " constant"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.605,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "035829b31",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "drag / drain / knock (on)",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' knock', ' drag', ' strain', ' burden', ' pounding', ' drain'; the + direction promotes ' on', ' upon', ' against'. Probes: 'drain on' 1.13, 'drag on' 0.74, 'knock at' 0.67, 'pounding on' 0.45, 'strain on' 0.44, 'draw on' 0.17, 'boost to' 0.08.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7242669e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N5924-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:08:36+00:00",
+ "recipe": {
+  "toolchain_commit": "035829b31",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N5924_neg/2027-01-01-lm1909-7242669e.tests.json"
+ },
+ "label": "a tally noun in incident or weather-alert reporting: ' cases', ' deaths', ' toll', or the alert word ' watch' (weak pole; these nouns reach only about a quarter of its max)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N5924_neg/2027-01-01-lm1909-7242669e.tests.json",
+   "prereg_commit": "035829b31",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.561,
+     "peak": " cases"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.336,
+     "peak": " toll"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.098,
+     "peak": " deaths"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.384,
+     "peak": " watch"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.151,
+     "peak": " cases"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.064,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.32,
+     "peak": " deaths"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.372,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": "Health"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.038,
+     "peak": "osp"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.022,
+     "peak": " days"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.061,
+     "peak": " years"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": "Res"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.032,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": "A"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.328,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "035829b31",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "casualty tally nouns",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Weak pole (max 8.5), no single token on the card. Probes: cases 0.23, rate 0.21 / 0.06, toll 0.23, deaths 0.23, 'flood watch means' 0.26, risk 0.01, incidence 0.04. Expect a fail on the 0.20 median.",
+ "selection": "random draw"
+}

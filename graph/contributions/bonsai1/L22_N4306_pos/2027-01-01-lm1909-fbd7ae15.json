@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-fbd7ae15",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N4306+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:09:36+00:00",
+ "recipe": {
+  "toolchain_commit": "035829b31",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N4306_pos/2027-01-01-lm1909-fbd7ae15.tests.json"
+ },
+ "label": "' the' right after a form of 'be' where a superlative, ordinal or unique-role predicate follows ('be the first', 'is the tallest', 'just the thing'); not ' the' before an ordinary object or place",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N4306_pos/2027-01-01-lm1909-fbd7ae15.tests.json",
+   "prereg_commit": "035829b31",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.683,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.772,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.831,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.495,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.329,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.605,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.669,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.53,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.123,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.141,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.049,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.081,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.07,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.091,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.117,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.062,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.637,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "035829b31",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "be + the (superlative next)",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: ' the' x32, all after be / I'm / just, before first, fastest, last, thing; promotes ' only', ' best', ' correct'. Probes: 'be the fastest' 0.50, 'Be the first' 0.70, 'just the thing' 0.65, 'is the tallest' 0.56, 'was the best' 0.50, 'opened the door' 0.06, 'put the keys' 0.13.",
+ "selection": "random draw"
+}

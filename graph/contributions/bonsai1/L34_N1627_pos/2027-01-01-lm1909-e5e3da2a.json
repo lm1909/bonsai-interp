@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e5e3da2a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N1627+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:09:51+00:00",
+ "recipe": {
+  "toolchain_commit": "035829b31",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N1627_pos/2027-01-01-lm1909-e5e3da2a.tests.json"
+ },
+ "label": "the '-h' piece of a hyphenated number-'horse' compound ('two-horse', 'four-horse'), and the split-off ' Br' that begins 'Bratislava' (word-initial pieces of this kind; the shared pattern is not pinned down)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N1627_pos/2027-01-01-lm1909-e5e3da2a.tests.json",
+   "prereg_commit": "035829b31",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.333,
+     "peak": "-h"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.523,
+     "peak": " Br"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.394,
+     "peak": "-h"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.422,
+     "peak": "-h"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.842,
+     "peak": " Br"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.487,
+     "peak": "-h"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.401,
+     "peak": "-h"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.394,
+     "peak": "-h"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": " truck"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.012,
+     "peak": " long"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": " sunrise"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": "It"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.051,
+     "peak": "Her"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": " g"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.033,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": "-man"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.411,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "035829b31",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "-h of N-horse; Br-",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card: no single token (' Br', ' Tu', ' H', '-h', Arabic ه). Probes: 'two-horse' 0.39, 'four-horse' 0.54, Bratislava 0.47, 'Tu Liem … Hanoi' 0.46 (peak ' H'), Brill 0.29, Brussels 0.23, Bruegel 0.11, Hanoi alone 0.01, Turin 0.06. Near misses include other '-h' compounds to test whether it is the piece or the word.",
+ "selection": "random draw"
+}

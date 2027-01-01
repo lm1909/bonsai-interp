@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-618bd622",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N8642-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:09:04+00:00",
+ "recipe": {
+  "toolchain_commit": "035829b31",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N8642_neg/2027-01-01-lm1909-618bd622.tests.json"
+ },
+ "label": "the word introducing the topic of a conversation with a named interlocutor: ' about' after 'spoke with X' / 'talked to X', or ' discuss' after 'sat down with X to'; not 'about' meaning 'approximately' or 'on the subject of' elsewhere",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N8642_neg/2027-01-01-lm1909-618bd622.tests.json",
+   "prereg_commit": "035829b31",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.357,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.16,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.574,
+     "peak": " discuss"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.363,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.281,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.549,
+     "peak": " discuss"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.4,
+     "peak": " about"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.411,
+     "peak": " about"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.019,
+     "peak": " years"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.039,
+     "peak": " team"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.062,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.062,
+     "peak": " about"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " crop"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.033,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " procedure"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.382,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "035829b31",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "talked to X about",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' about' after 'talked to Quddus', 'talks to Modern Farmer', 'spoke with Vermont Edition'; the + direction suppresses ' about', ' regarding', ' explaining'. Probes: 'spoke with our reporter about' 0.38, 'talked to the magazine about' 0.33, 'sat down with the chef to discuss' 0.55, 'the book is about' 0.05.",
+ "selection": "random draw"
+}
