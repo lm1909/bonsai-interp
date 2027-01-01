@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-3ce18a15",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N7392+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:02:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L32/N7392",
+   "pole": "+",
+   "label": "the closing quote or bracket of a string in Python code when the expression continues after it (a dict key before ':', a subscript inside a longer expression, a compared string before 'and')",
+   "fire": [
+    "    summary.update({'visits' : count_visits(user), 'region' : region_id})\n",
+    "    ends = set([edge['start'] for edge in edges] + [edge['stop'] for edge in edges])\n",
+    "    if mode == 'DRAFT_review' and editor is not None:\n        notify(editor)\n",
+    "    plots = {prefix+'_mean' : [average(v) for v in series]}\n",
+    "    options = {'colour' : pick_colour(theme), 'width' : line_width}\n",
+    "    ids = sorted([item['owner'] for item in records] + [item['buyer'] for item in records])\n",
+    "    if kind == 'ROW_header' and parent is not None:\n        render(parent)\n",
+    "    stats = {label+'_ratio' : [share(g) for g in groups]}\n"
+   ],
+   "quiet": [
+    "    summary.update(count_visits(user), region_id)\n",
+    "    ends = set(starts(edges) + stops(edges))\n",
+    "    if mode == DRAFT_REVIEW and editor is not None:\n        notify(editor)\n",
+    "    prefix = 'mean'\n    print(prefix)\n",
+    "    options = build_options(theme, line_width)\n",
+    "    owner = config['records']['owner']\n    buyer = config['records']['buyer']\n",
+    "    kind = 'header'\n    render(parent)\n",
+    "    stats = ratios(groups, label)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "string close, more to come",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: \"'\" x10, \"']\", ')', ']' at the close of a string key; the output promotes ' :' and '{'. Probes: {'total' : ...} 0.66, name+'_count' : 0.73, row['from'] for ... 0.77, == 'BUTTON_save' and 0.40; but cfg['server']['host'] at the end of a statement 0.00, label = 'ready' 0.00, prose 'hello' 0.22. Near misses keep strings that end their statement."
+}

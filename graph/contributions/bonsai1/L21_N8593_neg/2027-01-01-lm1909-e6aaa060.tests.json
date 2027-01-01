@@ -1,0 +1,53 @@
+{
+ "contribution": "2027-01-01-lm1909-e6aaa060",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N8593-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:02:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N8593",
+   "pole": "-",
+   "label": "the article ' a' / ' an' (or the modifier after it) that introduces a measured-statistic noun in a factual description: 'has a population of', 'covers an area of', 'a total area of', 'a revenue of'",
+   "fire": [
+    "According to the 2001 count, the parish has a population of 2,340.",
+    "The national park covers an area of 410 square kilometres.",
+    "In its best year the mine reached an output of 80,000 tons.",
+    "With a population of just over 6,000, the town is the smallest in the county.",
+    "The lake has a surface area of 14 square miles.",
+    "The factory employs 300 people and has an annual turnover of 40 million euros.",
+    "The reservoir holds a volume of nine million cubic metres.",
+    "The district has a density of 52 inhabitants per square kilometre."
+   ],
+   "quiet": [
+    "According to the 2001 count, 2,340 people live in the parish.",
+    "The national park is home to a rare owl and an old stone chapel.",
+    "In its best year the mine hired an engineer from Wales.",
+    "The town's 6,000 residents make it the smallest in the county.",
+    "The lake has a sandy beach and a wooden pier.",
+    "The factory employs 300 people and bought an old warehouse nearby.",
+    "My cousin found a wallet on the train and handed it in.",
+    "The district elected a teacher as its new representative."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "'a' before a statistic noun",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' a' x19, ' an' x12 in 'has a population of', 'with an output of', 'covers an area of'. Probes: 'had a population of' 1.00, 'a total area of' 0.47, 'a revenue of' 0.43, 'an area of' 0.25; the same facts without the construction 0.01, 'adopted a dog' 0.02. Caveat seen in probing: after 'At the last census the village had' the article fired 1.00 even when 'a mayor' followed, so the pole anticipates the statistic; near misses therefore avoid census framing.",
+ "trigger": {
+  "tokens": [
+   " a",
+   " an"
+  ]
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-a5270e5e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N2555-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:02:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N2555",
+   "pole": "-",
+   "label": "the first literal (usually a digit) right after an opening bracket or quote in Python code: the first element of a list or argument literal",
+   "fire": [
+    "def test_mean():\n    frame = pd.DataFrame({\"x\": [0, 2], \"y\": [6, 8]})\n    assert frame[\"x\"].mean() == 1\n",
+    "def test_tensor():\n    first = [3, 9]\n    check = torch.is_tensor(first)\n    assert not check\n",
+    "def test_series():\n    s = pd.Series([4, 6, 8], index=list(\"abc\"))\n    assert s.max() == 8\n",
+    "def test_shift():\n    layer = Affine(shift=[0., 4, 6],\n                   scale=[9., 3, 1])\n    assert layer is not None\n",
+    "def test_merge():\n    left = pd.DataFrame({\"key\": [9, 4, 6], \"val\": [0, 3, 5]})\n    assert len(left) == 3\n",
+    "def test_points():\n    pts = np.array([[0, 4], [6, 9]])\n    assert pts.shape == (2, 2)\n",
+    "def test_index():\n    result = frame.reindex([4, 0, 9])\n    expected = Series([6, 3, 0])\n    assert result is not None\n",
+    "def test_lookup():\n    table = {\"low\": [0, 6], \"high\": [9, 4]}\n    assert table[\"low\"][1] == 6\n"
+   ],
+   "quiet": [
+    "def test_mean():\n    frame = load_frame(path, columns)\n    assert frame.mean() == expected\n",
+    "def test_tensor():\n    first = build_input(shape)\n    check = torch.is_tensor(first)\n    assert not check\n",
+    "def test_series():\n    s = make_series(values, index=labels)\n    assert s.max() == limit\n",
+    "def test_shift():\n    layer = Affine(shift=offsets,\n                   scale=factors)\n    assert layer is not None\n",
+    "def test_merge():\n    left = read_table(source, key=name)\n    assert len(left) == count\n",
+    "The recipe needs four eggs, six apples and nine spoons of sugar.",
+    "def test_index():\n    result = frame.reindex(order)\n    expected = Series(values)\n    assert result is not None\n",
+    "def test_lookup():\n    table = load_table(name)\n    assert table.low == expected\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "first literal in a code list",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks on a digit right after '[', '=' or '\"' in test code ([4, 5], [0, 1, [-1., \"zoo). Probes: np.array([4, 7, 9]) 0.29, DataFrame({\"a\": [0, 1], \"b\": [3, 5]}) 0.49, code without literals 0.07, prose numbers 0.01. The + pole fires on later digits inside a number."
+}

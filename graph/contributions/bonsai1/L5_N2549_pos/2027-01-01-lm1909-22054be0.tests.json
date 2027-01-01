@@ -1,0 +1,54 @@
+{
+ "contribution": "2027-01-01-lm1909-22054be0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N2549+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:02:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N2549",
+   "pole": "+",
+   "label": "the tokens ' next', ' closed' and ' missing' used as a modifier before a noun, strongest in set phrases ('until next time', 'behind closed doors', 'replace missing cells')",
+   "fire": [
+    "That is all from the studio tonight, so until next week, stay safe.",
+    "The merger was negotiated behind closed doors over the summer.",
+    "Volunteers searched the hills for the missing hikers all night.",
+    "We will pick up the story again in the next chapter of the book.",
+    "The hearing took place in closed session at the judge's request.",
+    "The dentist offered to replace the missing tooth with an implant.",
+    "Thanks for listening, and until next month, keep practising.",
+    "Police are still looking for the missing painting from the gallery."
+   ],
+   "quiet": [
+    "That is all from the studio tonight, so until then, stay safe.",
+    "The merger was negotiated in secret over the summer.",
+    "Volunteers searched the hills for the two hikers all night.",
+    "We will pick up the story again in the final chapter of the book.",
+    "The hearing took place in private at the judge's request.",
+    "The dentist offered to replace the broken tooth with an implant.",
+    "Thanks for listening, and until later, keep practising.",
+    "Police are still looking for the stolen painting from the gallery."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "next / closed / missing + noun",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: ' next' x5, ' closed' x5, ' playing' x3, ' lost' x3, ' popular', also '新' before '市场'. Probes: 'until next time' 0.83, 'replace missing tissue' 0.52, 'behind closed doors' 0.32; 'kept playing' 0.01, 'lost the match' 0.01. So it is a small set of modifier tokens, not all the card's tokens; I test only the three that probed. Early layer, so I read it as lexical.",
+ "trigger": {
+  "words": [
+   "next",
+   "closed",
+   "missing"
+  ]
+ }
+}

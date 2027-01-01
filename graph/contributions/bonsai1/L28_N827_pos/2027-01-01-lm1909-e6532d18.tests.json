@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-e6532d18",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N827+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:02:16+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N827",
+   "pole": "+",
+   "label": "weak guess: the token just before a word that repeats verbatim from a parallel slot earlier in templated text ('- packed: if all lines are packed, the order is| packed', 'year =| year')",
+   "fire": [
+    "Ticket status:\n    - closed: if all tasks are closed, the ticket is closed.\n    - blocked: if any task is blocked, the ticket is blocked.\n",
+    "Invoice status:\n    - paid: if all items are paid, the invoice is paid.\n    - overdue: if any item is overdue, the invoice is overdue.\n",
+    "Batch status:\n    - tested: if all units are tested, the batch is tested.\n    - rejected: if any unit is rejected, the batch is rejected.\n",
+    "Shipment status:\n    - loaded: if all crates are loaded, the shipment is loaded.\n    - delayed: if any crate is delayed, the shipment is delayed.\n",
+    "Course status:\n    - graded: if all essays are graded, the course is graded.\n    - archived: if all modules are archived, the course is archived.\n",
+    "Build status:\n    - signed: if all packages are signed, the build is signed.\n    - failed: if any package is failed, the build is failed.\n",
+    "Survey status:\n    - coded: if all answers are coded, the survey is coded.\n    - locked: if all pages are locked, the survey is locked.\n",
+    "Claim status:\n    - approved: if all forms are approved, the claim is approved.\n    - disputed: if any form is disputed, the claim is disputed.\n"
+   ],
+   "quiet": [
+    "Ticket status:\n    - closed: the team has finished every task on the list.\n    - blocked: someone is waiting for an answer from a customer.\n",
+    "Invoice status:\n    - paid: the money has arrived in our bank account.\n    - overdue: the customer missed the date printed at the top.\n",
+    "Batch status:\n    - tested: the laboratory has checked every unit by hand.\n    - rejected: at least one unit broke during the check.\n",
+    "Shipment status:\n    - loaded: the crates are on the lorry and ready to go.\n    - delayed: the driver is still waiting at the border.\n",
+    "Course status:\n    - graded: the teacher has marked every essay this term.\n    - archived: nobody can change the modules any more.\n",
+    "Build status:\n    - signed: the release key was used on every package.\n    - failed: one package did not compile last night.\n",
+    "Survey status:\n    - coded: an assistant has labelled every answer by topic.\n    - locked: the pages can no longer be edited.\n",
+    "Claim status:\n    - approved: the office has accepted every form we sent.\n    - disputed: the insurer has questioned one form.\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before a templated repeat (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: fairly broad pole (0.8% above 0.1 of max; the - pole is flagged broad), peaks on ' =', indentation, ' is', ' with', ' start' where the next token copies one seen shortly before ('bibcode = bibcode', 'the SO is invoiced'). Probes were weak: templated status list 0.30, repeated keyword arguments 0.13, licence boilerplate 0.08, single lines < 0.03. Registered as a best guess; I expect it to fail or be marginal."
+}
