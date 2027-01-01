@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b54da422",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N1683+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:50:18+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N1683",
+   "pole": "+",
+   "label": "the '=' of a self-updating assignment in iterative arithmetic code, where a variable is recomputed from its own previous value (n = n - …, result = … result)",
+   "fire": [
+    "total = 0\nk = 10\nwhile k > 0:\n    k = k - 2\n    total = total + k * 5\n",
+    "x = 100\nfor step in range(6):\n    x = x - (step * 3)\n    print(x)\n",
+    "acc = 1.0\nwhile items:\n    acc = items.pop() + (1 / acc)\n",
+    "remaining = amount\nfor coin in coins:\n    used = remaining // coin\n    remaining = remaining - (used * coin)\n",
+    "i = len(digits)\nwhile i > 0:\n    i = i - 1\n    value = value - (digits[i] * weight)\n",
+    "balance = 500\nfor month in range(12):\n    balance = balance + balance * rate\n",
+    "m = 17\nwhile m != 1:\n    m = m - (m // 2)\n    steps = steps + 1\n",
+    "s = 0\nj = 1\nwhile j < 50:\n    s = s + j * j\n    j = j + 3\n"
+   ],
+   "quiet": [
+    "total = 0\nk = 10\nname = 'alpha'\nlabel = name.upper()\nprint(label)\n",
+    "x = 100\nfor step in range(6):\n    print(step)\n    log.write(str(x))\n",
+    "acc = 1.0\nwhile items:\n    items.pop()\n    show(acc)\n",
+    "remaining = amount\nfor coin in coins:\n    print(coin)\n    names.append(str(coin))\n",
+    "i = len(digits)\ntitle = 'weights'\nif i > 0:\n    print(title)\n",
+    "balance = 500\nfor month in range(12):\n    report(month, balance)\n",
+    "m = 17\nif m != 1:\n    print('not one')\n    flag = True\n",
+    "s = 0\nj = 1\ncolor = 'red'\nshape = 'circle'\ndraw(shape, color)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "self-update assignment",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' =' x6 in loops (ni = ni - (pi * …), result = a.pop() + (1 / result)), ' nn' before //=, digits in enumerated sequences. Probe: loop with n = n - 1 / count = count + n*3 0.59; number lists 0.18; '/= 1024' 0.07. Fire items are multi-line passages as advised for code poles."
+}
