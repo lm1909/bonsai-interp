@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ab20a90c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N5769-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:00+00:00",
+ "recipe": {
+  "toolchain_commit": "c4b28e1ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N5769_neg/2027-01-01-lm1909-ab20a90c.tests.json"
+ },
+ "label": "In non-English text, a small particle standing right before the verb: Chinese 還/也, Romance clitics (me, se, ne), the Arabic imperfect prefix ي; not non-English sentences whose verb has no such particle",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N5769_neg/2027-01-01-lm1909-ab20a90c.tests.json",
+   "prereg_commit": "c4b28e1ed",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.811,
+     "peak": "還"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.284,
+     "peak": "也"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.361,
+     "peak": " me"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.285,
+     "peak": " se"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.509,
+     "peak": " ne"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.677,
+     "peak": " ي"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.598,
+     "peak": "還"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.518,
+     "peak": " ي"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.053,
+     "peak": "有點"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": "是"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.029,
+     "peak": " muy"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": " es"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": "Le"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.066,
+     "peak": " س"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.062,
+     "peak": "這"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": "ال"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.514,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c4b28e1ed",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "preverbal particle, non-English",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' ي' x12, '也' x6, ' ne' x3, '還' x2, ' se' x2, ' ha' x2, Spanish ' me' llama. Probes: 還 0.81, Arabic ي 0.64, French ne 0.58, Spanish me 0.41, 也很 0.20; English gloss 0.10; Spanish/French copula sentences 0.00. The + pole is Russian particles (бы, только, же, ли).",
+ "selection": "random draw"
+}

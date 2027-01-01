@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0f80fb3c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N2967+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:06+00:00",
+ "recipe": {
+  "toolchain_commit": "c4b28e1ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N2967_pos/2027-01-01-lm1909-0f80fb3c.tests.json"
+ },
+ "label": "The sentence boundary right after a denied characterisation, where a correction is about to come ('X isn't about A. [It's about B]', 'The problem isn't A. [The problem is B]'); not the boundary after an affirmative first sentence",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N2967_pos/2027-01-01-lm1909-0f80fb3c.tests.json",
+   "prereg_commit": "c4b28e1ed",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.469,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.56,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.413,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.6,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.31,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.469,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.474,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.53,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.065,
+     "peak": " also"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.046,
+     "peak": " It"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.04,
+     "peak": " danger"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.234,
+     "peak": " It"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " trouble"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.035,
+     "peak": " It"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.257,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.471,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c4b28e1ed",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "boundary after 'not X', before the correction",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: '.' x14 after a denial and before its correction (isn't panic. The problem is; NOT about computation. It's about; not running against them. You're; don't have a housing problem, we have). Probes: 0.52, 0.55, 0.28, 0.23; affirmative version 0.18 and 0.03; 'It was not a good year. The rain came late' 0.03, so plain negation is not enough. 'as comfortable as it is beautiful' also fired (0.45), which the label does not cover.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b775b206",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N6979+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:28:23+00:00",
+ "recipe": {
+  "toolchain_commit": "c4b28e1ed",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N6979_pos/2027-01-01-lm1909-b775b206.tests.json"
+ },
+ "label": "Two word pieces, not a meaning: 'раж' in a capitalised Russian 'Выраж-' (Выражение, Выражаю) and '매' in Korean 발매/판매, as against Russian and Korean sentences without those pieces",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N6979_pos/2027-01-01-lm1909-b775b206.tests.json",
+   "prereg_commit": "c4b28e1ed",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.677,
+     "peak": "раж"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.493,
+     "peak": "ража"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.769,
+     "peak": "раж"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.653,
+     "peak": "раж"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.744,
+     "peak": "매"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.795,
+     "peak": "매"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.365,
+     "peak": "점"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.807,
+     "peak": "매"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.114,
+     "peak": " Ц"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.174,
+     "peak": " это"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.042,
+     "peak": " пес"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.242,
+     "peak": "ь"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.693,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.086,
+     "peak": "왔다"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.365,
+     "peak": "점"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.074,
+     "peak": "발"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.93,
+    "median_fire": 0.711,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c4b28e1ed",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pieces 'раж' (Выраж-) and '매'",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card flags the pole broad (2.7% of tokens reach 0.1 of max) and echo-dominated; top tokens are a list (' that', 'раж', ' of', '매', '설', ' input'). Probes: 발매 0.95/0.89, 판매 0.41, Выражение 0.72/0.71, Выражаю 0.48; lowercase ' выражение' 0.09 (other tokenisation), ' Lamb' 0.59 but lamb/Lambert 0.2/0.02. A token list, and only part of the pole.",
+ "selection": "random draw"
+}
