@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-21d840da",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N3756+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:06:51+00:00",
+ "recipe": {
+  "toolchain_commit": "488c55529",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N3756_pos/2027-01-01-lm1909-21d840da.tests.json"
+ },
+ "label": "The comma after `self` (or a leading `self.attr` argument) in Python method signatures and calls inside a class body, e.g. 'def swap(self, a, b)', 'db.set_value(self.doctype, ...)'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N3756_pos/2027-01-01-lm1909-21d840da.tests.json",
+   "prereg_commit": "488c55529",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.635,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.584,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.858,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.588,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.368,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.353,
+     "peak": "s"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.317,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.584,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.044,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.082,
+     "peak": " False"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.44,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.19,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.11,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": " cancelled"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.157,
+     "peak": " count"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.401,
+     "peak": "["
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.586,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "488c55529",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "comma after self in methods",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "13 of the top 32 peak on ',' after '(self' / '(self.doctype'. Probes were uneven: a remove/swap two-method class 0.76, a set_status method 0.20, get_status 0.25, find_item 0.09, a short Stack class 0.09, module-level max(a, b) 0.02. I could not tell from probes whether it is the comma after self or the swap/remove/set vocabulary (top examples also include set_value, swap_reflections, update_loan_status, remove_private_link, changeAttributeValues, while the - pole is '.read'), so the fire items have both, and the near misses split them: methods with only self, and the same operations as module-level functions.",
+ "selection": "random draw"
+}

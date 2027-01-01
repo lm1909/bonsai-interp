@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-43bd9f28",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N7206+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:06:06+00:00",
+ "recipe": {
+  "toolchain_commit": "488c55529",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N7206_pos/2027-01-01-lm1909-43bd9f28.tests.json"
+ },
+ "label": "The comma closing a fronted when/once/after clause about a completed step ('When all the bowls have been played,'), before the main clause",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N7206_pos/2027-01-01-lm1909-43bd9f28.tests.json",
+   "prereg_commit": "488c55529",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.452,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.164,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.215,
+     "peak": "When"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.526,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.345,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.381,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.446,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.258,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.071,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.038,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.101,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.142,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": " shake"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.192,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.043,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.363,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "488c55529",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "comma after fronted when-clause",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card flags the pole broad (2.7% of tokens reach 0.1 of max); 26 of the top 32 peak on ','. Probes: 'When all the cards have been dealt,' 0.51, 'Once the paint has dried,' 0.43, 'When the last guest had finally left,' 0.31, 'Because the road was closed,' 0.26; 'If the light is red,' only 0.12, list commas 0.05, clause-final order 0.06, 'In our experience, we' 0.09 (that is the - pole's side). Near misses move the clause to the end or use list commas.",
+ "selection": "random draw"
+}

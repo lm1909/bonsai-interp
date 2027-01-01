@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-76feee33",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N4089+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:07:24+00:00",
+ "recipe": {
+  "toolchain_commit": "488c55529",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N4089_pos/2027-01-01-lm1909-76feee33.tests.json"
+ },
+ "label": "The space token ' ' right before the year in a written date ('May 27,| |2014'); weaker on the space before other numerals",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N4089_pos/2027-01-01-lm1909-76feee33.tests.json",
+   "prereg_commit": "488c55529",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.421,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.425,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.308,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.348,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.44,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.372,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.39,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.36,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.018,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.279,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.335,
+     "peak": " "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.005,
+     "peak": " December"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.381,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "488c55529",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "space before year in date",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "29 of the top 32 peak on ' ' before a year after 'Month day,'. Probes: dates 0.34-0.50 (also 'June 2011' 0.34 and '5 April 2012' 0.39), but the space before any numeral fires somewhat: '12 miles' 0.23, '14, 2011 and 37 units' 0.20. So the honest reading is 'space before a number, strongest before a year in a date'. Two near misses contain non-date numerals; the rest have the date without digits.",
+ "selection": "random draw"
+}

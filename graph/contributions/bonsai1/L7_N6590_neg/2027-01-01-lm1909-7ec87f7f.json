@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-7ec87f7f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N6590-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:05:49+00:00",
+ "recipe": {
+  "toolchain_commit": "488c55529",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N6590_neg/2027-01-01-lm1909-7ec87f7f.tests.json"
+ },
+ "label": "The name-completing token inside certain multi-token proper names (Had|ron, Gold|wyn, Garc|ia after a hyphenated surname, Mars| Express, Young| Sheldon, NetGal|ley, Wolf|-Ray|et) - a list, not a general 'second token of any name'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N6590_neg/2027-01-01-lm1909-7ec87f7f.tests.json",
+   "prereg_commit": "488c55529",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.564,
+     "peak": "ron"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.633,
+     "peak": " Express"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.677,
+     "peak": "wyn"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.733,
+     "peak": "ia"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.599,
+     "peak": " Sheldon"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.682,
+     "peak": "-Ray"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.812,
+     "peak": "ley"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.483,
+     "peak": "ia"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.021,
+     "peak": " energies"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.026,
+     "peak": " south"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.026,
+     "peak": " credits"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.164,
+     "peak": " Gonzalez"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " twice"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.028,
+     "peak": " noon"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": " last"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " booked"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.655,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "488c55529",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "name-completing pieces (list)",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Probes: Hadron 0.64, Mars Express 0.65, Goldwyn 0.73, Gonzalez-Garcia 0.78, Young Sheldon 0.74; but Hubble Space Telescope, Apollo Eleven, Vonnegut, Madison Square Garden, Mercedes-Benz all < 0.03 and Martinez-Lopez 0.13, so the general pattern 'continuation of any named entity' does NOT hold; only the list does. The test reuses the names in new sentences.",
+ "selection": "random draw"
+}

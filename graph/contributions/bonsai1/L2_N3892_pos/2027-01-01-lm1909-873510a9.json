@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-873510a9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N3892+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:07:06+00:00",
+ "recipe": {
+  "toolchain_commit": "488c55529",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N3892_pos/2027-01-01-lm1909-873510a9.tests.json"
+ },
+ "label": "The closing parenthesis ')' (also '!)', '?)') that ends a parenthetical aside in running prose",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N3892_pos/2027-01-01-lm1909-873510a9.tests.json",
+   "prereg_commit": "488c55529",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.668,
+     "peak": "!)"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.515,
+     "peak": ")"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.536,
+     "peak": ")"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.763,
+     "peak": "!)"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.559,
+     "peak": ")"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.485,
+     "peak": ")"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.631,
+     "peak": "?)"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.438,
+     "peak": ")"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.312,
+     "peak": " —"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.037,
+     "peak": " salt"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.048,
+     "peak": " be"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.162,
+     "peak": "))"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.056,
+     "peak": ","
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.548,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "488c55529",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "closing paren of prose aside",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "All of the top 32 peak on ')' / '!)' / '.)' / '?)'. Card flags the gate-closed regime (-x- echo 100%), max only 3.0. Probes: '!)' 0.74, ')' 0.61, 0.35, '?)' 0.41; the same aside set off with commas 0.05, code '))' 0.10, 'f(x)' 0.03. Near misses are the same sentences with commas/dashes, plus one with code parentheses.",
+ "selection": "random draw"
+}

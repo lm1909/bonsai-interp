@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-86d7d673",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N4447-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:07:17+00:00",
+ "recipe": {
+  "toolchain_commit": "488c55529",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N4447_neg/2027-01-01-lm1909-86d7d673.tests.json"
+ },
+ "label": "A simile that compares something to a hypothetical action: 'is like having a ...', 'akin to placing a ...', 'like taking a ...' - fires on the gerund and its 'a'; plain 'having a' or 'looks like' do not fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N4447_neg/2027-01-01-lm1909-86d7d673.tests.json",
+   "prereg_commit": "488c55529",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.088,
+     "peak": " having"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.752,
+     "peak": " having"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.454,
+     "peak": " finding"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.434,
+     "peak": " having"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.445,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.459,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.257,
+     "peak": " having"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.411,
+     "peak": " like"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.04,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.052,
+     "peak": " having"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " contract"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.021,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.05,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.038,
+     "peak": " their"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.606,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "488c55529",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "simile 'like having a'",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Probes: 'is like having a second soul' 1.32, 'felt like pouring money' 0.37, 'akin to driving a car' 0.28, 'is like hitting a brick wall' 0.24; 'enjoys having a cup of tea' 0.04, 'looks like our father' 0.01, 'fined for placing a sign' 0.02. 'having' is clearly the strongest gerund, so four fire items use it and four use other gerunds.",
+ "selection": "random draw"
+}

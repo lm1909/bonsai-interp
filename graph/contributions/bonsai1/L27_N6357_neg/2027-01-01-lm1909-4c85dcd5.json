@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-4c85dcd5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N6357-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:07:37+00:00",
+ "recipe": {
+  "toolchain_commit": "488c55529",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N6357_neg/2027-01-01-lm1909-4c85dcd5.tests.json"
+ },
+ "label": "Soil-enrichment context, on the word that introduces the organic material about to be named (adding | compost, materials like | manure, decomposition of | dead plants); the same words outside the soil/compost topic do not fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N6357_neg/2027-01-01-lm1909-4c85dcd5.tests.json",
+   "prereg_commit": "488c55529",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.485,
+     "peak": " or"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.105,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.814,
+     "peak": " dead"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.004,
+     "peak": " like"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.844,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.698,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.636,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.385,
+     "peak": " organic"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.14,
+     "peak": " fresh"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.047,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " machine"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " houses"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.055,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": "bons"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.103,
+     "peak": " and"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.756,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "488c55529",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "about to name soil organic matter",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Probes: 'improve it by adding compost' 1.06 (peak ' adding'), 'organic materials like manure' 1.16 (peak ' like'), 'decomposition of dead plants' 1.36 (peak ' of'); 'improve the recipe by adding a pinch of salt' 0.13, 'objects like swords' 0.00, soil sentences with no amendment 0.03 and 0.02. Near misses copy the sentence frames into cooking/building and include two soil sentences without organic matter.",
+ "selection": "random draw"
+}
