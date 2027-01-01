@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-2742bb66",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N5807+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:27:36+00:00",
+ "recipe": {
+  "toolchain_commit": "30945f202",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N5807_pos/2027-01-01-lm1909-2742bb66.tests.json"
+ },
+ "label": "the token ' article' (as in 'In this article'); ' terms' (as in 'In terms of') fires somewhat less",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N5807_pos/2027-01-01-lm1909-2742bb66.tests.json",
+   "prereg_commit": "30945f202",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.345,
+     "peak": " article"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.174,
+     "peak": " explains"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.54,
+     "peak": " article"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.081,
+     "peak": " article"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.088,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.182,
+     "peak": " terms"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.212,
+     "peak": " terms"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.134,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.107,
+     "peak": " chapter"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.072,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.089,
+     "peak": " wrote"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.047,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.073,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.047,
+     "peak": " similar"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.055,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.039,
+     "peak": " rank"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.178,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "30945f202",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token ' article' / ' terms'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Layer 0, max only 0.49, card flags it broad with the gate-closed regime dominating. Probing: ' article' 0.63, ' terms' 0.43, ' essay' 0.28, ' said' 0.08.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " article",
+   " terms"
+  ]
+ }
+}

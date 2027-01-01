@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-611ff156",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N7801+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:27:11+00:00",
+ "recipe": {
+  "toolchain_commit": "30945f202",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N7801_pos/2027-01-01-lm1909-611ff156.tests.json"
+ },
+ "label": "a position word that sets something away from a centre or midline (' off' in off-center / off to one side / off kilter, 'left of'), where 'center' is the expected next word; not ' off' as a particle (turn off, day off)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N7801_pos/2027-01-01-lm1909-611ff156.tests.json",
+   "prereg_commit": "30945f202",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.605,
+     "peak": " off"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.994,
+     "peak": " off"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.563,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.959,
+     "peak": " off"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.512,
+     "peak": " off"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.426,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.674,
+     "peak": " off"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.305,
+     "peak": " off"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.018,
+     "peak": " off"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.578,
+     "peak": " sits"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.058,
+     "peak": " off"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.019,
+     "peak": " into"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " rest"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": " crack"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.05,
+     "peak": " off"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.817,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "30945f202",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "off-centre position",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Output direction promotes ' center' in every spelling. Probing: 'slightly off center' 1.53, 'left of the midline' 0.62, 'turned off the lights' 0.00; 'exactly in the middle' also scored 0.48, so the pole may be 'a centre is about to be named' more generally.",
+ "selection": "random draw"
+}

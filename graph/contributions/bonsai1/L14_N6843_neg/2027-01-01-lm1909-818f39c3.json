@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-818f39c3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N6843-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:26:59+00:00",
+ "recipe": {
+  "toolchain_commit": "30945f202",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N6843_neg/2027-01-01-lm1909-818f39c3.tests.json"
+ },
+ "label": "' abroad' right after 'born' (birth outside the country, in a citizenship or nationality context); not other uses of 'abroad'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N6843_neg/2027-01-01-lm1909-818f39c3.tests.json",
+   "prereg_commit": "30945f202",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.706,
+     "peak": " abroad"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.065,
+     "peak": " national"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.314,
+     "peak": " abroad"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.625,
+     "peak": " abroad"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.231,
+     "peak": " while"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.753,
+     "peak": " abroad"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.09,
+     "peak": " abroad"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.13,
+     "peak": " abroad"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.359,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.048,
+     "peak": " decade"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.162,
+     "peak": " here"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.576,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.091,
+     "peak": " passport"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.071,
+     "peak": ","
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.75,
+    "median_fire": 0.273,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "30945f202",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "born abroad",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Weak pole (max 5.56) with no single peak token. Probing: 'born abroad' 0.30, 'study abroad' 0.015, 'lived overseas' 0.04. The card's other top examples ('six or more', 'leaching', 'close to human') are not covered by this label.",
+ "selection": "random draw"
+}

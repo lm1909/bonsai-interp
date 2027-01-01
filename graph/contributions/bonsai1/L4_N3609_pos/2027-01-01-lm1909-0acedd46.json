@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0acedd46",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N3609+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:27:38+00:00",
+ "recipe": {
+  "toolchain_commit": "30945f202",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N3609_pos/2027-01-01-lm1909-0acedd46.tests.json"
+ },
+ "label": "dense unit (58% of tokens reach 0.1 of max); best guess at a strong trigger: the token 'FTP' / ' FTP'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N3609_pos/2027-01-01-lm1909-0acedd46.tests.json",
+   "prereg_commit": "30945f202",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 8,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.74,
+     "peak": " FTP"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.844,
+     "peak": " FTP"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.729,
+     "peak": " FTP"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.734,
+     "peak": " FTP"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.749,
+     "peak": " FTP"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.743,
+     "peak": " FTP"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.74,
+     "peak": " FTP"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.684,
+     "peak": " FTP"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.42,
+     "peak": " finished"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.43,
+     "peak": " email"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.388,
+     "peak": " sure"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.584,
+     "peak": " courier"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.359,
+     "peak": " password"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.346,
+     "peak": " camera"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.399,
+     "peak": " better"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.45,
+     "peak": " office"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.74,
+    "near_misses_at_0.3": 8
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "30945f202",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; FTP guess",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags the pole dense and entirely in the gate-closed (echo) regime, max 0.23. An 8+8 test can hardly pass; this records the density, not a meaning.",
+ "selection": "random draw"
+}

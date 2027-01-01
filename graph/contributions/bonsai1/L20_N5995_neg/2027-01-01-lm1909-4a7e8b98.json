@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-4a7e8b98",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N5995-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:27:47+00:00",
+ "recipe": {
+  "toolchain_commit": "30945f202",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N5995_neg/2027-01-01-lm1909-4a7e8b98.tests.json"
+ },
+ "label": "Python code: ' len' (or a last-index '[-') used as a bound on an index, after a comparison or modulo (i >= len(, < len(, % len(); not other function calls in the same position",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N5995_neg/2027-01-01-lm1909-4a7e8b98.tests.json",
+   "prereg_commit": "30945f202",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.792,
+     "peak": " len"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.786,
+     "peak": " len"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.806,
+     "peak": " len"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.778,
+     "peak": " len"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.586,
+     "peak": " len"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.482,
+     "peak": " len"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.655,
+     "peak": " len"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.241,
+     "peak": "[-"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.299,
+     "peak": " >="
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.113,
+     "peak": " <"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.16,
+     "peak": " %"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.22,
+     "peak": " <"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.098,
+     "peak": " =="
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.17,
+     "peak": " n"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.194,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.407,
+     "peak": " len"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.717,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "30945f202",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "len( as index bound",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Fire items are multi-line code; the near misses keep each snippet and replace len( with a constant or another call. The last near miss uses len( as a plain count, not a bound, so it separates the word from the context.",
+ "selection": "random draw"
+}
