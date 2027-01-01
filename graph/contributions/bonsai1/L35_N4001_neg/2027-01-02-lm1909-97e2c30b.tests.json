@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-02-lm1909-97e2c30b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N4001-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T23:07:43+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N4001",
+   "pole": "-",
+   "label": "The stem ‘ Mon’ before the ending of German Monate or Monaten in expressions of duration.",
+   "fire": [
+    "Der Kurs dauert insgesamt neun Monate.",
+    "Die Familie wohnt seit sieben Monaten am See.",
+    "Wir erhalten den Bericht in zwei Monaten.",
+    "Die Bauarbeiten sollen noch fünf Monate dauern.",
+    "Das Abonnement endet nach sechs Monaten.",
+    "Mein Neffe ist gerade elf Monate alt.",
+    "Der Verein wurde vor acht Monaten gegründet.",
+    "Für die Reise bleiben uns noch drei Monate."
+   ],
+   "quiet": [
+    "Für den Kurs sind neun Wochen vorgesehen.",
+    "Seit sieben Jahren wohnt die Familie am See.",
+    "Der Bericht erreicht uns in zwei Wochen.",
+    "Man rechnet noch mit fünf Wochen Bauzeit.",
+    "Nach sechs Wochen endet das Abonnement.",
+    "Mein kleiner Neffe ist heute elf Wochen alt.",
+    "Vor acht Jahren wurde der Verein gegründet.",
+    "Bis zur Reise haben wir noch drei Wochen Zeit."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "German month durations",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "Tests a predictable word continuation. The tokenizer splits Monate as Mon + ate and Monaten as Mon + aten. Other temporal units keep the number and duration context. Other stems can also precede similar endings."
+}
