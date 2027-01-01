@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7037dbf5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N1380-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:23:45+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N1380",
+   "pole": "-",
+   "label": "the first token of a document when it is a forum-style greeting: 'Hi', 'hi', 'Hello', 'Hey' opening a post; other document-opening words fire more weakly, and 'hi' later in a sentence does not count",
+   "fire": [
+    "Hi, my washing machine stopped draining last night.",
+    "hi everyone, I just moved to Dublin and need a plumber.",
+    "Hello, I have a question about my tax return.",
+    "Hey guys, has anybody tried the new bus route yet?",
+    "Hi all, my tomato plants have yellow leaves again.",
+    "hi, can someone recommend a cheap hostel in Prague?",
+    "Hello folks, our choir is looking for two tenors.",
+    "Hey, is the library open on bank holidays?"
+   ],
+   "quiet": [
+    "My washing machine stopped draining last night.",
+    "I just moved to Dublin and need a plumber.",
+    "There is a question about my tax return.",
+    "Has anybody tried the new bus route yet?",
+    "My tomato plants have yellow leaves again.",
+    "Can someone recommend a cheap hostel in Prague?",
+    "Our choir wanted to say hello to two new tenors.",
+    "Someone said hi to me at the library on the bank holiday."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "post-opening greeting 'Hi'",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks 'Hi' x3, 'Stand', 'RIGHT', 'hi', 'Also', all first tokens after <|endoftext|> or a heading break. Probes: 'Hi,' 0.31, 'Hi guys' 0.31, 'hi all' 0.51, 'Hello everyone' 0.30, 'Hey there' 0.34; non-greeting openers 0.12-0.23. Margins are thin. The trigger is sentence-initial on purpose: the claim is about the opening token."
+}

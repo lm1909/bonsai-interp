@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-07fb39f6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N8794-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:23:45+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N8794",
+   "pole": "-",
+   "label": "Python code: the string argument of `.startswith(` inside an `if` condition, peaking on the literal's last piece and strongest when the literal ends in a space (`if name.startswith('SN⟦ '⟧):`); other `if` conditions (==, in, endswith) and other string calls are much weaker",
+   "fire": [
+    "for row in rows:\n    text = row.strip()\n    if text.startswith('ID '):\n        text = text[3:]\n    result.append(text)",
+    "def parse(cmd):\n    cmd = cmd.lstrip()\n    if cmd.startswith(\"run \"):\n        cmd = cmd[4:]\n    return cmd",
+    "with open(path) as fh:\n    for entry in fh:\n        if entry.startswith('> '):\n            quoted.append(entry[2:])",
+    "def strip_title(person):\n    if person.startswith('Dr '):\n        person = person[3:]\n    return person.title()",
+    "for key in keys:\n    key = key.strip()\n    if key.startswith(\"tmp \"):\n        continue\n    kept.append(key)",
+    "def is_todo(comment):\n    comment = comment.lstrip('#')\n    if comment.startswith(' TODO '):\n        return True\n    return False",
+    "while queue:\n    msg = queue.pop()\n    if msg.startswith('ERR '):\n        errors += 1\n    handled += 1",
+    "def unit(label):\n    label = label.lower()\n    if label.startswith(\"per \"):\n        label = label[4:]\n    return label"
+   ],
+   "quiet": [
+    "for row in rows:\n    text = row.strip()\n    if len(text) > 3:\n        text = text[3:]\n    result.append(text)",
+    "def parse(cmd):\n    cmd = cmd.lstrip()\n    cmd = cmd.replace(\"run \", \"\")\n    return cmd",
+    "with open(path) as fh:\n    for entry in fh:\n        if count == limit:\n            quoted.append(entry[2:])",
+    "def strip_title(person):\n    person = person.split(' ')[-1]\n    return person.title()",
+    "for key in keys:\n    key = key.strip()\n    if key in seen:\n        continue\n    kept.append(key)",
+    "def is_todo(comment):\n    comment = comment.lstrip('#')\n    if comment.endswith(' TODO '):\n        return True\n    return False",
+    "while queue:\n    msg = queue.pop()\n    if msg is None:\n        errors += 1\n    handled += 1",
+    "def unit(label):\n    label = label.lower()\n    label = label + \" per day\"\n    return label"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "if x.startswith('… ') literal",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks in `if` conditions (startswith(\"eval \"), startswith('SN '), `if description ==`, `if np.min(X)`). Probes: startswith('SN ') 0.70, startswith(\"# \") 0.48, startswith('SN') 0.29; endswith 0.15, `if '/' in host` 0.15, split(', ') 0.10, `if limit == x` 0.02, prose 0.11. Fire items are multi-line passages."
+}

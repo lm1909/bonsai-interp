@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-5387f093",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N11149+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:23:45+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N11149",
+   "pole": "+",
+   "label": "a clause-opening word (before, where, as, than, that) or verb that is about to take singular 'it' referring back to one thing ('stop the leak ⟦before⟧ it…', 'as he ⟦understood⟧ it'); the output promotes ' it' and suppresses they/them, and the plural twin is quiet",
+   "fire": [
+    "Try to catch the infection early where it starts, in the gums.",
+    "The sailor retold the voyage as he recalled it.",
+    "The beauty of this recipe is that it needs only three ingredients.",
+    "Move the wardrobe back against the wall where it used to stand.",
+    "The witness described the crash as she saw it.",
+    "The trouble with the old boiler is that it leaks every winter.",
+    "Hang the painting a little higher where it catches the light.",
+    "The monk wrote down the legend as he heard it."
+   ],
+   "quiet": [
+    "Try to catch the infections early where they start, in the gums.",
+    "The sailor retold the voyages as he recalled them.",
+    "The beauty of these recipes is that they need only three ingredients.",
+    "Move the wardrobes back against the wall where they used to stand.",
+    "The witness described the crashes as she saw them.",
+    "The trouble with the old boilers is that they leak every winter.",
+    "Hang the paintings a little higher where they catch the light.",
+    "The monk wrote down the legends as he heard them."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "about to say singular 'it'",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks ',' ' as' ' than' before 'it'; logit effect promotes it/It, suppresses them/they/those. Probes: singular 0.10-0.30 ('where it should be' 0.30, 'as he remembered it' 0.29, 'is that it avoids' 0.30, 'before it gets worse' 0.18), plural twins 0.01-0.02. Fires are weak relative to the corpus max, so the 0.20 median is the risk."
+}
