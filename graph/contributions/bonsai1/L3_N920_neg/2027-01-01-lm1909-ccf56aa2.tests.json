@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-ccf56aa2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N920-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:22:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N920",
+   "pole": "-",
+   "label": "a token that joins a dot (or the start of a suffix) to the first capitals of an ALL-CAPS name: '.SIG' in signal.SIGKILL, '.PR' in X.PRIMARY, '.EX' in X.EXE, 'SEC' in DNSSEC",
+   "fire": [
+    "    signal.signal(signal.SIGINT, handler)\n",
+    "    proc.send_signal(signal.SIGHUP)\n",
+    "    if node.role == NodeRole.PRIMARY:\n",
+    "    account.visibility = Visibility.PRIVATE\n",
+    "    os.kill(child, signal.SIGSTOP)\n",
+    "    env = Stage.PRODUCTION\n",
+    "    if file.kind == FileKind.EXECUTABLE:\n",
+    "    task.priority = Level.PRIORITY\n"
+   ],
+   "quiet": [
+    "    signal.signal(signal.sigint, handler)\n",
+    "    proc.send_signal(signal.sighup)\n",
+    "    if node.role == node_role.primary:\n",
+    "    account.visibility = visibility.private\n",
+    "    retries = MAX_RETRIES\n",
+    "    env = stage.production\n",
+    "    timeout = TIMEOUT_SECONDS\n",
+    "    task.priority = level.priority\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "'.SIG' / '.PR' caps-opening token",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: gate-closed regime 96%, max only 2.78; the + pole already holds 'a later piece of an ALL-CAPS constant identifier', and this pole peaks on the opening piece ('.PR', '.SIG', '.EX', '_F', '(LP'). Probe: '.PR' 0.64, '.SIG' 0.47, '.EX' 0.19, 'SEC' 0.68; lowercase versions and 'DEFAULT_FEE' about 0. Near misses are the same lines in lowercase, or ALL-CAPS constants with no dot before them. Tokenisation of the new names was not checked."
+}

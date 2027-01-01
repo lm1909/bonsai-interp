@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-fd6db00d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N11494-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:22:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N11494",
+   "pole": "-",
+   "label": "a change of state being checked or tracked: 'changed' / 'updated' / 'moved' in a condition (whether X was changed, if it has changed)",
+   "fire": [
+    "The app checks whether your email address was changed in the last thirty days.",
+    "Let the office know if your phone number has changed since you enrolled.",
+    "The log records whether the document was modified after it was signed.",
+    "    # only rebuild the index when the schema has changed\n    rebuild(index)",
+    "A flag marks whether the price was updated during the night.",
+    "    # detect whether the folder was renamed since the previous scan\n    scan(folder)",
+    "We will write to you if the terms of the loan have changed.",
+    "The report shows whether the owner of the account was changed this year."
+   ],
+   "quiet": [
+    "The app checks whether your email address is valid before it sends anything.",
+    "Let the office know if your phone number is listed in the directory.",
+    "The log records whether the document was signed by both parties.",
+    "    # only print the index when the verbose flag is set\n    show(index)",
+    "A flag marks whether the price includes tax and delivery.",
+    "Her grandparents moved to Lisbon shortly after the wedding.",
+    "We will write to you if the loan is approved by the bank.",
+    "The report shows whether the owner of the account is a resident."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "checking whether X changed",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' moved', ' update', ' removed', ' changing', ' changed' in code comments about detecting a change; the + pole's output promotes ' update', ' continuously'. Probe: 'whether the password was changed' 0.56, 'if it has changed' 0.48, comment 'whether the file was moved' 0.39, but 'moved to Ohio' 0.05. Near misses keep the check/condition frame with a non-change predicate, or use 'moved' for relocation."
+}

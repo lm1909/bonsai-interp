@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-9e757246",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N12249+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:22:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N12249",
+   "pole": "+",
+   "label": "the end of an item late in a long list of short parallel items (country names in a run of commas, quoted strings one per line)",
+   "fire": [
+    "The railway once linked Austria, Hungary, Romania, Bulgaria, Serbia and Greece.",
+    "weekdays = [\n    'monday',\n    'tuesday',\n    'wednesday',\n    'thursday',\n    'friday',\n    'saturday',\n]\n",
+    "The bird has been recorded in Kenya, Uganda, Rwanda, Burundi, Tanzania and Malawi.",
+    "planets = [\n    'mercury',\n    'venus',\n    'earth',\n    'mars',\n    'jupiter',\n    'saturn',\n]\n",
+    "Branches opened in Chile, Peru, Bolivia, Ecuador, Colombia and Panama.",
+    "fruits = [\n    'apple',\n    'pear',\n    'plum',\n    'cherry',\n    'peach',\n    'apricot',\n]\n",
+    "The survey was run in Spain, Portugal, Italy, Croatia, Albania and Malta.",
+    "metals = [\n    'iron',\n    'copper',\n    'zinc',\n    'nickel',\n    'silver',\n    'gold',\n]\n"
+   ],
+   "quiet": [
+    "The railway once linked the capital with a small port on the southern coast.",
+    "weekdays = calendar.load('weekdays')\nprint(len(weekdays))\n",
+    "The bird has been recorded in Kenya and nowhere else on the continent.",
+    "planets = fetch_catalog('planets')\nfor p in planets:\n    print(p)\n",
+    "Branches opened across the country after the bank was sold.",
+    "fruits = basket.contents()\nbasket.weigh(fruits)\n",
+    "The survey was run in Spain during the first week of June.",
+    "metals = furnace.melt(ore)\nfurnace.cool(metals)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "item end in a long list",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: item ends in enumerations (a list of colour strings, pesticide names, recipe lines, island nations). Probe: six quoted strings one per line 0.59 (peak on the last item), six countries in a sentence 0.53, a five-line recipe only 0.14; prose and code without a list 0.03. Near misses keep the topic without a list, or have only two items."
+}

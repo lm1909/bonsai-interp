@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-504194cb",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N1064+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:22:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L30/N1064",
+   "pole": "+",
+   "label": "the token ' United' opening an organisation name such as 'the United Nations' (not 'United States' in a probe); weaker on 'Kingdom of'",
+   "fire": [
+    "A resolution on the ceasefire was debated at the United Nations on Tuesday.",
+    "Her father spent his whole career as an interpreter for the United Nations in Vienna.",
+    "The report was prepared for the United Nations by a panel of outside experts.",
+    "Peacekeepers sent by the United Nations arrived in the capital last week.",
+    "The charity works closely with the United Nations on refugee housing.",
+    "He opened a savings account at the United Bank of Switzerland.",
+    "They raised money every autumn for the United Way of Greater Toronto.",
+    "Delegates from forty countries addressed the United Nations General Assembly."
+   ],
+   "quiet": [
+    "A resolution on the ceasefire was debated at the Security Council on Tuesday.",
+    "Her father spent his whole career as an interpreter for the European Commission in Brussels.",
+    "The report was prepared for the World Bank by a panel of outside experts.",
+    "Peacekeepers sent by the African Union arrived in the capital last week.",
+    "The charity works closely with the Red Cross on refugee housing.",
+    "He opened a savings account at the Royal Bank of Scotland.",
+    "The striking workers remained united through a long and bitter winter.",
+    "Delegates from forty countries addressed the League of Arab States."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' United' in org names",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' United' x15 of top 32, also 'Kingdom of'; the output direction suppresses ' Republic'. Probe: 'at the United Nations' 0.67, 'Kingdom of Great' 0.25, but 'of the United States' 0.006 and 'the United Kingdom' 0.02, so the bare token is not enough. Near misses keep organisations and countries and drop ' United', or use lowercase 'united'."
+}
