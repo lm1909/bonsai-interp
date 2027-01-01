@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-755bcc23",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N10581+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:30:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N10581",
+   "pole": "+",
+   "label": "in code, the first piece of a method or accessor name at a call site ('.isChecked', '.add', '.getStart', ' join(')",
+   "fire": [
+    "    if self.option.isChecked():\n        selected.add(self.option.text())",
+    "    for item in queue:\n        meter.update(item.getStartTime(), item.getEndTime())",
+    "    app.use(logger)\n    app.use(router)",
+    "    if dialog.checkbox.isChecked():\n        config.set('verbose', True)",
+    "    target = join(root, 'build')\n    cache = join(root, 'cache')",
+    "    seen = set()\n    for word in words:\n        seen.add(word.lower())",
+    "    span = event.getStart() - event.getEnd()\n    rows.add(span)",
+    "    panel.add(button)\n    panel.add(label)\n    frame.add(panel)"
+   ],
+   "quiet": [
+    "    if count > 10:\n        total = total + 1",
+    "    for i in range(10):\n        x = x * 2 + i",
+    "    width = 640\n    height = 480",
+    "    if verbose == True:\n        level = 3",
+    "    target = root + '/build'\n    cache = root + '/cache'",
+    "    seen = []\n    for word in words:\n        n = n + 1",
+    "    span = start - end\n    ratio = span / 60.0",
+    "    a = 1\n    b = 2\n    c = a + b"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "method-name piece in code",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: no single token; peaks are '.add', ' set', '.isChecked', '.use', '.getStart', ' join', '.number', ' get', '.location', all identifier pieces in code. Probe was weak: '.isChecked' 0.30, ' join(' 0.21, '.number_of_items' 0.03, prose with 'add' and 'set' 0.01. A low-confidence guess; it may well fail on the 0.20 median. Near misses are code lines of the same kind with no method or accessor call."
+}

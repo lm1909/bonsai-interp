@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-f4f0b36a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N5312-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:30:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N5312",
+   "pole": "-",
+   "label": "in Python code, a per-record variable such as ' line' or ' row' where it is introduced (a parameter or loop variable)",
+   "fire": [
+    "    def handle_line(self, line, lineno=0):\n        parts = line.strip().split()",
+    "    for row in reader:\n        totals.append(int(row[2]))",
+    "    def write_row(self, row, header=False):\n        self.out.write(','.join(row))",
+    "    with open(path) as f:\n        for line in f:\n            count += 1",
+    "    def format_line(prefix, line, width=80):\n        return prefix + line[:width]",
+    "    for row in table.rows:\n        cells = [c.text for c in row.cells]",
+    "    def check_row(self, row, strict=True):\n        return len(row) == self.width",
+    "    for line in lines:\n        if line.startswith('#'):\n            continue"
+   ],
+   "quiet": [
+    "    def handle_click(self, x, y, button=0):\n        self.pos = (x, y)",
+    "    for i in range(n):\n        totals.append(i * i)",
+    "    def write_config(self, path, overwrite=False):\n        self.out.flush()",
+    "    with lock:\n        count += 1\n        ready = True",
+    "    def clamp(value, low, high):\n        return max(low, min(value, high))",
+    "    while k < limit:\n        k = k * 2 + 1",
+    "    def is_valid(self, strict=True):\n        return self.width > 0",
+    "    if debug:\n        verbose = True\n        level = 2"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "'line'/'row' variable in code",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: no single token; peaks are indentation before a keyword argument, ' row' x3, ' line' x2, \"['\", '_link'; the + pole is the word before 'name' and its output promotes ' name'. Probe: nothing fired well: ' line' as a parameter 0.17, ' row' as a loop variable 0.11, writerow([' 0.02, an indented dict key 0.06. I could not find the pattern; this is the best guess from the card and I expect it to fail."
+}

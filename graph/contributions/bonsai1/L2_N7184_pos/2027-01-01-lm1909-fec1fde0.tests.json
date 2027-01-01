@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-fec1fde0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N7184+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:30:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N7184",
+   "pole": "+",
+   "label": "dense unit with no clear trigger; best guess: mid-word pieces of romanised names and rare words ('ig' in Miguel, 'al' in colossal)",
+   "fire": [
+    "The prize went to Miguel Torres for his second novel.",
+    "Her neighbour Miguel repaired the fence last weekend.",
+    "The statue was colossal and could be seen from the harbour.",
+    "A letter from Miguel arrived on the same morning.",
+    "The painter Miguel Covarrubias also drew maps of the Pacific.",
+    "They faced a colossal task after the flood.",
+    "The chef, Miguel Ortega, trained in Lima for six years.",
+    "The report quotes Miguel twice on the first page."
+   ],
+   "quiet": [
+    "The prize went to Peter Smith for his second novel.",
+    "Her neighbour John repaired the fence last weekend.",
+    "The statue was huge and could be seen from the harbour.",
+    "A letter from Mary arrived on the same morning.",
+    "The painter Paul Nash also drew maps of the coast.",
+    "They faced a big task after the flood.",
+    "The chef, David Brown, trained in Leeds for six years.",
+    "The report quotes Sarah twice on the first page."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense; name-piece guess",
+ "unit_kind": "dense / positional",
+ "confidence": 0.1,
+ "notes": "Card flags it dense: 14.9% of tokens reach 0.1 of max, max only 0.26, 99% gate-closed echo; peaks 'ig' (Miguel), 'al', a kaomoji mark, 'AST', 'se', 'occ'. Probe: a Miguel sentence 0.23, 'colossal' 0.19, and an unrelated sentence about a cat 0.15, each peaking on an ordinary word. The test records the density; I expect it to fail."
+}

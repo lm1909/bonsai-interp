@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-db146afc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N1411+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:30:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N1411",
+   "pole": "+",
+   "label": "web static assets in code or config: 'static' in STATIC_URL / '/static/', and asset words next to it (css, js), not the 'static' keyword",
+   "fire": [
+    "app = Flask(__name__, static_folder='static')\napp.config['STATIC_URL'] = '/static/'",
+    "urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)",
+    "# collect the static files (css, js, images) into one folder before deploying",
+    "location /static/ {\n    alias /var/www/site/static/;\n}",
+    "STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')\nSTATIC_URL = '/static/'",
+    "<link rel=\"stylesheet\" href=\"/static/css/main.css\">\n<script src=\"/static/js/app.js\"></script>",
+    "app.use('/static', express.static(path.join(__dirname, 'public')))",
+    "# in development the server also serves static assets from the /static/ path"
+   ],
+   "quiet": [
+    "public static final int MAX_SIZE = 100;\nprivate static String label;",
+    "static double average(const double *v, int n) {\n    return sum(v, n) / n;\n}",
+    "# collect the log files into one folder before rotating them",
+    "location /api/ {\n    proxy_pass http://127.0.0.1:8000;\n}",
+    "SECRET_KEY = os.environ['SECRET_KEY']\nDEBUG = False",
+    "<p class=\"note\">Please read the terms.</p>\n<a href=\"/about\">About us</a>",
+    "app.use('/api', bodyParser.json())\napp.listen(3000)",
+    "# my sweater was full of static electricity after the dryer cycle"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "web static-assets context",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks 'static', ' static', '.static', '/static', '-content', ' asset', 'css', all in web settings for static files. Probe: Django STATIC_URL lines 1.06, a comment about serving static css and js files 0.83 (peak ' js'), C 'static int' 0.09, TEMPLATE_DIRS settings 0.13, 'the air was static' 0.01. Near misses are the C/Java keyword, other web settings, and everyday 'static'."
+}

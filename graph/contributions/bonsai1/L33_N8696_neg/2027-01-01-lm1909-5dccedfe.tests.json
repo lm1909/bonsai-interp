@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-5dccedfe",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N8696-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:30:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N8696",
+   "pole": "-",
+   "label": "a word-initial 'pr' / ' Pr' piece that the tokenizer split off from the rest of its word (\"pr|inciple after a quote mark, Pr|ima, Pr|actical)",
+   "fire": [
+    "Economists call this the \"principle of comparative advantage\" in trade.",
+    "The judge found that there was a Prima facie case against the firm.",
+    "It is often described as the \"principle of charity\" in debate.",
+    "Students must pass the Practical examination held in the spring.",
+    "The court first asks whether a Prima facie breach has been shown.",
+    "Lawyers refer to it as the \"principle of proportionality\" in sentencing.",
+    "The handbook lists a Practical component for every science course.",
+    "He called it the \"principle of least surprise\" in interface design."
+   ],
+   "quiet": [
+    "Economists call this the principle of comparative advantage in trade.",
+    "The judge found that there was a strong case against the firm.",
+    "It is often described as the principle of charity in debate.",
+    "Students must pass the written examination held in the spring.",
+    "The court first asks whether a serious breach has been shown.",
+    "Lawyers refer to it as the principle of proportionality in sentencing.",
+    "The handbook lists a practical component for every science course.",
+    "He called it the problem of least surprise in interface design."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split-off 'pr' word start",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card: peaks are 'pr', ' Pr', '-pr', 'Pr', '_Pr', almost all the first piece of principle/Prinzip/Prima/Practical; the + pole fires before a 'Pr' word (Nobel | Prize) and promotes ' Pr'. Probe: '\"principle' after a quote 0.29, 'Practical ... Prima facie' 0.28, but German 'Das Prinzip' only 0.03; whole-token ' principle' 0.00. So the piece alone is not enough and I do not know what else it needs; the test uses the two forms that reached about 0.3, which is close to the 0.20 median bar. Near misses use the same words where they are whole tokens, and other pr- words."
+}

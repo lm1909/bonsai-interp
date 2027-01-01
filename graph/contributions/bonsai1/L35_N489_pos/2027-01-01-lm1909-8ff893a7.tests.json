@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-8ff893a7",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N489+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:30:09+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N489",
+   "pole": "+",
+   "label": "the token '-re' (also '.re', '(re'): a word starting with 're' glued to the punctuation before it, as in 'hard-to-reach' or 'co-researchers'",
+   "fire": [
+    "Nurses travel by boat to the hard-to-reach islands off the coast.",
+    "Two of her co-researchers presented the findings in Vienna.",
+    "The charity keeps a list of gift-receiving families in each parish.",
+    "The top shelf is a hard-to-reach spot for most customers.",
+    "The grant pays the salaries of four co-researchers for three years.",
+    "The study compared aid-receiving households with their neighbours.",
+    "The campaign was aimed at hard-to-reach voters in rural districts.",
+    "The station aired a pre-recorded interview with the mayor."
+   ],
+   "quiet": [
+    "Nurses travel by boat to reach the islands off the coast.",
+    "Two of her fellow researchers presented the findings in Vienna.",
+    "The charity keeps a list of families receiving gifts in each parish.",
+    "The top shelf is a hard-to-find spot for most customers.",
+    "The grant pays the salaries of four co-authors for three years.",
+    "The study compared low-income households with their neighbours.",
+    "The campaign was aimed at first-time voters in rural districts.",
+    "The station aired a long-awaited interview with the mayor."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "token '-re' / '.re'",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: peaks '-re' x10, '.re' x5, '(re' x3, and the - pole is the bare 're' piece, so this unit separates 're' after punctuation from 're' inside a word. Probe: 'hard-to-reach' 0.75, 'co-researchers ... award-receiving' 0.69, '.rehash()' 0.43, the same words unhyphenated 0.00; 'well-rested ... self-reliant ... re-entered' only 0.20, so it depends on how the word is split. Fire sentences reuse the three word forms that were seen to split as '-re' plus one untested ('-recorded'), in new sentences. Near misses keep the words without the hyphen, or keep the hyphen with another word."
+}
