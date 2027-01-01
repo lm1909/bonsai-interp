@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-2d563ff2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N2399-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:35:43+00:00",
+ "recipe": {
+  "toolchain_commit": "80863b3e1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N2399_neg/2027-01-01-lm1909-2d563ff2.tests.json"
+ },
+ "label": "the sentence-final full stop inside stitched, non-sequitur web text (spun SEO filler where each sentence is unrelated to the one before); full stops in coherent prose stay silent",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N2399_neg/2027-01-01-lm1909-2d563ff2.tests.json",
+   "prereg_commit": "80863b3e1",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.338,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.237,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.253,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.433,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.105,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.388,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.185,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.164,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.035,
+     "peak": " shade"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.032,
+     "peak": " moved"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": " dehydration"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.029,
+     "peak": " weather"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": " south"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " cushions"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.025,
+     "peak": " protects"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.024,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.245,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "80863b3e1",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "full stop in stitched spam text",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: '.' and '.⏎' x28 of top 32, all in machine-stitched pages where unrelated sentences follow each other (pharma/casino/essay-mill filler). Probe: stitched text 0.19-0.36 (longer is stronger), coherent paragraphs 0.02. Median may fall just short of 0.20.",
+ "selection": "random draw"
+}

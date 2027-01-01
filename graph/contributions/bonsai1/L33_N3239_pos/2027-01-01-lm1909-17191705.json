@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-17191705",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N3239+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:35:32+00:00",
+ "recipe": {
+  "toolchain_commit": "80863b3e1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N3239_pos/2027-01-01-lm1909-17191705.tests.json"
+ },
+ "label": "a word cut off mid-way at the end of a truncated listing snippet (the fragment right before the line break or '…': 'pocket chart feat⏎', 'It c|ove|...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N3239_pos/2027-01-01-lm1909-17191705.tests.json",
+   "prereg_commit": "80863b3e1",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.599,
+     "peak": " cou"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.273,
+     "peak": "tra"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.462,
+     "peak": " edi"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.344,
+     "peak": " col"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.016,
+     "peak": " rep"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.271,
+     "peak": " knit"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.089,
+     "peak": " riv"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.575,
+     "peak": "i"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": " help"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " fair"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": "Fast"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " sa"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " listings"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " defence"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " web"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.308,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "80863b3e1",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "cut-off word in truncated snippet",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: two families in the top examples: cut-off word fragments in truncated listings ('feat⏎', 'c|ove|...', 'G|ro|…') and code positions before a closing bracket (indent before ')', ' {}' before ' )', '__class|__'); the output direction suppresses comma tokens. Probe: truncated listings 0.24-0.39, the same listings with whole words 0.00; ' {}' before ' )' 0.36-0.39; indented ')' after a trailing comma 0.02-0.10. The test covers only the truncation family.",
+ "selection": "random draw"
+}

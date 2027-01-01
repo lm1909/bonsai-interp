@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-a1ef7210",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N2851+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:34:49+00:00",
+ "recipe": {
+  "toolchain_commit": "80863b3e1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N2851_pos/2027-01-01-lm1909-a1ef7210.tests.json"
+ },
+ "label": "the digit 9 that opens the local part of a phone number, right after a country or area code ('+61 2 | 9|906 2244', '021 | 9|71 070'); 7 fires more weakly; 9 in years, counts and prices does not",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N2851_pos/2027-01-01-lm1909-a1ef7210.tests.json",
+   "prereg_commit": "80863b3e1",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.872,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.807,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.797,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.581,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.779,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.836,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.724,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.826,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.061,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.028,
+     "peak": " officer"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.02,
+     "peak": "Hotel"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.018,
+     "peak": " Melbourne"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.424,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.64,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": " clinic"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.802,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "80863b3e1",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "9 opening phone local part",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: '9' x16 of top 32, all the first digit after a phone prefix; also '7', '6' and ' northeastern'. Probe: '+61 2 9555' 0.73, '021 934' 0.94, '+351 21 955' 1.17, '(03) 9417' 0.62; '9 classrooms and 971 pupils' 0.01, '1975 … 9,417 residents' 0.03; a number starting with 7 0.46, with 5 0.14; ' northeastern' 0.85 is a second, unrelated trigger not covered by this label.",
+ "selection": "random draw"
+}
