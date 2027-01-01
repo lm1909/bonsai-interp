@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-bd52e097",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N4814-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:09:08+00:00",
+ "recipe": {
+  "toolchain_commit": "be61018e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N4814_neg/2027-01-01-lm1909-bd52e097.tests.json"
+ },
+ "label": "Light-microscopy methods being named: fires on and just before 'confocal' / 'fluorescence' (microscopy) in imaging descriptions; other lab instruments stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N4814_neg/2027-01-01-lm1909-bd52e097.tests.json",
+   "prereg_commit": "be61018e6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.847,
+     "peak": "ocal"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.484,
+     "peak": " fluorescence"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.94,
+     "peak": "ocal"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.694,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.937,
+     "peak": "ocal"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.603,
+     "peak": " fluorescence"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.228,
+     "peak": "ocal"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.532,
+     "peak": " fluorescence"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.062,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.075,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.038,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.107,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.05,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.149,
+     "peak": " using"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " spect"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.77,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be61018e6",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "confocal/fluorescence microscopy",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks ' fluorescence', ' micro', 'ocal'; output suppresses 'conf', 'microscopy'. Probe: confocal microscope 1.16, fluorescence microscopy 0.53, 'a light microscope' 0.33, centrifuge/gel/telescope < 0.08.",
+ "selection": "random draw"
+}

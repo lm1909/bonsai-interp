@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-c4bf503a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N2592+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:09:26+00:00",
+ "recipe": {
+  "toolchain_commit": "be61018e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N2592_pos/2027-01-01-lm1909-c4bf503a.tests.json"
+ },
+ "label": "The token '約' (Japanese / traditional-Chinese 'about, roughly'); a bare-token early-layer unit whose + pole lives in the gate-closed (echo) regime with a tiny maximum (0.13)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N2592_pos/2027-01-01-lm1909-c4bf503a.tests.json",
+   "prereg_commit": "be61018e6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.594,
+     "peak": "約"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.701,
+     "peak": "約"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.62,
+     "peak": "約"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.616,
+     "peak": "約"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.906,
+     "peak": "約"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.548,
+     "peak": "約"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.616,
+     "peak": "約"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.502,
+     "peak": "約"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": "術"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.062,
+     "peak": "の"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.147,
+     "peak": "ロ"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.272,
+     "peak": "に"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.094,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.217,
+     "peak": "從"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": "を"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.049,
+     "peak": "。"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.616,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be61018e6",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token '約'",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: '約' x13 of top 32, also Cyrillic pieces ('им', 'ю') and simplified '约'; FLAG gate-closed regime. Probe: sentence with 約 0.67, same without -0.03; Russian with 'пью' 0.43 (so not only 約); simplified 大约 0.06. Near misses are the same sentences without 約.",
+ "selection": "random draw"
+}

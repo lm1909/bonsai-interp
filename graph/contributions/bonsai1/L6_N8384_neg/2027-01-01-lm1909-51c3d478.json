@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-51c3d478",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N8384-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:09:37+00:00",
+ "recipe": {
+  "toolchain_commit": "be61018e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N8384_neg/2027-01-01-lm1909-51c3d478.tests.json"
+ },
+ "label": "Second element of certain set compounds right after its modifier: ' time' (circle time, nap time), ' power' (solar power), 'arium' (planet|arium), ' symmetric' / ' coordinates' after spherical(ly); the same words used freely ('more power', 'a long time') stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N8384_neg/2027-01-01-lm1909-51c3d478.tests.json",
+   "prereg_commit": "be61018e6",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.021,
+     "peak": " lunch"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.711,
+     "peak": "arium"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.409,
+     "peak": " power"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.978,
+     "peak": " symmetric"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.763,
+     "peak": " time"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.483,
+     "peak": " coordinates"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.846,
+     "peak": "arium"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.466,
+     "peak": " power"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.021,
+     "peak": " lunch"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " city"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": " winter"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " radius"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.013,
+     "peak": " rug"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " station"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.992,
+    "median_fire": 0.597,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be61018e6",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "compound head: X time / X power / planet-arium",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks ' power' x9, 'arium' x5, ' Power', ' time', 'spherically symmetric', 'bubble houses'. Probe: spherically symmetric 0.91, planetarium 0.82, circle time 0.81, story time 0.43, solar/wind power 0.42; 'more power' 0.01, square table 0.07. Many top modifiers are round or celestial (sphere, planet, circle, bubble, solar) but 'story time' also fires, so the label stays at the compound level; a list-like label.",
+ "selection": "random draw"
+}

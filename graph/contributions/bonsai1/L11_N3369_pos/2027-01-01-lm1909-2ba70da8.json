@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-2ba70da8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N3369+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:09:52+00:00",
+ "recipe": {
+  "toolchain_commit": "be61018e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N3369_pos/2027-01-01-lm1909-2ba70da8.tests.json"
+ },
+ "label": "A leading digit '3' in a converted measurement (the feet/metres figure after a slash or in brackets), and ' March' as the end of a month range; plain counts with 3 and other months stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N3369_pos/2027-01-01-lm1909-2ba70da8.tests.json",
+   "prereg_commit": "be61018e6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.615,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.026,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.469,
+     "peak": " March"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.725,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.797,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.853,
+     "peak": " March"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.586,
+     "peak": "6"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.515,
+     "peak": " March"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " metres"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.02,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.322,
+     "peak": " February"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.034,
+     "peak": " time"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " crate"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.296,
+     "peak": " January"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.67,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be61018e6",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'3' in conversions; ' March'",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks '3' x14, '4' x4, ' March' x4 in '1,041 m/3,4|16 ft', '(3|3 ft)', '(about 3|,050 m)', 'October to March'; the - pole has autumn/fall. Probe: '(394 feet)' 0.51, 'November to March' 0.58, '(492 feet)' 0.25, 'May to August' 0.01, '3 apples and 33 pears' 0.02. A two-part label; the conversion near misses with other leading digits may leak.",
+ "selection": "random draw"
+}

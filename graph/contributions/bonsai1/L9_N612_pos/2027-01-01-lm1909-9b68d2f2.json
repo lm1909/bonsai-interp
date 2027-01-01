@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-9b68d2f2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N612+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:08:39+00:00",
+ "recipe": {
+  "toolchain_commit": "be61018e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N612_pos/2027-01-01-lm1909-9b68d2f2.tests.json"
+ },
+ "label": "Python threading code: '.join' called on a thread/process handle, and the 'daemon' attribute of a thread (not str.join or os.path.join)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N612_pos/2027-01-01-lm1909-9b68d2f2.tests.json",
+   "prereg_commit": "be61018e6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.757,
+     "peak": ".join"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.765,
+     "peak": ".join"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.84,
+     "peak": ".join"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.696,
+     "peak": "emon"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.774,
+     "peak": "emon"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.362,
+     "peak": ".join"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.689,
+     "peak": "emon"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.7,
+     "peak": ".join"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " config"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.093,
+     "peak": ".running"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": "join"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.017,
+     "peak": " url"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": "('"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.061,
+     "peak": " result"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.019,
+     "peak": " try"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.728,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be61018e6",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "thread .join() / daemon",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks '.join', 'emon', ' Thread'. Probe: thread .join 0.72, .daemon 0.64; ', '.join and os.path.join ~0.01.",
+ "selection": "random draw"
+}
