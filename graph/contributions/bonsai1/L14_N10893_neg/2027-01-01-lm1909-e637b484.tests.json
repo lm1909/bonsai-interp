@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-e637b484",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N10893-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:49:42+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L14/N10893",
+   "pole": "-",
+   "label": "software build/runtime environment tooling named in setup text: conda, docker, virtualenv, /usr paths, 'built with'",
+   "fire": [
+    "Create a fresh conda environment before you install the plotting library.",
+    "The service runs inside a docker container that is rebuilt every night.",
+    "Make sure the conda environment is active, then start the notebook server.",
+    "Our pipeline pulls the docker image and mounts the data folder into it.",
+    "The binary is copied to /usr/local/bin after it is built with gcc.",
+    "Export the conda environment to a file so that others can recreate it.",
+    "The tests pass on my laptop but fail in the docker container on the build server.",
+    "Add the docker daemon to the startup services and rebuild the conda environment."
+   ],
+   "quiet": [
+    "Create a fresh spreadsheet before you type in the monthly sales figures.",
+    "The newsletter goes out in an email that is rewritten every night.",
+    "Make sure the microphone is on, then start the video meeting.",
+    "Our teacher opens the slideshow and copies the pictures into it.",
+    "The photo is moved to the holiday album after it is cropped with the editor.",
+    "Export the calendar to a file so that others can see your schedule.",
+    "The game runs well on my laptop but stutters on the old tablet in the kitchen.",
+    "Add the weather widget to the home screen and change the wallpaper."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dev-environment tooling",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Probes 0.20-0.40 (conda environment 0.40, docker container 0.33, /usr/local 0.21, /usr/bin/env 0.21) against 0.02 for ordinary app use. Near the 0.20 floor, so it may fail on median fire. Near misses are end-user software sentences."
+}
