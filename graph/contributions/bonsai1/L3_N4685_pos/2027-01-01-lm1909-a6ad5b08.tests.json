@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-a6ad5b08",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N4685+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N4685",
+   "pole": "+",
+   "label": "A word piece at a doubled consonant in a rare name or word: the piece that completes or holds the double letter (Brem|mer, Kat|te|gat, RE|DD, ' fatt'|est); not the single-consonant spelling",
+   "fire": [
+    "A column by Ian Bremmer appeared in the weekend paper.",
+    "Herring boats still work the Kattegat every autumn.",
+    "The butcher saved the fattest goose for the holiday.",
+    "Funding for REDD projects doubled after the summit.",
+    "The storm swept across the Kattegat and reached Jutland by dusk.",
+    "The farmer wanted to fatten the calves before the fair.",
+    "Critics quoted Bremmer on the risks of the new alliance.",
+    "They sold the fattest pumpkins at the roadside stand."
+   ],
+   "quiet": [
+    "A column by Ian Palmer appeared in the weekend paper.",
+    "Herring boats still work the Baltic every autumn.",
+    "The butcher saved the largest goose for the holiday.",
+    "Funding for forest projects doubled after the summit.",
+    "The storm swept across the Baltic and reached Jutland by dusk.",
+    "The farmer wanted to feed the calves before the fair.",
+    "Critics quoted Kramer on the risks of the new alliance.",
+    "They sold the ripest pumpkins at the roadside stand."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "doubled-consonant piece",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: 'te' x4, Arabic shadda x4, ' fatt' x2, 'DD', 'so' (Wis|so|f), 'м' (Мухам|м|ад), 'mer' (Brem|mer). Probe: Bremmer 0.86, Kattegat 0.85, fattest 0.83, REDD 0.35, Palmer 0.00, Muhammad 0.04 (one token 'hammad', no split at the double). Depends on how the tokenizer splits each word, which was not checked for the new words."
+}

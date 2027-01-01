@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-47eaff15",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N11225-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N11225",
+   "pole": "-",
+   "label": "Arabic word-internal pieces containing the emphatic letter ط after the article or a prefix (الاطراف, التطبيقات, تطوير, الاطفال); weaker on other Arabic text",
+   "fire": [
+    "اتفقت جميع الاطراف على وقف القتال قبل نهاية الشهر.",
+    "يلعب الاطفال في الحديقة كل يوم بعد الدرس.",
+    "اعلنت الشركة عن تطبيقات جديدة للهواتف هذا الشهر.",
+    "يحتاج المشروع الى تطوير كبير في السنوات القادمة.",
+    "يجب على الموظفين الاطلاع على القواعد الجديدة.",
+    "زار الاطباء القرية لمساعدة المرضى.",
+    "تعمل الحكومة على تطبيق القانون في كل المدن.",
+    "تحدث المدير عن تطور الاقتصاد في البلاد."
+   ],
+   "quiet": [
+    "ذهبت البنت الى السوق مع امها في المساء.",
+    "كتب الرجل رسالة الى صديقه في المدينة.",
+    "يشرب الناس القهوة قبل الذهاب الى المكتب.",
+    "قرأ الولد كتابا جديدا في البيت.",
+    "سافر الوزير الى باريس للقاء الرئيس.",
+    "فتحت المكتبة ابوابها في اول يوم من السنة.",
+    "يسكن جدي في بيت صغير قرب البحر.",
+    "نزل المسافرون من السفينة في الميناء."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Arabic ط word pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card flags the pole broad (6% of tokens reach 0.1 of max) with a 100% gate-closed leak regime and max 0.96, so near misses are expected to fire weakly. Probe: الاطراف 0.86, التطبيقات 0.61, Arabic without ط 0.21, English -0.05, Korean 0.67 (so the unit is wider than ط; this test only checks the ط contrast inside Arabic)."
+}

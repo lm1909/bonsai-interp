@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-14e41f8e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N3465-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N3465",
+   "pole": "-",
+   "label": "In code, capitalized member access on a GUI / vision library module alias (wx.ID_…, sg.Window, pyglet.window.Window, cv::Scalar); quiet on numeric or standard-library attribute access",
+   "fire": [
+    "import wx\n\nclass MainFrame(wx.Frame):\n    def __init__(self):\n        wx.Frame.__init__(self, None, wx.ID_ANY, 'Editor')\n        self.okButton = wx.Button(self, wx.ID_OK, 'OK')\n",
+    "import PySimpleGUI as sg\n\nlayout_main = [[sg.Button('Run')], [sg.Button('Quit')]]\nwindow_main = sg.Window('Launcher', layout_main)\n",
+    "import pyglet\n\nconfig = pyglet.gl.Config(double_buffer=True)\nwindow = pyglet.window.Window(width=800, height=600, config=config)\n",
+    "import cv2 as cv\n\ncv.NamedWindow('Preview')\ncv.CreateTrackbar('Threshold', 'Preview', 0, 255, on_change)\n",
+    "import wx\n\ndlg = wx.MessageDialog(None, 'Save changes?', 'Confirm', wx.YES_NO | wx.ICON_QUESTION)\nif dlg.ShowModal() == wx.ID_YES:\n    save_document()\n",
+    "#include <opencv2/opencv.hpp>\n\ncv::Mat frame(480, 640, CV_8UC3, cv::Scalar(0, 0, 0));\ncv::Point center(320, 240);\ncv::circle(frame, center, 50, cv::Scalar(0, 255, 0));\n",
+    "import PySimpleGUI as sg\n\nsg.theme('DarkBlue')\nlayout_settings = [[sg.Text('Port'), sg.Input(key='port')]]\nwindow_settings = sg.Window('Settings', layout_settings, modal=True)\n",
+    "import wx\n\npanel = wx.Panel(frame)\ncloseButton = wx.Button(panel, wx.ID_CLOSE, '&Close')\nframe.Bind(wx.EVT_BUTTON, on_close, closeButton)\n"
+   ],
+   "quiet": [
+    "import numpy as np\n\nvalues = np.arange(20)\ntotal = np.sum(values)\nspread = np.std(values)\n",
+    "import os\n\nroot = os.getcwd()\ntarget = os.path.join(root, 'build', 'output.txt')\nif not os.path.exists(target):\n    os.makedirs(os.path.dirname(target))\n",
+    "import json\n\nwith open('settings.json') as handle:\n    settings = json.load(handle)\nprint(json.dumps(settings, indent=2))\n",
+    "import math\n\nradius = 2.5\narea = math.pi * radius ** 2\nangle = math.atan2(1.0, 3.0)\n",
+    "import requests\n\nresponse = requests.get('https://example.org/api/items')\nitems = response.json()\nprint(len(items))\n",
+    "import re\n\npattern = re.compile(r'\\d+')\nnumbers = pattern.findall('room 12, floor 3')\n",
+    "#include <vector>\n#include <algorithm>\n\nstd::vector<int> counts(10, 0);\nstd::sort(counts.begin(), counts.end());\n",
+    "import datetime\n\nnow = datetime.datetime.now()\ndelta = datetime.timedelta(days=7)\nprint(now + delta)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "GUI-library member access",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: '.Window', '.Register', '.ID', ' wx', '::'. Probe: wx 0.34, sg.Window 0.47, cv.CreateTrackbar 0.33, numpy 0.02, prose 0.01. Near misses are code with the same shape on non-GUI modules."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-6b636c58",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N7006+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N7006",
+   "pole": "+",
+   "label": "In code, an opening bracket or parenthesis right after an identifier (indexing or a call inside a nested expression); also weakly ' of' after 'contents' / 'member' in prose",
+   "fire": [
+    "        self.assertEqual(len(rows), 2)\n        self.assertEqual(rows[0].title, 'first')\n",
+    "    for index in range(len(names)):\n        print(names[index], scores[index])\n",
+    "        self.assertTrue(len(queue.items) > 0)\n        self.assertEqual(queue.items[0].status, 'ready')\n",
+    "    first = records[0]\n    last = records[len(records) - 1]\n    total = first[1] + last[1]\n",
+    "        pipe.incr(FAILURE_COUNT_KEY)\n        pipe.lpush(FAILURE_TIME_KEY, stamp)\n        pipe.execute()\n",
+    "    response = client.get(url)\n    self.assertEqual(response.data[0]['id'], 7)\n",
+    "    matrix[i][j] = matrix[i - 1][j] + matrix[i][j - 1]\n    best = max(best, matrix[i][j])\n",
+    "        self.assertEqual(len(mailbox.messages), 3)\n        self.assertEqual(mailbox.messages[2].subject, 'Hi')\n"
+   ],
+   "quiet": [
+    "    width = 40\n    height = 25\n    depth = width + height\n",
+    "    name = 'first'\n    count = 2\n    ready = True\n",
+    "    x = 5\n    y = x + 2\n    z = y * 3\n",
+    "    total = 0\n    total = total + 7\n    done = False\n",
+    "The queue was empty when the first message arrived.",
+    "She printed the names and the scores on one page.",
+    "The last record was lost when the power failed.",
+    "He counted three letters in the mailbox this morning."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "bracket after identifier",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card flags the pole broad (1.1% of tokens reach 0.1 of max): ' of' x8, newline x5, '[' x4, '(' x3, '=' x3. Probe: nested assertEqual with items[0] 0.55, 'member of' 0.14, 'contents of' 0.04, prose 0.02. Best guess only; near misses are bracket-free code and prose."
+}

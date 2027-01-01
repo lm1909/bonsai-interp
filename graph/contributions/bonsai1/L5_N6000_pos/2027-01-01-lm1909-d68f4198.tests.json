@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-d68f4198",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N6000+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:10:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N6000",
+   "pole": "+",
+   "label": "Stance / hedge phrases that frame a claim rather than state it: ' perhaps', 'for the most part', 'it should be said', 'to me' (peak on the phrase's last word); not the same words in literal use",
+   "fire": [
+    "The new bridge will ease traffic and perhaps even lower rents nearby.",
+    "For the most part, the villagers ignored the new tax.",
+    "It must be said, before we go on, that the survey was small.",
+    "To me, the second proposal looks far more sensible.",
+    "The tumor shrank, and perhaps more importantly, it did not return.",
+    "The critics were, for the most part, kind to her first novel.",
+    "It should be said, in fairness, that the team had little time.",
+    "To me, none of these excuses sounds convincing."
+   ],
+   "quiet": [
+    "The new bridge will ease traffic and lower rents in nearby streets.",
+    "The largest part of the engine was shipped by rail.",
+    "The mayor said the survey would begin in March.",
+    "She handed me the second proposal and left the room.",
+    "The tumor shrank quickly, and it did not return after treatment.",
+    "The critics were kind to her first novel and harsh to her second.",
+    "The team had little time to finish the report before the deadline.",
+    "None of these roads leads to the old harbor."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "hedge / stance phrases",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' perhaps' x6, ' said' x3, ' part' x2, 'Sometimes' x2, 'To me'. Probe: 'most part' 0.66, 'should be said' 0.55, 'To me' 0.39, 'perhaps' 0.38, plain sentence 0.01. Three near misses use ' part', ' said', ' me' literally (word without the meaning); the pole is early (L5) so these may leak."
+}
