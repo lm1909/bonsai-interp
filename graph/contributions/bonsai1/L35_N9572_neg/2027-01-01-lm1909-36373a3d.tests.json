@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-36373a3d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N9572-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:54:38+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N9572",
+   "pole": "-",
+   "label": "in French text, the word-initial piece ' r' of a word the tokenizer splits (rando, rapières): the model is about to complete an r- word; not the same sentence with a word that does not start with r",
+   "fire": [
+    "Le chat se mit à ronronner sur les genoux de la vieille dame.",
+    "Nous avons suivi un sentier de randonnée jusqu'au sommet.",
+    "Le plombier a dû resserrer tous les raccords sous l'évier.",
+    "Elle a préparé une ratatouille avec les légumes du jardin.",
+    "Les enfants ont vu un renardeau près du ruisseau.",
+    "Le mécanicien a rafistolé le moteur avec du fil de fer.",
+    "Il faut rincer les rhubarbes avant de les couper.",
+    "Le vieux marin aimait radoter devant la cheminée."
+   ],
+   "quiet": [
+    "Le chat se mit à dormir sur les genoux de la vieille dame.",
+    "Nous avons suivi un sentier de montagne jusqu'au sommet.",
+    "Le plombier a dû changer tous les tuyaux sous l'évier.",
+    "Elle a préparé une soupe avec les légumes du jardin.",
+    "Les enfants ont vu un hibou près du moulin.",
+    "Le mécanicien a nettoyé le moteur avec du savon.",
+    "Il faut laver les tomates avant de les couper.",
+    "Le vieux marin aimait chanter devant la cheminée."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "French word-initial ' r'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "The card's top tokens are ' r', '-R', 'r', Arabic 'ر' and Korean syllables beginning with ㄹ (레, 런). Probing: French 'et rando' 0.97, 'les rapières' 0.59, Korean 레이저 0.36, English 'rental' 0.03, French sentence without an r- word 0.08. Only French is tested here; whether each r- word is split into ' r' + rest was not checked."
+}
