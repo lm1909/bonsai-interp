@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-191be4b8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N1421-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:45:49+00:00",
+ "recipe": {
+  "toolchain_commit": "ea1c909c5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N1421_neg/2027-01-01-lm1909-191be4b8.tests.json"
+ },
+ "label": "The slot just before a named part of a body, vehicle or device other than its front or back (the rover's | mast, the medial | lobe, a flat | face, a padded | chin strap): fires on the possessive, article or adjective that a part noun follows; the + pole takes 'on the | front / back'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N1421_neg/2027-01-01-lm1909-191be4b8.tests.json",
+   "prereg_commit": "ea1c909c5",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.485,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.391,
+     "peak": " temporal"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.388,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.017,
+     "peak": " statue"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.167,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.002,
+     "peak": "The"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.019,
+     "peak": " lateral"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.108,
+     "peak": "'s"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " logo"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " has"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " up"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " statue"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": " near"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.009,
+     "peak": " delays"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.138,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea1c909c5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before a part noun (not front/back)",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks ' the', ' lateral', ' anterior', ' mid', ' rear' before neck, hood, surface, fissure, chinbar; the + pole is ' the' before front/back and its output promotes ' front', ' back'. Probes: rover's mast 0.61, medial temporal lobe 0.37, windshield, mirrors and roof 0.30, padded chin strap 0.28, flat face 0.25, anterior compartment 0.15, upper surface 0.06, 'on the back ... on the front' 0.01.",
+ "selection": "random draw"
+}

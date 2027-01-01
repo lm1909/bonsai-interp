@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1dec0da4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N8302+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:45:27+00:00",
+ "recipe": {
+  "toolchain_commit": "ea1c909c5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N8302_pos/2027-01-01-lm1909-1dec0da4.tests.json"
+ },
+ "label": "Words for a non-expert: ' amateur' / ' amateurs' most strongly, also ' novice' and ' beginners'; quiet on expert, professional and veteran in the same frames",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N8302_pos/2027-01-01-lm1909-1dec0da4.tests.json",
+   "prereg_commit": "ea1c909c5",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.854,
+     "peak": " amateur"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.671,
+     "peak": " amateurs"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.911,
+     "peak": " amateur"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.756,
+     "peak": " amateur"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.812,
+     "peak": " novice"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.29,
+     "peak": " beginners"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.408,
+     "peak": " novice"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.391,
+     "peak": " beginners"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.038,
+     "peak": " professional"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " tournament"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": " like"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " signal"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.018,
+     "peak": " can"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " runs"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.054,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.038,
+     "peak": " experience"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.714,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea1c909c5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "amateur / novice words",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: ' amateur' is 21 of the top 32 peaks and the output promotes ' amateur', ' novice', ' newcomers'. Probes: amateur 0.65, amateurs 0.74, novices 0.62, novice 0.55, non-professional 0.42, beginners 0.39, hobbyist 0.31, hobby 0.12. So it is the non-expert meaning, not only the one token. Four fire items use 'amateur', four use other words.",
+ "selection": "random draw"
+}

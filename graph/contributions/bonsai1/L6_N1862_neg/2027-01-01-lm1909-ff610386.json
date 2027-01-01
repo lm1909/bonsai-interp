@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ff610386",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N1862-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:45:33+00:00",
+ "recipe": {
+  "toolchain_commit": "ea1c909c5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N1862_neg/2027-01-01-lm1909-ff610386.tests.json"
+ },
+ "label": "' Office' as the Microsoft product name (MS Office, Microsoft Office); quiet on office as a place or institution",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N1862_neg/2027-01-01-lm1909-ff610386.tests.json",
+   "prereg_commit": "ea1c909c5",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.76,
+     "peak": " Office"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.647,
+     "peak": " Office"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.79,
+     "peak": " Office"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.615,
+     "peak": " Office"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.742,
+     "peak": " Office"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.79,
+     "peak": " Office"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.782,
+     "peak": " Office"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.605,
+     "peak": " Office"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": " knowledge"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " charger"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " post"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " Fridays"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": " book"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.189,
+     "peak": " Office"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " required"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.751,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea1c909c5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' Office' in MS Office",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: ' Office' is 19 of the top 32 peaks (after MS / Microsoft), ' Word' 4. Probes: MS Office 0.75, OneNote 0.83, Teams in an Office 365 list 0.67, Microsoft Word 0.30, PowerPoint 0.26, Office of the President 0.14, post office 0.01, Home Office 0.01. Other suite names also fire, so the pole is wider than the one token; the test claims only the Office name.",
+ "selection": "random draw"
+}

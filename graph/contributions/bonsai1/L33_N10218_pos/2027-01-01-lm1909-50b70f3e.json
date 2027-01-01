@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-50b70f3e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N10218+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:45:11+00:00",
+ "recipe": {
+  "toolchain_commit": "ea1c909c5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N10218_pos/2027-01-01-lm1909-50b70f3e.tests.json"
+ },
+ "label": "The piece ' br' / '-br' / 'br' that opens a split '-brained' compound (left brained, pea-brained, harebrained); quiet on the whole word ' brain' and on -minded / -headed compounds",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N10218_pos/2027-01-01-lm1909-50b70f3e.tests.json",
+   "prereg_commit": "ea1c909c5",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.921,
+     "peak": " br"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.499,
+     "peak": "br"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.564,
+     "peak": "br"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.776,
+     "peak": " br"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.755,
+     "peak": "br"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.866,
+     "peak": " br"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.444,
+     "peak": "-br"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.815,
+     "peak": " br"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.015,
+     "peak": " creative"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " manager"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " his"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": "Sc"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.091,
+     "peak": " absent"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " brain"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.034,
+     "peak": "-minded"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.766,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea1c909c5",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'br' of '-brained' compounds",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: peaks ' Br'/' br'/'-br' before 'ained'/'ains'; output promotes 'ains','ained' and suppresses ' brain',' mind'. Probes were uneven: left/right brained 0.75, harebrained+scatterbrained 0.77, pea-brained 0.64, bird-brained 0.28, big/large brained 0.15, lamebrained 0.09; whole-word brain 0.03. The top example (840) is far above the rest, so fractions of max run low.",
+ "selection": "random draw"
+}

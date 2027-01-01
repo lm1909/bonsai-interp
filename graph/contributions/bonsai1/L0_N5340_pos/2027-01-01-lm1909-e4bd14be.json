@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e4bd14be",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N5340+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:46:06+00:00",
+ "recipe": {
+  "toolchain_commit": "ea1c909c5",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N5340_pos/2027-01-01-lm1909-e4bd14be.tests.json"
+ },
+ "label": "Tokens spelled with 'ill': the piece 'ill' and whole-word tokens that end in it (' hill', ' bill', ' till', ' mill', ' pill'); quiet on -all / -ell / -ull words",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N5340_pos/2027-01-01-lm1909-e4bd14be.tests.json",
+   "prereg_commit": "ea1c909c5",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.502,
+     "peak": " hill"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.552,
+     "peak": " till"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.464,
+     "peak": " pill"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.43,
+     "peak": " chill"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.466,
+     "peak": " hill"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.157,
+     "peak": " skill"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.495,
+     "peak": " drill"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.611,
+     "peak": "ill"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.019,
+     "peak": " wall"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.042,
+     "peak": " sick"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.035,
+     "peak": " air"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " hall"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " build"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.042,
+     "peak": " bell"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": " full"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.481,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ea1c909c5",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "tokens containing 'ill'",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Layer 0, so the bare token was tested first. Card: 'ill' 17 of the top 32 peaks, ' Till' 5, 'ills' 4, ' Vill' 2. Probes: Kirill / Morrill 0.93, maxillipeds 0.82, ' Till' 0.69, ' bill' 0.50, ' hill' 0.48, ' till' 0.47. Near misses swap in -all, -ell, -ull words and synonyms.",
+ "selection": "random draw"
+}
