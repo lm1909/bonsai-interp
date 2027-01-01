@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-16af4cd3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N8205+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:46:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N8205",
+   "pole": "+",
+   "label": "the head noun of a bare two-noun topic phrase that opens a text ('Wind energy', 'Ant control', 'Tax law'): second token of the document, an abstract head after a modifier noun",
+   "fire": [
+    "Water quality has improved along most of the river.",
+    "Flood insurance is required for homes near the coast.",
+    "Back pain affects most adults at some point.",
+    "Weed control takes patience and the right timing.",
+    "Solar power is now cheaper than coal in many regions.",
+    "Family law differs a great deal from state to state.",
+    "Heart disease remains the leading cause of death.",
+    "Noise pollution is a growing problem in large cities."
+   ],
+   "quiet": [
+    "The quality of the water has improved along most of the river.",
+    "Homes near the coast are required to carry insurance.",
+    "Most adults feel pain in the back at some point.",
+    "Controlling weeds takes patience and the right timing.",
+    "Power from the sun is now cheaper than coal in many regions.",
+    "Laws about the family differ a great deal from state to state.",
+    "Doctors say that disease of the heart remains the leading cause of death.",
+    "Cities are growing louder, and the noise is a problem."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "text-initial compound head",
+ "unit_kind": "dense / positional",
+ "confidence": 0.5,
+ "notes": "Card flags the pole positional (top peaks cluster at window position 1). Top examples are the second word of a text: insurance| product, Hand| pain, Ant| control, Wind| energy. Probes: Ant control 1.18, Hand pain 0.87, Tax law 0.80, Wind energy 0.61 at the start, but 'The wind energy sector' still 0.57 and mid-sentence 'how wind energy' 0.30; 'Garden pests' 0.15, 'Energy from wind' 0.21, 'Pain in the hand' 0.14. The trigger has to be near the start because position is part of the claim."
+}

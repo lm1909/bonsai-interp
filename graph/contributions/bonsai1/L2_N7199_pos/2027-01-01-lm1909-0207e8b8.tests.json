@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-0207e8b8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N7199+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:46:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N7199",
+   "pole": "+",
+   "label": "a Russian adjective ending split off as its own token after a long stem (-ную, -ский, -ское, -ым: амортизацион|ную, венесуэль|ское)",
+   "fire": [
+    "Пружина выполняет амортизационную функцию в подвеске.",
+    "Завод получил инвестиционную поддержку от государства.",
+    "Она изучает болгарский и албанский языки.",
+    "Арепа — традиционное венесуэльское блюдо из кукурузы.",
+    "Врач назначил лечение сердечно-сосудистым больным.",
+    "Компания провела реорганизационную работу за год.",
+    "Он перевёл книгу на азербайджанский язык.",
+    "Министерство утвердило модернизационную программу."
+   ],
+   "quiet": [
+    "Пружина стоит в подвеске и гасит удары.",
+    "Завод получил деньги от города.",
+    "Она учит языки и много читает.",
+    "Арепа — это лепёшка из кукурузы.",
+    "Врач дал больным новые таблетки.",
+    "Компания за год сделала много работы.",
+    "Он перевёл книгу и отдал её другу.",
+    "Министерство приняло план на год."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split Russian adj. ending",
+ "unit_kind": "lexical",
+ "confidence": 0.3,
+ "notes": "Card: gate-closed echo 94%; top examples are Russian adjective endings (ную, ым, ский, ское, ый) plus ' of' x9 ('relative humidity of 60 percent'). Probes: амортизационную 0.57 on 'ную', but опорную/защитную only 0.07; ' of' after humidity 0.66 once and 0.02 another time, moisture content of 0.21. Unstable; I could not check how the tokenizer splits my words, so this is a low-confidence spelling-unit guess."
+}

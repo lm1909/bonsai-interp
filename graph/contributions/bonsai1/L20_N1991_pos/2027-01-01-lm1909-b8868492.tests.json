@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b8868492",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N1991+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:46:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N1991",
+   "pole": "+",
+   "label": "the boolean literal ' False' as a returned or expected value in Python (return False; '..., False)' in test cases; docstring 'False otherwise')",
+   "fire": [
+    "    def has_access(user):\n        if user is None:\n            return False\n        return user.active",
+    "        bool: True when the lock was acquired, False if it timed out.",
+    "    ('level', True),\n    ('python', False),\n])",
+    "    (is_prime, (11,), True),\n    (is_prime, (9,), False),",
+    "    def __eq__(self, other):\n        if not isinstance(other, Point):\n            return False\n        return self.x == other.x",
+    "        Returns:\n            True if the user may edit the page, False otherwise.",
+    "    assert is_palindrome('kayak') is True\n    assert is_palindrome('kayaks') is False",
+    "    cases = [\n        ('2024-02-28', True),\n        ('2024-02-30', False),\n    ]"
+   ],
+   "quiet": [
+    "    def get_owner(user):\n        if user is None:\n            return None\n        return user.name",
+    "        str: The name of the lock that was acquired, or an empty string.",
+    "    ('level', 'LEVEL'),\n    ('python', 'PYTHON'),\n])",
+    "    (square, (11,), 121),\n    (square, (9,), 81),",
+    "    def __repr__(self):\n        if self.label:\n            return self.label\n        return str(self.x)",
+    "        Returns:\n            The title of the page the user may edit, as a string.",
+    "    assert is_palindrome('kayak') is True\n    assert is_palindrome('level') is True",
+    "    cases = [\n        ('2024-02-28', 'valid'),\n        ('2024-02-30', 'invalid'),\n    ]"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "False literal in code",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: ' False' x9 of top 32, all in code. Probes: return False 0.35, docstring False 0.57, tuple False 0.63; plain assignment '= False' only 0.08, and 'return True / return None' reached 0.35 on ' return', so near misses with True may leak."
+}

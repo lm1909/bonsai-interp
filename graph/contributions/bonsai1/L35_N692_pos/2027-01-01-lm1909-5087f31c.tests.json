@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-5087f31c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N692+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:46:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N692",
+   "pole": "+",
+   "label": "the token right before 'ink' completes a word: ' r' in (ice/skating) rink, 'w' in hoodwink(ed) - a next-token 'ink' predictor",
+   "fire": [
+    "The town opens an outdoor ice rink every December.",
+    "Many buyers later realized they had been hoodwinked by the dealer.",
+    "Her first job was at the local hockey rink.",
+    "He claims the public was hoodwinked into supporting the deal.",
+    "We laced up our skates at the edge of the rink.",
+    "Don't let a slick salesman hoodwink you.",
+    "The city plans to build a new skating rink near the park.",
+    "Critics say the report was written to hoodwink regulators."
+   ],
+   "quiet": [
+    "The town opens an outdoor ice market every December.",
+    "Many buyers later realized they had been cheated by the dealer.",
+    "Her first job was at the local hockey arena.",
+    "He claims the public was tricked into supporting the deal.",
+    "We laced up our skates at the edge of the pond.",
+    "Don't let a slick salesman fool you.",
+    "She signed the letter in dark blue ink.",
+    "He gave a sly wink to the regulators."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before '-ink' (rink, hoodwink)",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: peaks ' r' x6 (ice r|ink), 'w' x3 (hood|w|inked), output promotes ' ink', 'ink', 'inks'. Probes: ice rink 0.79, skating rink 0.78, hoodwinked 0.73-0.87; sprinkle(s), wink, 'ice arena', 'black ink', 'bamboozled' all < 0.1. Last-layer unit: it fires on the token before the predicted piece, not on 'ink' itself."
+}

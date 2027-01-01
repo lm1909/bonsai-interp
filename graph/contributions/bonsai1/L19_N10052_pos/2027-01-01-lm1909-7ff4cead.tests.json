@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7ff4cead",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N10052+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:46:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N10052",
+   "pole": "+",
+   "label": "' for' opening the loop clause of a list/dict comprehension that is wrapped onto its own continuation line ('[make()\\n    for _ in range(n)]')",
+   "fire": [
+    "        self.layers = [nn.Linear(hidden, hidden)\n                       for _ in range(self.depth)]",
+    "    buffers = [bytearray(size)\n               for _ in range(num_workers)]",
+    "        self.grids = [ti.field(dtype=float)\n                      for _ in range(self.n_levels)]",
+    "    names = [row['name'].strip()\n             for row in reader]",
+    "    totals = {key: sum(values)\n              for key, values in groups.items()}",
+    "        self.queues = [collections.deque()\n                       for _ in range(self.num_priorities)]",
+    "    squares = [value ** 2\n               for value in measurements]",
+    "    locks = [threading.Lock()\n             for _ in range(pool_size)]"
+   ],
+   "quiet": [
+    "        self.layers = nn.ModuleList()\n        self.depth = depth",
+    "    for _ in range(num_workers):\n        buffers.append(bytearray(size))",
+    "        self.grid = ti.field(dtype=float)\n        self.n_levels = n_levels",
+    "    for row in reader:\n        names.append(row['name'].strip())",
+    "    totals = dict(zip(keys,\n                      values))",
+    "        self.queue = collections.deque()\n        self.num_priorities = 4",
+    "    for value in measurements:\n        print(value ** 2)",
+    "    lock = threading.Lock()\n    pool_size = 8"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "wrapped comprehension 'for'",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: no single token (' for' x3, ' in' x2, ' of' x2; top example is a wrapped list comprehension); output suppresses ' each', ' multiple', ' levels', ' per', ' layers'. Probes: wrapped comprehension 0.73 on ' for'; one-line comprehensions 0.04; 'to each subsequent page,' 0.38; 'for more than 15 years' 0.28. The prose cases suggest something broader (repetition over a series) that I did not pin down. Near misses include plain for-statements."
+}

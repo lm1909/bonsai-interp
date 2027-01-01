@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-1569159a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N8447-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:46:20+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N8447",
+   "pole": "-",
+   "label": "the Japanese counter character '回' ('times': 三回, 今回, 次回) - best guess for a broad, weak early-layer pole (' quite' also fires)",
+   "fire": [
+    "この映画は二回見ました。",
+    "会議は月に一回開かれます。",
+    "彼女は今回の試験に合格した。",
+    "薬は一日三回飲んでください。",
+    "第五回大会は東京で行われた。",
+    "何回も電話したが、誰も出なかった。",
+    "次回の放送は来週の金曜日です。",
+    "毎回同じ間違いをしてしまう。"
+   ],
+   "quiet": [
+    "この映画は二度見ました。",
+    "会議は毎月開かれます。",
+    "彼女は今度の試験に合格した。",
+    "薬は毎日朝と夜に飲んでください。",
+    "その大会は東京で行われた。",
+    "何度も電話したが、誰も出なかった。",
+    "次の放送は来週の金曜日です。",
+    "いつも同じ間違いをしてしまう。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Japanese 回 (times)",
+ "unit_kind": "unclear",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad (6.3% of tokens reach 0.1 of max, max only 0.25) and gate-closed leak 97%; top peaks '回' x5 and Arabic 'ص' x6. Probes: Japanese 回 0.63 and 0.68, the same sentence with 度 0.11, Chinese 回到 0.05, English ' quite' 0.35-0.43, ' apples' 0.22. Expect weak near-miss firing; the label is a token-level guess, not the pole's whole meaning."
+}
