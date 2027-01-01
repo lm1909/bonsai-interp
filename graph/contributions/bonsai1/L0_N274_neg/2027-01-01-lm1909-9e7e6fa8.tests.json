@@ -1,0 +1,55 @@
+{
+ "contribution": "2027-01-01-lm1909-9e7e6fa8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N274-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:18:21+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N274",
+   "pole": "-",
+   "label": "a short list of tokens at the embedding level: ' Clem' (Clemens, Clemson), ' waitress', ' Croat', ' wilt'; weak pole (max 0.54) and broad",
+   "fire": [
+    "Last autumn the Clemson team won its first game at home.",
+    "Everybody in the village called the old carpenter Clem.",
+    "The letter was signed by Samuel Clemens himself.",
+    "A young waitress brought the coffee to our table.",
+    "My sister worked as a waitress for two summers.",
+    "The tired waitress counted her tips after closing.",
+    "Several Croat families settled in the valley.",
+    "Without water the lettuce will wilt by noon."
+   ],
+   "quiet": [
+    "Last autumn the Auburn team won its first game at home.",
+    "Everybody in the village called the old carpenter Tom.",
+    "The letter was signed by Samuel Johnson himself.",
+    "A young waiter brought the coffee to our table.",
+    "My sister worked as a cashier for two summers.",
+    "The tired bartender counted her tips after closing.",
+    "Several Polish families settled in the valley.",
+    "Without water the lettuce will dry by noon."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' Clem' / ' waitress' tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Layer 0, so tested as bare tokens. Card flags the pole broad (1.2% of tokens reach 0.1 of max) and the top-32 peaks are mostly a broken-byte token plus ' Clem', 'acobian', ' wilt', ' Croat', ' waitress'. Probe: Clemens 0.85, waitress 0.66, Croatans 0.46, 'Jacobian' peaked on ' Jacob' at 0.36; a control sentence reached 0.21. It is a list, not a distinction: I found no shared pattern.",
+ "trigger": {
+  "tokens": [
+   " Clem",
+   " waitress",
+   " Croat",
+   " wilt"
+  ]
+ }
+}

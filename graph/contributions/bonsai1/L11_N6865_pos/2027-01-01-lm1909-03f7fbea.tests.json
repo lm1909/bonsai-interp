@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-03f7fbea",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N6865+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:18:21+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L11/N6865",
+   "pole": "+",
+   "label": "inside the statement of a maths word problem: fires once a given quantity has been stated in exercise style ('The average age of a class of 35 students [is] 15', 'A car travels at 65 miles per hour[.]'); ordinary prose with the same nouns or numbers stays quiet",
+   "fire": [
+    "Q5. The average height of a team of 12 players is 180 cm. If two players leave, find the new average.",
+    "A cyclist rides at a constant speed of 18 kilometers per hour. How long does it take to cover 45 kilometers?",
+    "A baker has 96 rolls and packs them in boxes of 8. How many boxes does she need?",
+    "A tank holds 240 liters of water. A pipe drains 15 liters per minute. How long until it is empty?",
+    "The sum of three consecutive numbers is 72. What is the largest of the three numbers?",
+    "A shop sells pencils at 35 cents each. Maria buys 14 pencils. How much does she pay?",
+    "Q2. The perimeter of a rectangle is 64 m. Its length is 20 m. What is its width?",
+    "A bus leaves the station with 52 passengers. At the first stop 17 get off. How many remain?"
+   ],
+   "quiet": [
+    "The team of 12 players flew home on Sunday, tired but pleased with the season.",
+    "A cyclist rode past the old mill and waved to the children in the yard.",
+    "The baker packed the last rolls into boxes and locked the shop at noon.",
+    "The tank behind the barn had been empty since the pipe burst in 1998.",
+    "Three numbers were painted on the door, but nobody remembered what they meant.",
+    "Maria bought 14 pencils and a notebook on her way home from the shop.",
+    "The garden was a long rectangle with a low wall and a gate 2 m wide.",
+    "The bus left the station late, and 52 passengers complained to the driver."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "maths word-problem givens",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: no single token ('.', ' the', ' is', ' How'); all six top examples are textbook word problems, peaking where the given has just been stated. The - pole peaks at the question part of the same problems (' then', ' what', ' How', '.calculate'), so the unit seems to separate the givens from the ask. Probe: three word problems 0.63-0.99, a deposit/interest problem 0.37; narrative with the same nouns 0.02-0.07."
+}
