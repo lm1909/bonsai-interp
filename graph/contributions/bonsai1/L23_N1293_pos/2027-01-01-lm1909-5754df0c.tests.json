@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-5754df0c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N1293+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T03:03:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N1293",
+   "pole": "+",
+   "label": "the function word after a verb or noun saying what a routine does with a value, in code documentation ('receive the values of', 'without calling its', 'Gives the value of')",
+   "fire": [
+    "    def set_quiet(self, value):\n        \"\"\"Set the flag without calling its update handler\"\"\"\n        self._flag = value\n",
+    "Returns the value of the first cell in the selected column.\nCounts the number of rows that match the filter.\n",
+    "    def peek(self):\n        \"\"\"Return the value of the top item without removing it from the stack\"\"\"\n        return self._items[-1]\n",
+    "Write a small script that will receive the values of a web form and print them in a table.\n",
+    "    def reset(self):\n        \"\"\"Clear the cache without calling the registered callbacks\"\"\"\n        self._cache = {}\n",
+    "Gives the value of the last record in the named field.\nReturns the sum of the values in a column.\n",
+    "    def load(self, name):\n        \"\"\"Read the contents of the named file without opening a new session\"\"\"\n        return self._read(name)\n",
+    "The helper should accept the name of a table and return the value of its newest entry.\n"
+   ],
+   "quiet": [
+    "    def set_quiet(self, value):\n        self._flag = value\n        self._dirty = True\n",
+    "The first cell is empty.\nSeven rows match the filter.\n",
+    "    def peek(self):\n        if not self._items:\n            return None\n        return self._items[-1]\n",
+    "Write a small script tonight, test it twice, and print the table.\n",
+    "    def reset(self):\n        self._cache = {}\n        self._hits = 0\n",
+    "The last record is blank.\nThe column is sorted by date.\n",
+    "    def load(self, name):\n        path = self._root + name\n        return self._read(path)\n",
+    "The helper is slow, the table is large, and the newest entry is often wrong.\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "doc phrase 'value of' / 'without calling'",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Low confidence: no single token on the card; this is the pattern shared by four of the six top examples."
+}

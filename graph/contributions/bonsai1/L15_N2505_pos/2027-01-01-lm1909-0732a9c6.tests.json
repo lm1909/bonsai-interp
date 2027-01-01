@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-0732a9c6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N2505+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T03:03:47+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N2505",
+   "pole": "+",
+   "label": "Python dict iteration via '.items()' (peaks on 'items' and on the lambda/loop variable that follows it)",
+   "fire": [
+    "def show(config):\n    for key, value in sorted(config.items()):\n        print(key, value)\n",
+    "counts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\npairs = list(counts.items())\npairs.sort()\n",
+    "def invert(mapping):\n    result = {}\n    for name, code in mapping.items():\n        result[code] = name\n    return result\n",
+    "totals = tally(votes)\nranked = sorted(totals.items(), key=lambda kv: kv[1])\nfor name, score in ranked:\n    print(name, score)\n",
+    "class Registry(object):\n    def dump(self):\n        for label, handler in self._handlers.items():\n            print(label, handler)\n",
+    "headers = {'Accept': 'text/html'}\nlines = []\nfor field, text in headers.items():\n    lines.append(field + ': ' + text)\n",
+    "def merge(a, b):\n    out = dict(a)\n    for k, v in b.items():\n        out[k] = v\n    return out\n",
+    "settings = load_settings(path)\nfor option, default in sorted(settings.items(), key=lambda x: x[0]):\n    parser.add_option(option, default=default)\n"
+   ],
+   "quiet": [
+    "def show(config):\n    for index, value in enumerate(config):\n        print(index, value)\n",
+    "counts = []\nfor word in words:\n    counts.append(len(word))\npairs = list(counts)\npairs.sort()\n",
+    "def invert(sequence):\n    result = []\n    for name in reversed(sequence):\n        result.append(name)\n    return result\n",
+    "totals = tally(votes)\nranked = sorted(totals, reverse=True)\nfor score in ranked:\n    print(score)\n",
+    "class Registry(object):\n    def dump(self):\n        for handler in self._handlers:\n            print(handler)\n",
+    "headers = ['Accept', 'Host']\nlines = []\nfor field in headers:\n    lines.append(field + ': ')\n",
+    "def merge(a, b):\n    out = list(a)\n    for v in b:\n        out.append(v)\n    return out\n",
+    "settings = load_settings(path)\nfor option in sorted(settings):\n    parser.add_option(option, default=None)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "dict .items() iteration",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Fire items are multi-line code; near misses iterate lists without .items()."
+}
