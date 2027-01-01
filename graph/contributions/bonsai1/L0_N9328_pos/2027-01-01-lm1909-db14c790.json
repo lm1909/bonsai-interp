@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-db14c790",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N9328+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:21+00:00",
+ "recipe": {
+  "toolchain_commit": "e069df773",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N9328_pos/2027-01-01-lm1909-db14c790.tests.json"
+ },
+ "label": "Name-final word-pieces of given names and surnames: 'ashi' (Takashi, Takahashi), 'chai' (Mordechai), 'hard' (Bernhard, Gerhard), 'ald' (Harald); the whole words ' hard' and ' chai' stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N9328_pos/2027-01-01-lm1909-db14c790.tests.json",
+   "prereg_commit": "e069df773",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.944,
+     "peak": "ashi"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.502,
+     "peak": "chai"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.403,
+     "peak": "hard"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.686,
+     "peak": "ashi"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.565,
+     "peak": "hard"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.451,
+     "peak": "ald"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.993,
+     "peak": "ashi"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.576,
+     "peak": "chai"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.022,
+     "peak": " chem"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.033,
+     "peak": " kept"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": " read"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.065,
+     "peak": " grandfather"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": " Hill"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.018,
+     "peak": " goalkeeper"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " dawn"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.571,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e069df773",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "name endings -ashi -chai -hard -ald",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: peak pieces 'hard' x7, 'ashi' x3, 'chai' x3, 'anne' x3, 'zl', 'iko'. Probe: Takashi 0.98, Mordechai 0.63, Bernhard/Gerhard 0.57, Harald 0.38; a name made of whole tokens (Peter Smith) 0.02, the word ' hard' 0.02.",
+ "selection": "random draw",
+ "trigger": {
+  "pieces": [
+   "ashi",
+   "chai",
+   "hard",
+   "ald"
+  ]
+ }
+}

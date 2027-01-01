@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6c754a52",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N9294-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:26:48+00:00",
+ "recipe": {
+  "toolchain_commit": "e069df773",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N9294_neg/2027-01-01-lm1909-6c754a52.tests.json"
+ },
+ "label": "A negated passive participle saying something was not approved or not intended: 'was not endorsed by', 'were not designed to' (peaks on the participle)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N9294_neg/2027-01-01-lm1909-6c754a52.tests.json",
+   "prereg_commit": "e069df773",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.233,
+     "peak": " endorsed"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.269,
+     "peak": " designed"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.509,
+     "peak": " by"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.248,
+     "peak": " designed"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.397,
+     "peak": " by"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.266,
+     "peak": " designed"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.305,
+     "peak": "elcome"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.224,
+     "peak": " designed"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.059,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.034,
+     "peak": " people"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.415,
+     "peak": " its"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.026,
+     "peak": " day"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.045,
+     "peak": " Monday"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": " floor"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.05,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.03,
+     "peak": "ett"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.268,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e069df773",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "not endorsed / not designed",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: 'not endorsed by the Methodists', 'were not designed to be backyard toys', plus relation prepositions (closer to, estranged from). Probe: not endorsed 0.26, not designed 0.24, closer to 0.02, estranged 0.04, affirmative control 0.03. Fire level is marginal.",
+ "selection": "random draw"
+}

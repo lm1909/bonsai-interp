@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-81037704",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N6641+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:10+00:00",
+ "recipe": {
+  "toolchain_commit": "e069df773",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N6641_pos/2027-01-01-lm1909-81037704.tests.json"
+ },
+ "label": "Dense unit; best guess at its strongest drivers: the tokens ' number' in 'a number of', ' basis' in 'on a ... basis' and deictic ' here'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N6641_pos/2027-01-01-lm1909-81037704.tests.json",
+   "prereg_commit": "e069df773",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.223,
+     "peak": " number"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.299,
+     "peak": " basis"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.121,
+     "peak": " number"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.516,
+     "peak": " here"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.252,
+     "peak": " basis"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.094,
+     "peak": " for"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.173,
+     "peak": " basis"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.218,
+     "peak": " harbour"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.172,
+     "peak": " shop"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.093,
+     "peak": " meets"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.044,
+     "peak": " said"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.134,
+     "peak": " people"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.09,
+     "peak": " every"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.069,
+     "peak": " reasons"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.043,
+     "peak": " until"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.206,
+     "peak": " harbour"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.221,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e069df773",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; number / basis / here",
+ "unit_kind": "dense / positional",
+ "confidence": 0.3,
+ "notes": "Card flags the pole dense (10.3% of tokens reach 0.1 of max; max only 0.34) with the gate-closed regime dominating (87%). Top tokens ' here' x5, 'Fast' x4, ' number' x4, 'Sign', ' basis'. Probe: ' number' 0.43, ' basis' 0.30, ' here' 0.25 against 0.08 for the same sentences without them. The test records the density honestly; it is a guess at what drives the pole, not a meaning.",
+ "selection": "random draw"
+}

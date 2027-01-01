@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2d60e896",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N6700-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:27:09+00:00",
+ "recipe": {
+  "toolchain_commit": "e069df773",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N6700_neg/2027-01-01-lm1909-2d60e896.tests.json"
+ },
+ "label": "The noun naming what one is free of or does without: 'free of the power grid', 'free from padding', 'unnecessary vehicle idling' (the + pole takes the opposite, excess detail and show)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N6700_neg/2027-01-01-lm1909-2d60e896.tests.json",
+   "prereg_commit": "e069df773",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.6,
+     "peak": " grid"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.111,
+     "peak": " padding"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.464,
+     "peak": " power"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.299,
+     "peak": "ling"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.457,
+     "peak": " padding"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.216,
+     "peak": " grid"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.168,
+     "peak": "ling"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.623,
+     "peak": " padding"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " family"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.147,
+     "peak": " short"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " hoped"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.029,
+     "peak": " new"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.059,
+     "peak": " read"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " thirty"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " school"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.026,
+     "peak": " checked"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.378,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "e069df773",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "thing one is free of",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: 'few doors or windows', 'free of the power grid', 'unnecessary vehicle idling', 'free from padding', 'avoid excessive use of contractions'; + pole is 'drown in the details', pedantry, show-off. Probe: free of the power grid 0.63, unnecessary idling 0.27, free from padding 0.22, excessive use 0.16, few trees 0.10; the same nouns without the frame 0.01. Possibly partly lexical on 'power grid'.",
+ "selection": "random draw"
+}
