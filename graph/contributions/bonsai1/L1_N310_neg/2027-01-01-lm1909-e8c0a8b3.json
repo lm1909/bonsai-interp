@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e8c0a8b3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N310-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:46+00:00",
+ "recipe": {
+  "toolchain_commit": "a7a1aa16b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N310_neg/2027-01-01-lm1909-e8c0a8b3.tests.json"
+ },
+ "label": "Best guess for a broad early-layer unit: the piece 'a' that ends the file extension 'm4a'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N310_neg/2027-01-01-lm1909-e8c0a8b3.tests.json",
+   "prereg_commit": "a7a1aa16b",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.818,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.863,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.959,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.746,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.7,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.84,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.693,
+     "peak": "a"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.793,
+     "peak": "a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.14,
+     "peak": " player"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.214,
+     "peak": " format"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.114,
+     "peak": " interview"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.09,
+     "peak": " zip"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.102,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.123,
+     "peak": " form"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.053,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.078,
+     "peak": " to"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.805,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a7a1aa16b",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'a' in m4a (broad unit)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.3,
+ "notes": "Card flags this pole broad (2.7% of tokens reach 0.1 of max) and gate-closed (78% leak regime), max only 0.60. Top three examples peak on 'a' in 'm4a'; the rest are unrelated sub-word pieces in several languages. Probes: m4a sentences 0.86 and 0.95; 'a wav file' 0.10, ' way' 0.08. The test records the one clean trigger found; it does not explain the pole.",
+ "selection": "random draw"
+}

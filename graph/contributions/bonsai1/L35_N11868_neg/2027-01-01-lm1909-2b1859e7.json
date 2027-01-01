@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2b1859e7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N11868-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:00:20+00:00",
+ "recipe": {
+  "toolchain_commit": "a7a1aa16b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N11868_neg/2027-01-01-lm1909-2b1859e7.tests.json"
+ },
+ "label": "Best guess for a broad last-layer unit: a k-sound piece inside or starting a non-English word (German ' Sek'tor, Grenz'zk'anton; Russian косм'ический'; Arabic 'ك')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N11868_neg/2027-01-01-lm1909-2b1859e7.tests.json",
+   "prereg_commit": "a7a1aa16b",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.465,
+     "peak": " Sek"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.85,
+     "peak": "ический"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.693,
+     "peak": "ك"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.558,
+     "peak": " Sek"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.598,
+     "peak": "кий"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.635,
+     "peak": "ك"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.177,
+     "peak": " Sek"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.517,
+     "peak": "ический"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.062,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.036,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.063,
+     "peak": " military"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.082,
+     "peak": " cant"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.03,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.049,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.578,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a7a1aa16b",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "k-piece in non-English word",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags this pole broad (1.5% of tokens reach 0.1 of max). Top examples peak on 'ك', 'ический', ' Sek', ' ак', ' ek', 'zk' in Arabic, Russian, German and transliterated Russian. Probes: Sektor 0.77, Arabic أكاديمية 0.72, Grenzkanton 0.60, космический 0.49; the English 'private sector' sentence 0.04. Near misses are English sentences with the same content; a broad unit may still fire on them or on other non-English text.",
+ "selection": "random draw"
+}

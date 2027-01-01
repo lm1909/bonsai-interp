@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d940a7ed",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N619+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:56+00:00",
+ "recipe": {
+  "toolchain_commit": "a7a1aa16b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N619_pos/2027-01-01-lm1909-d940a7ed.tests.json"
+ },
+ "label": "About to say 'negative': the operand just before a '< 0' lower-bound check in code, mostly in a two-sided range check ('if i >= n or i < 0')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N619_pos/2027-01-01-lm1909-d940a7ed.tests.json",
+   "prereg_commit": "a7a1aa16b",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.876,
+     "peak": " row"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.032,
+     "peak": " slot"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.847,
+     "peak": " offset"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.58,
+     "peak": " x"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.878,
+     "peak": " level"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.038,
+     "peak": " k"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.029,
+     "peak": " col"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.782,
+     "peak": " n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.041,
+     "peak": " row"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.045,
+     "peak": " item"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.251,
+     "peak": " offset"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.04,
+     "peak": " image"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.113,
+     "peak": " level"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.292,
+     "peak": " k"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.089,
+     "peak": " move"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.161,
+     "peak": " n"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.877,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a7a1aa16b",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "operand before '< 0' check",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks on the token right before '< 0' (' pos', ' j', '(xi') and before 'negative' (' be', ' actual'); output direction promotes ' negative' and its variants. Probes: 'index >= len(items) or index < 0' 0.73; a lone 'if x < 0' 0.07-0.18; prose 'actually negative' 0.22, 'cannot be negative' 0.16 (same as 'cannot be changed'). So the test uses the two-sided range check; the prose reading is weak and not tested.",
+ "selection": "random draw"
+}

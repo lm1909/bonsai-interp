@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7890fc2e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N1822-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:58+00:00",
+ "recipe": {
+  "toolchain_commit": "a7a1aa16b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N1822_neg/2027-01-01-lm1909-7890fc2e.tests.json"
+ },
+ "label": "pandas DataFrame method calls on tabular data: the 'axis=' argument and '.to_csv' after a frame operation (weaker: statistical 'standard errors')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N1822_neg/2027-01-01-lm1909-7890fc2e.tests.json",
+   "prereg_commit": "a7a1aa16b",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.229,
+     "peak": "(axis"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.483,
+     "peak": ".to"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.896,
+     "peak": "(axis"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.582,
+     "peak": " axis"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.708,
+     "peak": ".to"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.155,
+     "peak": "(axis"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.272,
+     "peak": ".to"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.658,
+     "peak": "(axis"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.02,
+     "peak": "()."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.031,
+     "peak": "wide"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.02,
+     "peak": " ="
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.031,
+     "peak": "('"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.035,
+     "peak": " open"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": " ="
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.043,
+     "peak": "["
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.018,
+     "peak": "join"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.683,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a7a1aa16b",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pandas axis= / .to_csv",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks on '(axis', '.to', ' axis' in pandas code and on ' sample', ' errors', ' sampling', ' estimating' in statistics prose; the + pole is 'column' in data code. Probes: dropna(axis=0) + to_csv 0.98, concat(axis=1) + to_csv 0.56, sum(axis=1) alone 0.15, standard errors 0.32-0.35, sample (N=) 0.17, sampling 0.13. The test covers the pandas form only; the statistics-prose side is weaker and untested.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-be5381f8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N4148+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:45+00:00",
+ "recipe": {
+  "toolchain_commit": "a7a1aa16b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N4148_pos/2027-01-01-lm1909-be5381f8.tests.json"
+ },
+ "label": "The token ' mutation' as the GraphQL operation keyword inside a query string in code",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N4148_pos/2027-01-01-lm1909-be5381f8.tests.json",
+   "prereg_commit": "a7a1aa16b",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.969,
+     "peak": " mutation"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.503,
+     "peak": " mutation"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.81,
+     "peak": " mutation"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.628,
+     "peak": " mutation"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.964,
+     "peak": " mutation"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.423,
+     "peak": " mutation"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.935,
+     "peak": " mutation"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.307,
+     "peak": " mutation"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.178,
+     "peak": "($"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.034,
+     "peak": "'''\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.169,
+     "peak": " $"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.056,
+     "peak": " query"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " carriers"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " virus"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.139,
+     "peak": " method"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.028,
+     "peak": "\n"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.719,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a7a1aa16b",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "GraphQL 'mutation' keyword",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: very sparse pole (0.005% of tokens at 0.1 of max); top example is ' mutation' opening a GraphQL mutation, then 'clear', 'request' / 'REQUEST' in code. Probes: gql mutation 0.98 and 0.46; gql query 0.12, genetic 'mutation' in prose 0.04, request.args 0.05, REQUEST_METHOD 0.21 then 0.03. So the word needs the code context; the request-identifier part of the card is weak and not tested.",
+ "selection": "random draw"
+}

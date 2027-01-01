@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6d128144",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N6753+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:24+00:00",
+ "recipe": {
+  "toolchain_commit": "a7a1aa16b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N6753_pos/2027-01-01-lm1909-6d128144.tests.json"
+ },
+ "label": "Describing how guitar gear sounds: fires on the hedge or conjunction just before a timbre adjective ('sounds warm, round and a little woolly', 'can sound harsh and a bit fizzy')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N6753_pos/2027-01-01-lm1909-6d128144.tests.json",
+   "prereg_commit": "a7a1aa16b",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.908,
+     "peak": " little"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.718,
+     "peak": " bit"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.764,
+     "peak": " bit"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.204,
+     "peak": " little"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.636,
+     "peak": " bit"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.041,
+     "peak": " little"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.52,
+     "peak": " bit"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.535,
+     "peak": " little"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.048,
+     "peak": " little"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.144,
+     "peak": " bit"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.12,
+     "peak": " shirts"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.038,
+     "peak": " little"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " pass"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.104,
+     "peak": " little"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.061,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.17,
+     "peak": " little"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.741,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a7a1aa16b",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "guitar tone description",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks on ' bit', ',', ' for', ' sound' in guitar-pedal / amp tone text; output promotes ' grit', ' rasp', ' sand'. Probes: pickup sounds warm, round and a little woolly 1.07, amp harsh and a bit fizzy 0.73, speakers thin and boxy 0.49; the same frames about bread 0.03 and soup 0.08. Unexplained: a bird-species list reached 0.49 once (0.18 on a second one) and the card has a songbird list, so the pole is wider than this label.",
+ "selection": "random draw"
+}

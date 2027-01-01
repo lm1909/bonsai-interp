@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-3c6108d7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N7490-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:08+00:00",
+ "recipe": {
+  "toolchain_commit": "a7a1aa16b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N7490_neg/2027-01-01-lm1909-3c6108d7.tests.json"
+ },
+ "label": "Circular / cyclic relations: the word 'circular' or 'cyclic' and the noun it modifies (circular import, cyclic reference), things that loop back on themselves",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N7490_neg/2027-01-01-lm1909-3c6108d7.tests.json",
+   "prereg_commit": "a7a1aa16b",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.823,
+     "peak": " dependency"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.272,
+     "peak": " reference"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.518,
+     "peak": " import"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.679,
+     "peak": " reference"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.483,
+     "peak": " relationship"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.587,
+     "peak": " itself"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.965,
+     "peak": " dependency"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.558,
+     "peak": " own"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.031,
+     "peak": " import"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.143,
+     "peak": " list"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.018,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " missing"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": " contain"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.071,
+     "peak": " many"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.029,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.088,
+     "peak": " contains"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.633,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a7a1aa16b",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "circular / cyclic reference",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks on ' circular', 'yclic', ' recursion', ' indirectly', ' directly', ' ownership'; output direction promotes ' recursion', ' directly' on this pole. Probes: cyclic reference 0.75, circular dependency 0.64, indirectly 0.39, recursion 0.19, control 0.01. The test covers only the circular / cyclic part; direct / indirect ownership is weaker and not tested.",
+ "selection": "random draw"
+}
