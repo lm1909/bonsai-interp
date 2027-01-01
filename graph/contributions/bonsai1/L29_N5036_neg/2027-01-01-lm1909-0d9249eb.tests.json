@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-0d9249eb",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N5036-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:21:26+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N5036",
+   "pole": "-",
+   "label": "the token right before a recursive/tree-walking option is written: ' -' after rm/cp/chmod (about to be -r/-rf/-R) and ',' before a recursive=/symlinks= keyword argument",
+   "fire": [
+    "Remove the old build with rm -rf dist before you compile again.",
+    "Back up the photos with cp -r pictures backup so nothing is lost.",
+    "def wipe(folder):\n    for name in walk_tree(folder, recursive=True, quiet=True):\n        os.unlink(name)",
+    "Fix the owner with chown -R www-data site and reload the server.",
+    "import shutil\n\ndef mirror(a, b):\n    shutil.copytree(a, b, symlinks=False)\n    return b",
+    "When the cache is stale, run rm -r cache and start the app again.",
+    "def find_docs(base):\n    return glob.glob(base + '/**/*.md', recursive=True)",
+    "Send the folder to the server with scp -r reports admin@host: and wait."
+   ],
+   "quiet": [
+    "Check the free space with df -h before you compile again.",
+    "Count the lines with wc -l notes.txt so nothing is lost.",
+    "def show(folder):\n    for name in sorted(names, reverse=True):\n        print(name)",
+    "Test the link with ping -c 4 example.com and reload the server.",
+    "import math\n\ndef area(r, h):\n    return round(math.pi * r * r * h, ndigits=2)",
+    "When the page is stale, run curl -s localhost and start the app again.",
+    "def read_docs(base):\n    return open(base + '/index.md', encoding='utf-8')",
+    "Run the module with python -m http.server and wait."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "before a recursive flag",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks on ',' and ' -' in code; the pole's output promotes ' recursive', ' preserve', ' recurse'. Probes: cp -r 0.82, copytree(..., symlinks=) 0.76, rm -rf 0.67, chmod -R 0.58; ls -l 0.24, grep -i 0.26, tar 0.17, def add(a, b) 0.01."
+}

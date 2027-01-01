@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-71d43414",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N11463+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:21:26+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N11463",
+   "pole": "+",
+   "label": "code or code comments that compute how many items there are: .count(), COUNT(*), len(...), 'the count of' (not the everyday verb 'count')",
+   "fire": [
+    "pending = Order.objects.filter(paid=False).count()\nprint(pending)",
+    "SELECT COUNT(*) FROM visits WHERE country = 'FR';",
+    "def size_of(queue):\n    entries = queue.items()\n    return len(entries)",
+    "# This helper returns the count of failed jobs in the batch.",
+    "hits = db.query(Page).filter(Page.views > 100).count()",
+    "SELECT COUNT(*) FROM tickets WHERE closed = 0;",
+    "def how_many(rows):\n    kept = [r for r in rows if r.ok]\n    return len(kept)",
+    "# This helper returns the count of open sockets on the host."
+   ],
+   "quiet": [
+    "pending = Order.objects.filter(paid=False).first()\nprint(pending)",
+    "SELECT name FROM visits WHERE country = 'FR';",
+    "def head_of(queue):\n    entries = queue.items()\n    return entries[0]",
+    "# This helper returns the owner of failed jobs in the batch.",
+    "hits = db.query(Page).filter(Page.views > 100).all()",
+    "SELECT title FROM tickets WHERE closed = 0;",
+    "def keep_ok(rows):\n    kept = [r for r in rows if r.ok]\n    return kept",
+    "# This helper returns the address of open sockets on the host."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "counting items in code",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' count' x6, '.count' x3, 'exists' x3 in code. Probes: query.count() 0.59 and 0.43, len(words) 0.52, 'returns the count of' 0.48, COUNT(*) 0.44; 'count the apples' in prose 0.02, .first() 0.08, 'returns the names of' 0.14."
+}
