@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-471c2777",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N6121+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:46:24+00:00",
+ "recipe": {
+  "toolchain_commit": "772b4dd93",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N6121_pos/2027-01-01-lm1909-471c2777.tests.json"
+ },
+ "label": "the Korean word-initial token ' 뒤' ('after / behind': 뒤에, 뒤를, 뒤늦게, '…한 뒤')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N6121_pos/2027-01-01-lm1909-471c2777.tests.json",
+   "prereg_commit": "772b4dd93",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.525,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.852,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.512,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.734,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.31,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.613,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.425,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.341,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.217,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.062,
+     "peak": "들은"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.123,
+     "peak": "잡"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.081,
+     "peak": " 문제가"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.107,
+     "peak": " �"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.093,
+     "peak": "술"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.091,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.073,
+     "peak": " 다음"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.518,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "772b4dd93",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Korean ' 뒤' (after/behind)",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card only. Layer 1, max 2.11, gate-closed regime dominates; most of the top examples peak on ' 뒤…' tokens, with two Japanese exceptions (ヒール, しげな). Near misses are the same Korean sentences with 후 / 다음 / 앞 or no such word.",
+ "selection": "random draw"
+}

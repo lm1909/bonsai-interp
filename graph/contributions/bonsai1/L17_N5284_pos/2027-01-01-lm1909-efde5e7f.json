@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-efde5e7f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N5284+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:44:42+00:00",
+ "recipe": {
+  "toolchain_commit": "772b4dd93",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N5284_pos/2027-01-01-lm1909-efde5e7f.tests.json"
+ },
+ "label": "token that re-begins a line pattern seen just before: the repeated lead of parallel lines (t1 … t2, 'Web site:' … 'Web site:', '||about 20 dB' … '||about 40 dB', '`list`' … '`list`')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N5284_pos/2027-01-01-lm1909-efde5e7f.tests.json",
+   "prereg_commit": "772b4dd93",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.565,
+     "peak": " start"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.224,
+     "peak": " site"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.311,
+     "peak": "about"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.394,
+     "peak": "list"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.428,
+     "peak": " Articles"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.177,
+     "peak": " y"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.433,
+     "peak": " hours"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.091,
+     "peak": " III"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.189,
+     "peak": " time"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.049,
+     "peak": "Web"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.077,
+     "peak": "|"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": "*"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " ="
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": "Opening"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " fibre"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.353,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "772b4dd93",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "repeated parallel line lead",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card only; no single token, a best guess at the shared context. Near misses are multi-line passages of the same kind whose lines do not repeat their lead.",
+ "selection": "random draw"
+}

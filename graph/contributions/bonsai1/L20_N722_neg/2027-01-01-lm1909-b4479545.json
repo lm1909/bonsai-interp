@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-b4479545",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N722-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:45:36+00:00",
+ "recipe": {
+  "toolchain_commit": "772b4dd93",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N722_neg/2027-01-01-lm1909-b4479545.tests.json"
+ },
+ "label": "line boundary inside a vertical run of parallel entries: the newline / indent / opening quote between repeated same-shaped lines (string-literal lines, '- key : value' bullets, dict entries ending ',)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N722_neg/2027-01-01-lm1909-b4479545.tests.json",
+   "prereg_commit": "772b4dd93",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.622,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.037,
+     "peak": ")\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.306,
+     "peak": " '"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.51,
+     "peak": " \""
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.338,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.642,
+     "peak": " \""
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.19,
+     "peak": " self"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.394,
+     "peak": "',\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.096,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.02,
+     "peak": "       "
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": "():\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": "_meta"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.163,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": "_entry"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.011,
+     "peak": " if"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " if"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.366,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "772b4dd93",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "boundary between parallel lines",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card only. Peaks on newline, ' -', ' \"', \"',\" and indentation in stacked parallel lines. Near misses are multi-line code with ordinary control flow (no stacked parallel entries) and two prose renderings of the bullet lists.",
+ "selection": "random draw"
+}

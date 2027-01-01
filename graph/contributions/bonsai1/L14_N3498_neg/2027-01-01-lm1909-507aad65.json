@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-507aad65",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N3498-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:46:40+00:00",
+ "recipe": {
+  "toolchain_commit": "772b4dd93",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N3498_neg/2027-01-01-lm1909-507aad65.tests.json"
+ },
+ "label": "second member of a paired-complement people binomial, completing the pair ('women and ⟦men⟧', 'men and ⟦women⟧', 'children and ⟦adults⟧', 'hommes et ⟦femmes⟧')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N3498_neg/2027-01-01-lm1909-507aad65.tests.json",
+   "prereg_commit": "772b4dd93",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.368,
+     "peak": " men"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.516,
+     "peak": " adults"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.354,
+     "peak": " women"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.335,
+     "peak": " girls"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.087,
+     "peak": " husbands"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.039,
+     "peak": " adults"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.619,
+     "peak": " femmes"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.121,
+     "peak": " men"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.232,
+     "peak": " adults"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.063,
+     "peak": " women"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.024,
+     "peak": " county"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.05,
+     "peak": "keepers"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.032,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.023,
+     "peak": " ans"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.027,
+     "peak": " merchant"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.345,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "772b4dd93",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "completing 'men and women' pair",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card only. Peaks on men / adults / women / femmes as the second of a pair, in English, French and Russian. Two fire items try new pairs (boys and girls, husbands and wives). Near misses name one group only, or pair two groups that are not complements.",
+ "selection": "random draw"
+}

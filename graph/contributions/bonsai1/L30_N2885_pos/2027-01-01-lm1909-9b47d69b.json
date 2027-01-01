@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-9b47d69b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N2885+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:45:11+00:00",
+ "recipe": {
+  "toolchain_commit": "772b4dd93",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N2885_pos/2027-01-01-lm1909-9b47d69b.tests.json"
+ },
+ "label": "first part of a Western (English / Latin) multi-part proper name that is about to be completed (Phoenix → Park, Sir Francis → Drake, Peptostreptococcus, → Streptococcus); the other pole takes East Asian names",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N2885_pos/2027-01-01-lm1909-9b47d69b.tests.json",
+   "prereg_commit": "772b4dd93",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.476,
+     "peak": " Phoenix"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.395,
+     "peak": " Francis"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.012,
+     "peak": " favourite"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.017,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.019,
+     "peak": " set"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.258,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.014,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.011,
+     "peak": " York"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.015,
+     "peak": " Sunday"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.189,
+     "peak": " Yi"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.2,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.175,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.01,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.109,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.102,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.562,
+    "median_fire": 0.018,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "772b4dd93",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Western name about to complete",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card only; a guess at the distinction. The - pole peaks inside East Asian proper names (Tendai, Liao, Wu, 興福寺), so the near misses are the same sentence frames with East Asian names.",
+ "selection": "random draw"
+}
