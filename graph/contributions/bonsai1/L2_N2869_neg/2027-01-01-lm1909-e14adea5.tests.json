@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-e14adea5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N2869-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:13:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N2869",
+   "pole": "-",
+   "label": "tokens spelled with a hard g + consonant onset: 'gr' inside German compounds (Unternehmens|gr|uppe, Stadt|gr|ündung), ' gilt', 'GT'",
+   "fire": [
+    "Die Arbeitsgruppe trifft sich jeden Dienstag im kleinen Saal.",
+    "Seit der Vereinsgründung sind mehr als hundert Jahre vergangen.",
+    "Diese Regel gilt für alle Besucher des Museums.",
+    "Bitte geben Sie beim Bestellen Ihre Schuhgröße an.",
+    "Die Firmengruppe hat im letzten Jahr zwei Werke geschlossen.",
+    "Das Angebot gilt nur bis zum Ende des Monats.",
+    "The new GT version has a stiffer suspension and bigger brakes.",
+    "Der Firmengründer lebt heute in einem Dorf am See."
+   ],
+   "quiet": [
+    "Die Arbeiter treffen sich jeden Dienstag im kleinen Saal.",
+    "Seit der Vereinsfeier sind mehr als hundert Tage vergangen.",
+    "Diese Regel betrifft alle Besucher des Museums.",
+    "Bitte geben Sie beim Bestellen Ihre Adresse an.",
+    "Die Firma hat im letzten Jahr zwei Werke geschlossen.",
+    "Das Angebot endet am letzten Tag des Monats.",
+    "The new sport version has a stiffer suspension and bigger brakes.",
+    "Der Firmenchef lebt heute in einem Dorf am See."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "'gr' / ' gilt' / 'GT' tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card flags the pole broad (2.6% of tokens reach 0.1 of max) and 100% gate-closed leak regime; top 32: 'gr' x8, 'GT' x4, ' gilt' x4. Probe: 'gr' in compounds 0.84-0.92, ' gilt' 0.79, ' GT' 0.70; English 'group' 0.07, but a German near miss without 'gr' still reached 0.31, so near misses may leak."
+}

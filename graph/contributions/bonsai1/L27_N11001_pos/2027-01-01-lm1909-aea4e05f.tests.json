@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-aea4e05f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N11001+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:13:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N11001",
+   "pole": "+",
+   "label": "a token that opens a fixed, fully predictable name: '.item' in operator.itemgetter, ' __' after 'def' (dunder methods), ' of' in 'Academy of Sciences'",
+   "fire": [
+    "pairs = sorted(totals.items(), key=operator.itemgetter(0))",
+    "best = max(scores.items(), key=operator.itemgetter(1))[0]",
+    "for name, n in sorted(freq.items(), key=operator.itemgetter(1), reverse=True):\n    print(name, n)",
+    "ranked = sorted(table, key=operator.itemgetter(2))",
+    "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def __len__(self):\n        return len(self.items)",
+    "class Money:\n    def __init__(self, amount):\n        self.amount = amount\n\n    def __str__(self):\n        return str(self.amount)",
+    "The study was led by a physicist at the Chinese Academy of Sciences in Beijing.",
+    "She was elected to the Russian Academy of Sciences in 1991."
+   ],
+   "quiet": [
+    "pairs = sorted(totals.items(), key=lambda kv: kv[0])",
+    "best = max(scores.values())",
+    "for name, n in sorted(freq.items(), reverse=True):\n    print(name, n)",
+    "ranked = sorted(table, key=len)",
+    "class Stack:\n    def push(self, x):\n        self.items.append(x)\n\n    def size(self):\n        return len(self.items)",
+    "class Money:\n    def add(self, other):\n        self.amount += other.amount\n\n    def show(self):\n        return str(self.amount)",
+    "The study was led by a physicist at a large university in Beijing.",
+    "She was elected to the city council of Kazan in 1991."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "opens a fixed name",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card top 32: ' __' x9, '.__' x5, ' of' x7, '.item' x2. Probe: operator.itemgetter 0.98, 'Academy of Sciences' 0.41, def __init__ 0.32; plain def 0.05, 'College of Music' 0.12. This is a list of three triggers; the shared pattern (next token fully determined by a fixed name) is my reading, not separately tested."
+}

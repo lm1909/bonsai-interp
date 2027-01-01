@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-6000e826",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N2209+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:13:59+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N2209",
+   "pole": "+",
+   "label": "clause-final punctuation ('.', ',', '.”') closing a factual statement about a group or measured thing in reporting prose, before an elaboration ('... white community.', '... top competitors,')",
+   "fire": [
+    "She was the only doctor in a largely immigrant neighbourhood. Nobody at the time saw it as unusual.",
+    "Most of the smaller tumours cause no pain at all. This is why they are often found late.",
+    "The probe passed the planet at a distance of 40,000 miles, slightly closer than planned.",
+    "The two sprinters were among the fastest in the country, according to their coach.",
+    "The telescope studies objects such as quasars that emit strong radio waves.” The project ends next year.",
+    "He was a teacher in a mostly farming village. People there simply called him the professor.",
+    "Many mild cases of the disease are never reported. This makes the true rate hard to know.",
+    "The comet will pass Earth at 9:15 p.m. at a distance of two million miles, well beyond the Moon."
+   ],
+   "quiet": [
+    "Where is the only doctor in this neighbourhood? Nobody seems to know!",
+    "Do the smaller tumours cause any pain at all? Why are they found so late?",
+    "Slow down, turn left, stop here, wait a moment, then go.",
+    "Ready, steady, go, shouted the coach, and off they ran!",
+    "Wow, what a telescope! Look at that, quick, over there!",
+    "Oh no, not again! Who left the gate open this time?",
+    "Yes, yes, fine, okay, I will call her tonight, I promise!",
+    "Red, green, blue, yellow, pink: pick one, any one, right now!"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "unclear: clause-final punctuation",
+ "unit_kind": "unclear",
+ "confidence": 0.1,
+ "notes": "Card: '.' x13, ',' x6 of the top 32, max 13.3, 0.65% of tokens over 0.1 of max; the - pole also peaks on commas, so the neuron separates kinds of clause boundary, but I could not tell which. Probe: six sentences modelled on the top examples scored 0.03-0.18 of max. The test records a best guess; I expect it to fail."
+}
