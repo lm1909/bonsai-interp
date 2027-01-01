@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-87e790e8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N9316+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L31/N9316",
+   "pole": "+",
+   "label": "French 'équipe' (team): fires on the pieces ' é' / 'qu' of équipe and on the word just before it, where 'team' is the expected next word",
+   "fire": [
+    "Le capitaine a remercié toute son équipe après le match de dimanche.",
+    "Cette saison, les deux équipes se sont rencontrées trois fois à Lyon.",
+    "Elle a rejoint une nouvelle équipe de recherche à Grenoble en septembre.",
+    "Le directeur veut renforcer l'esprit d'équipe dans son service.",
+    "Nous cherchons un développeur pour compléter notre équipe à Nantes.",
+    "Les joueurs de l'équipe de France sont arrivés hier soir à Marseille.",
+    "Pour ce projet, il a fallu former plusieurs équipes de quatre personnes.",
+    "Le médecin et son équipe ont opéré le patient pendant six heures."
+   ],
+   "quiet": [
+    "Le cycliste a franchi la ligne d'arrivée seul sous la pluie dimanche.",
+    "Cette saison, la nageuse a battu trois fois le record de Lyon.",
+    "Elle a loué un nouvel appartement à Grenoble au mois de septembre.",
+    "Le boulanger veut ouvrir une deuxième boutique dans la même rue.",
+    "Nous cherchons une maison avec un grand jardin près de Nantes.",
+    "Les touristes venus de Belgique sont arrivés hier soir à Marseille.",
+    "Pour ce gâteau, il a fallu acheter plusieurs kilos de pommes.",
+    "Le médecin a examiné le patient pendant une vingtaine de minutes."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "French 'équipe' (team)",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks 'qu' and ' é' inside équipe/équipes, and 'en' before 'grupo'; output promotes ' team', ' equipo'. Probe: 'son équipe' 1.04, but 'L'entraîneur a félicité son fils' 0.64 at ' son' (team expected after a coach), Spanish 'su equipo' 0.37, English 0.11. Near misses are French sport sentences about individuals, avoiding a possessive after a coach."
+}

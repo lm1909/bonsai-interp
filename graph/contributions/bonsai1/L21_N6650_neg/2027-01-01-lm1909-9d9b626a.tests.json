@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-9d9b626a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N6650-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N6650",
+   "pole": "-",
+   "label": "Unclear. Best guess: the method-name token of a call on self (self.create(, self.gen(, self.display_parent() deep inside a Python method body",
+   "fire": [
+    "class Report(object):\n    def __init__(self, rows):\n        self.rows = rows\n\n    def build(self, handle):\n        for row in self.rows:\n            self.write_row(handle, row)\n        self.close(handle)\n",
+    "class Cache(object):\n    def refresh(self, keys):\n        for key in keys:\n            value = self.fetch(key)\n            self.store(key, value)\n",
+    "class Parser(object):\n    def feed(self, lines):\n        for line in lines:\n            if line:\n                self.handle_line(line, None)\n        self.finish()\n",
+    "class Mailer(object):\n    def send_all(self, users):\n        for user in users:\n            body = self.render(user)\n            self.deliver(user, body)\n",
+    "class Tree(object):\n    def walk(self, node):\n        for child in node.children:\n            self.visit(child)\n            self.walk(child)\n",
+    "class Builder(object):\n    def compile(self, sources, flags):\n        try:\n            self.gen_header(sources, flags)\n        finally:\n            self.cleanup(sources)\n",
+    "class Game(object):\n    def tick(self, monsters):\n        for monster in monsters:\n            self.move_monster(monster)\n        self.draw_parent(monsters, None)\n",
+    "class Importer(object):\n    def load(self, db_entries):\n        for name, entries in db_entries.items():\n            for entry in entries:\n                self.insert(name, entry)\n"
+   ],
+   "quiet": [
+    "class Report(object):\n    def __init__(self, rows):\n        self.rows = rows\n\n    def build(self, handle):\n        total = 0\n        for row in self.rows:\n            total += 1\n        return total\n",
+    "class Cache(object):\n    def refresh(self, keys):\n        found = []\n        for key in keys:\n            found = found + [key]\n        return found\n",
+    "class Parser(object):\n    def feed(self, lines):\n        count = 0\n        for line in lines:\n            if line:\n                count += 1\n        return count\n",
+    "class Mailer(object):\n    def send_all(self, users):\n        names = []\n        for user in users:\n            names += [user]\n        return names\n",
+    "class Tree(object):\n    def walk(self, node):\n        depth = 0\n        for child in node.children:\n            depth = depth + 1\n        return depth\n",
+    "class Builder(object):\n    def compile(self, sources, flags):\n        try:\n            result = sources + flags\n        finally:\n            result = None\n        return result\n",
+    "class Game(object):\n    def tick(self, monsters):\n        alive = 0\n        for monster in monsters:\n            alive += 1\n        return alive\n",
+    "class Importer(object):\n    def load(self, db_entries):\n        pairs = []\n        for name, entries in db_entries.items():\n            for entry in entries:\n                pairs += [name]\n        return pairs\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "method name in self.call(",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: half the top examples are a method name right before '(' in Python (self.display_parent(, self.gen(, self.create(, getSocketStream(), the other half a sentence-final '.\\n' in prose. Two probes of each kind, including a longer class, stayed at or under 0.12 of max, so nothing I wrote fires it; the + pole is flagged broad. Registered as the best guess and expected to fail."
+}

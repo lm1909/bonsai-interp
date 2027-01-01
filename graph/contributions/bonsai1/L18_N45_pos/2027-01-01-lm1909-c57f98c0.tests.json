@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-c57f98c0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N45+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N45",
+   "pole": "+",
+   "label": "Program source code: fires on identifier parts and assignments inside function bodies (Python or JavaScript), and stays low on prose about the same thing",
+   "fire": [
+    "class Inventory:\n    def add_item(self, item, count):\n        current_total = self.items.get(item, 0)\n        self.items[item] = current_total + count\n        return current_total\n",
+    "def parse_header(line):\n    field_name = line.split(':')[0]\n    field_value = line.split(':')[1].strip()\n    return field_name, field_value\n",
+    "function updateScore(player) {\n  var bonus = player.level * 10;\n  player.score = player.score + bonus;\n  return player.score;\n}\n",
+    "class Hero:\n    def heal(self, amount):\n        max_health = self.stats['health']\n        self.health = min(max_health, self.health + amount)\n",
+    "def read_config(path):\n    config_file = open(path)\n    raw_text = config_file.read()\n    config_file.close()\n    return raw_text\n",
+    "function resizeImage(image) {\n  var ratio = image.width / image.height;\n  image.width = 800;\n  image.height = 800 / ratio;\n}\n",
+    "class Timer:\n    def stop(self):\n        elapsed_time = time.time() - self.start_time\n        self.total_time += elapsed_time\n        return elapsed_time\n",
+    "def count_words(text):\n    word_list = text.split()\n    word_count = len(word_list)\n    return word_count\n"
+   ],
+   "quiet": [
+    "The inventory keeps a running total for every item, and adding an item raises that total by the given count.",
+    "Each header line is split at the colon, giving the name of the field and then its value.",
+    "When a player levels up, a bonus of ten points per level is added to the score.",
+    "Healing restores some of the hero's health, but never beyond the maximum the hero is allowed.",
+    "The settings are kept in a small text file that is opened, read in full and then closed again.",
+    "The picture is made eight hundred pixels wide, and its height is changed so the shape stays the same.",
+    "When the timer is stopped, the time since it was started is added to the running total.",
+    "To count the words, the text is broken at every space and the pieces are counted."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "source-code identifiers",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card flags the pole broad (2.7% of tokens above 0.1 of max, max only 5.7). Top examples are indented Python: ' =' after a variable name, '_damage', '_options'. Probe: a Python method 0.50 (peak '_damage'), a JavaScript function 0.56 (peak ' damage'), prose about the same attack 0.10. Near misses are prose descriptions of what each snippet does."
+}

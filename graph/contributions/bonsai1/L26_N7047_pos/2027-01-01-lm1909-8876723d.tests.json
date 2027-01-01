@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-8876723d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N7047+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N7047",
+   "pole": "+",
+   "label": "The first piece of an uncommon word that the tokenizer splits into several tokens (' unbe|atable', ' intest|ines', Russian ' наш|умевшего'): a word has started and must be continued",
+   "fire": [
+    "After the long hike his legs felt unbearably sore and heavy.",
+    "The surgeon removed a short section of the intestinal wall.",
+    "Her handwriting was so cramped that the note was indecipherable to us.",
+    "The committee called the ruling unconscionable and asked for a review.",
+    "Several guests found the chef's new dish unpalatable and sent it back.",
+    "The old bridge was declared irreparable after the flood last spring.",
+    "His explanation struck the jury as implausibly neat and well rehearsed.",
+    "The climbers reached an insurmountable wall of ice near the top."
+   ],
+   "quiet": [
+    "After the long hike his legs felt very sore and heavy.",
+    "The doctor took out a short part of the gut wall.",
+    "Her writing was so small that we could not read the note.",
+    "The group said the ruling was not fair and asked for a review.",
+    "Some guests did not like the new dish and sent it back.",
+    "The old bridge could not be fixed after the flood last spring.",
+    "What he said seemed far too neat to the people in court.",
+    "The men came to a wall of ice too high to climb near the top."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "first piece of a split word",
+ "unit_kind": "sparse feature",
+ "confidence": 0.4,
+ "notes": "Card flags the pole broad (2.9%). Top examples across Russian, Arabic and English are all word-initial fragments awaiting a continuation (' наш', ' rein', ' intest', ' Пос', ' unbe'). Probe: ' unbe' 0.57, ' наш' 0.56, ' intest' 0.28, plain-word sentences 0.12-0.16. Fire sentences use rare or derived words that should split; I did not check the tokenizer, so some may be single tokens. Near misses say the same with common short words."
+}

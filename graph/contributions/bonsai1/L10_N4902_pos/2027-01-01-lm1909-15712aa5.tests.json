@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-15712aa5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N4902+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N4902",
+   "pole": "+",
+   "label": "Python attribute access on an object (self. / instance.) where the attribute is a snake_case state name such as current_weapon or task_state; fires on the object and the first attribute piece",
+   "fire": [
+    "    def attack(self, enemy):\n        if self.current_target is None:\n            self.current_target = enemy\n        self.attack_count += 1\n",
+    "    def finish(self, server):\n        if server.task_state == 'building':\n            server.task_state = None\n        server.save()\n",
+    "    def reload(self):\n        if self.current_ammo == 0:\n            self.is_reloading = True\n            self.reload_timer = 30\n",
+    "    def pause(self, job):\n        if job.run_state != 'paused':\n            job.previous_state = job.run_state\n            job.run_state = 'paused'\n",
+    "    def on_hit(self, damage):\n        self.current_health -= damage\n        if self.current_health <= 0:\n            self.on_death()\n",
+    "    def resume(self, instance):\n        if instance.power_state == 'off':\n            instance.task_state = 'starting'\n        instance.save()\n",
+    "    def next_level(self):\n        self.current_level += 1\n        self.enemy_count = self.current_level * 3\n        self.message_layer.clear()\n",
+    "    def equip(self, weapon):\n        self.previous_weapon = self.current_weapon\n        self.current_weapon = weapon\n"
+   ],
+   "quiet": [
+    "def attack(a, b):\n    if a is None:\n        a = b\n    n = 1\n    return a, n\n",
+    "def finish(x):\n    if x == 'building':\n        x = None\n    return x\n",
+    "def reload(n):\n    if n == 0:\n        r = True\n        t = 30\n    return n\n",
+    "def pause(s):\n    if s != 'paused':\n        p = s\n        s = 'paused'\n    return s\n",
+    "def on_hit(h, d):\n    h -= d\n    if h <= 0:\n        return 0\n    return h\n",
+    "def resume(p):\n    if p == 'off':\n        t = 'starting'\n    return p\n",
+    "def next_level(n):\n    n += 1\n    c = n * 3\n    return n, c\n",
+    "def equip(old, new):\n    tmp = old\n    old = new\n    return old, tmp\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "self.<snake_case> attribute",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks '.task' (instance.task_state), '.current' (self.current_weapon), '_death', '_layer', ' db' (db_inst): the piece before an underscore continuation of an attribute. Probe: 'self.current_weapon / self.on_death' 0.54 (peak ' self'), 'instance.task_state' 0.27 (peak ' instance'), arithmetic Python without attributes 0.05, prose 0.02. Near misses are Python of the same length with plain local variables."
+}

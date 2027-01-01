@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-42979b24",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N1184-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N1184",
+   "pole": "-",
+   "label": "Dense, gate-closed early unit (7.5% of tokens above 0.1 of max, max 1.23). Best guess at what drives its top values: the first token of a new document right after <|endoftext|> when it has no leading space, e.g. a byline 'by'",
+   "fire": [
+    "Delivery is usually made within four working days.<|endoftext|>by Laura Whitfield\nBelow is the summary of the meeting.",
+    "Please wear gloves and start slowly.<|endoftext|>by Daniel Okafor\nAssuming you have read the first part, we continue here.",
+    "The offer ends on the last day of March.<|endoftext|>by Priya Raman\nLast week I visited the new library.",
+    "We never store your payment details.<|endoftext|>by Tomas Lindqvist\nThe harvest was late this year.",
+    "All rooms have a view of the harbour.<|endoftext|>by Helen Marsh\nHere is the handout for Tuesday.",
+    "Thank you for reading our newsletter.<|endoftext|>by Samuel Ortega\nSpring came early to the valley.",
+    "Call us to book a free hearing test.<|endoftext|>by Ingrid Solberg\nMany readers asked about the recipe.",
+    "This print is sold without a frame.<|endoftext|>by Marcus Bell\nThe council met again on Monday."
+   ],
+   "quiet": [
+    "Delivery is usually made within four working days. The report was written by Laura Whitfield after the meeting.",
+    "Please wear gloves and start slowly. The guide was prepared by Daniel Okafor for readers of the first part.",
+    "The offer ends on the last day of March. The article was sent in by Priya Raman last week.",
+    "We never store your payment details. The harvest story was told by Tomas Lindqvist this year.",
+    "All rooms have a view of the harbour. The handout for Tuesday was drawn by Helen Marsh.",
+    "Thank you for reading our newsletter. The spring photographs were taken by Samuel Ortega in the valley.",
+    "Call us to book a free hearing test. The recipe was shared by Ingrid Solberg with many readers.",
+    "This print is sold without a frame. The minutes were kept by Marcus Bell on Monday."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "document-initial 'by'",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags: broad, and the gate-closed regime is 100% of the strong activations. All top examples are the first token after <|endoftext|> ('-', 'by', ')', '||'). Probe: '<|endoftext|>by Ben Chapman' 0.23 at 'by', '<|endoftext|>- Call' 0.05, the same byline inside a sentence 0.07. The test records the density; a positional unit like this is not expected to pass 8 + 8."
+}

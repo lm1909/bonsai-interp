@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-92b974a0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N5312-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N5312",
+   "pole": "-",
+   "label": "Code comments and docstrings that say what has to be done next ('# Now we need to ...', \"Don't forget to ...\", 'Function to ...'): fires on ' to' and on the comment opener; the opposite (+) pole is 'check if'",
+   "fire": [
+    "def save(record, db):\n    # First we need to open a connection\n    conn = db.connect()\n    # Now we have to write the record\n    conn.write(record)\n    # Don't forget to close the connection\n    conn.close()\n",
+    "def train(model, data):\n    # TODO: we still need to shuffle the data here\n    for batch in data:\n        # Remember to reset the gradients first\n        model.reset()\n        model.step(batch)\n",
+    "def resize(image, width):\n    \"\"\"Function to scale an image to the given width.\"\"\"\n    # Here we need to keep the aspect ratio\n    ratio = width / image.width\n    return image.scale(ratio)\n",
+    "def login(user, password):\n    # We want to hash the password before comparing\n    hashed = hash_password(password)\n    # Now we need to look up the stored value\n    stored = lookup(user)\n    return hashed == stored\n",
+    "def export(rows, path):\n    \"\"\"Helper to write all rows to a CSV file.\"\"\"\n    # You need to create the folder first\n    make_folder(path)\n    write_csv(rows, path)\n",
+    "def start(server):\n    # Now we have to load the settings\n    settings = load_settings()\n    # Then we need to bind the port\n    server.bind(settings.port)\n    server.listen()\n",
+    "def merge(left, right):\n    # We need to sort both lists before merging\n    left.sort()\n    right.sort()\n    # Don't forget to remove duplicates afterwards\n    return unique(left + right)\n",
+    "def render(page):\n    \"\"\"Method to build the HTML for a page.\"\"\"\n    # First we have to fetch the template\n    template = get_template(page.kind)\n    return template.fill(page)\n"
+   ],
+   "quiet": [
+    "def save(record, db):\n    conn = db.connect()\n    conn.write(record)\n    conn.close()\n    count = db.count()\n    size = db.size()\n    return count, size\n",
+    "def train(model, data):\n    total = 0\n    for batch in data:\n        model.reset()\n        model.step(batch)\n        total += 1\n    return total\n",
+    "def resize(image, width):\n    ratio = width / image.width\n    height = image.height * ratio\n    scaled = image.scale(ratio)\n    return scaled, height\n",
+    "def login(user, password):\n    hashed = hash_password(password)\n    stored = lookup(user)\n    match = hashed == stored\n    return match\n",
+    "def export(rows, path):\n    make_folder(path)\n    write_csv(rows, path)\n    count = len(rows)\n    return count\n",
+    "def start(server):\n    settings = load_settings()\n    server.bind(settings.port)\n    server.listen()\n    return settings.port\n",
+    "def merge(left, right):\n    left.sort()\n    right.sort()\n    both = left + right\n    return unique(both)\n",
+    "def render(page):\n    template = get_template(page.kind)\n    html = template.fill(page)\n    size = len(html)\n    return html, size\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "'need to' in code comments",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: peaks ' #' x10, ' to' x5, ' \"\"\"' x2, ' should' x2 in Python comments and docstrings and in how-to prose ('I just want to', 'Don't forget to update'); the + pole fires before 'check if' and promotes ' check'. Probe: a comment '# Now we need to obtain' 0.23, two-comment snippet 0.19, docstring 'Function to' 0.18, prose 0.09-0.11, code without comments 0.01, a 'Check if' docstring 0.06. The signal is weak, so this may land just under the fire threshold."
+}
