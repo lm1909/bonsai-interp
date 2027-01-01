@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-87326483",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N6531+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:27+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N6531_pos/2027-01-01-lm1909-87326483.tests.json"
+ },
+ "label": "preserved human remains: the words for preserving or venerating a dead body (m|umm|ified, emb|al|med, relics of a saint, shroud), not burial or death in general",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N6531_pos/2027-01-01-lm1909-87326483.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.812,
+     "peak": "umm"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.911,
+     "peak": "al"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.287,
+     "peak": " relics"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.833,
+     "peak": "umm"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.065,
+     "peak": "al"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.561,
+     "peak": " relics"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.811,
+     "peak": "umm"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.035,
+     "peak": "med"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.085,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.14,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.07,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.115,
+     "peak": " buried"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.321,
+     "peak": " treasures"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.183,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.213,
+     "peak": " cloth"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.098,
+     "peak": " statue"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.823,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "mummified / embalmed remains",
+ "unit_kind": "sparse feature",
+ "confidence": 0.7,
+ "notes": "Card: peaks 'umm' x4, ' relics' x3, 'rupt' x3 (incorrupt), ' body' x3, 'al' x2 (embalm), 'roud' x2 (shroud); output promotes ' ancient', ' buried', ' fossil'. Probes: 'mummified' 1.02, 'embalmed body' 0.74, 'relics of the saint' 0.35; 'buried in a large tomb' 0.14, 'body of the victim was found' 0.16, Egyptian pottery 0.06.",
+ "selection": "random draw"
+}

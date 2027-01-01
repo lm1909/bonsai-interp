@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-b4219ced",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N11974-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:40:03+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N11974_neg/2027-01-01-lm1909-b4219ced.tests.json"
+ },
+ "label": "the line break that ends a branch body in a Python if/elif chain, just before the next 'elif'/'else' (also, more weakly, the end of an item in a parallel list)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N11974_neg/2027-01-01-lm1909-b4219ced.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.303,
+     "peak": "normal"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.256,
+     "peak": ")\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.448,
+     "peak": "'\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.238,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.165,
+     "peak": "'\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.297,
+     "peak": ")\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.23,
+     "peak": "cool"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.214,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.153,
+     "peak": "stderr"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.054,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.024,
+     "peak": " pool"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.068,
+     "peak": "_file"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.05,
+     "peak": "utc"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.015,
+     "peak": ")\n"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.047,
+     "peak": "cool"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.065,
+     "peak": "_dropout"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.247,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "newline before elif",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: top-32 peaks are all line-end tokens ('\\n', ')\\n', \"'\\n\"), most at the end of an assignment directly before 'elif'; the output direction of the + pole promotes newline tokens, so this pole suppresses them. Probes: an if/elif/else chain scored 0.30 of max, straight-line code 0.01, a three-item '- Part one:' list 0.11. Fire items are multi-line passages, as the brief advises for code poles.",
+ "selection": "random draw"
+}

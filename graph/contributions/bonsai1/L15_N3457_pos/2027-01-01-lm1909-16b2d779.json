@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-16b2d779",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N3457+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:06+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N3457_pos/2027-01-01-lm1909-16b2d779.tests.json"
+ },
+ "label": "end of a sentence-opening framing phrase that sets the scope or time of the statement to come ('Generally speaking,', 'As of this writing,', 'At present,'); weak, broad unit",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N3457_pos/2027-01-01-lm1909-16b2d779.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.479,
+     "peak": " speaking"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.247,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.326,
+     "peak": " speaking"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.204,
+     "peak": " As"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.364,
+     "peak": " speaking"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.513,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.839,
+     "peak": " speaking"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.065,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.074,
+     "peak": "K"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.221,
+     "peak": " set"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.041,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.037,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.052,
+     "peak": "F"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.061,
+     "peak": " enjoys"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.103,
+     "peak": " can"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.045,
+     "peak": " ground"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.345,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "sentence-opening frame phrase",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: max 4.34, broad (1.1% of tokens reach 0.1 of max), mixed regimes; top examples 'Generally speaking', '目前，', 'As of this writing,' but also mock.patch(' and 'The original name of'. Probes: 'Generally speaking,' 0.48, 'As of this writing,' 0.48, 'The original name of' 0.74, mock.patch(' 0.29, 'Broadly speaking' at the very start of a text 0.16, literal 'speaking to her mother' 0.05. The label covers only the framing phrases.",
+ "selection": "random draw"
+}

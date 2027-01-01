@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-289e18e5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N11926-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:16+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N11926_neg/2027-01-01-lm1909-289e18e5.tests.json"
+ },
+ "label": "CJK date-unit character after a numeral: Chinese 月 (month) and 年 (year) in dates such as 2008年9月",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N11926_neg/2027-01-01-lm1909-289e18e5.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 7,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.646,
+     "peak": "月"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.649,
+     "peak": "月"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.69,
+     "peak": "月"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.639,
+     "peak": "月"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.664,
+     "peak": "月"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.605,
+     "peak": "月"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.622,
+     "peak": "月"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.638,
+     "peak": "月"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.305,
+     "peak": "星期"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.472,
+     "peak": "昨天"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.349,
+     "peak": "星期"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.364,
+     "peak": "星期"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.319,
+     "peak": "以前"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.507,
+     "peak": "晚上"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.545,
+     "peak": "周末"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.27,
+     "peak": "之后"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.643,
+    "near_misses_at_0.3": 7
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "月/年 in dates",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: '月' x18, '年' x7, Korean '안' x5 (동안, 'for a period') of the top 32; 0.025% of tokens reach 0.3 of max. Not probed. Near misses keep time expressions but use weekday, hour and clock units without 月 or 年.",
+ "selection": "random draw"
+}

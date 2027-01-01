@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-03e5c522",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N5785+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:21+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N5785_pos/2027-01-01-lm1909-03e5c522.tests.json"
+ },
+ "label": "a short list of specific word pieces inside rare terms: Creutz|feld|t, pseudoex|fol|iation, Pre-R|aphael|ite, and the journal abbreviations 'Respir| Dis' / 'Crit Care| Med'; does not extend to other eponyms",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N5785_pos/2027-01-01-lm1909-03e5c522.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.688,
+     "peak": "feld"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.61,
+     "peak": "aphael"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.91,
+     "peak": "fol"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.318,
+     "peak": " Dis"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.545,
+     "peak": " Med"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.586,
+     "peak": "feld"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.705,
+     "peak": "aphael"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.9,
+     "peak": "fol"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": "Two"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": "Her"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": " seen"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.041,
+     "peak": "6"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.017,
+     "peak": " Med"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.032,
+     "peak": " linked"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.011,
+     "peak": " whole"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " more"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.649,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pieces of Creutzfeldt, exfoliation, Raphaelite",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: no single token; top peaks are mid-word pieces of rare medical and proper terms. Probes: the four card terms in new sentences scored 0.65-0.91 of max, but other eponyms and abbreviations (Guillain-Barré, Hirschsprung, Schwarzschild, 'J Clin Invest') all scored about 0.01. So this is a list, not 'any rare eponym'; the near misses are other eponyms and journal abbreviations.",
+ "selection": "random draw"
+}

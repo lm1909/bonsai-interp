@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-0888efe2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N1745-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:38:52+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N1745_neg/2027-01-01-lm1909-0888efe2.tests.json"
+ },
+ "label": "token that opens reported content (opening quote after 'says,' / 'that' after aware/knows) in prose explaining how children or learners talk and think; weak guess",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N1745_neg/2027-01-01-lm1909-0888efe2.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.692,
+     "peak": " “"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.814,
+     "peak": " “"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.481,
+     "peak": " “"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.111,
+     "peak": " that"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.094,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.247,
+     "peak": " language"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.316,
+     "peak": " “"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.416,
+     "peak": " “"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.058,
+     "peak": " then"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.129,
+     "peak": " until"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.123,
+     "peak": " across"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.018,
+     "peak": " she"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": " gave"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.044,
+     "peak": " higher"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.025,
+     "peak": " meals"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " together"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.366,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "opens reported speech/thought",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card top examples peak on the token that introduces what someone says, knows or calls something, mostly in child-development and language-teaching prose. Short probes scored 0.02-0.14; a longer parent-child dialogue reached 0.32 and an 'aware that what' passage 0.19. Expect a fail; the pole seems to need long context.",
+ "selection": "random draw"
+}

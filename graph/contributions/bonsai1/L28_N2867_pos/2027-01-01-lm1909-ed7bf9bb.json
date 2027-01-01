@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-ed7bf9bb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N2867+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:01+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N2867_pos/2027-01-01-lm1909-ed7bf9bb.tests.json"
+ },
+ "label": "' everything' (or another range opener) at the point where a 'from X to Y' span is about to follow: 'used for everything [from ... to ...]'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N2867_pos/2027-01-01-lm1909-ed7bf9bb.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.8,
+     "peak": " everything"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.396,
+     "peak": " everything"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.687,
+     "peak": " everything"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.279,
+     "peak": " everything"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.494,
+     "peak": " everything"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.681,
+     "peak": " everything"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.347,
+     "peak": " everything"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.609,
+     "peak": " everything"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.296,
+     "peak": " everything"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.396,
+     "peak": " everything"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.064,
+     "peak": " vary"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.173,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.074,
+     "peak": " everything"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.02,
+     "peak": " everything"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.049,
+     "peak": " everything"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.945,
+    "median_fire": 0.551,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'everything' before 'from X to Y'",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: ' everything' x9 of top 32, all followed by 'from'; output suppresses ' from', ' range', ' between'. The - pole is the 'from' of opening hours. Probes: 'used for everything from' 0.97, 'can include everything from' 0.64, 'help with everything from' 0.32, 'sells everything from' 0.14; 'everything about' 0.00; 'on a scale from' 0.27.",
+ "selection": "random draw"
+}

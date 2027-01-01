@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-20682c92",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N6915-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:56+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N6915_neg/2027-01-01-lm1909-20682c92.tests.json"
+ },
+ "label": "' annual' in an announcement of a recurring event ('hosted its 21st annual dinner'), and the closing word of 'right around the corner'; weak, broad unit",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N6915_neg/2027-01-01-lm1909-20682c92.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.518,
+     "peak": " annual"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.47,
+     "peak": " annual"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.389,
+     "peak": " annual"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.566,
+     "peak": " annual"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.456,
+     "peak": " annual"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.332,
+     "peak": " corner"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.19,
+     "peak": " corner"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.357,
+     "peak": " breakfast"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.111,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.045,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": "Our"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.045,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.132,
+     "peak": " long"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.043,
+     "peak": " bakery"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.223,
+     "peak": " here"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.083,
+     "peak": " morning"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.422,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'annual' event; 'around the corner'",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: max 2.62, broad (2.7% of tokens reach 0.1 of max), no single token: ' Cabin' x2 (Uncle Tom's Cabin), ' annual' x2, ' months', ' corner' ('right around the corner'). The + pole is held as public speaking. Probes: 'right around the corner' 0.67, 'hosted its 15th annual dinner' 0.54, 'its annual conference' 0.42, 'Uncle Tom's Cabin' 0.43; literal 'corner of the room' 0.14, 'a cabin by the lake' 0.12, 'kicked the bucket' 0.07. A two-item list: I did not find one distinction that covers both.",
+ "selection": "random draw"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-f24d0b7c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N6485-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:52+00:00",
+ "recipe": {
+  "toolchain_commit": "fb577299f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N6485_neg/2027-01-01-lm1909-f24d0b7c.tests.json"
+ },
+ "label": "' of' linking a group noun to the population or region it belongs to, late in a long reference-style sentence (N percent of patients; The birds of Ireland); weak guess",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N6485_neg/2027-01-01-lm1909-f24d0b7c.tests.json",
+   "prereg_commit": "fb577299f",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.027,
+     "peak": " frequent"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.723,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.128,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.315,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.043,
+     "peak": " "
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.6,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.107,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.382,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.043,
+     "peak": " inherited"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.222,
+     "peak": "als"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.07,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.048,
+     "peak": " S"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.041,
+     "peak": " report"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.165,
+     "peak": "als"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": "earing"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.066,
+     "peak": "iles"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.742,
+    "median_fire": 0.222,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fb577299f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'of' after group noun",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card: broad (1.6% of tokens reach 0.1 of max); peaks ' of' x5, ' for' x4, ' on' x3, code indentation x2; the + pole peaks on the same prepositions. Short probes scored 0.01-0.19; longer ones reached 0.39 ('percent of patients') and 0.45 (a book citation, 'The birds of Ireland'). Expect a marginal result or a fail.",
+ "selection": "random draw"
+}
