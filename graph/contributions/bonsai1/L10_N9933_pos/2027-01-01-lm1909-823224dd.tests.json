@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-823224dd",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N9933+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T03:08:46+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N9933",
+   "pole": "+",
+   "label": "code with d-prefixed derivative variable names (dNdx, dNady) in numeric arrays; the scan shows one strong example only, so the pole is nearly silent",
+   "fire": [
+    "def shape_grad(xi):\n    dNadx = 0.5 * (1.0 - xi)\n    dNbdx = 0.5 * (1.0 + xi)\n    B = np.array([[dNadx, 0., dNbdx, 0.],\n                  [0., dNadx, 0., dNbdx]])\n    return B",
+    "    Ba = np.array([[dNadx, 0., 0.],\n                   [0., dNady, 0.],\n                   [dNady, dNadx, 0.]])\n    Bb = np.array([[dNbdx, 0., 0.],\n                   [0., dNbdy, 0.]])",
+    "for e in elements:\n    dNdx = invJ[0, 0] * dNdxi + invJ[0, 1] * dNdeta\n    dNdy = invJ[1, 0] * dNdxi + invJ[1, 1] * dNdeta\n    B[0, 0::2] = dNdx\n    B[1, 1::2] = dNdy",
+    "    # strain-displacement matrix\n    Bc = np.array([[dNcdx, 0., 0., 0.],\n                   [0., dNcdy, 0., 0.],\n                   [dNcdy, dNcdx, 0., 0.]])",
+    "def grad_matrix(dNadx, dNady, dNadz):\n    G = np.array([[dNadx, 0., 0.],\n                  [0., dNady, 0.],\n                  [0., 0., dNadz]])\n    return G",
+    "    dudx = np.dot(dNdx, u)\n    dvdy = np.dot(dNdy, v)\n    strain = np.array([dudx, dvdy, dudy + dvdx])",
+    "    K += w * np.array([[dNadx * dNadx, dNadx * dNbdx],\n                       [dNbdx * dNadx, dNbdx * dNbdx]]) * detJ",
+    "    B1 = np.array([[dN1dx, 0.],\n                   [0., dN1dy],\n                   [dN1dy, dN1dx]])\n    B2 = np.array([[dN2dx, 0.],\n                   [0., dN2dy]])"
+   ],
+   "quiet": [
+    "def shape_value(xi):\n    left = 0.5 * (1.0 - xi)\n    right = 0.5 * (1.0 + xi)\n    M = np.array([[left, 0., right, 0.],\n                  [0., left, 0., right]])\n    return M",
+    "    Aa = np.array([[width, 0., 0.],\n                   [0., height, 0.],\n                   [height, width, 0.]])\n    Ab = np.array([[depth, 0., 0.],\n                   [0., length, 0.]])",
+    "for e in elements:\n    px = scale[0, 0] * alpha + scale[0, 1] * beta\n    py = scale[1, 0] * alpha + scale[1, 1] * beta\n    M[0, 0::2] = px\n    M[1, 1::2] = py",
+    "    # colour lookup matrix\n    C = np.array([[red, 0., 0., 0.],\n                  [0., green, 0., 0.],\n                  [green, red, 0., 0.]])",
+    "def scale_matrix(sx, sy, sz):\n    S = np.array([[sx, 0., 0.],\n                  [0., sy, 0.],\n                  [0., 0., sz]])\n    return S",
+    "    total = np.dot(weights, u)\n    mean = np.dot(counts, v)\n    stats = np.array([total, mean, total + mean])",
+    "    M += w * np.array([[mass * mass, mass * load],\n                       [load * mass, load * load]]) * area",
+    "    T1 = np.array([[cost, 0.],\n                   [0., price],\n                   [price, cost]])\n    T2 = np.array([[rate, 0.],\n                   [0., fee]])"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "derivative variable names in code",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "card only; the + pole's top example is 9.1 and the next is 2.1, so a fail is expected and records that the pole is nearly silent"
+}
