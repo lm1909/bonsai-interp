@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-417f0e19",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N11814+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:16:08+00:00",
+ "recipe": {
+  "toolchain_commit": "37a12cb91",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N11814_pos/2027-01-01-lm1909-417f0e19.tests.json"
+ },
+ "label": "the first object noun in a two-part frame where a second complement must follow: 'made [filing taxes] a simple job', 'save your [team] hours', 'went [from] X to Y'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N11814_pos/2027-01-01-lm1909-417f0e19.tests.json",
+   "prereg_commit": "37a12cb91",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.322,
+     "peak": " river"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.164,
+     "peak": " staff"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.078,
+     "peak": " wheat"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.287,
+     "peak": " books"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.213,
+     "peak": " family"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.623,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.003,
+     "peak": " snow"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.494,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.021,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.039,
+     "peak": " way"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.03,
+     "peak": " club"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.002,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.044,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.25,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37a12cb91",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "object awaiting 2nd complement",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card flag: broad (1.1% of tokens reach 0.1 of max). Top examples: 'save your [company] worry', 'made describing [sentences] simpler', 'make their altered [version] proprietary', 'made solving [algorithms] an ideal task', 'went [from] circling ... to'. Probes were modest: 'made filing taxes a simple job' 0.35, 'save your team hours' 0.22, 'went from ... to' 0.38, 'declared the contract void' 0.03; plain sentences 0.01-0.07. Many other top examples (' administration', ' cats', ' Abdullah') do not fit, so this likely covers only part of a broad pole.",
+ "selection": "random draw"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-0bd855a0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N6201-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:15:34+00:00",
+ "recipe": {
+  "toolchain_commit": "37a12cb91",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N6201_neg/2027-01-01-lm1909-0bd855a0.tests.json"
+ },
+ "label": "' with' opening a Python context-manager statement at the start of an indented line (with self.assertRaises(...):)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N6201_neg/2027-01-01-lm1909-0bd855a0.tests.json",
+   "prereg_commit": "37a12cb91",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.503,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.639,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.146,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.664,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.541,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.721,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.339,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.612,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.105,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.244,
+     "peak": " test"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.13,
+     "peak": " handle"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.261,
+     "peak": " test"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.062,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.244,
+     "peak": " test"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.077,
+     "peak": "def"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.255,
+     "peak": " test"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.577,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37a12cb91",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Python 'with' statement",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' with' x9 of top 32, all line-initial 'with self.assert...' in Python tests; other peaks are line-initial code tokens (' f', ' params') and a few prose nouns (' clerk'). Probe: with-statement 0.46, same function without it 0.24-0.26 (peak on ' test' in the def line), so the margin is thin.",
+ "selection": "random draw"
+}

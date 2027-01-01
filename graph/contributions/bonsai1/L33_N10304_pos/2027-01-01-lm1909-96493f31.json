@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-96493f31",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N10304+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:15:58+00:00",
+ "recipe": {
+  "toolchain_commit": "37a12cb91",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N10304_pos/2027-01-01-lm1909-96493f31.tests.json"
+ },
+ "label": "Spanish text at a slot that opens a description or a counted item: degree words ' muy' / ' más' before an adjective, and the count that starts an ingredient line",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N10304_pos/2027-01-01-lm1909-96493f31.tests.json",
+   "prereg_commit": "37a12cb91",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.439,
+     "peak": " muy"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.452,
+     "peak": " muy"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.38,
+     "peak": " más"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.164,
+     "peak": " muy"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.782,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.752,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.944,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.599,
+     "peak": "6"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.243,
+     "peak": "uentes"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.444,
+     "peak": "ó"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.269,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.298,
+     "peak": " un"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.395,
+     "peak": "atas"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.472,
+     "peak": " los"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.207,
+     "peak": " y"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.257,
+     "peak": " y"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.781,
+    "median_fire": 0.525,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37a12cb91",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Spanish 'muy' / item counts",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: all top examples Spanish; peaks ' muy' x3, ' más' x2, line-initial digits in ingredient lists, ' desc'/' des' word starts, 'cuán'. Probes: ingredient list 0.83 (peak on the line-initial '2'), ' muy' 0.41, ' más' 0.40; other Spanish sentences 0.08-0.15; the English translation 0.00. The label is two sub-triggers with a guessed common pattern, so it is a list rather than a proven single distinction. The - pole peaks inside Spanish proper names (Unión Europea, Serie Mundial).",
+ "selection": "random draw"
+}

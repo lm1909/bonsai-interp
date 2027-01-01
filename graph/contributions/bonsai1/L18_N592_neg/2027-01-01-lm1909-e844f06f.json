@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-e844f06f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N592-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:15:50+00:00",
+ "recipe": {
+  "toolchain_commit": "37a12cb91",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N592_neg/2027-01-01-lm1909-e844f06f.tests.json"
+ },
+ "label": "the verb 'is'/'are' right after the subject inside an if-clause ('if that is ...', 'if you are ...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N592_neg/2027-01-01-lm1909-e844f06f.tests.json",
+   "prereg_commit": "37a12cb91",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.605,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.238,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.21,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.28,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.297,
+     "peak": " all"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.34,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.058,
+     "peak": " picnic"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.015,
+     "peak": " if"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.018,
+     "peak": " you"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": "You"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.044,
+     "peak": " you"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " are"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": " picnic"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": " bright"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.914,
+    "median_fire": 0.288,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37a12cb91",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "copula in an if-clause",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: ' is' x11 and ' are' x5 of the top 32, almost all after 'if that / if you / If these ...'. Probes: 'if that is' 0.61, 'if you are' 0.94, 'If these early results are' 0.29; the same sentences with because / I heard / When scored 0.01-0.03. Near misses keep the sentence and swap only the conjunction.",
+ "selection": "random draw"
+}

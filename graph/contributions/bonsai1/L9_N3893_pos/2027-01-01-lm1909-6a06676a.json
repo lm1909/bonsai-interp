@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-6a06676a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N3893+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:16:41+00:00",
+ "recipe": {
+  "toolchain_commit": "37a12cb91",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N3893_pos/2027-01-01-lm1909-6a06676a.tests.json"
+ },
+ "label": "the point where a new item of an enumeration begins: the line break that ends a numbered heading, and the noun after 'The first' when a list of points is being opened",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N3893_pos/2027-01-01-lm1909-6a06676a.tests.json",
+   "prereg_commit": "37a12cb91",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.517,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.373,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.281,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.454,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.811,
+     "peak": " first"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.619,
+     "peak": " first"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.002,
+     "peak": " point"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.39,
+     "peak": " step"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": " sell"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.083,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.024,
+     "peak": "any"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.028,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.049,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.035,
+     "peak": " bottle"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " book"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.486,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37a12cb91",
+  "minutes": 9,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "start of an enumerated item",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flag: broad (1.6% of tokens reach 0.1 of max), so near misses will often fire weakly. Top tokens: newline after a heading or list line x6, 'The first [thing]', Korean 'First[,]', 'can [also]', 'the other reason [is]', 'First [and] Second'. Probes: newline after '3. Fresh Vegetables' 0.74, 'The first thing' 0.57, 'can also' 0.31, 'the other reason is' 0.26, plain prose 0.02. Three near misses keep a line break between ordinary sentences to check that a bare newline is not enough; that was not probed.",
+ "selection": "random draw"
+}

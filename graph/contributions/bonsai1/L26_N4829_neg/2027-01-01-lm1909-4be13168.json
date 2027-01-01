@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-4be13168",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N4829-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:16:04+00:00",
+ "recipe": {
+  "toolchain_commit": "37a12cb91",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N4829_neg/2027-01-01-lm1909-4be13168.tests.json"
+ },
+ "label": "first-aid instructions telling a helper what to do with an ill or fainting person, strongest at the body-position step (lie down, raise the legs, elevate)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N4829_neg/2027-01-01-lm1909-4be13168.tests.json",
+   "prereg_commit": "37a12cb91",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.918,
+     "peak": " lie"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.267,
+     "peak": " them"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.896,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.039,
+     "peak": " lie"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.486,
+     "peak": " person"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.024,
+     "peak": " lie"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.085,
+     "peak": " their"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.672,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.051,
+     "peak": " simply"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.063,
+     "peak": " lie"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.06,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.057,
+     "peak": " lie"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.09,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.089,
+     "peak": " lie"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.13,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.971,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37a12cb91",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "first-aid positioning advice",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks ' the' (after 'Raise'/'elevate'), ' lie' x5 (lie down), ' upright', all in first-aid or patient-care advice; the + pole is 'without [a prescription]' and promotes doctor/prescription, and the - pole's reversed output promotes ' lie', ' head', ' position', ' elev'. Probes: 'help them lie down and raise the legs' 1.26; a first-aid instruction with no posture word ('give them water and call a doctor') still 0.96; 'The cat likes to lie down' 0.02. So the context (instructing care for a sick person) carries it, not the word 'lie'. Near misses are split between non-medical 'lie' and medical statements that give no instruction.",
+ "selection": "random draw"
+}

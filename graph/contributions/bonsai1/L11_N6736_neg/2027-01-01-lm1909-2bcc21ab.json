@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-2bcc21ab",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N6736-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:16:11+00:00",
+ "recipe": {
+  "toolchain_commit": "37a12cb91",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N6736_neg/2027-01-01-lm1909-2bcc21ab.tests.json"
+ },
+ "label": "' thread' in the sewing / textile sense (bobbin thread, spools of thread), not a forum thread",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N6736_neg/2027-01-01-lm1909-2bcc21ab.tests.json",
+   "prereg_commit": "37a12cb91",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.165,
+     "peak": " thread"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.431,
+     "peak": " thread"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.245,
+     "peak": " thread"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.702,
+     "peak": " thread"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.693,
+     "peak": " thread"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.289,
+     "peak": " thread"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.481,
+     "peak": " thread"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.324,
+     "peak": " thread"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.047,
+     "peak": " brass"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.046,
+     "peak": " tailor"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.04,
+     "peak": " politics"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.105,
+     "peak": " metres"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.07,
+     "peak": " thread"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": "Before"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.059,
+     "peak": " second"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.378,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "37a12cb91",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "sewing ' thread'",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: ' thread' x5, ' threads' x2, ' yarn' x2, 'thread of', plus '%' in '1% milk/fat' and a Russian 'fractions of a second'. Probes: bobbin thread 0.58, spools of thread 0.64, forum thread 0.06, ' yarn' 0.24, '2% milk' 0.58. The '%'-in-milk-grade trigger is real and is NOT covered by this label (no obvious link to thread), so the label is partial by design.",
+ "selection": "random draw"
+}
