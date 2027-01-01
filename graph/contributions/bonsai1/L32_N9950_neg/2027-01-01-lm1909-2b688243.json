@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-2b688243",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N9950-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:32:26+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N9950_neg/2027-01-01-lm1909-2b688243.tests.json"
+ },
+ "label": "a verb stem split from a following non-agent ending (Shop|pen, Train|ings-, Brain|storm|ing, train|ings), the other side of the + pole's stem before '-er'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N9950_neg/2027-01-01-lm1909-2b688243.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.156,
+     "peak": " Shop"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.644,
+     "peak": " Shop"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.881,
+     "peak": "storm"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.6,
+     "peak": "storm"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.129,
+     "peak": " Train"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.071,
+     "peak": " Train"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.545,
+     "peak": " learn"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.507,
+     "peak": " train"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": "stag"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.122,
+     "peak": " Camping"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.027,
+     "peak": " Streaming"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.007,
+     "peak": "er"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " keen"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": "New"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.526,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "verb stem before non-agent ending",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Top examples: learn|ing, Shop|pen, think|piece, borrow|ings, Train|ingsreize, row|ing, know|-how, overgrow|ths, suffer|fest, train|ings. Probes: Shop|pen 0.85, Brain|storm|ing 0.73, Train|ingslager 0.37; English row|ing 0.11 and think|piece 0.18 were weak, Joggen 0.09. Near misses are whole-token -ing loans and -er agent nouns (the + pole's side).",
+ "selection": "random draw"
+}

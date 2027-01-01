@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-f0ba88ba",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N7082+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:32:32+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N7082_pos/2027-01-01-lm1909-f0ba88ba.tests.json"
+ },
+ "label": "a time noun that closes a phrase pointing back at a stretch of past time (last year, in that time, over the last six years), not a duration, rate or calendar use",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N7082_pos/2027-01-01-lm1909-f0ba88ba.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.456,
+     "peak": " year"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.789,
+     "peak": " time"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.319,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.471,
+     "peak": " month"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.32,
+     "peak": " ago"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.175,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.044,
+     "peak": " college"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.4,
+     "peak": " year"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": " shop"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.017,
+     "peak": " full"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.012,
+     "peak": "A"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " asked"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.07,
+     "peak": " September"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.187,
+     "peak": " years"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": " charges"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.019,
+     "peak": " own"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.36,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "time noun in past-reference phrase",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Probes: 'in that time,' 1.01, 'last year,' 0.67, 'years ago' 0.31, 'over the last six years' 0.31; 'all year round … most of the time' 0.02. The − pole's top examples are durations ('all the rest of the time', '24-hour', 'year round'), so this reads as one distinction: pointing at a past period versus measuring an extent.",
+ "selection": "random draw"
+}

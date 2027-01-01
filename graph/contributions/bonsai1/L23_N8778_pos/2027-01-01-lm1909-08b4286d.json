@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-08b4286d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N8778+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:33:03+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N8778_pos/2027-01-01-lm1909-08b4286d.tests.json"
+ },
+ "label": "the name pieces 'iro', 'uro' and ' Hiro' inside a (mostly Japanese) name",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N8778_pos/2027-01-01-lm1909-08b4286d.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.201,
+     "peak": "iro"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.416,
+     "peak": "iro"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.385,
+     "peak": "uro"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.879,
+     "peak": "uro"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.718,
+     "peak": " Hiro"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.55,
+     "peak": "iro"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.891,
+     "peak": " Hiro"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.868,
+     "peak": "iro"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": "o"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": "hi"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": "aka"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.056,
+     "peak": "iko"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.0,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.0,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.634,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "name piece iro / uro / Hiro",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: peaks 'iro' x11, 'ro' x6, ' Hiro' x5, ' Gro' x4, 'uro' x2, ' Schro' x2. Probes: K|uro|kawa 0.98, Sh|iro 0.74, M|iro|slav 0.84; Sch|rod|inger 0.04, Tanaka/Sato 0.02. ' Gro' and ' Schro' from the card were not confirmed (Gro|hl sat in a sentence whose peak was 'iro').",
+ "selection": "random draw"
+}

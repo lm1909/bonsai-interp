@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2dcaadf8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N11598+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:32:20+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N11598_pos/2027-01-01-lm1909-2dcaadf8.tests.json"
+ },
+ "label": "a stem piece inside a French, German or Spanish word that goes on with a suffix (respect|er, vis|iter, spi|eler|ische, impres|ion|ante)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N11598_pos/2027-01-01-lm1909-2dcaadf8.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.19,
+     "peak": " respect"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.418,
+     "peak": " vis"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.508,
+     "peak": "us"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.783,
+     "peak": "eler"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.733,
+     "peak": "ion"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.606,
+     "peak": "er"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.228,
+     "peak": " inv"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.087,
+     "peak": "ler"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": "bit"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.101,
+     "peak": "oul"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " re"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.023,
+     "peak": " neue"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.119,
+     "peak": " bon"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " kleine"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.093,
+     "peak": " vois"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": "zeigt"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.463,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "stem piece before Romance/German suffix",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Probes: respect|er 1.03 and 0.34, vis|iter 0.59, ref|us|é 0.51, spi|eler|ische 0.84, impres|ion|ante 0.55, mal|er|ische 0.46; accept|er 0.13, English don|ning 0.16, picturesque 0.02. Which stems fire is not predictable from the probes, so the label is a description of the set, not a rule.",
+ "selection": "random draw"
+}

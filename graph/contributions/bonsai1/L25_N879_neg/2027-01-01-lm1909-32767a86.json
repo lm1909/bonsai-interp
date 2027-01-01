@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-32767a86",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N879-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:32:37+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N879_neg/2027-01-01-lm1909-32767a86.tests.json"
+ },
+ "label": "the piece 'أم' of أمّا ('as for', written with shadda) opening a new line in Arabic",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N879_neg/2027-01-01-lm1909-32767a86.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.824,
+     "peak": "أم"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.565,
+     "peak": "أم"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.784,
+     "peak": "أم"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.69,
+     "peak": "أم"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.676,
+     "peak": "أم"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.775,
+     "peak": "أم"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.655,
+     "peak": "أم"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.845,
+     "peak": "أم"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": " و"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": "اء"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.036,
+     "peak": " ب"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.02,
+     "peak": "ّ"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.021,
+     "peak": " ف"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.015,
+     "peak": "،"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.025,
+     "peak": "اق"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.732,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "line-initial أمّا",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: 'أم' is the peak in 4 of the top 32; the rest are unrelated mid-word pieces. Probes: line-initial أمّا 0.68 and 0.52; أمّا after a comma 0.02; أما without shadda 0.02. Other things fired too and are not covered by this label: Wirtschafts|Wo|che 0.75, Computer|Wo|che 0.45, Ster|o|ide 0.49, ' LB' in 'LB IIB1' 0.38. So this label can be at most partial.",
+ "selection": "random draw"
+}

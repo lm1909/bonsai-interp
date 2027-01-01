@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-357928ee",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N6695-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:33:05+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N6695_neg/2027-01-01-lm1909-357928ee.tests.json"
+ },
+ "label": "the piece 'TO', 'SO' or 'tor' right after a one-letter capital first piece of an acronym or name, strongest after E (E|TO, E|SO, E|tor, R|TO)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N6695_neg/2027-01-01-lm1909-357928ee.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.158,
+     "peak": "TO"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.058,
+     "peak": "TO"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.375,
+     "peak": "SO"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.746,
+     "peak": "tor"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.189,
+     "peak": "TO"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.05,
+     "peak": "TO"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.517,
+     "peak": "TO"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.347,
+     "peak": "SO"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.012,
+     "peak": " steril"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " grid"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": " taken"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": "awa"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": "ed"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": " ESA"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " WTO"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.898,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "TO/SO/tor after one capital letter",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: rare pole (0.010% of tokens reach 0.1 of max); peaks 'TO', 'SO', 'tor', 'O', 'TD'. Probes: E|TO|PO2 1.24, E|TO 0.96, E|tor|ofu 0.75, R|TO|G 0.58, E|SO 0.40, P|TO/C|TO 0.24, A|TO 0.26; E|TS|I 0.04, whole-token ESA/ISO 0.02, NASA 0.01. One near miss (DM|SO) puts 'SO' after a two-letter piece on purpose.",
+ "selection": "random draw"
+}

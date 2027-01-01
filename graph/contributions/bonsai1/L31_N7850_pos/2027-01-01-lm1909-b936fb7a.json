@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-b936fb7a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N7850+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:33:20+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N7850_pos/2027-01-01-lm1909-b936fb7a.tests.json"
+ },
+ "label": "the word just before an object-plus-action noun compound (rate of | data transfer, horizontal | gene transfer, timely | rent payments, prompt c|atar|act surgery)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N7850_pos/2027-01-01-lm1909-b936fb7a.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.413,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.278,
+     "peak": " timely"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.219,
+     "peak": " faster"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.291,
+     "peak": " gene"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.104,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.171,
+     "peak": " immediate"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.357,
+     "peak": " automatic"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.121,
+     "peak": " careful"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.092,
+     "peak": " behind"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.038,
+     "peak": "osp"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.0,
+     "peak": " our"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": " charity"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " by"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.248,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "slot before object+action compound",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Top examples (play look): 'application for | a limited driving privilege', 'timely | rent … payments', 'unexplainable | weight loss', 'automatic | information sharing', 'way of | paying off debts', 'slow or no | fat burning', 'horizontal | gene transfer', 'rate of | data transfer', 'Performs | vector normalization'; the output promotes ' resource', ' skill', ' asset', ' data', ' tumor'. Probes were weak apart from 'timely' (0.66, 0.42) and c|atar|act 0.62: 'demand for automatic' 0.31, regular blood donation 0.18, efficient waste disposal 0.19 (and 0.19 with 'efficient buses'), early cancer detection 0.14. Likely to miss the median.",
+ "selection": "random draw"
+}

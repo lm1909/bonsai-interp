@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-f372d3f7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N8463+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:33:14+00:00",
+ "recipe": {
+  "toolchain_commit": "b4a8aa0fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N8463_pos/2027-01-01-lm1909-f372d3f7.tests.json"
+ },
+ "label": "the slot right before, or the first piece of, an Indian place name in an Indian setting (to the | Ganges, the famous | Tirupati temple, in the | M|origaon district)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N8463_pos/2027-01-01-lm1909-f372d3f7.tests.json",
+   "prereg_commit": "b4a8aa0fc",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.805,
+     "peak": " G"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.969,
+     "peak": " famous"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.371,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.555,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.262,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.463,
+     "peak": " Dar"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.079,
+     "peak": " holy"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.43,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.04,
+     "peak": " family"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.035,
+     "peak": " across"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.047,
+     "peak": " week"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " government"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " flooded"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.258,
+     "peak": " holy"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.105,
+     "peak": " B"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.509,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b4a8aa0fc",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "slot before an Indian place name",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks ' the' x11, ' famous', ' holy', ' M', '加' (加尔各答, Kolkata), all just before or at the start of an Indian place name. Probes: 'to the | G|anges' 0.99, 'the famous | Tirupati' 0.91, 'at the | Ashoka Circle' 0.71, 'the | M|origaon district' 0.49; Catholic pilgrims to the Jordan 0.10. Near misses keep each frame and move it to another country.",
+ "selection": "random draw"
+}
