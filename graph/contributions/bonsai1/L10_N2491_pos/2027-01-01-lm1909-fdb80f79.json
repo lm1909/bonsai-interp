@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-fdb80f79",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N2491+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:12:12+00:00",
+ "recipe": {
+  "toolchain_commit": "38cf227fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N2491_pos/2027-01-01-lm1909-fdb80f79.tests.json"
+ },
+ "label": "smoking / tobacco words (' smoking', ' smoked', ' tobacco')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N2491_pos/2027-01-01-lm1909-fdb80f79.tests.json",
+   "prereg_commit": "38cf227fc",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.187,
+     "peak": " smoking"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.037,
+     "peak": " child"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.369,
+     "peak": " smoked"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.086,
+     "peak": " pipe"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.06,
+     "peak": " tobacco"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.123,
+     "peak": " tobacco"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.225,
+     "peak": " smoking"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.047,
+     "peak": " tobacco"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.027,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.031,
+     "peak": " child"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.12,
+     "peak": " addictive"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.018,
+     "peak": " dinner"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.055,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.048,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.037,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": " ate"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.867,
+    "median_fire": 0.104,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "38cf227fc",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "smoking, tobacco",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card only; the top example is a code token ('rsample'), so the word family may not cover the pole.",
+ "selection": "random draw"
+}

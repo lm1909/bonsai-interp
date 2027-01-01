@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-fc36dda5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N11456+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:12:07+00:00",
+ "recipe": {
+  "toolchain_commit": "38cf227fc",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N11456_pos/2027-01-01-lm1909-fc36dda5.tests.json"
+ },
+ "label": "the piece after a word-initial capital F or BO in names and abbreviations such as FOB, Fubuki, Fobister (B / ob / ub)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N11456_pos/2027-01-01-lm1909-fc36dda5.tests.json",
+   "prereg_commit": "38cf227fc",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.92,
+     "peak": "OB"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.857,
+     "peak": "OB"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.84,
+     "peak": "OB"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.885,
+     "peak": "OB"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.025,
+     "peak": "ub"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.846,
+     "peak": "ub"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.875,
+     "peak": "ob"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.82,
+     "peak": "ob"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " price"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " thirty"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.017,
+     "peak": " wholesale"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " front"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.012,
+     "peak": "aze"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.017,
+     "peak": " up"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.015,
+     "peak": "atin"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.03,
+     "peak": " mercury"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.866,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "38cf227fc",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "B-piece after F (FOB)",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card only; tokenizer split of FOB/Fubuki/Fobister not checked.",
+ "selection": "random draw"
+}
