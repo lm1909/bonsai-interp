@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-02-lm1909-2a9fdc12",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N1680-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T23:07:45+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N1680",
+   "pole": "-",
+   "label": "Making requests and checking responses inside a Python web test, particularly around successive test client calls.",
+   "fire": [
+    "def test_gallery(self):\n    response = self.client.get('/gallery/')\n    self.assertContains(response, 'Paintings')\n    detail = self.client.get('/gallery/3/')\n    self.assertEqual(detail.status_code, 200)",
+    "class MenuTests(TestCase):\n    def test_soup(self):\n        page = self.client.get('/menu/')\n        self.assertContains(page, 'Soup')\n        self.assertNotContains(page, 'Tea')",
+    "def test_empty_cart(client):\n    reply = client.get('/cart/')\n    assert reply.status_code == 200\n    assert b'Empty' in reply.content\n    reply = client.get('/shop/')",
+    "def test_new_note(self):\n    self.client.post('/notes/', {'text': 'Blue'})\n    result = self.client.get('/notes/')\n    self.assertContains(result, 'Blue')",
+    "class GuideTest(TestCase):\n    def test_pages(self):\n        for path in ['/map/', '/guide/']:\n            response = self.client.get(path)\n            self.assertEqual(response.status_code, 200)",
+    "def test_archive(self):\n    response = self.app.get('/archive/')\n    self.assertIn(b'Winter', response.data)\n    page = self.app.get('/archive/winter/')\n    self.assertIn(b'Ice', page.data)",
+    "def test_filter(self):\n    self.client.get('/books/')\n    response = self.client.get('/books/', {'year': 1998})\n    self.assertContains(response, 'River')",
+    "def test_postcard(client):\n    response = client.post('/cards/', data={'color': 'red'})\n    assert response.status_code == 201\n    page = client.get('/cards/')\n    assert b'red' in page.data"
+   ],
+   "quiet": [
+    "def gallery_info(self):\n    index = self.client.get('/gallery/')\n    self.paintings = index.json()\n    page = self.client.get('/gallery/3/')\n    return page.content",
+    "class MenuReader:\n    def find_soup(self):\n        menu = self.client.get('/menu/')\n        items = menu.json()\n        return items.get('Soup', 'Tea')",
+    "def cart_summary(client):\n    cart = client.get('/cart/')\n    print(cart.status_code)\n    print(cart.content)\n    return client.get('/shop/')",
+    "def save_note(self):\n    result = self.client.post('/notes/', {'text': 'Blue'})\n    notes = self.client.get('/notes/')\n    return notes.content",
+    "class GuideLoader:\n    def load_pages(self):\n        for url in ['/map/', '/guide/']:\n            page = self.client.get(url)\n            self.pages[url] = page.content",
+    "def read_archive(self):\n    home = self.app.get('/archive/')\n    self.index = home.data\n    winter = self.app.get('/archive/winter/')\n    return winter.data",
+    "def books_by_year(self):\n    catalog = self.client.get('/books/')\n    items = self.client.get('/books/', {'year': 1998})\n    return items.json()",
+    "def send_card(client):\n    result = client.post('/cards/', data={'color': 'red'})\n    print(result.status_code)\n    cards = client.get('/cards/')\n    return cards.data"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "Exercising a web test client",
+ "unit_kind": "contextual",
+ "confidence": 0.77,
+ "notes": "The card also has non-code experiments. This tests one recurring context against ordinary request handling that uses the same client methods."
+}
