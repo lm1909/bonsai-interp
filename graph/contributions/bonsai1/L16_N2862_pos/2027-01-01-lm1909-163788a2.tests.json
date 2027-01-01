@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-163788a2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N2862+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:41:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N2862",
+   "pole": "+",
+   "label": "the first piece of a check name right after 'pylint: disable=' in a Python comment (invalid-name, useless-…, undefined-…, no-member)",
+   "fire": [
+    "import os\nimport sys\n\n# pylint: disable=invalid-name\nlogger = make_logger(__name__)\n",
+    "def run(self):\n    for item in self.items:\n        pass\n    # pylint: disable=undefined-loop-variable\n    return item\n",
+    "class Child(Base):\n    # pylint: disable=useless-super-delegation\n    def __init__(self):\n        super().__init__()\n",
+    "from six.moves import urllib\n\nresult = urllib.parse.urlparse(url)  # pylint: disable=no-member\nprint(result)\n",
+    "T = TypeVar('T')  # pylint: disable=invalid-name\n\ndef first(xs):\n    return xs[0]\n",
+    "try:\n    handle(request)\nexcept Exception:  # pylint: disable=broad-except\n    log.exception('failed')\n",
+    "def main(argv):\n    # pylint: disable=unused-argument\n    config = load_config()\n    return serve(config)\n",
+    "import numpy as np\n\n# pylint: disable=invalid-name\ndef matrix_power(A, n):\n    return np.linalg.matrix_power(A, n)\n"
+   ],
+   "quiet": [
+    "import os\nimport sys\n\n# set up the module level logger\nlogger = make_logger(__name__)\n",
+    "def run(self):\n    for item in self.items:\n        pass\n    # the loop variable is still bound here\n    return item\n",
+    "class Child(Base):\n    # delegate to the parent constructor\n    def __init__(self):\n        super().__init__()\n",
+    "from six.moves import urllib\n\nresult = urllib.parse.urlparse(url)  # type: ignore\nprint(result)\n",
+    "def check(name):\n    if not name:\n        raise ValueError('invalid name given')\n    return name\n",
+    "try:\n    handle(request)\nexcept Exception:  # noqa: E722\n    log.exception('failed')\n",
+    "def main(argv):\n    # TODO: read the arguments properly\n    config = load_config()\n    return serve(config)\n",
+    "import numpy as np\n\n# raise a square matrix to an integer power\ndef matrix_power(A, n):\n    return np.linalg.matrix_power(A, n)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "pylint disable check name",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "card only; near misses keep the code and swap the pylint comment for another comment (noqa, type: ignore, prose)"
+}

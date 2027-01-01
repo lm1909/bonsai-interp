@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-3018153c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N7384+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:41:02+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N7384",
+   "pole": "+",
+   "label": "in Python source, the opener right before a name or argument must come: '__init__(' before self, '(\"' before a string argument, the indent before a class-body field",
+   "fire": [
+    "from api.context import ApiContext\n\nclass TenantSettings(object):\n    def __init__(self, context=None):\n        self.context = context\n",
+    "class Invoice(models.Model):\n    number = models.AutoField(primary_key=True)\n    total = models.IntegerField()\n",
+    "import logging\n\nclass Worker(object):\n    def __init__(self, queue, name):\n        self.queue = queue\n        self.name = name\n",
+    "writer = XMLGenerator(out)\nwriter.startDocument()\nwriter.startElement(\"report\", {})\nwriter.characters(\"hello\")\n",
+    "class Point(object):\n    \"\"\"A point on the canvas.\"\"\"\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n",
+    "class Article(models.Model):\n    title = models.CharField(max_length=200)\n    body = models.TextField()\n",
+    "parser = argparse.ArgumentParser()\nparser.add_argument(\"--verbose\", action=\"store_true\")\nargs = parser.parse_args()\n",
+    "class Cache(dict):\n    def __init__(self, limit=128):\n        super().__init__()\n        self.limit = limit\n"
+   ],
+   "quiet": [
+    "The tenant settings page lets an administrator change the context that each request runs in.",
+    "SELECT number, total\nFROM invoices\nWHERE total > 100\nORDER BY number;\n",
+    "Each worker takes a job from the queue, writes its name to the log and goes back to sleep.",
+    "<report>\n  <title>hello</title>\n  <body>The document starts here.</body>\n</report>\n",
+    "A point on the canvas is stored as two numbers, one for each axis of the drawing.",
+    "body {\n  font-family: serif;\n  max-width: 200px;\n  margin: 0 auto;\n}\n",
+    "Run the tool with the verbose flag if you want to see every argument it parsed.",
+    "The cache keeps at most 128 entries and drops the oldest one when the limit is reached."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "Python opener before a name",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "low-confidence guess from a card with no clear pattern (Python class code plus one Chinese Hadoop sentence); near misses are prose and non-Python code on the same subjects"
+}
