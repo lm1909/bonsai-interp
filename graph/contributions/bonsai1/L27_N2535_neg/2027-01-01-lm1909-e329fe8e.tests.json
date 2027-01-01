@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-e329fe8e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N2535-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:19:21+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N2535",
+   "pole": "-",
+   "label": "The point where an authority's advice or instructions is about to be cited: 'following the manufacturer's ...', 'than the CDC ...', 'as directed' (the pole's output promotes ' recommended'); fires on ' the' / ' following' / ' as' before the authority",
+   "fire": [
+    "Clean the coffee machine every month following the manufacturer's guidelines.",
+    "Most teenagers eat far more sugar than the WHO advises.",
+    "Mix the plant food with water following the directions on the label.",
+    "Few office workers walk as much as the CDC says adults should.",
+    "Replace the water filter following the manufacturer's schedule.",
+    "Many toddlers get less iron than the health ministry recommends.",
+    "Spray the roses in spring following the instructions from the nursery.",
+    "Adults here drink more alcohol than the national guidelines allow."
+   ],
+   "quiet": [
+    "Clean the coffee machine every month with a cup of white vinegar.",
+    "Most teenagers eat far more sugar than their grandparents did.",
+    "Mix the plant food with water in the old green bucket.",
+    "Few office workers walk as much as the postman on our street.",
+    "Replace the water filter before the guests arrive on Friday.",
+    "Many toddlers get less fruit than their older brothers and sisters.",
+    "Spray the roses in spring with soapy water from the kitchen.",
+    "Adults here drink more coffee than people in the next town."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "about to cite official advice",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: health and dosing text, peak tokens ' the', ' we', ' as', ' following', ' CDC', ' manufacturer'; the - pole's logit effect promotes ' recommended', ' advice'. Probe: 'than the CDC suggests' 0.82, 'following the manufacturer's instructions' 0.72, 'as directed' 0.30; but a plain 'hours of sleep' control also gave 0.35, so near misses avoid amounts of sleep and only drop the advice frame."
+}
