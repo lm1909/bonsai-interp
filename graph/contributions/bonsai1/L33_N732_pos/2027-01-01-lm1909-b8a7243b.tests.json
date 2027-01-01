@@ -1,0 +1,55 @@
+{
+ "contribution": "2027-01-01-lm1909-b8a7243b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N732+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N732",
+   "pole": "+",
+   "label": "a word-opening fragment token that leaves the word unfinished: ' sh', '-s', '-h', ' unh' (sh|rouded, self-s|ufficient, long-h|aul, unh|inged); whole-word tokens of similar words do not fire",
+   "fire": [
+    "A thick fog shrouded the harbour until late in the morning.",
+    "His neighbours shunned him after the trial ended.",
+    "The village aims to become self-sufficient in energy by the end of the decade.",
+    "Critics called the plan short-sighted and far too expensive.",
+    "The airline added two long-haul routes to Asia this spring.",
+    "The clinic offers support for teenagers at risk of self-harm.",
+    "The critic's unhinged rant surprised everyone in the theatre.",
+    "They spent an unhurried afternoon walking along the river."
+   ],
+   "quiet": [
+    "A thick fog covered the harbour until late in the morning.",
+    "His neighbours avoided him after the trial ended.",
+    "The village aims to become independent in energy by the end of the decade.",
+    "Critics called the plan foolish and far too expensive.",
+    "The airline added two direct routes to Asia this spring.",
+    "The clinic offers support for teenagers at risk of depression.",
+    "The critic's unhappy review surprised everyone in the theatre.",
+    "They spent an unhealthy amount of time arguing by the river."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split word-start sh/-s/-h/unh",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Probes: ' sh' 0.61, '-s' 0.70, '-h' 0.61, ' unh' 0.51; matched sentences without a split under 0.02. Test words were checked against the tokenizer. The card also shows Cyrillic 'ас' (x5), which I did not probe, so the declared trigger covers only the Latin fragments. The - pole fires on ' reass', ' Ins', 'Ass' before -essment/-pection: the other side looks like 'fragment that opens an assessment/inspection word'.",
+ "trigger": {
+  "tokens": [
+   " sh",
+   "-s",
+   "-h",
+   " unh"
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "contribution": "2027-01-01-lm1909-fe7c1d50",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N1028+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N1028",
+   "pole": "+",
+   "label": "the modal tokens ' may' and ' might' (possibility or permission); not the month ' May', not ' could' / ' will' / ' should'",
+   "fire": [
+    "The bridge may reopen before the end of the month.",
+    "Some readers might find the ending a little abrupt.",
+    "Prices may vary from one store to another.",
+    "The package might arrive later than the tracking page says.",
+    "Older batteries may lose their charge in cold weather.",
+    "Her decision might surprise the rest of the board.",
+    "This recipe may need more salt than the book suggests.",
+    "The storm might pass to the north of the island."
+   ],
+   "quiet": [
+    "The bridge will reopen before the end of the month.",
+    "Some readers found the ending a little abrupt.",
+    "Prices vary from one store to another.",
+    "The package could arrive later than the tracking page says.",
+    "Older batteries lose their charge in cold weather.",
+    "Her decision in May surprised the rest of the board.",
+    "This recipe needs more salt than the book suggests.",
+    "The storm should pass to the north of the island."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "modal may / might",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card flags the pole broad (1.8% of tokens reach 0.1 of max), so near misses may fire weakly. Probes: ' might' 0.60, ' may' 0.31-0.49, month ' May' 0.04, a ' could' sentence 0.12.",
+ "trigger": {
+  "tokens": [
+   " may",
+   " might"
+  ]
+ }
+}

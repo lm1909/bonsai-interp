@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-e22b4185",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N9875+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N9875",
+   "pole": "+",
+   "label": "in non-English text (German, Spanish, Russian), a word-stem piece whose word continues with an r-initial piece: erklä|ren, encuent|ran, ц|ент|рах; English words and stems continuing without r do not fire",
+   "fire": [
+    "Mit dem Klick auf den Knopf erklären Sie, dass Sie die Regeln gelesen haben.",
+    "Die Lehrer führen die Kinder morgen durch das alte Museum.",
+    "Wir hören am Abend gern Musik im Garten.",
+    "Muchos turistas encuentran el mercado sin ayuda de un mapa.",
+    "Los niños entran al colegio a las ocho de la mañana.",
+    "В больших городах люди часто встречаются в культурных центрах.",
+    "Вечером мы были в старом театре на берегу реки.",
+    "Письмо от министра пришло только в пятницу."
+   ],
+   "quiet": [
+    "Mit dem Klick auf den Knopf zeigen Sie, dass Sie alles gelesen haben.",
+    "Die Kinder gehen morgen mit dem Bus in das alte Museum.",
+    "Wir essen am Abend gern Suppe im Garten.",
+    "Muchos turistas visitan el mercado cada semana con sus familias.",
+    "Los niños llegan al colegio a las ocho de la mañana.",
+    "В больших городах люди часто гуляют по тихим улицам.",
+    "Вечером мы были в новом кафе на углу.",
+    "Письмо от соседа пришло только в пятницу."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "stem before r-initial ending",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Probes: ' erklä'|ren 1.08, ' regist'|ren 1.26, 'ент'|рах 0.86, ' integ'|ran 0.64; ' stim'|men 0.24, ' ciudad' 0.12, English 'register … rest' 0.02. Test words were checked against the tokenizer. The - pole fires on Korean/Japanese loanword pieces before an '-er' sound (플레이|어, オーナー) and the output direction concerns 'r' tokens, so both poles seem to track an upcoming r."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-6a8730ff",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N9076+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N9076",
+   "pole": "+",
+   "label": "HTML page and template structure names in web code: 'head', ' style', ' block', '/base', \"('_\" partial-template names (Django/Jinja/BeautifulSoup contexts)",
+   "fire": [
+    "def is_visible(node):\n    if node.parent.name in ['script', 'style', 'head', 'meta']:\n        return False\n    return True",
+    "{% extends \"layout.html\" %}\n\n{% block sidebar %}\n<ul>\n  <li>Home</li>\n</ul>\n{% endblock %}",
+    "@app.route('/users')\ndef users():\n    return render_template('_list.html', users=users)",
+    "    soup = BeautifulSoup(page, 'html.parser')\n    for tag in soup.find_all(['head', 'style']):\n        tag.decompose()",
+    "    css = URL('static', 'css/base.css')\n    response.files.append(css)",
+    "{% block title %}About us{% endblock %}\n{% block content %}\n<p>Welcome</p>\n{% endblock %}",
+    "    skip = ('title', 'head', 'style', 'noscript')\n    if element.name in skip:\n        continue",
+    "    def test_template_uses_block_super(self):\n        # the change_form.html template must use block.super\n        self.assertIn('block.super', source)"
+   ],
+   "quiet": [
+    "def is_valid(item):\n    if item.owner.role in ['guest', 'member', 'staff', 'admin']:\n        return False\n    return True",
+    "import os\n\nfor name in os.listdir(path):\n    if name.endswith('.txt'):\n        print(name)",
+    "@app.route('/users')\ndef users():\n    return jsonify(count=len(users), items=users)",
+    "    data = json.loads(payload)\n    for key in sorted(data.keys()):\n        total += data[key]",
+    "    log = os.path.join('output', 'logs/run.log')\n    handlers.append(log)",
+    "try:\n    value = int(text)\nexcept ValueError:\n    value = 0\nfinally:\n    stream.close()",
+    "    skip = ('monday', 'sunday', 'holiday', 'weekend')\n    if day.name in skip:\n        continue",
+    "    def test_parser_reads_numbers(self):\n        # the parser must return a float here\n        self.assertEqual(parse('3.5'), 3.5)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "HTML template structure names",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Probes: 'head' in a tag-name list 1.19, '{% block' 0.88, render_template('_ 0.66; a role-name list and json code under 0.03."
+}
