@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-c5c3dec6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N4052-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:22:14+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N4052",
+   "pole": "-",
+   "label": "Best guess: the indentation whitespace (or 'def test') that opens a new statement after a blank line in Python test code",
+   "fire": [
+    "class TestQueue(unittest.TestCase):\n    def setUp(self):\n        self.queue = Queue()\n        self.queue.push(1)\n\n    def test_pop_returns_first(self):\n        item = self.queue.pop()\n        self.assertEqual(item, 1)\n\n    def test_empty_after_pop(self):\n        self.queue.pop()\n        self.assertTrue(self.queue.empty())\n",
+    "    def test_parse_header(self):\n        raw = b'Content-Type: text/plain'\n        header = parse_header(raw)\n        self.assertEqual(header.name, 'Content-Type')\n\n        value = header.value\n        self.assertEqual(value, 'text/plain')\n\n    def test_parse_empty(self):\n        self.assertIsNone(parse_header(b''))\n",
+    "def test_user_can_login(client):\n    response = client.post('/login', data={'name': 'ann'})\n    assert response.status_code == 200\n\n    profile = client.get('/profile')\n    assert profile.json()['name'] == 'ann'\n\n\ndef test_user_can_logout(client):\n    response = client.post('/logout')\n    assert response.status_code == 302\n",
+    "        if mode == 'fast':\n            result = run_fast(values)\n        else:\n\n            assert False, 'not implemented'\n\n        expected = sorted(values)\n        self.assertEqual(result, expected)\n\n    def test_modes_agree(self):\n        self.check('fast')\n",
+    "class RouterTests(TestCase):\n    def test_route_added(self):\n        router = Router()\n        router.add('/home', home)\n        self.assertIn('/home', router.routes)\n\n    def test_route_removed(self):\n        router = Router()\n        router.remove('/home')\n        self.assertNotIn('/home', router.routes)\n\n    def test_route_table_updated(self):\n        pass\n",
+    "    def test_totals(self):\n        actual = compute_totals(self.rows)\n        expect = {'count': 3, 'errors': 0}\n        self.assertEqual(actual, expect)\n\n        later = datetime.datetime(2015, 3, 1)\n        self.assertLess(self.start, later)\n\n        earlier = datetime.datetime(2001, 1, 1)\n        self.assertGreater(self.start, earlier)\n",
+    "def test_empty_table(conn):\n    rows = conn.execute('select * from t').fetchall()\n    eq_(len(rows), 0)\n\n\ndef test_table_with_one_row(conn):\n    conn.execute('insert into t values (1)')\n    rows = conn.execute('select * from t').fetchall()\n    eq_(len(rows), 1)\n\n\ndef test_table_dropped(conn):\n    conn.execute('drop table t')\n",
+    "    def test_agent_notified(self):\n        agent = mock.Mock()\n        self.plugin.notify(agent, 'update')\n        agent.update.assert_called_once_with()\n\n    def test_agent_ignored_when_down(self):\n        agent = mock.Mock(alive=False)\n        self.plugin.notify(agent, 'update')\n        self.assertFalse(agent.update.called)\n\n    def test_agent_retry(self):\n        pass\n"
+   ],
+   "quiet": [
+    "The unit tests for the queue class check that pop returns the first item and that the queue is empty afterwards.",
+    "To test the header parser, feed it a content type line and compare the name and the value it returns.",
+    "A user should be able to log in, open the profile page and then log out again without any errors.",
+    "result = run_fast(values); expected = sorted(values); print(result == expected)",
+    "The router tests add a route, remove it again and confirm that the routing table was updated each time.",
+    "totals = compute_totals(rows); print(totals['count'], totals['errors'])",
+    "rows = conn.execute('select * from t').fetchall(); print(len(rows))",
+    "When the agent is down the plugin should skip it, and the tests confirm that no update is sent."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "indent after blank line in test code",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Flagged broad on the card. Short code probes scored only 0.03-0.07, so this will probably fail; the fire items are longer multi-line passages as the brief advises for code poles."
+}
