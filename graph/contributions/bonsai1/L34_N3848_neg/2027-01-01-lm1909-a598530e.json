@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-a598530e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N3848-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:34:27+00:00",
+ "recipe": {
+  "toolchain_commit": "18684f303",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N3848_neg/2027-01-01-lm1909-a598530e.tests.json"
+ },
+ "label": "first sub-word fragment of an uncommon name or foreign word that the tokenizer splits, read before the word is finished (' Tib'|uron, ' Mel'|anesian, ' Mat'|ane, W|'ab'|asca, Russian б|'ал'|кон); names and words that are a single token stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N3848_neg/2027-01-01-lm1909-a598530e.tests.json",
+   "prereg_commit": "18684f303",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.557,
+     "peak": " Mat"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.694,
+     "peak": " Tib"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.501,
+     "peak": "ab"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.269,
+     "peak": " Mel"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.367,
+     "peak": " Musk"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.696,
+     "peak": "ал"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.926,
+     "peak": "ал"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.58,
+     "peak": " Bal"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " old"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.013,
+     "peak": " mines"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.221,
+     "peak": " с"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.421,
+     "peak": " сл"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": " and"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.569,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "18684f303",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "unfinished rare-name fragment",
+ "unit_kind": "sparse feature",
+ "confidence": 0.4,
+ "notes": "Card: no single token ('ал', ' Mat', ' Som', ' bal', ' V', ' Tay', ' Bl'); look: all top examples are a first or second piece of a rare place name or foreign word. Probes: Tiburon 0.81, Wabasca 0.78, Melanesian 0.54, Balcony 0.60, Matagorda 0.60, Russian бал- 0.42-1.02; but Somaliland 0.10, blimp 0.12, and single-token names (Taylor, Vancouver) 0.01. Which fragments fire is not fully predictable, so the list-like label may be too broad.",
+ "selection": "random draw"
+}

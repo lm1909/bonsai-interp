@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-24bfb982",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N1476-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:58+00:00",
+ "recipe": {
+  "toolchain_commit": "18684f303",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N1476_neg/2027-01-01-lm1909-24bfb982.tests.json"
+ },
+ "label": "the sub-word token 'val' / ' val' (key|val, ' val' = 3, ' val'|ence) and a few whole tokens built on it (' valley', ' rival'); not the 'val' inside 'Pre|val|ence' (that is the + pole), and not ' valid'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N1476_neg/2027-01-01-lm1909-24bfb982.tests.json",
+   "prereg_commit": "18684f303",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.91,
+     "peak": "val"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.614,
+     "peak": " val"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.737,
+     "peak": " val"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.538,
+     "peak": " valley"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.453,
+     "peak": " rival"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.954,
+     "peak": "val"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.684,
+     "peak": " val"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.725,
+     "peak": " val"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.007,
+     "peak": " pressed"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.067,
+     "peak": " var"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.039,
+     "peak": " measured"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.059,
+     "peak": " river"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.032,
+     "peak": " half"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.056,
+     "peak": " whether"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.037,
+     "peak": " volume"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.052,
+     "peak": " from"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.705,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "18684f303",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token 'val'",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: 'val' x16, ' val' x5, '-val' x3; the pole is 100% gate-closed leak and broad (1.5% of tokens reach 0.1 of max, max only 0.96). The + pole takes 'Pre|val|ence'. Probes: key|val 0.94, ' val' 0.57-0.63, ' valley' 0.57, ' rival' 0.41, ' valued' 0.39; prevalence -0.05, ' valid' 0.05, keycode 0.01.",
+ "selection": "random draw"
+}

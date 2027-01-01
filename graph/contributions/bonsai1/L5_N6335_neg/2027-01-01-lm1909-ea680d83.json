@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-ea680d83",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N6335-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:34:29+00:00",
+ "recipe": {
+  "toolchain_commit": "18684f303",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N6335_neg/2027-01-01-lm1909-ea680d83.tests.json"
+ },
+ "label": "general category noun (doctrine, technique, phenomenon, condition, principle …) used to classify something in a definitional 'X is a ___' frame; the same kind of noun as someone's own possession ('his technique', 'her condition' — the + pole's side) stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N6335_neg/2027-01-01-lm1909-ea680d83.tests.json",
+   "prereg_commit": "18684f303",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.634,
+     "peak": " doctrine"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.534,
+     "peak": " technique"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.549,
+     "peak": " phenomenon"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.483,
+     "peak": " condition"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.15,
+     "peak": " defenses"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.651,
+     "peak": " principle"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.113,
+     "peak": "oms"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.188,
+     "peak": " tendency"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.073,
+     "peak": " judge"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.042,
+     "peak": " impressed"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.041,
+     "peak": " light"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.026,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.228,
+     "peak": " defenses"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.063,
+     "peak": " principle"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.197,
+     "peak": " phrases"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.14,
+     "peak": " them"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.592,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "18684f303",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "classifying category noun",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: - pole peaks on ' doctrine', ' technique', ' condition', ' phenomenon', ' defenses', idi'oms' after 'a/the/common'; + pole peaks on the same nouns after a possessive (His practice, Her condition). Probes: 'X is a doctrine/technique/phenomenon/condition' 0.36-0.72, possessive versions 0.02-0.04.",
+ "selection": "random draw"
+}

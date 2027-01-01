@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-134a0848",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N4993+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:13+00:00",
+ "recipe": {
+  "toolchain_commit": "18684f303",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N4993_pos/2027-01-01-lm1909-134a0848.tests.json"
+ },
+ "label": "the degree word that opens a comparison of amount — ' more' in 'there can be more X … than', 'I more than make up for it', also ' too' in 'too high'; 'more' meaning 'additional' and sentences with no comparison stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N4993_pos/2027-01-01-lm1909-134a0848.tests.json",
+   "prereg_commit": "18684f303",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.554,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.25,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.349,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.516,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.295,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.723,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.18,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.241,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.094,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.051,
+     "peak": " she"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.143,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.133,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.035,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.048,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.02,
+     "peak": "Few"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.041,
+     "peak": " that"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.322,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "18684f303",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "comparative 'more' opening a comparison",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: ' more' x11, ' too' x2, plus 'que' / ' that' standing where 'than' belongs. Probes: short sentences were quiet (0.03-0.12); in longer sentences 'can be more salt … than' 0.53, 'I more than make up' 0.32, 'too high' 0.24; 'less … than' 0.03; 'some more soup' 0.03. Weak and context-dependent, so this may fail.",
+ "selection": "random draw"
+}

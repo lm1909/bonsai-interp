@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-6e3bd837",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N5438+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:35:57+00:00",
+ "recipe": {
+  "toolchain_commit": "18684f303",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N5438_pos/2027-01-01-lm1909-6e3bd837.tests.json"
+ },
+ "label": "the conjunction ' and' / ' or' (or list comma) right after ' goods' in economic text, where 'services' or a sister noun is expected ('goods and services', 'goods or products'); ' and' after other nouns stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N5438_pos/2027-01-01-lm1909-6e3bd837.tests.json",
+   "prereg_commit": "18684f303",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.66,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.075,
+     "peak": " or"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.653,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.323,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.163,
+     "peak": " or"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.748,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.087,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.79,
+     "peak": " or"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.097,
+     "peak": " rent"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.12,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.036,
+     "peak": " trucks"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.056,
+     "peak": " rent"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": " or"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.135,
+     "peak": " domestic"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " cross"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.065,
+     "peak": " without"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.704,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "18684f303",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'and/or' after 'goods'",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' and' x18, ',' x4, ' or' x3, nearly all directly after 'goods' ('goods and services', 'goods or services', 'goods, services and labour'). Probes: 'goods and services' 0.63, 'goods, services and' 0.46, 'goods or products' 0.27; 'bread and cheese' 0.06, 'Students and teachers' 0.01, 'The goods were damaged' 0.02.",
+ "selection": "random draw"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-73582449",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N816-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:34:18+00:00",
+ "recipe": {
+  "toolchain_commit": "18684f303",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N816_neg/2027-01-01-lm1909-73582449.tests.json"
+ },
+ "label": "rhetorical appeal to an experience everyone shares: ' all' in 'We all / We've all …' and rhetorical 'who' in 'Who doesn't … / who really wants …'; its output promotes everyone/anyone/universally. Literal 'all' and relative 'who' stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N816_neg/2027-01-01-lm1909-73582449.tests.json",
+   "prereg_commit": "18684f303",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.295,
+     "peak": " all"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.437,
+     "peak": " who"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.474,
+     "peak": " all"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.518,
+     "peak": "'t"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.671,
+     "peak": " all"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.471,
+     "peak": " who"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.707,
+     "peak": " all"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.486,
+     "peak": "'t"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.02,
+     "peak": " them"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.03,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.041,
+     "peak": " rarely"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": " saw"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.054,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.121,
+     "peak": " nuisance"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.48,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "18684f303",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "we-all / who-doesn't appeal",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' all' after We/We've, 'Who'/' who' in rhetorical questions, 'Who among us'; the - pole promotes ' everyone', ' anyone', ' universally'. Probes: 'We've all' 0.23-0.66, 'We all' 0.16-0.42, rhetorical who 0.21-0.55; literal 'all' and relative 'who' 0.00-0.03.",
+ "selection": "random draw"
+}

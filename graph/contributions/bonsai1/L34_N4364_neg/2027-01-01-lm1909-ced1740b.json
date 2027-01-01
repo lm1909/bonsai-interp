@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-ced1740b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N4364-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:34:13+00:00",
+ "recipe": {
+  "toolchain_commit": "18684f303",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N4364_neg/2027-01-01-lm1909-ced1740b.tests.json"
+ },
+ "label": "word-initial fragment (' W', ' Er', ' eff') of a split wipe/erase/eradicate word (Wiping, Eradication, French effacer) when the context makes erasure the expected continuation; its output promotes wiped/erase/delete",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N4364_neg/2027-01-01-lm1909-ced1740b.tests.json",
+   "prereg_commit": "18684f303",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.47,
+     "peak": " W"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.137,
+     "peak": " W"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.452,
+     "peak": " W"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.612,
+     "peak": " Er"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.376,
+     "peak": " Er"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.608,
+     "peak": " eff"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.906,
+     "peak": " eff"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.848,
+     "peak": " eff"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.47,
+     "peak": " W"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.114,
+     "peak": " W"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.098,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.091,
+     "peak": ":"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.025,
+     "peak": " E"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.108,
+     "peak": " tout"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.103,
+     "peak": " à"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.497,
+     "peak": " le"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.883,
+    "median_fire": 0.539,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "18684f303",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "start of an erase word",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' eff'(acer), ' W'(iping), ' Er'(adication), '-de'(struction); the - pole's logit effect promotes ' wiped', ' erase', ' delete'. Probes: ' W' of Wiping after a data-cleaning context 0.72, ' Er'(adication) 0.60, ' eff'(acer) 0.74; whole-token 'delete'/'erase' 0.03; ' W' of Wiltshire 0.11; ' eff'(ectuer) 0.21. 'Eradicating' and 'Wiped' did not fire (0.05, 0.11), so the test uses only Wiping / Eradication / effacer forms.",
+ "selection": "random draw"
+}
