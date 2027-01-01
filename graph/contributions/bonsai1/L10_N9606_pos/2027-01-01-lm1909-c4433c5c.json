@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-c4433c5c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N9606+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:30:08+00:00",
+ "recipe": {
+  "toolchain_commit": "a492e6ba7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N9606_pos/2027-01-01-lm1909-c4433c5c.tests.json"
+ },
+ "label": "getting money one is owed or entitled to from a source: the noun or preposition in 'compensation from', 'claim it back from', 'receive my salary', 'shares in'; the - pole is the paying side (wages paid to, employ)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N9606_pos/2027-01-01-lm1909-c4433c5c.tests.json",
+   "prereg_commit": "a492e6ba7",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.764,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.348,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.52,
+     "peak": " salary"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.284,
+     "peak": " damages"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.287,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.447,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.607,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.428,
+     "peak": " against"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.022,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.043,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.012,
+     "peak": " month"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " widow"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.017,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.037,
+     "peak": " bus"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.143,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": "Several"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.438,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a492e6ba7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "money received / claimed from",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: peaks ' in' ' from' ' on' ' salary' ' against' ' back', all in claim/receive-money contexts. Probes: claim the money back from 0.92, compensation from 0.73, receive my salary 0.53, shares in 0.32; 'get directions from' 0.005, paying wages 0.002.",
+ "selection": "random draw"
+}

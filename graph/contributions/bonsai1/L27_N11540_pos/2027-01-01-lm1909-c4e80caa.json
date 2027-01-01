@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-c4e80caa",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N11540+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:30:34+00:00",
+ "recipe": {
+  "toolchain_commit": "a492e6ba7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N11540_pos/2027-01-01-lm1909-c4e80caa.tests.json"
+ },
+ "label": "the first digit of a threshold value after 'higher than' in a clinical reading (blood pressure higher than 1|60 mm Hg); weak elsewhere; the - pole is the lower side ('below', 'less than', 'as low as')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N11540_pos/2027-01-01-lm1909-c4e80caa.tests.json",
+   "prereg_commit": "a492e6ba7",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.158,
+     "peak": " than"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.353,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.092,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.423,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.107,
+     "peak": " than"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.196,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.368,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.05,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": "g"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": "g"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.024,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " lower"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": "L"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.177,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a492e6ba7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "number after 'higher than'",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: peaks ' ' x11 and digits, in 'greater than 500', 'higher than 110 mm Hg', 'largest range is 6', range ends; output promotes ' descending', ' reverse' and suppresses ' minimum', ' ascending'. Probes were weak: 'higher than 160 mm Hg' 0.31, 'higher than 140' 0.21; 'greater than 500 units' 0.02, 'above 120 km/h' 0.05, 'more than 300' 0.00, 'less than 500' 0.00, ranges 0.07-0.09. An upper-versus-lower distinction is what the two poles and the logit effect suggest, but only the clinical 'higher than' form fired in probes.",
+ "selection": "random draw"
+}

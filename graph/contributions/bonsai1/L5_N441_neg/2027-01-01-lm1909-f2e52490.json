@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-f2e52490",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N441-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:30:05+00:00",
+ "recipe": {
+  "toolchain_commit": "a492e6ba7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N441_neg/2027-01-01-lm1909-f2e52490.tests.json"
+ },
+ "label": "word-internal pieces of a few Czech/Polish words with unusual letter clusters: 'cl' in Vá|cl|av, 'jm' in Se|jm, 'á' in Czech sv|á|tky; ordinary Czech or Polish text is weak",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N441_neg/2027-01-01-lm1909-f2e52490.tests.json",
+   "prereg_commit": "a492e6ba7",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.293,
+     "peak": "cl"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.675,
+     "peak": "cl"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.309,
+     "peak": "jm"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.652,
+     "peak": "jm"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.643,
+     "peak": "cl"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.436,
+     "peak": "jm"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.847,
+     "peak": "cl"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.346,
+     "peak": "jm"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.035,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.095,
+     "peak": "arel"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.048,
+     "peak": " narrow"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.128,
+     "peak": " min"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.144,
+     "peak": "ř"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.068,
+     "peak": " na"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.286,
+     "peak": " cel"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.054,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.539,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a492e6ba7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Vá|cl|av, Se|jm pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card: weak pole (max 3.28), gate-closed leak regime 92%, no single token ('ль', ' 문', 'ём', 'jem', 'cl', 'á'). Probes: Václav 0.87 and 0.57, Sejm 0.30 and 0.52, Czech 'Svátky' 0.57; other Czech 0.13, Polish 0.07, Russian 0.08. A list of words, not a pattern I could find from the card.",
+ "selection": "random draw"
+}

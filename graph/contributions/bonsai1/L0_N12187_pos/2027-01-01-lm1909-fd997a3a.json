@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-fd997a3a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N12187+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:30:38+00:00",
+ "recipe": {
+  "toolchain_commit": "a492e6ba7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N12187_pos/2027-01-01-lm1909-fd997a3a.tests.json"
+ },
+ "label": "the French token ' dont' (relative pronoun 'of which / including'); also ' quelques' and ' loin'; English misspelt 'dont' is quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N12187_pos/2027-01-01-lm1909-fd997a3a.tests.json",
+   "prereg_commit": "a492e6ba7",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.68,
+     "peak": " dont"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.78,
+     "peak": " dont"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.492,
+     "peak": " dont"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.534,
+     "peak": " dont"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.534,
+     "peak": " dont"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.728,
+     "peak": " dont"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.286,
+     "peak": " dont"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.544,
+     "peak": " dont"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.132,
+     "peak": " au"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.099,
+     "peak": "gl"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.105,
+     "peak": " hier"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.092,
+     "peak": " comme"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": "C"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.166,
+     "peak": " Madrid"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.056,
+     "peak": "ad"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.094,
+     "peak": " J"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.539,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a492e6ba7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "French ' dont'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Layer 0, max 0.84; card flags it broad (1.3% of tokens reach 0.1 of max), so French near misses may fire weakly. Card: ' dont' x19, ' loin' x6, ' quelques' x2 of top 32. Probes: ' dont' 0.76, ' quelques' 0.51; a French sentence without them 0.33 (on ' rom' of 'romans') and 0.06; English 'I dont know' 0.06. The - pole is the held token ' est'.",
+ "selection": "random draw"
+}

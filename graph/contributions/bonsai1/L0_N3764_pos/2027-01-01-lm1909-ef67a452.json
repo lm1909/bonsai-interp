@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ef67a452",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N3764+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:30:08+00:00",
+ "recipe": {
+  "toolchain_commit": "a492e6ba7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N3764_pos/2027-01-01-lm1909-ef67a452.tests.json"
+ },
+ "label": "the token ' of' immediately after ' support' ('in support of'); ' support' alone is weak and ' of' after other nouns is quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N3764_pos/2027-01-01-lm1909-ef67a452.tests.json",
+   "prereg_commit": "a492e6ba7",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.513,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.573,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.673,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.556,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.358,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.598,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.648,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.573,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.045,
+     "peak": " nurses"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.067,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.217,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.04,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.122,
+     "peak": " stri"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.053,
+     "peak": " wrote"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.019,
+     "peak": " union"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.087,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.573,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a492e6ba7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' of' after ' support'",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Layer 0, max only 0.33; card flags it broad (4.2% of tokens reach 0.1 of max) and gate-closed regime 80%, so near misses may fire weakly. Card: ' of' x14 (after 'support'), ' support' x5. Probes: 'in support of' 0.50, ' support,' 0.13, 'in front of' 0.05, 'lid of' 0.09.",
+ "selection": "random draw"
+}
