@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-1386ff0a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N6853+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L7/N6853",
+   "pole": "+",
+   "label": "string-transform method token after a value in code: '.replace' above all, also '.lower' / '.upper'",
+   "fire": [
+    "def slug(title):\n    name = title.replace(' ', '-')\n    return name",
+    "for row in rows:\n    key = row.name.lower()\n    seen.add(key)",
+    "label = account_name.replace('_', ' ')\nprint(label)",
+    "def shout(text):\n    return text.upper() + '!'",
+    "for link in links:\n    clean = link.text.replace('\\n', '')\n    out.append(clean)",
+    "if answer.lower() == 'yes':\n    proceed()",
+    "path = filename.replace('.txt', '.csv')\nsave(path)",
+    "header = column.replace('-', '_')\ncols.append(header)"
+   ],
+   "quiet": [
+    "def slug(title):\n    name = title.encode('utf-8')\n    return name",
+    "for row in rows:\n    key = row.name\n    seen.add(key)",
+    "label = accounts.get('owner', '')\nprint(label)",
+    "def total(values):\n    return sum(values) + 1",
+    "for link in links:\n    clean = link.attrs.get('href')\n    out.append(clean)",
+    "if answer.isdigit() and ready:\n    proceed()",
+    "path = os.path.join(folder, 'data.csv')\nsave(path)",
+    "header = columns.pop(0)\ncols.append(header)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": ".replace/.lower method call",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Label from the card only. Near misses are the same code lines with non-string-transform methods (.append, .get, .keys, .close, .items)."
+}

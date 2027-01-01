@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-45b6afb5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N12028+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N12028",
+   "pole": "+",
+   "label": "best guess: the nouns ' input' / ' output' naming a job's or task's data in code (def output(self):, 'in the job input')",
+   "fire": [
+    "class CleanLogs(luigi.Task):\n\n    def output(self):\n        return luigi.LocalTarget('clean.csv')",
+    "errors = {\n    'NO_ID': 'execution id is missing in the job input',\n}",
+    "class Merge(luigi.Task):\n\n    def requires(self):\n        return Split()\n\n    def output(self):\n        return luigi.LocalTarget('merged.txt')",
+    "def check(job):\n    if 'path' not in job:\n        raise ValueError('path is missing in the task input')",
+    "class Report(Task):\n\n    def input(self):\n        return self.requires().output()",
+    "messages = {\n    'EMPTY': 'nothing was found in the step output',\n}",
+    "class Train(luigi.Task):\n\n    def run(self):\n        with self.output().open('w') as f:\n            f.write('done')",
+    "def validate(step):\n    if step.result is None:\n        log.error('no rows were written to the job output')"
+   ],
+   "quiet": [
+    "class CleanLogs(luigi.Task):\n\n    def requires(self):\n        return FetchLogs()",
+    "errors = {\n    'NO_ID': 'execution id is missing in the request header',\n}",
+    "class Merge(luigi.Task):\n\n    def requires(self):\n        return Split()\n\n    def complete(self):\n        return os.path.exists('merged.txt')",
+    "def check(job):\n    if 'path' not in job:\n        raise ValueError('path is missing in the config file')",
+    "class Report(Task):\n\n    def title(self):\n        return self.name.capitalize()",
+    "messages = {\n    'EMPTY': 'nothing was found in the search index',\n}",
+    "class Train(luigi.Task):\n\n    def run(self):\n        with open('model.log', 'w') as f:\n            f.write('done')",
+    "def validate(step):\n    if step.result is None:\n        log.error('no rows were written to the database table')"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "job input/output in code",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Label from the card only; the card shows no single token or clear context (input, it, output, に, set, .s) and the pole is fairly broad (0.9% of tokens above 0.1 of max). A fail is likely and records that this guess does not explain the pole."
+}

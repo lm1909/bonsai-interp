@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-4d1229df",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N10141-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N10141",
+   "pole": "-",
+   "label": "connective right after the head noun in a terse docstring or parameter description in code ('beta: value for …', 'list of collections for …', 'An error occurred;', 'given …')",
+   "fire": [
+    "def smooth(x, alpha=0.5):\n    \"\"\"Smooth the signal.\n\n    Args:\n        alpha: value for the decay used in averaging. Default: 0.5\n    \"\"\"",
+    "def build(layers, scopes=None):\n    \"\"\"Build the network.\n\n    Args:\n        scopes: Optional list of names for all the layers in the model.\n    \"\"\"",
+    "def open_log(path):\n    \"\"\"Open the log file.\n\n    Returns None if an error occurred; the reason is written to stderr.\n    \"\"\"",
+    "def raw_folder(time_id, root):\n    \"\"\"Gives path to the raw data folder for a particular time_id, given location of the root.\n    \"\"\"",
+    "def clip(values, limit):\n    \"\"\"Clip the array.\n\n    Args:\n        limit: threshold for the largest magnitude kept in the output.\n    \"\"\"",
+    "def load(names, cache=None):\n    \"\"\"Load tables.\n\n    Args:\n        cache: Optional dictionary of tables for reuse between calls.\n    \"\"\"",
+    "def scale(img, gamma):\n    \"\"\"Rescale brightness.\n\n    Args:\n        gamma: exponent for the correction applied to each pixel.\n    \"\"\"",
+    "def stop_if(expr, msg=''):\n    \"\"\"Assuming that output has already been produced, stop when expr holds.\n    \"\"\""
+   ],
+   "quiet": [
+    "The shop on the corner offers good value for the money, and the owner is friendly.",
+    "She wrote a long list of names for all the guests who were coming to the wedding.",
+    "The teacher asked whether an error occurred during the exam, and nobody answered.",
+    "The guide gives directions to the old data centre, given that the road is open.",
+    "def clip(values, limit):\n    out = []\n    for v in values:\n        out.append(min(v, limit))\n    return out",
+    "def load(names, cache=None):\n    tables = {}\n    for n in names:\n        tables[n] = read(n)\n    return tables",
+    "def scale(img, gamma):\n    result = img ** gamma\n    return result / result.max()",
+    "def stop_if(expr, msg=''):\n    if expr:\n        print(msg)\n        sys.exit(0)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "docstring 'value for …' link",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Label from the card only. Fire items are multi-line docstrings; near misses are ordinary prose with the same 'value for' / 'list for' wording, and code without a prose description."
+}

@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-566124e1",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N9612-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:32:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N9612",
+   "pole": "-",
+   "label": "Python subscript with a key variable when grouping into a dict: the '[key' / ']' / '].' of d[key] = …, d[key].append(…), d[obj.attr].add(…)",
+   "fire": [
+    "groups = {}\nfor host in hosts:\n    tag = host.tag\n    if tag not in groups:\n        groups[tag] = []\n    groups[tag].append(host.name)",
+    "res = collections.defaultdict(set)\nfor vote in all_votes:\n    res[vote.commit].add(vote.user)\nreturn res",
+    "by_lang = {}\nfor sol in solutions:\n    lang = sol.language\n    if lang in by_lang:\n        by_lang[lang].append(sol)\n    else:\n        by_lang[lang] = [sol]",
+    "actors_by_id = {}\nfor actor in actors:\n    actors_by_id[int(actor.get_id())] = actor",
+    "counts = {}\nfor word in words:\n    key = word.lower()\n    counts[key] = counts.get(key, 0) + 1",
+    "index = collections.defaultdict(list)\nfor page in pages:\n    for term in page.terms:\n        index[term].append(page.url)",
+    "owners = {}\nfor pet in pets:\n    owners[pet.owner_id] = pet.name",
+    "buckets = {}\nfor item in items:\n    size = item.size\n    if size not in buckets:\n        buckets[size] = set()\n    buckets[size].add(item)"
+   ],
+   "quiet": [
+    "names = []\nfor host in hosts:\n    tag = host.tag\n    if tag is not None:\n        names.append(host.name)",
+    "users = set()\nfor vote in all_votes:\n    users.add(vote.user)\nreturn users",
+    "found = []\nfor sol in solutions:\n    lang = sol.language\n    if lang == 'python':\n        found.append(sol)\n    else:\n        skipped += 1",
+    "total = 0\nfor actor in actors:\n    total += int(actor.get_id())",
+    "longest = ''\nfor word in words:\n    key = word.lower()\n    if len(key) > len(longest):\n        longest = key",
+    "urls = []\nfor page in pages:\n    for term in page.terms:\n        urls.append(page.url)",
+    "for pet in pets:\n    print(pet.owner_id, pet.name)",
+    "largest = None\nfor item in items:\n    size = item.size\n    if largest is None or size > largest:\n        largest = size"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "dict[key] grouping subscript",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Label from the card only. Fire items are multi-line grouping loops; near misses are similar loops that collect into lists, sets or attributes without a keyed subscript."
+}
