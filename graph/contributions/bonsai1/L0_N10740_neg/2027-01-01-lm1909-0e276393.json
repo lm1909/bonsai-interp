@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0e276393",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N10740-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:13:57+00:00",
+ "recipe": {
+  "toolchain_commit": "fdcde9f75",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N10740_neg/2027-01-01-lm1909-0e276393.tests.json"
+ },
+ "label": "the tokens ' vascular' and ' Research' (layer-0 token detector; a weak, broad pole)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N10740_neg/2027-01-01-lm1909-0e276393.tests.json",
+   "prereg_commit": "fdcde9f75",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.181,
+     "peak": " vascular"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.295,
+     "peak": " degree"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.218,
+     "peak": " vascular"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.171,
+     "peak": " microscope"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.27,
+     "peak": " vascular"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.383,
+     "peak": " now"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.549,
+     "peak": " vascular"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.262,
+     "peak": " Research"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.093,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.247,
+     "peak": " degree"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.109,
+     "peak": "oking"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.131,
+     "peak": " paid"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.21,
+     "peak": " kidney"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.383,
+     "peak": " now"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.133,
+     "peak": "ants"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.108,
+     "peak": " returned"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.82,
+    "median_fire": 0.266,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fdcde9f75",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' vascular' / ' Research'",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card flags: broad (6.4% of tokens reach 0.1 of max) and gate-closed regime dominates (leak 90%); max is only 0.25. Probes: ' vascular' 0.25-0.35, ' Research' 0.24-0.28, control sentence 0.09. The top examples also include Arabic 'ة' and German 'en', which this test does not cover.",
+ "selection": "random draw"
+}

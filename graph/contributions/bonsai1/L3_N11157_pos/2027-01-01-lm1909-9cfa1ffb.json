@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9cfa1ffb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N11157+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:13:20+00:00",
+ "recipe": {
+  "toolchain_commit": "fdcde9f75",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N11157_pos/2027-01-01-lm1909-9cfa1ffb.tests.json"
+ },
+ "label": "the word-start piece ' wh' of a wh- verb or noun that is split by the tokenizer (whack, whine, whisk, whimper)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N11157_pos/2027-01-01-lm1909-9cfa1ffb.tests.json",
+   "prereg_commit": "fdcde9f75",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.469,
+     "peak": " wh"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.456,
+     "peak": " wh"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.139,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.045,
+     "peak": " night"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.54,
+     "peak": " wh"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.523,
+     "peak": " wh"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.448,
+     "peak": " wh"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.635,
+     "peak": " wh"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.1,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.05,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.097,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.045,
+     "peak": " night"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.104,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.065,
+     "peak": " about"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.069,
+     "peak": " drove"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.168,
+     "peak": " gr"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.867,
+    "median_fire": 0.463,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fdcde9f75",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' wh' word-start piece",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card flags the pole broad (3.6% of tokens reach 0.1 of max). Probes: ' wh' of whack 0.37, of whines 0.53; ' of' after 'pH range' also fired 0.70, so the ' wh' piece is only part of the pole.",
+ "selection": "random draw"
+}
