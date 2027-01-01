@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-ef8e161a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N2319-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:37:07+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N2319",
+   "pole": "-",
+   "label": "dense early-layer unit; best guess at its strongest tokens: the space token ' ' between '=' / '==' and a number in program code (maximum = | 2**64, if r == | 0:)",
+   "fire": [
+    "def reset(self):\n    self.count = 0\n    self.retries = 3\n    if self.mode == 1:\n        self.limit = 2**16 - 1\n",
+    "for row in table:\n    if row.status == 0:\n        continue\n    width = 80\n    height = 24\n",
+    "class Reader:\n    maximum = 2**32 - 1\n    minimum = 0\n    step = 4\n",
+    "while attempts < 5:\n    checksum = 0\n    offset = 16\n    if len(buf) == 0:\n        break\n",
+    "def test_default(self):\n    mock_user.id.return_value = 1\n    result = 42\n    assert result == 42\n",
+    "if len(args) == 2:\n    port = 8080\n    timeout = 30\nelse:\n    port = 443\n",
+    "total = 0\nfor n in values:\n    if n % 2 == 0:\n        total = 100\n",
+    "def area(self):\n    scale = 10\n    border = 2\n    return self.w == 0 or self.h == 0\n"
+   ],
+   "quiet": [
+    "def reset(self):\n    self.count = None\n    self.retries = default\n    if self.mode == other:\n        self.limit = upper\n",
+    "for row in table:\n    if row.status == done:\n        continue\n    width = cols\n    height = rows\n",
+    "class Reader:\n    maximum = MAX_VALUE\n    minimum = None\n    step = size\n",
+    "while attempts < limit:\n    checksum = seed\n    offset = base\n    if len(buf) == empty:\n        break\n",
+    "def test_default(self):\n    mock_user.id.return_value = uid\n    result = answer\n    assert result == answer\n",
+    "if len(args) == expected:\n    port = http_port\n    timeout = slow\nelse:\n    port = tls_port\n",
+    "total = start\nfor n in values:\n    if n % k == r:\n        total = cap\n",
+    "def area(self):\n    scale = factor\n    border = margin\n    return self.w == nil or self.h == nil\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense: ' ' before a number after =",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card FLAG broad: 6.7% of tokens reach 0.1 of max, max only 0.33, 94% leak regime; all 32 top examples peak on ' ' before a digit after = or == in Python. Probes of such code reached only 0.07-0.09 of max, the same as code without numbers, so the test is expected to fail; it records the density."
+}
