@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-02-lm1909-a66e4100",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N6217-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:40:54+00:00",
+ "recipe": {
+  "toolchain_commit": "9f8444dba",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N6217_neg/2027-01-02-lm1909-a66e4100.tests.json"
+ },
+ "label": "Starts another hands-on instruction in a sequence of imperative steps, often on the verb after the previous step ends.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N6217_neg/2027-01-02-lm1909-a66e4100.tests.json",
+   "prereg_commit": "9f8444dba",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.514,
+     "peak": " Arrange"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.703,
+     "peak": " Help"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.643,
+     "peak": " Place"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.527,
+     "peak": " Repeat"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.631,
+     "peak": " Repeat"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.308,
+     "peak": " Beat"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.738,
+     "peak": " Make"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.602,
+     "peak": "oss"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.195,
+     "peak": " seasons"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.04,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.053,
+     "peak": " chef"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.047,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.056,
+     "peak": " puts"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.051,
+     "peak": " wh"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.038,
+     "peak": " felt"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.14,
+     "peak": " seasons"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.617,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9f8444dba",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Next hands-on instruction",
+ "unit_kind": "contextual",
+ "confidence": 0.83,
+ "notes": "Longer procedural sequences fired more reliably in probes. Matched descriptions keep the same actions and their order but switch to indicative verbs.",
+ "selection": "random draw"
+}

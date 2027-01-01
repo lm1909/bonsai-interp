@@ -1,0 +1,165 @@
+{
+ "id": "2027-01-02-lm1909-bd83d987",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N11072+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:41:20+00:00",
+ "recipe": {
+  "toolchain_commit": "9f8444dba",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N11072_pos/2027-01-02-lm1909-bd83d987.tests.json"
+ },
+ "label": "Responds to individual solid Unicode bullet and pointer tokens such as ◆, ❖, • and ► used as line markers.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N11072_pos/2027-01-02-lm1909-bd83d987.tests.json",
+   "prereg_commit": "9f8444dba",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.71,
+     "peak": "◆"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.78,
+     "peak": "❖"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.497,
+     "peak": "•"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.59,
+     "peak": "►"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.55,
+     "peak": "★"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.6,
+     "peak": "▲"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.354,
+     "peak": "▶"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.891,
+     "peak": "◄"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.073,
+     "peak": "Gallery"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.037,
+     "peak": "*"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.035,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.097,
+     "peak": " Travel"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.046,
+     "peak": "*"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.048,
+     "peak": "Market"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.074,
+     "peak": ">"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.048,
+     "peak": "<"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.595,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9f8444dba",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Unicode bullets and pointers",
+ "unit_kind": "lexical",
+ "confidence": 0.86,
+ "notes": "Broad echo pole, with 4.6% of tokens reaching 0.1 of max. The test isolates one family of single-token glyphs against ASCII markers. Dashes and curly punctuation on the card suggest separate sources of activation.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   "◆",
+   "❖",
+   "•",
+   "►",
+   "★",
+   "▲",
+   "▶",
+   "◄"
+  ]
+ }
+}

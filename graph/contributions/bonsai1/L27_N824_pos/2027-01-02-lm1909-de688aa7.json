@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-02-lm1909-de688aa7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N824+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:40:51+00:00",
+ "recipe": {
+  "toolchain_commit": "9f8444dba",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N824_pos/2027-01-02-lm1909-de688aa7.tests.json"
+ },
+ "label": "Responds when prose spells out how to calculate a quantity, especially a sequence of arithmetic operations or a formula involving division.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N824_pos/2027-01-02-lm1909-de688aa7.tests.json",
+   "prereg_commit": "9f8444dba",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.731,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.424,
+     "peak": " divided"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.552,
+     "peak": " divide"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.455,
+     "peak": " dividing"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.66,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.469,
+     "peak": " divided"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.875,
+     "peak": " subtract"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.521,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": " hourly"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.05,
+     "peak": " total"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.022,
+     "peak": " d"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.056,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.02,
+     "peak": " h"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.141,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.183,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.057,
+     "peak": " hour"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.536,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9f8444dba",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Arithmetic operations in prose",
+ "unit_kind": "contextual",
+ "confidence": 0.87,
+ "notes": "The output promotes operation words. The opposite pole shows symbolic expressions. Controls keep the quantities and sometimes give the same rule as an equation.",
+ "selection": "random draw"
+}

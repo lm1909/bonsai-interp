@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-02-lm1909-f779f6ed",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N11529+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:41:06+00:00",
+ "recipe": {
+  "toolchain_commit": "9f8444dba",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N11529_pos/2027-01-02-lm1909-f779f6ed.tests.json"
+ },
+ "label": "Anticipates dose in a treatment description, especially at the modifier or the start of the hyphenated compounds high-dose and low-dose.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N11529_pos/2027-01-02-lm1909-f779f6ed.tests.json",
+   "prereg_commit": "9f8444dba",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.24,
+     "peak": "-d"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.248,
+     "peak": "-d"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.188,
+     "peak": "-d"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.513,
+     "peak": "-d"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.148,
+     "peak": "-d"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.176,
+     "peak": "-d"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.131,
+     "peak": "-d"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.643,
+     "peak": "-d"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.11,
+     "peak": " high"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.098,
+     "peak": " low"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.105,
+     "peak": " high"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.172,
+     "peak": " low"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " high"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.128,
+     "peak": " low"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.101,
+     "peak": " high"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.214,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9f8444dba",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "High-dose and low-dose treatments",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Probes favored hyphenated dose modifiers over the isolated noun. Controls put high and low in other modifiers in the same clinical reporting style.",
+ "selection": "random draw"
+}

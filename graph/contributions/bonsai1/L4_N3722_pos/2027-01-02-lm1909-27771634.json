@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-02-lm1909-27771634",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N3722+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:40:21+00:00",
+ "recipe": {
+  "toolchain_commit": "9f8444dba",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N3722_pos/2027-01-02-lm1909-27771634.tests.json"
+ },
+ "label": "Responds to the spelling stigma, including the pieces igm and igmat in longer words like stigmata and astigmatism.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N3722_pos/2027-01-02-lm1909-27771634.tests.json",
+   "prereg_commit": "9f8444dba",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.68,
+     "peak": " stigma"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.499,
+     "peak": " stigma"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.049,
+     "peak": "igm"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.626,
+     "peak": "igmat"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.581,
+     "peak": "igmat"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.805,
+     "peak": "igma"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.745,
+     "peak": "igmat"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.591,
+     "peak": " stigma"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.036,
+     "peak": "il"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.0,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": "s"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.0,
+     "peak": " papers"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.0,
+     "peak": " closing"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.001,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.0,
+     "peak": " shows"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.653,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9f8444dba",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "The spelling stigma",
+ "unit_kind": "lexical",
+ "confidence": 0.96,
+ "notes": "Tokenization checked. Coverage counts the peak tokens themselves, so a split piece in an unrelated word could count too. Stencils and Stiglitz also activated in probes. This test isolates the stigma spelling across senses.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " stigma",
+   "igm",
+   "igmat",
+   "igma"
+  ]
+ }
+}
