@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-9d059401",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N6128+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:58:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L28/N6128",
+   "pole": "+",
+   "label": "Python boilerplate slot: the token right before a conventional special name (the '.' of '@abc.' before abstractmethod, 'def' of a wrapper under @functools.wraps, '.__' / 'def' before a dunder, ' :' before Sphinx members)",
+   "fire": [
+    "class Storage(abc.ABC):\n    @abc.abstractmethod\n    def read(self, key):\n        raise NotImplementedError\n",
+    "def retry(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper\n",
+    ".. autoclass:: TrajectoryWriter\n   :members:\n   :inherited-members:\n",
+    "class Plugin(abc.ABC):\n    @abc.abstractproperty\n    def name(self):\n        pass\n\n    @abc.abstractmethod\n    def run(self):\n        pass\n",
+    "class Money:\n    def __init__(self, cents):\n        self.cents = cents\n\n    def __eq__(self, other):\n        return self.cents == other.cents\n",
+    "def logged(func):\n    @functools.wraps(func)\n    def inner(*args, **kwargs):\n        print(func.__name__)\n        return func(*args, **kwargs)\n    return inner\n",
+    "        self.window.connect('destroy', self.__on_destroy)\n        self.entry.connect('changed', self.__on_changed)\n",
+    ".. automodule:: toolkit.readers\n   :members:\n   :show-inheritance:\n"
+   ],
+   "quiet": [
+    "rows = []\nfor line in lines:\n    parts = line.split(',')\n    rows.append(parts)\nprint(len(rows))\n",
+    "def area(width, height):\n    result = width * height\n    return result\n",
+    "Readers\n=======\n\nThe toolkit reads trajectory files line by line and skips comments.\n",
+    "count = 0\nwhile count < 10:\n    count = count + 1\n    print(count)\n",
+    "def total_cents(prices):\n    cents = 0\n    for price in prices:\n        cents = cents + price\n    return cents\n",
+    "names = ['ann', 'bob']\nfor name in names:\n    greeting = 'hello ' + name\n    print(greeting)\n",
+    "        window.show()\n        entry.set_text('ready')\n        entry.grab_focus()\n",
+    "Installation\n------------\n\nCopy the folder to your project and run the setup script.\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before a Python special name",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Probes: '@abc.abstractmethod' 0.80, ':members:' 0.49, 'def wrapper' under @functools.wraps 0.48, \"connect('clicked', self.__on_click)\" 0.45, 'def __repr__' 0.26; plain loop code 0.01."
+}

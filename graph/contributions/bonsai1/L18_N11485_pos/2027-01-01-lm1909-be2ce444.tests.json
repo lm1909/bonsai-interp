@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-be2ce444",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N11485+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:58:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N11485",
+   "pole": "+",
+   "label": "code that checks a number against numeric bounds: the literal or operator inside a chained range comparison such as 0.0 < x < 1.0",
+   "fire": [
+    "def set_alpha(alpha):\n    if not (isinstance(alpha, float) and 0.0 < alpha < 1.0):\n        raise ValueError('alpha')\n",
+    "    ratio = params.ratio\n    if not (0.0 < ratio < 1.0):\n        raise ValueError('ratio out of range')\n",
+    "def validate(prob):\n    assert 0.0 <= prob <= 1.0, 'probability expected'\n    return prob\n",
+    "    damping = cfg.damping\n    if not (isinstance(damping, float) and 0.0 < damping < 1.0):\n        raise RuntimeError('bad damping')\n",
+    "    if 0.0 < threshold < 1.0:\n        mask = scores > threshold\n",
+    "def check_fraction(frac):\n    if not 0.0 < frac < 1.0:\n        raise ValueError(frac)\n",
+    "    momentum = opts.momentum\n    assert isinstance(momentum, float) and 0.0 <= momentum < 1.0\n",
+    "    if not (0.0 < dropout < 1.0):\n        raise ValueError('dropout must be a fraction')\n"
+   ],
+   "quiet": [
+    "def set_alpha(alpha):\n    if not isinstance(alpha, float):\n        raise ValueError('alpha')\n",
+    "    ratio = params.ratio\n    if ratio is None:\n        raise ValueError('ratio missing')\n",
+    "def validate(prob):\n    assert prob is not None, 'probability expected'\n    return prob\n",
+    "    damping = cfg.damping\n    if not hasattr(cfg, 'damping'):\n        raise RuntimeError('bad damping')\n",
+    "    if threshold == 'auto':\n        mask = scores.astype(bool)\n",
+    "def check_fraction(frac):\n    if frac in seen:\n        raise ValueError(frac)\n",
+    "    momentum = opts.momentum\n    assert isinstance(momentum, float) and momentum == expected\n",
+    "    if not dropout:\n        raise ValueError('dropout must be given')\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "numeric range-bound check",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Probes: 'if not (0.0 < rate < 1.0)' 0.27; single comparisons '> 0' and '< 0' 0.02-0.03; 'max(0.5, width)' 0.13; prose 'between zero and one' 0.20. Only the chained range check reached the bar, so the fire items are all chained checks; the median may sit close to 0.20."
+}

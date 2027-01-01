@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b50b27f0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N8632-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:58:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N8632",
+   "pole": "-",
+   "label": "code: the slot just before a speed/caching/efficiency choice (' use' of use_cache, \"algorithm='\" before a fast solver, 'optimize with' in a TODO); the pole's output promotes cache / efficient / fast",
+   "fire": [
+    "        logits = decoder(\n            hidden_states,\n            attention_mask=attention_mask,\n            use_cache=False,\n        )\n",
+    "pca = PCA(n_components=20, svd_solver='randomized', random_state=0)\n",
+    "def lookup(term):\n    # TODO: optimize with a hash map\n    for entry in entries:\n        if entry.term == term:\n            return entry\n",
+    "    def forward(self, input_ids, past_key_values=None, use_cache=None):\n        return self.layers(input_ids)\n",
+    "svd = TruncatedSVD(n_components=300, algorithm='randomized', n_iter=7)\n",
+    "def count_pairs(values):\n    # TODO: make this faster with a sorted index\n    return sum(1 for a in values for b in values if a < b)\n",
+    "        generated = model.generate(\n            prompt_ids,\n            max_length=64,\n            use_cache=True,\n        )\n",
+    "def is_prime(n):\n    # FIXME: slow, speed up with a sieve\n    return all(n % d for d in range(2, n))\n"
+   ],
+   "quiet": [
+    "        logits = decoder(\n            hidden_states,\n            labels=labels,\n            return_dict=True,\n        )\n",
+    "pca = PCA(n_components=20, random_state=0)\n",
+    "def lookup(term):\n    # NOTE: entries come from the glossary file\n    for entry in entries:\n        if entry.term == term:\n            return entry\n",
+    "    def forward(self, input_ids, labels=None, return_dict=None):\n        return self.layers(input_ids)\n",
+    "title = Label(text='welcome', color='blue', size=12)\n",
+    "def count_pairs(values):\n    # NOTE: values are assumed to be integers\n    return sum(1 for a in values for b in values if a < b)\n",
+    "        generated = model.generate(\n            prompt_ids,\n            max_length=64,\n            num_beams=4,\n        )\n",
+    "def is_prime(n):\n    # see the unit tests for examples\n    return all(n % d for d in range(2, n))\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "slot before an efficiency option",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Probes: use_cache=True 0.42, \"algorithm='randomized'\" 1.19, '# TODO: speed this up with' 0.61; use_proxy=True 0.15; prose 'We use a hammer' 0.03; other kwargs 0.04."
+}
