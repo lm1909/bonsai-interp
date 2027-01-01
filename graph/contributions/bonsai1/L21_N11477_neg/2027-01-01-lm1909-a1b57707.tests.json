@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-a1b57707",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N11477-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:40:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N11477",
+   "pole": "-",
+   "label": "the point where an exception to a general statement is introduced: 'every/all …, ⟦except⟧ …', 'almost every …, ⟦but⟧ …'; a side trigger is '= True' in Python code",
+   "fire": [
+    "Every seat in the theatre was taken, except two in the very last row.",
+    "Nearly every shop on the street closes at six, but the bakery stays open late.",
+    "The museum is open all year, except 4 days: three at Christmas and one in spring.",
+    "All of my cousins live nearby, except the youngest, who moved abroad.",
+    "Almost all mammals give birth to live young, but the platypus lays eggs.",
+    "He has won every race this season, except 1: the opener in March.",
+    "All the windows were locked, except the small one above the sink.",
+    "Virtually every member voted yes, but two senators refused."
+   ],
+   "quiet": [
+    "Every seat in the theatre was taken, and people stood in the very last row.",
+    "Several shops on the street close at six, and the bakery closes then too.",
+    "The museum is open all year, including the days around Christmas and spring.",
+    "All of my cousins live nearby, and the youngest lives next door.",
+    "Some mammals are small, and some of them live in trees.",
+    "He has won a race this season, namely the opener in March.",
+    "A few windows were open, and the small one above the sink was too.",
+    "Two senators voted yes, and two others refused."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "exception to a rule",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks on ' True' x7, ' but' x3, ' to', ' might'; the pole's output promotes ' sometimes', ' exceptions', ' occasionally', ' exception'. Probes: 'All …, except the one' 0.50, 'every summer, except 3:' 0.42, 'every year … except 2:' 0.55, 'Almost every bird …, but' 0.56, 'is_saved = True' inside a function 0.50; 'Nearly all …, but a few' 0.24, 'with one exception:' 0.25, 'every day … without fail' 0.22, 'Some …, and a few' 0.02, '= False' 0.05. The code trigger is not tested here."
+}

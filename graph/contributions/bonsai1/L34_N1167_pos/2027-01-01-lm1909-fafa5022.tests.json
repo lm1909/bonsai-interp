@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-fafa5022",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N1167+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:40:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N1167",
+   "pole": "+",
+   "label": "a word-initial fragment ending in 'm' where the tokenizer splits the word after it (Ered ' M'|ithrin, ' m'|ère, ' rem'|ade, '(m'|other, генерал-'м'|айора); whole-word tokens such as ' mother' or ' made' stay quiet",
+   "fire": [
+    "The elves sailed from the harbour of Mithlond long ago.",
+    "Elle a téléphoné à sa mère avant de partir.",
+    "The old quilts were washed, mended, remade and given away.",
+    "The form stores 'parent' : show(parent), 'mother' : show(mother) for every child.",
+    "Ему присвоили звание генерал-майора после войны.",
+    "Ma grand-mère habite près de la mer.",
+    "The dwarves marched east past Ered Mithrin toward the Iron Hills.",
+    "The villagers call the ridge Emyn Muil and the lake Mithrim."
+   ],
+   "quiet": [
+    "The elves sailed from the harbour of Lindon long ago.",
+    "Elle a téléphoné à sa sœur avant de partir.",
+    "The old quilts were washed, mended, resewn and given away.",
+    "The form stores 'parent' : show(parent), 'sister' : show(sister) for every child.",
+    "Ему присвоили звание генерал-лейтенанта после войны.",
+    "Ma grand-tante habite près de la plage.",
+    "My mother made more meals for the family in March.",
+    "The villagers call the ridge Emyn Beraid and the lake Nenuial."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split word-start ending in m",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: peaks on 'M' x6, ' F' x5, ' M' x4, 'term', 'м'; the - pole is the same letter starting Russian words (м|озга, м|агнитно). Probes: Ered M|ithrin 0.74, (m|other 1.04, m|ère 0.74, rem|ade 1.01, генерал-м|айора 0.79; ' mother'/' father' as whole tokens 0.00, L|ithrin 0.02, père/frère 0.05, (brother/(sister 0.02, resold/rebuilt 0.00, F|ithrin 0.04, ' made'/' meal' 0.00. The fire sentences are new words, so whether each one is split after the m was not checked (no scoring before registration)."
+}

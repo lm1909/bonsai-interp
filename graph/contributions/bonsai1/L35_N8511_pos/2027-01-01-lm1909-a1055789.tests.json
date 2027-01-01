@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-a1055789",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N8511+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:40:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N8511",
+   "pole": "+",
+   "label": "Korean text: the first token of a Hangul word that the tokenizer splits mid-syllable, strongest at the start of loanwords and names (콘서트, 콘텐츠, 콘리, 애플)",
+   "fire": [
+    "주말에 가족과 함께 콘서트홀에서 공연을 봤습니다.",
+    "이 회사는 모바일 콘텐츠를 만드는 일을 합니다.",
+    "경찰은 어제 콘리를 공항 근처에서 체포했습니다.",
+    "애플의 새 제품은 다음 달에 출시됩니다.",
+    "그녀는 하얀 블라우스와 검은 치마를 샀습니다.",
+    "아이들은 편의점에서 아이스크림 콘을 하나씩 골랐습니다.",
+    "학생들은 온라인 콘텐츠로 영어를 공부합니다.",
+    "우리는 여름마다 야외 콘서트에 갑니다."
+   ],
+   "quiet": [
+    "서울은 한국의 수도이고 사람이 많습니다.",
+    "그는 어제 책을 읽고 일찍 잤습니다.",
+    "우리 집은 학교에서 멀지 않습니다.",
+    "週末に家族と一緒にコンサートホールで公演を見ました。",
+    "この会社はモバイルコンテンツを作っています。",
+    "周末我和家人一起在音乐厅看了演出。",
+    "The children each picked an ice cream cone at the shop.",
+    "Students study English with online content."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split Hangul loanword start",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: one incomplete-byte token dominates the top 32, all in Korean, mostly loanword or name starts. Probes: 콘서트 0.66, 콘텐츠 0.64, 블라우스 0.29; native Korean sentences 0.00-0.26; Japanese, Chinese and English versions 0.00. Three near misses are native Korean on purpose, so the test separates the loanword start from Korean in general."
+}
