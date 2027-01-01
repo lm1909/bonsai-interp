@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7f2314a3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N9429+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:41:18+00:00",
+ "recipe": {
+  "toolchain_commit": "84bacc155",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N9429_pos/2027-01-01-lm1909-7f2314a3.tests.json"
+ },
+ "label": "the second element of a 'hot' compound or brand name, right after Hot/hot (Hotwire, hot-plates, Hot Dogs, hot-melt)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N9429_pos/2027-01-01-lm1909-7f2314a3.tests.json",
+   "prereg_commit": "84bacc155",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.787,
+     "peak": "wire"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.134,
+     "peak": "plate"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.366,
+     "peak": " Dogs"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.207,
+     "peak": "elt"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.345,
+     "peak": " Brown"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.153,
+     "peak": "rod"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.298,
+     "peak": " Wheels"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.013,
+     "peak": " everyone"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.015,
+     "peak": " pay"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.678,
+     "peak": " plate"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.029,
+     "peak": " stand"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.03,
+     "peak": " weather"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": " spent"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " son"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " everyone"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.82,
+    "median_fire": 0.322,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "84bacc155",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "X in 'hot-X' compounds",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "A probe of 'cold plates' scored 0.60, so the noun may matter more than 'hot'; two near misses test that.",
+ "selection": "random draw"
+}

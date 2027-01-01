@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2b7371e1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N6118-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:42:04+00:00",
+ "recipe": {
+  "toolchain_commit": "84bacc155",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N6118_neg/2027-01-01-lm1909-2b7371e1.tests.json"
+ },
+ "label": "compact run-together field text: dimension abbreviations such as (WxDxH) and a field label jammed against its value or the next item with no separator",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N6118_neg/2027-01-01-lm1909-2b7371e1.tests.json",
+   "prereg_commit": "84bacc155",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.359,
+     "peak": "x"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.059,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.163,
+     "peak": "x"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.137,
+     "peak": "x"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.305,
+     "peak": "x"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.222,
+     "peak": "x"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.234,
+     "peak": "x"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.235,
+     "peak": "x"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.022,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.02,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": "),"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.032,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.022,
+     "peak": " matching"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.028,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.228,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "84bacc155",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "jammed fields / WxDxH",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card examples are mixed (top example is an outlier at 51 vs 29 for the rest); only the 'x' of WxDxH fired in probes (0.40), a field label jammed against its value did not (0.03). Low confidence.",
+ "selection": "random draw"
+}
