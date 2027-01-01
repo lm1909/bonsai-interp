@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-40539c77",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N7290+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:17:55+00:00",
+ "recipe": {
+  "toolchain_commit": "dbfb7f404",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N7290_pos/2027-01-01-lm1909-40539c77.tests.json"
+ },
+ "label": "an -ing / -ization noun naming an industrial or technical operation (riveting, oiling, fertilization, trade painting), not leisure or progressive -ing; the - pole takes the -ing modifier of a product noun (potting soil, masking tape)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N7290_pos/2027-01-01-lm1909-40539c77.tests.json",
+   "prereg_commit": "dbfb7f404",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.603,
+     "peak": "eting"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.477,
+     "peak": "eting"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.73,
+     "peak": "ing"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.679,
+     "peak": "ing"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.342,
+     "peak": "ization"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.43,
+     "peak": "ization"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.517,
+     "peak": " painting"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.378,
+     "peak": " painting"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.015,
+     "peak": " while"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.031,
+     "peak": " smiling"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.033,
+     "peak": " compressor"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.031,
+     "peak": " grazing"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.086,
+     "peak": " painting"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " sailing"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.497,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dbfb7f404",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "technical-operation -ing noun",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Probe: riveting 0.52, fertilization 0.47, oiling system 0.44, spray painting 0.31, but machining 0.09 and radio broadcasting 0.12; leisure/progressive painting 0.05-0.13. The label is a pattern over a few word families and may be narrower than stated.",
+ "selection": "random draw"
+}

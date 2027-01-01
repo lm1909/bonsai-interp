@@ -1,0 +1,158 @@
+{
+ "id": "2027-01-01-lm1909-6a30ec2f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N4445-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:18:24+00:00",
+ "recipe": {
+  "toolchain_commit": "dbfb7f404",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N4445_neg/2027-01-01-lm1909-6a30ec2f.tests.json"
+ },
+ "label": "' just' after the verb, as a degree word meaning exactly/quite (works just fine, turned out just right, just so, just for you); pre-verbal 'just' (= recently, merely) stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N4445_neg/2027-01-01-lm1909-6a30ec2f.tests.json",
+   "prereg_commit": "dbfb7f404",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.7,
+     "peak": " just"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.609,
+     "peak": " just"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.307,
+     "peak": " just"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.452,
+     "peak": " just"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.303,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.215,
+     "peak": " just"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.547,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.315,
+     "peak": " just"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.042,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.028,
+     "peak": " just"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.027,
+     "peak": " just"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.057,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.04,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.071,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.018,
+     "peak": " just"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.384,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dbfb7f404",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "post-verbal ' just'",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' just' is 31 of the top 32, all after the verb. Probe: fit just fine 0.58, just right 0.36, just for you 0.33; 'I just came back' 0.02, adjective 'just' 0.01. Five near misses keep the token ' just' in pre-verbal position. The declared trigger word measures the token, which is wider than the label.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "just"
+  ]
+ }
+}

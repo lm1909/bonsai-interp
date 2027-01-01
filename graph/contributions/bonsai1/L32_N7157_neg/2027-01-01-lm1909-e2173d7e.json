@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e2173d7e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N7157-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:17:48+00:00",
+ "recipe": {
+  "toolchain_commit": "dbfb7f404",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N7157_neg/2027-01-01-lm1909-e2173d7e.tests.json"
+ },
+ "label": "the word just before an expected 'critical'/'criticism' (was highly|sharply ▸ critical; scharfe ▸ Kritik); the output direction writes ' critical'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N7157_neg/2027-01-01-lm1909-e2173d7e.tests.json",
+   "prereg_commit": "dbfb7f404",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.296,
+     "peak": " highly"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.679,
+     "peak": " sharply"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.663,
+     "peak": "ly"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.395,
+     "peak": " fiercely"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.347,
+     "peak": " strongly"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.229,
+     "peak": " highly"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.552,
+     "peak": " K"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.795,
+     "peak": " sharply"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.115,
+     "peak": " fully"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.199,
+     "peak": " mostly"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.061,
+     "peak": " been"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.088,
+     "peak": " leader"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.082,
+     "peak": " widely"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.033,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": "chaft"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.203,
+     "peak": " been"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.474,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "dbfb7f404",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before 'critical'",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Probe: 'highly' 0.50, 'sharply' 0.61, 'scharfe K' 0.71; but 'openly proud' 0.31 and 'deeply impressed' 0.19, so evaluative adverbs leak. Near misses keep the adverb slot with a non-critical continuation.",
+ "selection": "random draw"
+}
