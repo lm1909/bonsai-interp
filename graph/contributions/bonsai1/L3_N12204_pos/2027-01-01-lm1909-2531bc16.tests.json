@@ -1,0 +1,54 @@
+{
+ "contribution": "2027-01-01-lm1909-2531bc16",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N12204+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:49:01+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N12204",
+   "pole": "+",
+   "label": "a small token set: ' Chain' (as in Supply Chain), '_all' (find_all) and '.uk' (co.uk); no shared meaning found",
+   "fire": [
+    "He spent ten years in Supply Chain planning for a retailer.",
+    "The script calls re.find_all on every line of the file.",
+    "You can read the story at news.co.uk this evening.",
+    "Her degree is in Logistics and Supply Chain Management.",
+    "Then page.select_all returns each matching row.",
+    "Tickets are sold through rail.co.uk and at the station.",
+    "The firm hired a new Value Chain analyst in March.",
+    "Call db.fetch_all to load the whole table at once."
+   ],
+   "quiet": [
+    "He spent ten years in store planning for a retailer.",
+    "The script calls a parser on every line of the file.",
+    "You can read the story in the paper this evening.",
+    "Her degree is in Logistics and Transport Management.",
+    "Then the page returns each matching row.",
+    "Tickets are sold through agents and at the station.",
+    "The firm hired a new pricing analyst in March.",
+    "Call the helper to load the whole table at once."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' Chain' / '_all' / '.uk' tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card flags: broad and gate-closed (echo regime 100%), max only 0.20; the - pole of this unit is dense (83%). Peak tokens: 'ив' x4, ' Chain' x2, '_all' x2, 'ção' x2, 'sw' x2 and more, so these three tokens are only part of the pole. Probes: '_all' 0.88, ' Chain' 0.84, '.uk' 0.48, Portuguese 'ação' 0.37; plain sentences slightly negative. A list, not a distinction: coverage should be low.",
+ "trigger": {
+  "tokens": [
+   " Chain",
+   "_all",
+   ".uk"
+  ]
+ }
+}

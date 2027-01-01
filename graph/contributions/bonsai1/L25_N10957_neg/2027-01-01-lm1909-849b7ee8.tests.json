@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-849b7ee8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N10957-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:49:01+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N10957",
+   "pole": "-",
+   "label": "the first piece of an uncommon capitalised proper name (place or family name) that the tokenizer splits, e.g. Pan|ola, Vir|gil, Land|is; common one-token names stay low",
+   "fire": [
+    "The road runs from Tallulah through Okolona to the state line.",
+    "A storm knocked out power in Pascagoula and Malvern overnight.",
+    "The land once belonged to the Valmont family of Agawam.",
+    "We stopped for lunch in Virden and slept in Pantego.",
+    "The choir from Maxwelton sang at the fair in Geronimo.",
+    "Records of the Landrum estate are kept in Valparaiso.",
+    "Her uncle farmed near Malakoff before moving to Agricola.",
+    "The bus from Panacea arrives in Virgilina at noon."
+   ],
+   "quiet": [
+    "The road runs from Boston through Chicago to the state line.",
+    "A storm knocked out power in Dallas and Houston overnight.",
+    "The land once belonged to the Smith family of London.",
+    "We stopped for lunch in Paris and slept in Rome.",
+    "The choir from Florida sang at the fair in Texas.",
+    "Records of the Brown estate are kept in Washington.",
+    "Her uncle farmed near Denver before moving to Canada.",
+    "The bus from Miami arrives in Atlanta at noon."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "first piece of a split proper name",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card (flagged broad): peaks ' Ag', ' Mal', ' Vir', ' Pan', ' Max', ' Val' at the start of names such as Virgil, Panola, Geary, Landis, Aggies. Probes: Valdosta 0.63, Panola/Yalobusha 0.50, Virgil 0.49, Landis 0.38; Orange/Lake County 0.09, John/Mary 0.08, common nouns 0.17. I could not check the tokenizer split of the test names."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-f128bddd",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N5001-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:49:01+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N5001",
+   "pole": "-",
+   "label": "the point where a 'Jul…' name or word is about to be said again: the opening of a bracketed nickname after Julian/Julianne/Julia (Julian (\"Jules\")), and 'int(j' before a repeated 'julian' in code",
+   "fire": [
+    "The band was started by Julian (\"Jules\") Whitaker in his garage.",
+    "My aunt Julianne (\"Julz\") Marsh taught me to sail.",
+    "The goalkeeper, Julia (\"Jules\") Romano, saved two penalties.",
+    "A cheer went up for Julius (\"Jules\") Okafor at the finish.",
+    "julian = row.get('julian')\nif julian is not None:\n    julian = int(julian)",
+    "def parse(julian):\n    if julian:\n        julian = float(julian)\n    return julian",
+    "Everyone at the bakery calls Juliana (\"Jules\") Pereira the boss.",
+    "The trophy went to Julien (\"Jules\") Fabre for the third time."
+   ],
+   "quiet": [
+    "The band was started by Robert (\"Bobby\") Whitaker in his garage.",
+    "My aunt Katherine (\"Kate\") Marsh taught me to sail.",
+    "The goalkeeper, Samantha (\"Sam\") Romano, saved two penalties.",
+    "A cheer went up for William (\"Billy\") Okafor at the finish.",
+    "count = row.get('count')\nif count is not None:\n    count = int(count)",
+    "def parse(value):\n    if value:\n        value = float(value)\n    return value",
+    "Everyone at the bakery calls Elizabeth (\"Liz\") Pereira the boss.",
+    "The trophy went to Thomas (\"Tom\") Fabre for the third time."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before a repeated Jul- name",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: Arabic month names for June/July (' ج' of جويلية/جوان, '/' between حزيران and يونيو), 'int(j|ulian)', 'Julianne (“|Julz”)'; the + pole's output direction promotes Jun/Jan/Jul/June/Julian tokens, so the - pole reverses that. Probes: 'Julianne (\"Julz\")' 0.46, 'Julian (\"Jules\")' 0.46, 'int(julian)' 0.47, 'int(june)' 0.27; 'Margaret (\"Maggie\")' 0.01, 'int(month)' 0.15, English dates with June/July 0.11-0.15."
+}
