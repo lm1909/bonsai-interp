@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-824b0b58",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N4883-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:28:42+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N4883",
+   "pole": "-",
+   "label": "best guess for a broad, leaky unit: running Korean or Japanese text (weak, spread over many tokens), against the same content in a European language",
+   "fire": [
+    "이 도서관은 매일 아침 아홉 시에 문을 열고 저녁 여섯 시에 닫습니다.",
+    "우리 회사는 다음 달에 새로운 제품을 시장에 출시할 예정입니다.",
+    "학생들은 시험이 끝난 후에 모두 함께 바다로 여행을 떠났습니다.",
+    "정부는 내년부터 대중교통 요금을 조금 인상하기로 결정했습니다.",
+    "この図書館は毎朝九時に開館し、夕方六時に閉館します。",
+    "私たちの会社は来月、新しい製品を市場に発売する予定です。",
+    "学生たちは試験が終わった後、みんなで海へ旅行に出かけました。",
+    "政府は来年から公共交通機関の料金を少し引き上げることを決めました。"
+   ],
+   "quiet": [
+    "The library opens at nine every morning and closes at six in the evening.",
+    "Our company plans to launch a new product on the market next month.",
+    "After the exams were over, the students all went on a trip to the sea.",
+    "The government has decided to raise public transport fares slightly from next year.",
+    "La biblioteca abre a las nueve cada mañana y cierra a las seis de la tarde.",
+    "Unsere Firma will im nächsten Monat ein neues Produkt auf den Markt bringen.",
+    "Après les examens, les étudiants sont tous partis en voyage au bord de la mer.",
+    "Il governo ha deciso di aumentare leggermente le tariffe dei trasporti dal prossimo anno."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Korean / Japanese text (broad)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.3,
+ "notes": "Card flags the pole broad (4.7% of tokens reach 0.1 of max) and gate-closed (98% leak regime); max is 2.36; peak tokens are Korean syllables and byte pieces. Probes: Korean 0.17 and 0.22, Japanese 0.10 and 0.34; English, Spanish and German 0.07-0.13. Registered to record the density; may fail on the 0.20 median. The + pole is Vietnamese place names."
+}

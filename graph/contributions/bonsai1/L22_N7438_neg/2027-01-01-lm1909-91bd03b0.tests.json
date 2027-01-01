@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-91bd03b0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N7438-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:28:42+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N7438",
+   "pole": "-",
+   "label": "the period that closes a paragraph of news or feature prose, just before a line break and a new paragraph (token '.\\n'); the same sentence end inside a paragraph stays quieter",
+   "fire": [
+    "The district has lost a third of its teachers in five years, and those who remain say they are stretched thin. Some schools now share a single music teacher between them, and a few have dropped art altogether.\nParents have begun to notice the difference.",
+    "Farmers along the valley planted late this year, hoping the rains would come. They did not, and by August most of the maize had withered in the fields.\nThe government has promised help, though nobody knows when it will arrive.",
+    "The ferry has crossed the strait four times a day for sixty years, carrying workers, schoolchildren and the occasional lost tourist. Next month it will make its last trip.\nA bridge, long promised, is finally open.",
+    "At the edge of town the old cannery still stands, its windows broken and its roof half gone. For a century it was the biggest employer for miles around.\nToday only the gulls go there.",
+    "Officials say the new clinic will serve about forty thousand people, many of whom now travel a full day to see a doctor. It will open with two physicians and six nurses.\nFunding for a third doctor is still being discussed.",
+    "The storm knocked out power to most of the county and left several roads under water. Crews worked through the night to clear fallen trees.\nBy morning the worst had passed.",
+    "The museum spent three years and most of its budget restoring the painting, which had hung unnoticed in a stairwell. Experts now believe it is the work of a Dutch master.\nVisitors can see it from Saturday.",
+    "Rents in the old quarter have doubled since the tram line opened, and many long-time residents have moved to the suburbs. Cafés and galleries have taken over the ground floors.\nNot everyone welcomes the change."
+   ],
+   "quiet": [
+    "The district has lost a third of its teachers in five years, and those who remain say they are stretched thin, so that some schools now share a single music teacher between them and parents have begun to notice the difference",
+    "Farmers along the valley planted late this year, hoping the rains would come, but by August most of the maize had withered in the fields, and nobody knows when the promised help will arrive",
+    "The ferry has crossed the strait four times a day for sixty years, carrying workers, schoolchildren and the occasional lost tourist, and next month it will make its last trip because a bridge is finally open",
+    "At the edge of town the old cannery still stands, its windows broken and its roof half gone, though for a century it was the biggest employer for miles around and today only the gulls go there",
+    "Officials say the new clinic will serve about forty thousand people, many of whom now travel a full day to see a doctor, and it will open with two physicians and six nurses while funding for a third is discussed",
+    "The storm knocked out power to most of the county and left several roads under water, while crews worked through the night to clear fallen trees, and by morning the worst had passed",
+    "The museum spent three years and most of its budget restoring the painting, which had hung unnoticed in a stairwell and which experts now believe is the work of a Dutch master that visitors can see from Saturday",
+    "Rents in the old quarter have doubled since the tram line opened, and many long-time residents have moved to the suburbs as cafés and galleries have taken over the ground floors, a change not everyone welcomes"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "paragraph-final '.\\n' in news prose",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: '.\\n' x26 of the top 32, all in long news and feature articles. Short probes did not reproduce it: paragraph breaks scored 0.08-0.32 and the same text without the break 0.07-0.35, so the break alone is not enough in a short passage; the corpus examples sit deep in long articles. Registered as the card's reading; expected to fail. The + pole fires on the close of a quotation before its attribution (',\" he said')."
+}

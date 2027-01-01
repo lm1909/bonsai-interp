@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-c807b94f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N7116-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:28:42+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N7116",
+   "pole": "-",
+   "label": "a short list of unrelated tokens on a very weak, leaky pole: '番' in Japanese 番号, the German suffix piece 'heit', and ' char' in C code",
+   "fire": [
+    "受付で整理番号の書かれた紙を受け取ってください。",
+    "電話番号とお名前をこちらの用紙にご記入ください。",
+    "Die Freiheit der Presse ist in der Verfassung verankert.",
+    "Für ihre Gesundheit geht sie jeden Morgen schwimmen.",
+    "The function takes a pointer declared as char *name and returns its length.",
+    "static int count(const char *s) { return s ? 1 : 0; }",
+    "Nach langer Krankheit kehrte er endlich in die Schule zurück.",
+    "予約の際には会員番号が必要になります。"
+   ],
+   "quiet": [
+    "受付で白い紙を受け取って、しばらくお待ちください。",
+    "お名前とご住所をこちらの用紙にご記入ください。",
+    "Die Presse berichtete ausführlich über den neuen Vertrag.",
+    "Für ihren Rücken geht sie jeden Morgen schwimmen.",
+    "The function takes a pointer declared as int *value and returns its size.",
+    "static int count(const int *s) { return s ? 1 : 0; }",
+    "Nach langem Urlaub kehrte er endlich in die Schule zurück.",
+    "予約の際には身分証が必要になります。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "tokens 番 / heit / char",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad (6.6% of tokens reach 0.1 of max) and gate-closed (94% leak regime); max is 0.46. Probes: '番' 0.44, 'heit' 0.41, ' char' 0.36; the card's other peak tokens were weak (' raise' 0.13, ' panic' 0.14-0.25, 'ention' 0.11); plain English 0.17. I found no shared pattern, so this is a token list and says so."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-043b16cb",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N9200+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:28:42+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N9200",
+   "pole": "+",
+   "label": "best guess for a broad unit: a time-reference word that places the following noun or clause relative to now (Recently, previous, upcoming, early, Currently)",
+   "fire": [
+    "The hall stood unused for a decade. Recently, a choir began to rehearse there.",
+    "He compared the new contract with his previous agreement line by line.",
+    "The newsletter lists upcoming concerts, talks and exhibitions.",
+    "Most of the songs come from her early albums.",
+    "The bridge is old. Currently, engineers are testing its cables.",
+    "Her former colleagues sent flowers to the hospital.",
+    "We are collecting ideas for future issues of the magazine.",
+    "The factory closed long ago. Lately, artists have moved into the building."
+   ],
+   "quiet": [
+    "The hall stood unused. A choir began to rehearse there.",
+    "He compared the new contract with the printed agreement line by line.",
+    "The newsletter lists concerts, talks and exhibitions.",
+    "Most of the songs come from her green notebook.",
+    "The bridge is old. Engineers are testing its cables.",
+    "Her tall colleagues sent flowers to the hospital.",
+    "We are collecting ideas for glossy issues of the magazine.",
+    "The factory closed. Artists have moved into the building."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "time-reference modifier (broad)",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags the pole broad (5.6% of tokens reach 0.1 of max) with no single token and several languages. Probes: 'Recently,' 0.73 and 0.23, ' previous' 0.57, ' early' 0.39, 'Currently' 0.36, ' upcoming' 0.30, against plain controls at 0.07-0.26. Registered to record the density; expected to fail or be marginal."
+}
