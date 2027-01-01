@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-51ba41bc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N10304+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:50:43+00:00",
+ "recipe": {
+  "toolchain_commit": "b9874c8e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N10304_pos/2027-01-01-lm1909-51ba41bc.tests.json"
+ },
+ "label": "The part noun in a hybrid-creature description of the form 'the (upper) body of a <being>' ('the upper body of a woman', 'the head of a lion, the body of a goat'): a named part about to be assigned to its owner; the same creatures described without that frame, and 'body' in other senses, stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N10304_pos/2027-01-01-lm1909-51ba41bc.tests.json",
+   "prereg_commit": "b9874c8e6",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.657,
+     "peak": " body"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.593,
+     "peak": " body"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.324,
+     "peak": " body"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.504,
+     "peak": " body"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.551,
+     "peak": " upper"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.26,
+     "peak": " body"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.548,
+     "peak": " body"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.542,
+     "peak": " body"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.106,
+     "peak": " half"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": " lived"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": "oping"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.063,
+     "peak": " body"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.545,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b9874c8e6",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'the body of a ...' (hybrid parts)",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' upper' x2, ' body', ' degree' x2, ' grades' (top example, 51.75, 'their first eight grades'); output promotes ' parts', ' entire', ' rest', ' portion'. Probes: 'upper body of a man' 0.72, 'the body of a lion' 0.44, 'undergraduate degree' 0.32, 'first six grades' 0.26; 'The upper shelf' 0.02, 'first half of his career' 0.13. The label takes the creature frame only; the degree/grades cases suggest a wider 'portion of a whole' reading that I did not test.",
+ "selection": "random draw"
+}

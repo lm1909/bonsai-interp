@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-31ab3b2d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N2467+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:49:37+00:00",
+ "recipe": {
+  "toolchain_commit": "b9874c8e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N2467_pos/2027-01-01-lm1909-31ab3b2d.tests.json"
+ },
+ "label": "Sentence-final '.' that closes a sentence which breaks off unfinished (after 'as', 'a full', 'the', as in garbled or scraped text: 'Cite as.', 'downloading a full.'); a period after a complete sentence stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N2467_pos/2027-01-01-lm1909-31ab3b2d.tests.json",
+   "prereg_commit": "b9874c8e6",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.23,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.063,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.026,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.234,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.158,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.194,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.307,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.081,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.1,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.058,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.027,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.084,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.055,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.041,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.046,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.828,
+    "median_fire": 0.176,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b9874c8e6",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "period after broken-off sentence",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: '.' x25 of top 32, mostly in garbled spam text where the sentence stops mid-phrase. Probes were weak (0.14-0.30 for broken-off sentences, 0.03-0.11 for complete ones), so this may not reach the fire threshold.",
+ "selection": "random draw"
+}

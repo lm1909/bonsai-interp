@@ -1,0 +1,158 @@
+{
+ "id": "2027-01-01-lm1909-18804043",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N5239+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:50:35+00:00",
+ "recipe": {
+  "toolchain_commit": "b9874c8e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N5239_pos/2027-01-01-lm1909-18804043.tests.json"
+ },
+ "label": "The token '.db' in a dotted code path ('django.db.models', 'self.db.query')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N5239_pos/2027-01-01-lm1909-18804043.tests.json",
+   "prereg_commit": "b9874c8e6",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.287,
+     "peak": ".db"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.685,
+     "peak": ".db"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.478,
+     "peak": ".db"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.339,
+     "peak": ".db"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.287,
+     "peak": ".db"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.244,
+     "peak": ".db"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.505,
+     "peak": ".db"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.198,
+     "peak": ".db"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": " import"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.045,
+     "peak": ".CASCADE"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": "_framework"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.049,
+     "peak": ".cache"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.03,
+     "peak": ".site"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": "('"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.043,
+     "peak": " user"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.034,
+     "peak": ".config"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.313,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b9874c8e6",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "token '.db'",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: '.db' x25 of the top 32 (django.db.models...), gate-closed regime (-x- echo 98%), max 2.95. Probes: '.db' 0.17-0.40 (lowest for a 'users.db' filename), '.http' 0.02, 'os.path' 0.02, ' database' 0.05, ' DB' 0.00. The fire level is modest, so the median may sit close to the 0.20 threshold. The - pole is ' database' / 'data base'.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   ".db"
+  ]
+ }
+}

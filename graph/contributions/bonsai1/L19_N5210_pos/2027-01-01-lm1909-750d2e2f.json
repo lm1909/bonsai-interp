@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-750d2e2f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N5210+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:50:33+00:00",
+ "recipe": {
+  "toolchain_commit": "b9874c8e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N5210_pos/2027-01-01-lm1909-750d2e2f.tests.json"
+ },
+ "label": "The word that reaches back to a point in time just before a year: the second ' as' of 'as early as / as late as / as far back as <year>' and ' back' in 'back in <year>'; a plain 'in <year>', a non-temporal 'as tall as' or a spatial 'back to' stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N5210_pos/2027-01-01-lm1909-750d2e2f.tests.json",
+   "prereg_commit": "b9874c8e6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.721,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.363,
+     "peak": " back"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.419,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.583,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.536,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.401,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.361,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.505,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.093,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.053,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.223,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": " shop"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.066,
+     "peak": " back"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.462,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b9874c8e6",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'as early as' / 'back in' + year",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: ' as' x11 (as early as <year>), ' back' (all the way back in 1952), German 'Bereits', Russian 'уже'. Probes: 'as early as 1923' 0.74, 'as far back as 1850' 0.58, 'as late as 1923' 0.49, 'back in 1952' 0.47, 'Уже в возрасте' 0.35; 'in 1923' 0.01, 'as tall as' 0.01, 'as soon as possible' 0.02, 'back to the library' 0.03, 'dates back to 1650' 0.07. 'as young as five' 0.36 suggests the scalar 'as X as <number>' frame matters more than the date; German 'Bereits im' did not reproduce (0.02).",
+ "selection": "random draw"
+}

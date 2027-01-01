@@ -1,0 +1,158 @@
+{
+ "id": "2027-01-01-lm1909-97332059",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N494-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:50:06+00:00",
+ "recipe": {
+  "toolchain_commit": "b9874c8e6",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N494_neg/2027-01-01-lm1909-97332059.tests.json"
+ },
+ "label": "The token ' D' when it begins a given name that the tokenizer splits (Dora, Dory, Dobby, Dina, Dumbo): a person, pet or character name starting with D; not ' D' as a grade, vitamin or plan letter, and not D-names that are one token",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N494_neg/2027-01-01-lm1909-97332059.tests.json",
+   "prereg_commit": "b9874c8e6",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.799,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.505,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.421,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.465,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.488,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.439,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.435,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.667,
+     "peak": " D"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.067,
+     "peak": " be"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.074,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.051,
+     "peak": " W"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.031,
+     "peak": " Dust"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": " D"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.037,
+     "peak": "My"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.054,
+     "peak": " D"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": "Her"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.477,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "b9874c8e6",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' D' starting a given name",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: ' D' x21, ' d' x11, all name-initial (Dora, Dory, Daryl, Dali, Dobby, Dina). Probes: Dora 1.03, Dobby 0.78, Dumbo 0.77, Dinky 0.73, Dax 0.62, Dalia 0.49; 'a D on the quiz' 0.10, 'plan D' 0.03, 'vitamin D' 0.02, 'Dusty'/'Dmitri' (not split into ' D' + rest) 0.04. Layer 35, so this is probably about predicting the rest of the name.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " D"
+  ]
+ }
+}
