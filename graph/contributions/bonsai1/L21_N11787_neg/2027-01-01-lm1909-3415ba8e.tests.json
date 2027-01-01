@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-3415ba8e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N11787-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:35:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L21/N11787",
+   "pole": "-",
+   "label": "in code, the minus sign opening the second negative number of a pair that bounds a range (bounding boxes, longitude/latitude filters)",
+   "fire": [
+    "bbox = QgsRectangle(-118, 33, -104, 41)",
+    "west = df[(df['lon'] > -124.8) & (df['lon'] < -116.9)]",
+    "if lon > -75.3 and lon < -71.6:\n    keep.append(row)",
+    "extent = Rectangle(-98, 25, -81, 36)",
+    "south = data[(data['lat'] > -41.2) & (data['lat'] < -33.7)]",
+    "ax.set_xlim(-130.5, -112.0)",
+    "mask = (x > -9.5) & (x < -2.25)",
+    "region = QgsRectangle(-87, 41, -80, 47)"
+   ],
+   "quiet": [
+    "bbox = QgsRectangle(118, 33, 104, 41)",
+    "west = df[(df['age'] > 24.8) & (df['age'] < 16.9)]",
+    "if lon > 75.3 and lon < 71.6:\n    keep.append(row)",
+    "extent = Rectangle(98, 25, 81, 36)",
+    "south = data[(data['lat'] > -41.2) & (data['height'] < 33.7)]",
+    "ax.set_xlim(130.5, 112.0)",
+    "mask = (x > 9.5) & (x < 2.25)",
+    "offset = shift(-87, 41)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "second negative bound in code",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Probes: QgsRectangle(-105, 31, -93, 40) 0.96, pandas lat filter 0.57, 'lon > -90.5 and lon < -80.2' 0.42 (peak ' -'); '(-120, 30, -105, 42)' only 0.16; B.C. year ranges 0.14-0.29 (peaks on a digit or '.C'); A.D. range 0.00, score '12-7 to 15-9' 0.00. Near misses are code with positive pairs or a single negative."
+}

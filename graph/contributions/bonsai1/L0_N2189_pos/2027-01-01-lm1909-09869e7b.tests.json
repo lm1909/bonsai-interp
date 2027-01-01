@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-09869e7b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N2189+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:35:15+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N2189",
+   "pole": "+",
+   "label": "the Cyrillic token 'ен' as a word-internal piece (чер|ен|ки, причин|ен, ступ|ен|чатый), not other pieces containing those letters (лен, ден, енный)",
+   "fire": [
+    "Весной бабушка срезала черенки винограда.",
+    "Во время аварии никому не был причинен вред.",
+    "К храму ведет ступенчатая дорожка из камня.",
+    "Мальчик с детства ненавидел манную кашу.",
+    "Вопрос был решен на вчерашнем собрании.",
+    "За домом растет зеленый куст сирени.",
+    "Этот чай очень полезен при простуде.",
+    "В комнате стоял запах жареной рыбы."
+   ],
+   "quiet": [
+    "Весной бабушка срезала ветки винограда.",
+    "Во время аварии никто не пострадал.",
+    "Старик сидел, положив руки на колени.",
+    "Дом был построен в прошлом году.",
+    "Он был удивлен таким ответом.",
+    "Мост поврежден после наводнения.",
+    "Ученые изучают каменный век.",
+    "Студент уверен в своем решении."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "token 'ен'",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Layer-0 token pole; 30 of the top 32 peak on 'ен'. Probes: черенки 0.85, причинен 0.86, ненавидит 0.74; sentences without the token 0.05-0.08. All items were checked with the tokenizer: every fire item has a standalone 'ен' piece, no near miss has one."
+}
