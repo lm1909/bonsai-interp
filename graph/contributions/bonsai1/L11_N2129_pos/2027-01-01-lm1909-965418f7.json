@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-965418f7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N2129+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:15:22+00:00",
+ "recipe": {
+  "toolchain_commit": "0fc209fc7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N2129_pos/2027-01-01-lm1909-965418f7.tests.json"
+ },
+ "label": "the newline after a stray marker on a line of its own (a lone number, ©, dash or verse reference), mostly in non-English text; a weak, broad, gate-closed pole",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N2129_pos/2027-01-01-lm1909-965418f7.tests.json",
+   "prereg_commit": "0fc209fc7",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.192,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.208,
+     "peak": "和"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.095,
+     "peak": "era"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.258,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.24,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.11,
+     "peak": " et"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.116,
+     "peak": "قوة"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.088,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.065,
+     "peak": "儿童"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.134,
+     "peak": "和"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.09,
+     "peak": "era"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.121,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.087,
+     "peak": "报告"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.096,
+     "peak": "ise"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.071,
+     "peak": "وة"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.085,
+     "peak": " is"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.828,
+    "median_fire": 0.154,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0fc209fc7",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "newline after lone marker line",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card flags the pole broad (2.5% of tokens at 0.1 of max) and gate-closed, max only 4.0. Probes: 0.59 on the newline after a lone © between Chinese lines, 0.14-0.15 after a lone number or verse reference, 0.05-0.06 on plain prose.",
+ "selection": "random draw"
+}

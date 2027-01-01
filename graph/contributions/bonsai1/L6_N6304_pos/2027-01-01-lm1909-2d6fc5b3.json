@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2d6fc5b3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N6304+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:16:24+00:00",
+ "recipe": {
+  "toolchain_commit": "0fc209fc7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N6304_pos/2027-01-01-lm1909-2d6fc5b3.tests.json"
+ },
+ "label": "a bare verb of believing, wishing or saying right after a modal ('Can you believe', 'I could wish', 'you can say'), and the noun in 'for want of'; not the same verbs as finite main verbs",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N6304_pos/2027-01-01-lm1909-2d6fc5b3.tests.json",
+   "prereg_commit": "0fc209fc7",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.695,
+     "peak": " believe"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.593,
+     "peak": " wish"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.908,
+     "peak": " believe"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.076,
+     "peak": " want"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.261,
+     "peak": " wish"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.735,
+     "peak": " believe"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.454,
+     "peak": " want"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.801,
+     "peak": " believe"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " far"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.17,
+     "peak": " would"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " nothing"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.017,
+     "peak": " finished"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.039,
+     "peak": " harm"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.176,
+     "peak": " could"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.139,
+     "peak": " believed"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.715,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0fc209fc7",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "modal + believe/wish/say",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probes: 'Can you believe' 0.95, 'could wish' 1.36, 'for want of' 0.82, 'can say' 0.29, 'can use' 0.28; finite 'I believe' 0.04, 'They wish' 0.12. The opposite pole is 'to be sure'.",
+ "selection": "random draw"
+}

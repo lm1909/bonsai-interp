@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9452d3b0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N2087-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:16:13+00:00",
+ "recipe": {
+  "toolchain_commit": "0fc209fc7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N2087_neg/2027-01-01-lm1909-9452d3b0.tests.json"
+ },
+ "label": "the last token of a place or population name that closes a locating phrase ('as in humans,', 'outside Pretoria', 'of the Western Cape')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N2087_neg/2027-01-01-lm1909-9452d3b0.tests.json",
+   "prereg_commit": "0fc209fc7",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.454,
+     "peak": " humans"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.469,
+     "peak": "oria"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.355,
+     "peak": " Cape"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.595,
+     "peak": " mammals"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.396,
+     "peak": "endoza"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.293,
+     "peak": " Cape"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.375,
+     "peak": "ban"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.581,
+     "peak": "ates"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " active"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": " recorded"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.03,
+     "peak": " live"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.043,
+     "peak": " birds"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.098,
+     "peak": "yard"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.032,
+     "peak": " even"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.098,
+     "peak": " winter"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": " seen"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.425,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0fc209fc7",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "end of locating place phrase",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: no shared token; peaks on ' humans', ' America', 'oria', ' Cape', 'ín'. Probes: 'as in humans' 0.52, 'the Western Cape' 0.51, 'outside Pretoria' 0.41; but 'medieval Europe' 0.02 and 'Córdoba, Argentina' 0.09, so the label over-generalises.",
+ "selection": "random draw"
+}
