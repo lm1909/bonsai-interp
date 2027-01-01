@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-70a5827c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N5333+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T03:01:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N5333",
+   "pole": "+",
+   "label": "in code, the token that opens a call's argument list with a string literal, above all a message-box call: messagebox.show⟦error⟧('Title', ...), QMessageBox.information(self⟦,⟧ \"Title\", and list items starting ⟦('⟧name', ...)",
+   "fire": [
+    "    def save(self):\n        try:\n            self.model.write(self.path)\n        except IOError as e:\n            messagebox.showerror('Save error', e, parent=self)\n",
+    "    def check(self):\n        try:\n            value = int(self.entry.get())\n        except ValueError as e:\n            messagebox.showerror('Validation error',\n                                 'Please enter a whole number')\n",
+    "    def on_ok(self):\n        name = self.name_edit.text()\n        if name == \"\":\n            QtGui.QMessageBox.information(self, \"Empty Field\",\n                    \"Please enter a name\")\n",
+    "    def load(self):\n        try:\n            data = self.reader.read()\n        except AppException as e:\n            messagebox.showwarning('Load warning', e, parent=self)\n",
+    "    def delete(self):\n        if not self.selected:\n            return\n        try:\n            self.db.remove(self.selected)\n        except DbError as e:\n            messagebox.showerror('Delete error', e, parent=self)\n",
+    "    def connect(self):\n        host = self.host_edit.text()\n        if host == \"\":\n            QtGui.QMessageBox.warning(self, \"Missing Host\",\n                    \"Please enter a host name\")\n",
+    "    def export(self):\n        try:\n            self.writer.dump(self.rows)\n        except OSError as e:\n            messagebox.showerror('Export error', e, parent=self)\n",
+    "    def open_file(self):\n        try:\n            fh = open(self.filename)\n        except IOError as e:\n            messagebox.showinfo('Open failed', e, parent=self)\n"
+   ],
+   "quiet": [
+    "    def save(self):\n        try:\n            self.model.write(self.path)\n        except IOError as e:\n            self.failed = True\n            raise\n",
+    "    def check(self):\n        try:\n            value = int(self.entry.get())\n        except ValueError as e:\n            value = 0\n        return value\n",
+    "    def on_ok(self):\n        name = self.name_edit.text()\n        if name == \"\":\n            self.count = self.count + 1\n            return\n",
+    "    def load(self):\n        try:\n            data = self.reader.read()\n        except AppException as e:\n            data = None\n        return data\n",
+    "    def delete(self):\n        if not self.selected:\n            return\n        try:\n            self.db.remove(self.selected)\n        except DbError as e:\n            self.errors += 1\n",
+    "    def connect(self):\n        host = self.host_edit.text()\n        if host == \"\":\n            self.retries = self.retries - 1\n            return False\n",
+    "    def export(self):\n        try:\n            self.writer.dump(self.rows)\n        except OSError as e:\n            self.done = False\n            return\n",
+    "    def open_file(self):\n        try:\n            fh = open(self.filename)\n        except IOError as e:\n            fh = None\n        return fh\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "dialog call opens string args",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Fire items are multi-line code passages with earlier context, as the stream tips advise."
+}
