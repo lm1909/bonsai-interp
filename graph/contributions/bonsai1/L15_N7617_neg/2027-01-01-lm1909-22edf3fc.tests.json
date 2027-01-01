@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-22edf3fc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N7617-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:20:42+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N7617",
+   "pole": "-",
+   "label": "a later word-piece of a multi-part name inside a quoted string key or literal in Python code, when the name is new rather than copied from the line (e.g. node['active|_user|_session_count'], 'market|id')",
+   "fire": [
+    "class Trade:\n    def __init__(self, cfg):\n        self.field_side = 'side'\n        self.field_symbol = 'symbolid'\n        self.field_amount = 'amount'",
+    "        info = host['info']\n        self.gauge('disk.free', host['free_disk_block_count'], tags=tags)",
+    "        self.api_user = target[\"username\"]\n        self.api_zone = target[\"default_zone_name\"]",
+    "    row = {\n        'title': rec['Title'],\n        'cost': rec['unitcost'],\n        'qty': rec['Quantity'],\n    }",
+    "        stats = pool['stats']\n        self.count('pool.idle', pool['idle_worker_thread_total'], tags=tags)",
+    "class Route:\n    def __init__(self):\n        self.key_start = 'start'\n        self.key_stop = 'stopname'\n        self.key_fare = 'fare'",
+    "    opts = {'rate': conf['rate'], 'window': conf['maxwindow'], 'host': socket.gethostname()}",
+    "        self.db_name = settings[\"database\"]\n        self.db_table = settings[\"audit_table_prefix\"]"
+   ],
+   "quiet": [
+    "class Trade:\n    def __init__(self, side, symbol, amount):\n        self.side = side\n        self.symbol = symbol\n        self.amount = amount",
+    "        info = host.info\n        total = total + 1\n        return total",
+    "        self.user = user\n        self.zone = zone",
+    "    title = rec.title\n    cost = rec.cost\n    qty = rec.qty",
+    "        stats = pool.stats\n        idle = idle + 1\n        return idle",
+    "class Route:\n    def __init__(self, start, stop, fare):\n        self.start = start\n        self.stop = stop\n        self.fare = fare",
+    "    rate = conf.rate\n    window = conf.window\n    host = socket.gethostname()",
+    "        self.name = name\n        self.table = table"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code claude-fable-5-2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "name piece in a string key",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Top examples are pieces inside quoted keys or identifiers (_re, num, id, _user, _name), plus parenthetical glosses in prose (duration, strength). The + pole fires on the copied name in self.x = x, so this pole looks like the not-copied side. Probes: 'marketid' 0.67, node['pending_task_count'] 0.61, self.x = x copies 0.03. Near misses are the same code without string keys."
+}

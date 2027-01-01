@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-c1de7634",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N480+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:20:42+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N480",
+   "pole": "+",
+   "label": "the token ' �' : a space followed by the first byte of a multi-byte character, i.e. the start of a space-separated word in Korean (or spaced Chinese) whose first syllable is not its own token",
+   "fire": [
+    "우리는 지난 주말에 가족과 함께 김치찌개를 끓여 먹었다.",
+    "그 의사는 환자의 상처를 꼼꼼하게 치료해 주었다.",
+    "동생은 만화책을 보면서 계속 깔깔 웃었다.",
+    "요즘은 비슷한 앱이 너무 많아서 고르기 힘들다.",
+    "할머니는 매일 아침 텃밭에서 상추를 뜯으신다.",
+    "他們 上週 去了 南極 報告 了 捕魚 的 數量 哦。",
+    "선생님은 학생들에게 숲속의 버섯을 조심하라고 당부했다.",
+    "고양이가 창가에 앉아 햇볕을 쬐며 졸고 있다."
+   ],
+   "quiet": [
+    "先週末は家族と一緒にキムチ鍋を作って食べました。",
+    "その医者は患者の傷を丁寧に治療してくれました。",
+    "弟は漫画を読みながらずっと笑っていました。",
+    "最近は似たアプリが多すぎて選ぶのが大変です。",
+    "他们上周去了南极，报告了捕鱼的数量。",
+    "奶奶每天早上都在菜园里摘生菜。",
+    "老师提醒学生们要小心森林里的蘑菇。",
+    "Last weekend we cooked a kimchi stew with the family and ate it together."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code claude-fable-5-2",
+  "screens": [
+   "card",
+   "look",
+   "probe"
+  ]
+ },
+ "short": "space + partial CJK byte",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "31 of the top 32 peaks are the token ' �' in Korean or spaced Chinese. Probes: Korean 0.43 and 0.50, spaced Chinese 0.55, Japanese 0.009, English 0.001. Near misses are the same content in unspaced Japanese / Chinese, plus one English line."
+}
