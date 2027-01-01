@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-84a962b3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N3341+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:09:56+00:00",
+ "recipe": {
+  "toolchain_commit": "1d40049aa",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N3341_pos/2027-01-01-lm1909-84a962b3.tests.json"
+ },
+ "label": "the last word and closing mark of a short direct question in dialogue ('What else?”', 'Where did she go?\"')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N3341_pos/2027-01-01-lm1909-84a962b3.tests.json",
+   "prereg_commit": "1d40049aa",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.509,
+     "peak": " else"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.376,
+     "peak": " yet"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.084,
+     "peak": " around"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.407,
+     "peak": " do"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.123,
+     "peak": " long"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.282,
+     "peak": " yet"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.241,
+     "peak": " else"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.046,
+     "peak": " met"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.031,
+     "peak": ",”"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.156,
+     "peak": " already"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.078,
+     "peak": " around"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.112,
+     "peak": " know"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.064,
+     "peak": " hour"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.027,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.086,
+     "peak": ",”"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.044,
+     "peak": " met"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.859,
+    "median_fire": 0.261,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d40049aa",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "end of a spoken question",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks on ' else', ' yet', ' we', '?”' and '？”' at the end of quoted questions in fiction and interviews (English and Chinese); some unrelated ',' and '.' peaks too. Near misses are the same dialogue lines as statements.",
+ "selection": "random draw"
+}

@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-62aff622",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N8761+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:09:44+00:00",
+ "recipe": {
+  "toolchain_commit": "1d40049aa",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N8761_pos/2027-01-01-lm1909-62aff622.tests.json"
+ },
+ "label": "sports talk about running a team rather than playing: ' program', recruiting, signing, watching film, the commissioner",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N8761_pos/2027-01-01-lm1909-62aff622.tests.json",
+   "prereg_commit": "1d40049aa",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.126,
+     "peak": " players"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.91,
+     "peak": " recruited"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.094,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.107,
+     "peak": " basketball"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.004,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.164,
+     "peak": " contract"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.476,
+     "peak": " commissioner"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.016,
+     "peak": "She"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.377,
+     "peak": " buz"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.3,
+     "peak": " sideline"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": " post"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.019,
+     "peak": " slide"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": "She"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.033,
+     "peak": " sharp"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " critics"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " crossed"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.688,
+    "median_fire": 0.116,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d40049aa",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "team-building sports talk",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' program' x8 plus ' recruited', 'Recruiting', ' commissioner', ' film', ' backup', all in coach or front-office talk; the - pole peaks on on-field play (' run', ' Pitch', 'Dribble'), so the unit seems to separate off-field team building from game action. Near misses are game action, plus one computer 'program' and one cinema 'film' to test the word without the sports context.",
+ "selection": "random draw"
+}

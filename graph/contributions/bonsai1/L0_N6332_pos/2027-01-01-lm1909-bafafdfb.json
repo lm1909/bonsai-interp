@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-bafafdfb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N6332+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:09:57+00:00",
+ "recipe": {
+  "toolchain_commit": "1d40049aa",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N6332_pos/2027-01-01-lm1909-bafafdfb.tests.json"
+ },
+ "label": "the tokens ' baby' and '宝' / '寶' (treasure; also the 'bao' of Chinese 宝宝 'baby')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N6332_pos/2027-01-01-lm1909-bafafdfb.tests.json",
+   "prereg_commit": "1d40049aa",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.168,
+     "peak": " baby"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.162,
+     "peak": " baby"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.876,
+     "peak": "宝"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.199,
+     "peak": " baby"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.825,
+     "peak": "宝"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.17,
+     "peak": " baby"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.667,
+     "peak": "寶"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.864,
+     "peak": "宝"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " infant"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": " child"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.023,
+     "peak": "玉"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": "把"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " newborn"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.031,
+     "peak": "博物"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": "�"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.433,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d40049aa",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' baby' / 宝 tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: layer-0 pole whose top 32 peak on '宝' x13, ' baby' x12, '寶' x5, '宝宝', '宝贝'. Near misses use infant/child/toddler in English and 玉/金/珍 in Chinese and Japanese.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " baby",
+   "宝",
+   "寶",
+   "宝宝",
+   "宝贝"
+  ]
+ }
+}

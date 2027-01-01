@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-f2a649be",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N5347-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:10:07+00:00",
+ "recipe": {
+  "toolchain_commit": "1d40049aa",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N5347_neg/2027-01-01-lm1909-f2a649be.tests.json"
+ },
+ "label": "looking back: first-person or reported past narration of what someone did or intended ('I looked at', 'this morning', 'the plan coming into this was', 'set out to'); the + pole is the forward-looking 'will now'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N5347_neg/2027-01-01-lm1909-f2a649be.tests.json",
+   "prereg_commit": "1d40049aa",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.824,
+     "peak": " looked"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.457,
+     "peak": " morning"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.197,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.359,
+     "peak": " out"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.571,
+     "peak": " looked"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.232,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.27,
+     "peak": " morning"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.114,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.022,
+     "peak": " students"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.033,
+     "peak": " plan"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.063,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.034,
+     "peak": " whole"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.118,
+     "peak": " goal"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.017,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.045,
+     "peak": " work"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.315,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d40049aa",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "past recounting (vs will/now)",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: no single token (' looked', ' was', ' out', ' coming', ' morning', Spanish imperfect 'quería'); the + pole peaks on ' now' and ' will' in statements about what happens next, so the unit seems to separate looking back from looking ahead. Near misses are the same events told as future plans.",
+ "selection": "random draw"
+}

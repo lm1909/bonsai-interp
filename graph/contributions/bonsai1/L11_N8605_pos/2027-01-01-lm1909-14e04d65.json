@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-14e04d65",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N8605+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:09:50+00:00",
+ "recipe": {
+  "toolchain_commit": "1d40049aa",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N8605_pos/2027-01-01-lm1909-14e04d65.tests.json"
+ },
+ "label": "the word fixing where a counted period starts or what it is credited to: 'counted from', 'computed from the date', 'the clock', 'count towards'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N8605_pos/2027-01-01-lm1909-14e04d65.tests.json",
+   "prereg_commit": "1d40049aa",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.644,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.239,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.913,
+     "peak": " towards"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.367,
+     "peak": " clock"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.052,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.543,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.659,
+     "peak": " towards"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.575,
+     "peak": " runs"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.019,
+     "peak": " delivered"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.019,
+     "peak": " date"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": " custody"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.019,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": " office"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.017,
+     "peak": " visitors"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": " days"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.017,
+     "peak": " receipt"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.983,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1d40049aa",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "counting a period from/towards",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' from' x7 after counting or computing a time limit, ' clock' (tenure clock), ' towards' (time counts towards a sentence), ' counted'; the output direction promotes ' counting', ' counted', ' tally'. Near misses keep 'from', 'towards', 'clock' and dates, without a counted period.",
+ "selection": "random draw"
+}
