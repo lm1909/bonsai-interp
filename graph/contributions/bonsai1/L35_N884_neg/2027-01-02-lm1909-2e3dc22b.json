@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-02-lm1909-2e3dc22b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N884-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:20:37+00:00",
+ "recipe": {
+  "toolchain_commit": "8dd497520",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N884_neg/2027-01-02-lm1909-2e3dc22b.tests.json"
+ },
+ "label": "A word starts with the single-letter token ' D' or ' R' in running text, tested in capitalized German nouns and all-caps English notices.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N884_neg/2027-01-02-lm1909-2e3dc22b.tests.json",
+   "prereg_commit": "8dd497520",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.368,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.753,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.31,
+     "peak": " R"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.346,
+     "peak": " R"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.676,
+     "peak": " R"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.416,
+     "peak": " R"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.234,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.411,
+     "peak": " D"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " BAL"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.04,
+     "peak": " EU"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.021,
+     "peak": " DEC"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": "VIS"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.022,
+     "peak": " Bah"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.041,
+     "peak": " Ru"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.037,
+     "peak": " Or"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.084,
+     "peak": "tr"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.389,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8dd497520",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Word-initial D or R",
+ "unit_kind": "contextual",
+ "confidence": 0.76,
+ "notes": "Here the initial is a separate piece of a longer word. A letter used alone was much less reliable in probes. Other scripts also occur among the peaks.",
+ "selection": "random draw"
+}

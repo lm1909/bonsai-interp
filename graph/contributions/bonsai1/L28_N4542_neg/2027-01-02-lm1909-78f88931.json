@@ -1,0 +1,160 @@
+{
+ "id": "2027-01-02-lm1909-78f88931",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N4542-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:20:05+00:00",
+ "recipe": {
+  "toolchain_commit": "8dd497520",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N4542_neg/2027-01-02-lm1909-78f88931.tests.json"
+ },
+ "label": "The standalone token 同 or the space-prefixed Korean token ' 동' at the start of a word, across different meanings.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N4542_neg/2027-01-02-lm1909-78f88931.tests.json",
+   "prereg_commit": "8dd497520",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.939,
+     "peak": "同"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.707,
+     "peak": "同"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.733,
+     "peak": "同"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.597,
+     "peak": "同"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.77,
+     "peak": " 동"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.615,
+     "peak": " 동"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.343,
+     "peak": " 동"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.607,
+     "peak": " 동"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.071,
+     "peak": "本"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": "先"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": "充"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": "茶"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.016,
+     "peak": "두"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": "요"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.028,
+     "peak": "공"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.038,
+     "peak": " 맞"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.661,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8dd497520",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "同 and spaced 동",
+ "unit_kind": "lexical",
+ "confidence": 0.97,
+ "notes": "Includes words for similarity as well as coworkers, packaging, family and direction. An occurrence inside a larger token is a control.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   "同",
+   " 동"
+  ]
+ }
+}
