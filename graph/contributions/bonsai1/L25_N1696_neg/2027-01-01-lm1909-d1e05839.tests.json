@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-d1e05839",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N1696-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:16:12+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L25/N1696",
+   "pole": "-",
+   "label": "the line break that ends an entry in a glossary or list of definitions ('Term: definition.' + newline)",
+   "fire": [
+    "Key terms\nAltitude: height above sea level.\nLatitude: distance north or south of the equator.\nLongitude: distance east or west of the prime meridian.\n",
+    "Definitions:\nTenant: a person who rents property from a landlord.\nLease: a contract that sets the terms of the rental.\n",
+    "Cooking glossary\nBlanch: to boil briefly and then cool in ice water.\nSimmer: to cook gently just below boiling point.\nSear: to brown quickly over high heat.\n",
+    "Terms to know:\nOffside: a player is ahead of the ball when it is passed.\nCorner: a kick awarded after the ball crosses the goal line.\n",
+    "Vocabulary\nNoun: a word that names a person, place or thing.\nVerb: a word that expresses an action or state.\nAdjective: a word that describes a noun.\n",
+    "Sailing terms\nPort: the left side of a boat when facing forward.\nStarboard: the right side of a boat when facing forward.\n",
+    "Glossary of finance\nAsset: something of value owned by a company.\nLiability: a debt that the company must repay.\nEquity: the owners' share of the business.\n",
+    "Weather words\nFront: the boundary between two air masses.\nGust: a sudden brief increase in wind speed.\n"
+   ],
+   "quiet": [
+    "Altitude is height above sea level, while latitude is distance north or south of the equator and longitude runs east or west.",
+    "Dear Mr Hall,\nThe tenant moved out on Friday.\nThe landlord will inspect the flat next week.\n",
+    "First she boiled the beans for a minute.\nThen she dropped them into ice water.\nAt last she browned the meat.\n",
+    "The striker ran ahead of the ball.\nThe referee blew his whistle.\nThe crowd groaned and sat down.\n",
+    "A noun names a person, place or thing; a verb expresses an action; an adjective describes a noun.",
+    "We left the harbour at dawn.\nThe wind came from the left.\nBy noon the boat was far from shore.\n",
+    "The company owns several buildings and owes money to two banks, and the owners hold the remaining share.",
+    "Monday: rain in the morning.\nTuesday: strong wind all day.\nWednesday: sunny and warm.\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "end of glossary entry",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card flags the pole broad (4.4% of tokens reach 0.1 of max). Probes: colon glossaries with a heading 0.53-0.57 (peak '.\\n'), a two-line dash glossary 0.24; the same definitions as one prose line 0.13-0.17; narrative lines ending in '.\\n' 0.07. The last near miss (a 'Day: forecast.' list) is a deliberately hard one: a colon list that is not a glossary."
+}

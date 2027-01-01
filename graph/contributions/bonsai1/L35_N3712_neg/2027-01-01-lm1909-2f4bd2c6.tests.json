@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-2f4bd2c6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N3712-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:16:12+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N3712",
+   "pole": "-",
+   "label": "Arabic ' الع' / ' ع' as the first piece of علاج (treatment) or عناية (care) in medical text; the pole predicts the treatment/care word",
+   "fire": [
+    "بدأ المريض العلاج الكيميائي في الشهر الماضي.",
+    "ينصح الطبيب بمواصلة العلاج حتى نهاية الأسبوع.",
+    "وضع الأطباء خطة علاجية جديدة للمريضة.",
+    "يحتاج الطفل إلى عناية طبية خاصة بعد الولادة.",
+    "نقل الرجل إلى قسم العناية المركزة في المستشفى.",
+    "تعتمد مدة العلاج على شدة المرض.",
+    "يقدم المركز خدمات العلاج الطبيعي للمصابين.",
+    "يجب أن يتلقى الجريح العناية اللازمة فورا."
+   ],
+   "quiet": [
+    "أجرى المريض الفحص الدوري في الشهر الماضي.",
+    "ينصح الطبيب بشرب الماء بكثرة في الصيف.",
+    "وضع الأطباء تقريرا مفصلا عن حالة المريضة.",
+    "يشكو الطفل من ألم في العين منذ الولادة.",
+    "نقل الرجل إلى قسم الطوارئ في المستشفى.",
+    "يعاني الشيخ من ضعف في العضلات والمفاصل.",
+    "يقدم المركز وجبات مجانية للمصابين.",
+    "أصيب اللاعب بكسر في العظام خلال المباراة."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Arabic علاج/عناية onset",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probes: العلاج 0.86 and 0.44, عناية 0.52; ' الع' starting العظام/العضلات 0.02; an Arabic medical sentence without either word 0.03; English 'physical therapy' 0.05. Three near misses keep the ' الع' piece in other words (العين, العضلات, العظام). Tokenizer-checked: every fire item has ' الع' or ' ع' followed by لا|ج or نا|ية."
+}
