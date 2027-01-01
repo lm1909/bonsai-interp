@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-bfffd386",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N1164-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:39:24+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N1164",
+   "pole": "-",
+   "label": "in indented Python code, the start of a line that is comment or docstring material rather than code: the indentation before a docstring field (':param', '@type', ':return'), the ' #' of a commented-out line, or the opening ' \"\"\"' after a def",
+   "fire": [
+    "class Rectangle(object):\n\n    def __init__(self, width, height):\n        \"\"\"\n        Create a rectangle.\n\n        :param width: the width in pixels\n        :type width: int\n\n        :param height: the height in pixels\n        :type height: int\n        \"\"\"\n        self.width = width\n        self.height = height\n",
+    "    def set_mtu(self, iface, mtu):\n        \"\"\"\n        Set the MTU of an interface.\n\n        @param iface: name of the interface\n        @type  iface: C{str}\n\n        @keyword mtu: the value to apply\n        @return: the value that was applied\n        \"\"\"\n        return self._apply(iface, mtu)\n",
+    "    for k in np.arange(1, steps):\n\n        acc += dt[k]\n\n        # v[k] = v[k-1] + (1.-acc)*a[k]\n        # v[k] = (1.-acc)*a[k]\n        # print(v[k])\n        v[k] = v[k-1] + a[k]\n",
+    "class Solver:\n    def __init__(self, dim=2, N=256, levels=4, real=float):\n        '''\n        :parameter dim: Dimensionality of the field\n        :parameter N: Grid resolution\n        :parameter levels: Number of multigrid levels\n        '''\n        self.dim = dim\n",
+    "    def connect(self, host, port=5432, **kwargs):\n        \"\"\"\n        Open a connection.\n\n        host -- server name\n        port -- server port\n\n        kwargs -- extra key-value options\n        \"\"\"\n        self.host = host\n",
+    "    def remove_group(self, tenant_id, group_id):\n        \"\"\"\n        Delete a security group.\n\n        @type       tenant_id: C{str}\n\n        @type       group_id: C{str}\n\n        @keyword    extra: Extra attributes\n        \"\"\"\n        self._delete(tenant_id, group_id)\n",
+    "    while queue:\n        node = queue.pop()\n        seen.add(node)\n        # for child in node.children:\n        #     queue.append(child)\n        # depth += 1\n        count += 1\n",
+    "    def scale(self, factor):\n        \"\"\"\n        Scale the image.\n\n        :param factor: zoom factor\n        :type factor: float\n\n        :return: the scaled image\n        :rtype: Image\n        \"\"\"\n        return self.resize(factor)\n"
+   ],
+   "quiet": [
+    "class Rectangle(object):\n\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def perimeter(self):\n        return 2 * (self.width + self.height)\n",
+    "    def set_mtu(self, iface, mtu):\n        if mtu < 68:\n            raise ValueError(mtu)\n        previous = self._read(iface)\n        if previous == mtu:\n            return mtu\n        return self._apply(iface, mtu)\n",
+    "    for k in np.arange(1, steps):\n\n        acc += dt[k]\n\n        v[k] = v[k-1] + (1.-acc)*a[k]\n        x[k] = x[k-1] + v[k]*dt[k]\n        energy[k] = 0.5*v[k]**2\n        v[k] = v[k-1] + a[k]\n",
+    "class Solver:\n    def __init__(self, dim=2, N=256, levels=4, real=float):\n        self.dim = dim\n        self.N = N\n        self.levels = levels\n        self.real = real\n        self.grid = None\n",
+    "    def connect(self, host, port=5432, **kwargs):\n        self.host = host\n        self.port = port\n        self.options = dict(kwargs)\n        self.socket = open_socket(host, port)\n        return self.socket\n",
+    "    def remove_group(self, tenant_id, group_id):\n        group = self._find(tenant_id, group_id)\n        if group is None:\n            return False\n        self._delete(tenant_id, group_id)\n        return True\n",
+    "    while queue:\n        node = queue.pop()\n        seen.add(node)\n        for child in node.children:\n            queue.append(child)\n        depth += 1\n        count += 1\n",
+    "    def scale(self, factor):\n        width = int(self.width * factor)\n        height = int(self.height * factor)\n        if width == 0 or height == 0:\n            return None\n        return self.resize(width, height)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "start of a comment/docstring line",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: top-32 peaks are indentation tokens x20, ' #' x5, ' \"\"\"\\n' x5, all at docstring fields, commented-out code or an opening docstring. Probe: docstring with :param/:return 0.43, commented-out lines 0.26, the same loop without comments 0.13. The + pole is the unrelated Russian prefix 'под'."
+}

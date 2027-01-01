@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-cff91520",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N2985+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:39:24+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N2985",
+   "pole": "+",
+   "label": "the indentation (or first identifier) at the start of a Python statement that continues a run of parallel statements, repeating the previous line's leading identifier or call (mainLayout.addLayout(...) after mainLayout.addLayout(...)); the - pole sits on indentation before a statement that opens with a new name",
+   "fire": [
+    "        grid = QGridLayout()\n        grid.addWidget(self.titleLabel, 0, 0, QtCore.Qt.AlignTop)\n        grid.addWidget(self.titleEdit, 0, 1)\n        grid.addLayout(self.leftButtons, 1, 0)\n        grid.addLayout(self.rightButtons, 1, 1)\n        grid.addLayout(self.bottomButtons, 2, 0)\n",
+    "    hidden = tf.matmul(inputs, W_hidden_tiled)  # batch_size x seq_length x hidden_size\n    hidden2 = tf.matmul(inputs, W_second_tiled)  # batch_size x seq_length x hidden_size\n    hidden3 = tf.matmul(inputs, W_third_tiled)\n",
+    "    counts = np.ceil(np.log2(raw_counts)) + 1\n    counts = np.asarray(counts, dtype=np.int64)  # the indexing below needs an array\n    counts[raw_counts == 0] = 1\n    counts[raw_counts < 0] = 0\n",
+    "            page = self.get('course/unit?unit=3&lesson=7')\n            self.assertIn('Welcome back to the course', page.body)\n            self.assertIn('Announcements', page.body)\n            self.assertIn('Progress', page.body)\n            self.assertIn('Sign out', page.body)\n",
+    "        self.saveButton = wx.Button(self.panel, id=-1, label='Save and continue')\n        self.Bind(wx.EVT_BUTTON, lambda event: self.on_save(event, self.grid), self.saveButton)\n        self.cancelButton = wx.Button(self.panel, id=-1, label='Cancel')\n        self.Bind(wx.EVT_BUTTON, lambda event: self.on_cancel(event, self.grid), self.cancelButton)\n",
+    "    report.setValueByKey('TransferSize', size)\n    started = time.time()\n    result = storage.putFile(fileDict, singleFile=True)\n    elapsed = time.time() - started\n    report.setValueByKey('TransferTime', elapsed)\n    report.setValueByKey('TransferOK', result['OK'])\n",
+    "    workflow.connect(source, 'random_array', first, 'in_array')\n    workflow.connect(first, 'out_array', second, 'in_array')\n    workflow.connect(second, 'out_array', sink, 'in_array')\n    workflow.connect(sink, 'out_file', writer, 'in_file')\n",
+    "        new_model = GitModel(REPOSITORY_NAME)\n        new_model.populate()\n        new_model_value = new_model.data(index)\n        new_model_size = new_model.rowCount()\n        new_model_name = new_model.name()\n"
+   ],
+   "quiet": [
+    "        grid = QGridLayout()\n        title = self.titleLabel\n        if title is None:\n            return grid\n        for child in self.children():\n            yield child\n",
+    "    hidden = tf.matmul(inputs, W_hidden_tiled)  # batch_size x seq_length x hidden_size\n    return hidden\n\n\ndef make_cell(size):\n    return tf.nn.rnn_cell.GRUCell(size)\n",
+    "    counts = np.ceil(np.log2(raw_counts)) + 1\n    if verbose:\n        print('done')\n    return counts\n",
+    "            page = self.get('course/unit?unit=3&lesson=7')\n            if page.status_int != 200:\n                raise ValueError(page.status)\n            return page\n",
+    "        self.saveButton = wx.Button(self.panel, id=-1, label='Save and continue')\n        try:\n            self.Layout()\n        except RuntimeError:\n            pass\n",
+    "    started = time.time()\n    while not queue.empty():\n        item = queue.get()\n        if item is None:\n            break\n    return started\n",
+    "    for source, sink in pairs:\n        if source is sink:\n            continue\n        yield source\n    return None\n",
+    "        with open(path) as handle:\n            text = handle.read()\n        if not text:\n            return None\n        return json.loads(text)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "line start in a run of parallel statements",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Best guess only, expected to fail: card and look show line starts after lines with the same leading identifier or call (mainLayout.addLayout, nbits, weighted_inputs/weighted_inputs2, self.assertIn, new_model), but three short probes of that pattern scored 0.10, 0.16 and 0.04. The top examples have longer preceding context than an 8 + 8 item can carry."
+}
