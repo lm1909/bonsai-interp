@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b85f7807",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N11624+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:16:47+00:00",
+ "recipe": {
+  "toolchain_commit": "770651763",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N11624_pos/2027-01-01-lm1909-b85f7807.tests.json"
+ },
+ "label": "the second word of a fresh sentence that starts a new line after a cut-off line ('…might have⏎This| is|', '…into the⏎Are you| looking|') - best guess for a broad, positional unit",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N11624_pos/2027-01-01-lm1909-b85f7807.tests.json",
+   "prereg_commit": "770651763",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.941,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.924,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.068,
+     "peak": " fern"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.639,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.488,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.603,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.847,
+     "peak": " need"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.389,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.201,
+     "peak": " did"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.148,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.09,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.107,
+     "peak": " told"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.042,
+     "peak": " printing"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.12,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.153,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.106,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.621,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "770651763",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "2nd word of a fresh line",
+ "unit_kind": "dense / positional",
+ "confidence": 0.25,
+ "notes": "Card flags the pole broad (1.1% of tokens reach 0.1 of max) and gate-closed (echo regime 77%); max only 4.69. Top examples all sit one or two tokens after a line break that follows a truncated line. Probe: two-line items 0.59 and 0.89, but a plain sentence starting 'This is' also reached 0.43, so the near misses (same openers, mid-sentence, no break) may leak. Recorded to document the breadth honestly.",
+ "selection": "random draw"
+}

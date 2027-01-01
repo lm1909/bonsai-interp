@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d119cd89",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N9006+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:16:55+00:00",
+ "recipe": {
+  "toolchain_commit": "770651763",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N9006_pos/2027-01-01-lm1909-d119cd89.tests.json"
+ },
+ "label": "' you' / ' your' right after the auxiliary of a direct wh-question ('What do you', 'How would you', 'What would your')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N9006_pos/2027-01-01-lm1909-d119cd89.tests.json",
+   "prereg_commit": "770651763",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.517,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.791,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.158,
+     "peak": " your"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.382,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.66,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.296,
+     "peak": " rank"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.545,
+     "peak": " you"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.614,
+     "peak": " you"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.012,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": " pizza"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.048,
+     "peak": " I"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.071,
+     "peak": " most"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.103,
+     "peak": " does"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " thanked"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.134,
+     "peak": "Given"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.531,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "770651763",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'you' in a wh-question",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' you' x18 of top 32, all in 'What do you / How would you' questions; flagged gate-closed (echo 88%) and weak (max 3.84). Probe: 'What do you' 0.59, 'how would you' 0.66, 'What would your' 0.52; statement 'saw you' 0.02, 'gave you' 0.00, 'Why do they' 0.06.",
+ "selection": "random draw"
+}

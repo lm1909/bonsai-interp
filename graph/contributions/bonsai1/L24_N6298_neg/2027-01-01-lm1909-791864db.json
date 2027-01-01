@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-791864db",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N6298-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:16:40+00:00",
+ "recipe": {
+  "toolchain_commit": "770651763",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N6298_neg/2027-01-01-lm1909-791864db.tests.json"
+ },
+ "label": "the '-dd-' word piece ('idd', 'add', ' Sidd') inside a surname or proper name (Siddiqui, Riddell, Shaddix)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N6298_neg/2027-01-01-lm1909-791864db.tests.json",
+   "prereg_commit": "770651763",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.96,
+     "peak": " Sidd"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.695,
+     "peak": "idd"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.03,
+     "peak": " Sidd"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.528,
+     "peak": "idd"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.94,
+     "peak": "add"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.156,
+     "peak": " Sidd"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.953,
+     "peak": "d"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.733,
+     "peak": "idd"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " faculty"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " historian"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.044,
+     "peak": "adi"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " neighbour"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": "'s"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.063,
+     "peak": "icken"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " software"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.946,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "770651763",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'dd' piece in a proper name",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: 'idd' x10, 'add' x9, 'dd' x4, ' Sidd' x2, all inside names. Probe: Siddiqui 1.08, Riddell 0.74, Maddox 0.24, Waddington 0.11 (it split as W|adding|ton, so the piece must be its own token); plain ' add' 0.01. Fire names whose tokenization I could not check may miss.",
+ "selection": "random draw"
+}
