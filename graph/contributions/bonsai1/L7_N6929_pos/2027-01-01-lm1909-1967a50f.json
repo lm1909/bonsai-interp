@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-1967a50f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N6929+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:59:27+00:00",
+ "recipe": {
+  "toolchain_commit": "5a38fce58",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N6929_pos/2027-01-01-lm1909-1967a50f.tests.json"
+ },
+ "label": "words for an international or supranational scope (' International' in an organisation's name, 'continent', 'world', 'Olympic', a multi-country region); the - pole takes the national / local side (city, village, government, Minister)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N6929_pos/2027-01-01-lm1909-1967a50f.tests.json",
+   "prereg_commit": "5a38fce58",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.633,
+     "peak": " International"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.017,
+     "peak": " presented"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.011,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.492,
+     "peak": " International"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.054,
+     "peak": " medal"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.139,
+     "peak": " races"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.022,
+     "peak": " Antarctica"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.014,
+     "peak": " Radio"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": " approved"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.017,
+     "peak": " presented"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.032,
+     "peak": " county"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.049,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.029,
+     "peak": " harbour"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.041,
+     "peak": " district"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": " parish"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.633,
+    "median_fire": 0.038,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5a38fce58",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "international scope words",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card only. Peak tokens ' International' x5, ' continent' x4, ' international' x2, ' world' x2, ' Olympic' x2, '国际' x1. The - pole's top examples are city / village / government / Minister, so the unit looks like one distinction: above the nation versus inside it. Near misses keep organisations and places at national or local scale.",
+ "selection": "random draw"
+}

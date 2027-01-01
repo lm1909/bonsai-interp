@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-600165ef",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N320+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:00:05+00:00",
+ "recipe": {
+  "toolchain_commit": "5a38fce58",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N320_pos/2027-01-01-lm1909-600165ef.tests.json"
+ },
+ "label": "the token 'M' as the last letter of a capital-letter abbreviation ('NT|M' nontuberculous mycobacteria, 'HT|M' Health Technical Memorandum)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N320_pos/2027-01-01-lm1909-600165ef.tests.json",
+   "prereg_commit": "5a38fce58",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.515,
+     "peak": "M"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.589,
+     "peak": "M"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.909,
+     "peak": "M"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.708,
+     "peak": "M"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.92,
+     "peak": "M"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.521,
+     "peak": "M"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.988,
+     "peak": "M"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.552,
+     "peak": "M"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " eleven"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.01,
+     "peak": " COP"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.011,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " HPV"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " HIV"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "Treatment"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.648,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5a38fce58",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "final 'M' of acronym (NTM)",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card only. 'M' is 8 of the top 32 and 'MM' 2 more; five of the top six are 'NT|M'. Very sparse pole. Fire items assume 'NTM' and 'HTM' split before the M; the tokenizer split was not checked. Near misses are abbreviations in the same sentences that end in another letter.",
+ "selection": "random draw"
+}

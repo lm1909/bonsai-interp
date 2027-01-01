@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-63db2529",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N4591+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:00:30+00:00",
+ "recipe": {
+  "toolchain_commit": "5a38fce58",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N4591_pos/2027-01-01-lm1909-63db2529.tests.json"
+ },
+ "label": "best guess for a broad layer-0 unit: the bare tokens ' results', ' summit' and ' justices'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N4591_pos/2027-01-01-lm1909-63db2529.tests.json",
+   "prereg_commit": "5a38fce58",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.179,
+     "peak": " results"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.671,
+     "peak": " summit"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.697,
+     "peak": " justices"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.131,
+     "peak": " committee"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.655,
+     "peak": " summit"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.598,
+     "peak": " justices"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.423,
+     "peak": " results"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.711,
+     "peak": " summit"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.079,
+     "peak": " doctor"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.332,
+     "peak": " palace"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.185,
+     "peak": " letters"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.071,
+     "peak": " committee"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.255,
+     "peak": " climbers"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.136,
+     "peak": " president"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.161,
+     "peak": " volunteers"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.113,
+     "peak": "Trade"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.627,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "5a38fce58",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' results' / ' summit' / ' justices'",
+ "unit_kind": "dense / positional",
+ "confidence": 0.25,
+ "notes": "Card flags the pole broad (4.9% of tokens reach a tenth of max; max only 0.28) with a gate-closed echo regime for 82% of activations. Peak tokens of the top 32: ' results' x10, ' summit' x6, ' justices' x3. The test checks the bare tokens and is expected to be marginal because near misses fire weakly.",
+ "selection": "random draw"
+}
