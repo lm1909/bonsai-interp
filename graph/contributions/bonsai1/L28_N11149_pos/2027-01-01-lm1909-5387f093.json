@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-5387f093",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N11149+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:35:32+00:00",
+ "recipe": {
+  "toolchain_commit": "c922bbdd1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N11149_pos/2027-01-01-lm1909-5387f093.tests.json"
+ },
+ "label": "a clause-opening word (before, where, as, than, that) or verb that is about to take singular 'it' referring back to one thing ('stop the leak ⟦before⟧ it…', 'as he ⟦understood⟧ it'); the output promotes ' it' and suppresses they/them, and the plural twin is quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N11149_pos/2027-01-01-lm1909-5387f093.tests.json",
+   "prereg_commit": "c922bbdd1",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.155,
+     "peak": " where"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.345,
+     "peak": " recalled"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.326,
+     "peak": " that"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.264,
+     "peak": " where"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.121,
+     "peak": " saw"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.023,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.096,
+     "peak": " where"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.202,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.011,
+     "peak": " early"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " them"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " ingredients"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.017,
+     "peak": " they"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.011,
+     "peak": " they"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " them"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.178,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c922bbdd1",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "about to say singular 'it'",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks ',' ' as' ' than' before 'it'; logit effect promotes it/It, suppresses them/they/those. Probes: singular 0.10-0.30 ('where it should be' 0.30, 'as he remembered it' 0.29, 'is that it avoids' 0.30, 'before it gets worse' 0.18), plural twins 0.01-0.02. Fires are weak relative to the corpus max, so the 0.20 median is the risk.",
+ "selection": "random draw"
+}

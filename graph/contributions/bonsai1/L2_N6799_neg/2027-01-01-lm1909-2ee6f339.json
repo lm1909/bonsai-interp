@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2ee6f339",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N6799-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:35:13+00:00",
+ "recipe": {
+  "toolchain_commit": "c922bbdd1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N6799_neg/2027-01-01-lm1909-2ee6f339.tests.json"
+ },
+ "label": "Korean text: Hangul syllable tokens, strongest on the adverbial/causative ending '게' after a verb stem ('낫게 하는'); other CJK scripts and Latin-script text are weaker (an early-layer script unit, broad)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N6799_neg/2027-01-01-lm1909-2ee6f339.tests.json",
+   "prereg_commit": "c922bbdd1",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.509,
+     "peak": "��"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.177,
+     "peak": "리를"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.188,
+     "peak": "졌"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.35,
+     "peak": "게"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.029,
+     "peak": "게"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.174,
+     "peak": "게"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.737,
+     "peak": "게"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.187,
+     "peak": "하게"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.267,
+     "peak": " 건"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.235,
+     "peak": "육"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.165,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.078,
+     "peak": " 소"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.185,
+     "peak": "침"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.158,
+     "peak": "입니다"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.533,
+     "peak": "처"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.124,
+     "peak": "�"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.75,
+    "median_fire": 0.269,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c922bbdd1",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Hangul ending '게'",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card: FLAG broad (3.5% of tokens reach 0.1 of max, max only 0.59); peaks '게' x5 plus other Hangul/CJK pieces, ' way', 'ation'. Probes: '낫게 하는' 0.77; other Korean 0.13-0.35 (peak not always on 게), Japanese 0.23, Chinese 0.09, English 0.08, German 0.14. Near misses are Korean sentences without '게'.",
+ "selection": "random draw"
+}

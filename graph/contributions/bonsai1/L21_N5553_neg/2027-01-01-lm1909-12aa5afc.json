@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-12aa5afc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N5553-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:35:21+00:00",
+ "recipe": {
+  "toolchain_commit": "c922bbdd1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N5553_neg/2027-01-01-lm1909-12aa5afc.tests.json"
+ },
+ "label": "consumer-advice and sales prose about a product or offer on the market, at the point where a phrase describing it begins (', all of them claiming…', 'which caught my eye because of its…', 'from a breeder'); the output direction promotes hedges (seemingly, purported). Neutral sentences with the same grammar are quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N5553_neg/2027-01-01-lm1909-12aa5afc.tests.json",
+   "prereg_commit": "c922bbdd1",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.424,
+     "peak": " all"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.188,
+     "peak": " its"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.314,
+     "peak": " them"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.174,
+     "peak": " shop"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.122,
+     "peak": " incredible"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.394,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.267,
+     "peak": " its"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.153,
+     "peak": " them"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.039,
+     "peak": " trees"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.027,
+     "peak": "Last"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.033,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.025,
+     "peak": " closes"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.021,
+     "peak": " kept"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.037,
+     "peak": " storm"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.054,
+     "peak": " about"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.039,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.228,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c922bbdd1",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "describing a marketed product",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: peaks ',' ' with' ' who' ' that' ' despite' in health/product web text; − pole promotes seemingly/potentially/purported. Probes: short neutral relative clauses 0.02-0.04; 'supplements being sold online today, all of them promising' 0.36, 'a product called … which caught my eye because of its amazing reviews' 0.39, 'buy a puppy from a breeder' 0.26, 'web sites with information' 0.11.",
+ "selection": "random draw"
+}

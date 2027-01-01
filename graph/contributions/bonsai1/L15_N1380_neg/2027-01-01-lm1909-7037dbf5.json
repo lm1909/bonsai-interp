@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7037dbf5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N1380-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:35:27+00:00",
+ "recipe": {
+  "toolchain_commit": "c922bbdd1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L15_N1380_neg/2027-01-01-lm1909-7037dbf5.tests.json"
+ },
+ "label": "the first token of a document when it is a forum-style greeting: 'Hi', 'hi', 'Hello', 'Hey' opening a post; other document-opening words fire more weakly, and 'hi' later in a sentence does not count",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L15_N1380_neg/2027-01-01-lm1909-7037dbf5.tests.json",
+   "prereg_commit": "c922bbdd1",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.308,
+     "peak": "Hi"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.509,
+     "peak": "hi"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.295,
+     "peak": "Hello"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.341,
+     "peak": "Hey"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.309,
+     "peak": "Hi"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.509,
+     "peak": "hi"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.295,
+     "peak": "Hello"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.341,
+     "peak": "Hey"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.095,
+     "peak": "My"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.26,
+     "peak": "I"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.114,
+     "peak": " question"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.315,
+     "peak": " anybody"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.127,
+     "peak": "My"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.145,
+     "peak": "Can"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.203,
+     "peak": " choir"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.136,
+     "peak": "Someone"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.325,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c922bbdd1",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "post-opening greeting 'Hi'",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks 'Hi' x3, 'Stand', 'RIGHT', 'hi', 'Also', all first tokens after <|endoftext|> or a heading break. Probes: 'Hi,' 0.31, 'Hi guys' 0.31, 'hi all' 0.51, 'Hello everyone' 0.30, 'Hey there' 0.34; non-greeting openers 0.12-0.23. Margins are thin. The trigger is sentence-initial on purpose: the claim is about the opening token.",
+ "selection": "random draw"
+}

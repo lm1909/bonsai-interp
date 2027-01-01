@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-dcd62484",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N3879-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:35:06+00:00",
+ "recipe": {
+  "toolchain_commit": "c922bbdd1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N3879_neg/2027-01-01-lm1909-dcd62484.tests.json"
+ },
+ "label": "word-opening pieces in Romance-language words that the tokenizer splits mid-stem: ' po' of French 'poitrine/poignet' and 'ini' of Spanish 'siniestr-' (the card adds Russian and Korean pieces); what these pieces share is not established",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N3879_neg/2027-01-01-lm1909-dcd62484.tests.json",
+   "prereg_commit": "c922bbdd1",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.317,
+     "peak": " po"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.413,
+     "peak": " po"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.249,
+     "peak": " po"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.424,
+     "peak": " po"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.583,
+     "peak": "ini"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.54,
+     "peak": "ini"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.263,
+     "peak": "ini"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.193,
+     "peak": " po"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.238,
+     "peak": " é"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.115,
+     "peak": " é"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": "Il"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.043,
+     "peak": "Une"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.068,
+     "peak": " os"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.083,
+     "peak": " da"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.015,
+     "peak": " extra"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.071,
+     "peak": "Le"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.365,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c922bbdd1",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' po' (poitrine), 'ini' (siniestr-)",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card: ' po' x5, 'fe' x3, 'é' x3, 'ini' x2. Probes: poitrine 0.40, poignet 0.27, siniestra 0.47, siniestro 0.27, poivre 0.09, 'equation' 0.02, French without ' po' 0.01-0.07. A list, not a distinction: registered as unclear.",
+ "selection": "random draw"
+}

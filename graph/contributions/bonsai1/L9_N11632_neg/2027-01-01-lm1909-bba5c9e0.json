@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-bba5c9e0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N11632-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:35:16+00:00",
+ "recipe": {
+  "toolchain_commit": "c922bbdd1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N11632_neg/2027-01-01-lm1909-bba5c9e0.tests.json"
+ },
+ "label": "the word right after a verb that follows a plural 'costs/prices'-type noun phrase and could itself be read as a noun, i.e. where a noun-or-verb ambiguity resolves ('housing costs ⟦more⟧ to build', 'costs of a new kitchen surprise ⟦most⟧ people'); best guess only",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N11632_neg/2027-01-01-lm1909-bba5c9e0.tests.json",
+   "prereg_commit": "c922bbdd1",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.082,
+     "peak": " most"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.254,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.574,
+     "peak": " most"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.042,
+     "peak": " fades"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.291,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.033,
+     "peak": " surprise"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.068,
+     "peak": " more"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.384,
+     "peak": " most"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": " housing"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.039,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.0,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.021,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.053,
+     "peak": " an"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.168,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c922bbdd1",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "after noun/verb-ambiguous word",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card: peaks are scattered (' the' x5, your, more, research, in) after rinse/costs/funds/die/visit. Probes mostly failed: 'costs … surprise most people' 0.82 but 'kitchen costs more' 0.03, 'funds research' 0.13, 'prices worry most drivers' 0.02, 'nights surprise many visitors' 0.03. No stable trigger found; this test records the best guess and will probably fail.",
+ "selection": "random draw"
+}
