@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-eca6ca8b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N4102+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:12:22+00:00",
+ "recipe": {
+  "toolchain_commit": "332edc000",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N4102_pos/2027-01-01-lm1909-eca6ca8b.tests.json"
+ },
+ "label": "the token ' of' right after a noun naming a region, area or member subset of a larger whole ('areas of the world', 'regions of the country', 'members of the group'); the output suppresses ' within'/' among'/' part'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N4102_pos/2027-01-01-lm1909-eca6ca8b.tests.json",
+   "prereg_commit": "332edc000",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.076,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.044,
+     "peak": " storm"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.183,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.013,
+     "peak": "Farm"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.357,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.073,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.236,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.016,
+     "peak": " inland"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.022,
+     "peak": " window"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.035,
+     "peak": " bread"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " book"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " sails"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " grandmother"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.017,
+     "peak": "A"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.844,
+    "median_fire": 0.074,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "332edc000",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' of' after area/region/members",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' of' is the peak in 23 of the top 32, almost always after ' area(s)', ' regions', ' members'. Near misses use ' of' after other nouns (quantity, possession, content).",
+ "selection": "random draw"
+}

@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-2f329566",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N10182+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:11:12+00:00",
+ "recipe": {
+  "toolchain_commit": "332edc000",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N10182_pos/2027-01-01-lm1909-2f329566.tests.json"
+ },
+ "label": "health-explainer prose at the point where a condition's characteristic signs are about to be named ('Symptoms of X…', 'is typically associated with', 'the point where'); the output suppresses ' characterized'/' typical'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N10182_pos/2027-01-01-lm1909-2f329566.tests.json",
+   "prereg_commit": "332edc000",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.177,
+     "peak": " adults"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.189,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.4,
+     "peak": " signs"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.315,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.266,
+     "peak": " suggest"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.099,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.24,
+     "peak": " fever"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.266,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " joining"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.018,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.016,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": " Tuesday"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.038,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " spend"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.253,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "332edc000",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "about to characterize a condition",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card only: no single token; top examples are all medical explainers just before the description of a condition. Near misses keep the medical setting but are logistics/news, with no condition being characterized.",
+ "selection": "random draw"
+}

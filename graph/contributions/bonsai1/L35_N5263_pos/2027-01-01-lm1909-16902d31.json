@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-16902d31",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N5263+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:11:28+00:00",
+ "recipe": {
+  "toolchain_commit": "332edc000",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N5263_pos/2027-01-01-lm1909-16902d31.tests.json"
+ },
+ "label": "first byte of a Chinese/Japanese word that starts after a space (token ' �'): a new phrase beginning after a break in CJK news or listing text",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N5263_pos/2027-01-01-lm1909-16902d31.tests.json",
+   "prereg_commit": "332edc000",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.015,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.264,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.027,
+     "peak": "課"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.02,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.008,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.036,
+     "peak": "立"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.291,
+     "peak": " �"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.054,
+     "peak": "付"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": "新"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.041,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": "對"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.022,
+     "peak": "行车"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.038,
+     "peak": "入"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.065,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.068,
+     "peak": "付"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.578,
+    "median_fire": 0.032,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "332edc000",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "space-initial CJK word start",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card: 16 of the top 32 peaks are the byte-fragment tokens ' �'/'�', all at a CJK word that follows a space or break. Near misses are the same kind of CJK sentences written without any internal space.",
+ "selection": "random draw"
+}

@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-6f7dcad6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N4860+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:12:42+00:00",
+ "recipe": {
+  "toolchain_commit": "332edc000",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N4860_pos/2027-01-01-lm1909-6f7dcad6.tests.json"
+ },
+ "label": "the Arabic definite-article token ' ال' (space + 'al-') at the start of an Arabic word",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N4860_pos/2027-01-01-lm1909-6f7dcad6.tests.json",
+   "prereg_commit": "332edc000",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.435,
+     "peak": " ال"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.201,
+     "peak": " الق"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.373,
+     "peak": " الص"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.206,
+     "peak": " الق"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.504,
+     "peak": " ال"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.251,
+     "peak": " الح"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.16,
+     "peak": " الشركة"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.301,
+     "peak": " في"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.194,
+     "peak": " ط"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.174,
+     "peak": " في"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.202,
+     "peak": " ج"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.173,
+     "peak": "مر"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.362,
+     "peak": " ص"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.254,
+     "peak": "‌"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.256,
+     "peak": "‌"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.303,
+     "peak": " ص"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.641,
+    "median_fire": 0.276,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "332edc000",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Arabic article ' ال'",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: ' ال' is the peak in 22 of the top 32, though the pole is flagged broad (6.6% of tokens at 0.1 of max) and gate-closed, and its two strongest examples are Russian and French word pieces. Fire sentences are Arabic with several definite nouns; near misses are Arabic sentences written with indefinite nouns only, plus Persian in the same script.",
+ "selection": "random draw"
+}
