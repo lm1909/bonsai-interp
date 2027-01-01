@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2f4bd2c6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N3712-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:28:24+00:00",
+ "recipe": {
+  "toolchain_commit": "aadd8853a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N3712_neg/2027-01-01-lm1909-2f4bd2c6.tests.json"
+ },
+ "label": "Arabic ' الع' / ' ع' as the first piece of علاج (treatment) or عناية (care) in medical text; the pole predicts the treatment/care word",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N3712_neg/2027-01-01-lm1909-2f4bd2c6.tests.json",
+   "prereg_commit": "aadd8853a",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.103,
+     "peak": " الع"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.753,
+     "peak": " الع"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.635,
+     "peak": " ع"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.199,
+     "peak": " ع"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.205,
+     "peak": " الع"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.165,
+     "peak": " الع"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.513,
+     "peak": " الع"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.022,
+     "peak": " الع"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.011,
+     "peak": " الم"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.055,
+     "peak": " الط"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": "قر"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.027,
+     "peak": " الع"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.094,
+     "peak": " الط"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.111,
+     "peak": " الع"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " مج"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "أ"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.202,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "aadd8853a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Arabic علاج/عناية onset",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Probes: العلاج 0.86 and 0.44, عناية 0.52; ' الع' starting العظام/العضلات 0.02; an Arabic medical sentence without either word 0.03; English 'physical therapy' 0.05. Three near misses keep the ' الع' piece in other words (العين, العضلات, العظام). Tokenizer-checked: every fire item has ' الع' or ' ع' followed by لا|ج or نا|ية.",
+ "selection": "random draw"
+}

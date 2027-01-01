@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d52d96a8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N4824+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:28:59+00:00",
+ "recipe": {
+  "toolchain_commit": "aadd8853a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N4824_pos/2027-01-01-lm1909-d52d96a8.tests.json"
+ },
+ "label": "verbs of continuing or being situated: ' continued' / ' continues', Chinese '继续', Russian ' располож…' and ' находится'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N4824_pos/2027-01-01-lm1909-d52d96a8.tests.json",
+   "prereg_commit": "aadd8853a",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.24,
+     "peak": " continued"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.405,
+     "peak": " continued"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.688,
+     "peak": " continues"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.422,
+     "peak": "继续"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.543,
+     "peak": "继续"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.705,
+     "peak": " располож"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.766,
+     "peak": " располож"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.228,
+     "peak": " с"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.083,
+     "peak": " through"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.018,
+     "peak": " after"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.26,
+     "peak": " reaches"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.043,
+     "peak": "停"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.036,
+     "peak": "离开了"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.217,
+     "peak": " от"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.081,
+     "peak": "ня"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.116,
+     "peak": " to"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.483,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "aadd8853a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "continue / is-situated verbs",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card flags the pole broad (1.6% of tokens reach 0.1 of max; max 1.27). Probes: ' располож' 0.85, '继续' 0.59, ' continued' 0.53, ' находится' 0.36, ' continues' 0.21-0.34; ' ends' 0.12, English ' located' 0.08. The card also shows Korean 위치 / 됩니다, not tested. A token list with a loose common thread; weak near-miss firing is expected.",
+ "selection": "random draw"
+}

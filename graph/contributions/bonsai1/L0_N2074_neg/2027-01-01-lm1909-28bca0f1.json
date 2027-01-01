@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-28bca0f1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N2074-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:28:47+00:00",
+ "recipe": {
+  "toolchain_commit": "aadd8853a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N2074_neg/2027-01-01-lm1909-28bca0f1.tests.json"
+ },
+ "label": "a small set of unrelated word tokens: ' printable', ' symmetry', ' sensory', ' plastic'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N2074_neg/2027-01-01-lm1909-28bca0f1.tests.json",
+   "prereg_commit": "aadd8853a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.657,
+     "peak": " printable"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.88,
+     "peak": " printable"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.317,
+     "peak": " symmetry"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.553,
+     "peak": " symmetry"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.241,
+     "peak": " sensory"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.333,
+     "peak": " sensory"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.354,
+     "peak": " plastic"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.347,
+     "peak": " plastic"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.035,
+     "peak": " worksheet"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.147,
+     "peak": " colourful"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.137,
+     "peak": " patterns"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.318,
+     "peak": " shapes"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.045,
+     "peak": " gravel"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.248,
+     "peak": " reading"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.177,
+     "peak": " recycled"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.018,
+     "peak": " packed"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.35,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "aadd8853a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "printable/symmetry/sensory/plastic",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Layer-0 token pole (max 2.27). Probes: ' printable' 0.30, ' symmetry' 0.54, ' sensory' 0.35; a sentence without them 0.01. ' plastic' is on the card's peak-token list but its own probe reading was masked by ' symmetry' in the same sentence. The card also lists ' addition' and ' number', not tested here. A list, not a shared meaning.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " printable",
+   " symmetry",
+   " sensory",
+   " plastic"
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-697b43b2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N5762-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:28:12+00:00",
+ "recipe": {
+  "toolchain_commit": "aadd8853a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N5762_neg/2027-01-01-lm1909-697b43b2.tests.json"
+ },
+ "label": "targeted drug delivery: the words leading into 'carry / deliver / target the drug selectively to a disease site' (the pole predicts targeting and delivery words)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N5762_neg/2027-01-01-lm1909-697b43b2.tests.json",
+   "prereg_commit": "aadd8853a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.762,
+     "peak": " drug"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.561,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.265,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.551,
+     "peak": " transport"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.491,
+     "peak": " agent"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.691,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.566,
+     "peak": " would"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.569,
+     "peak": " can"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " every"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.006,
+     "peak": "Common"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.017,
+     "peak": " liver"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.567,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "aadd8853a",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "targeted drug delivery",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Probes: two drug-carrier sentences 0.74-0.82 (peaks ' carry', ' can'); a plain pill sentence and a courier-delivery sentence ~0.005. The output direction promotes ' targeting', ' delivery', ' selectively'.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d94610fe",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N1282+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:28:52+00:00",
+ "recipe": {
+  "toolchain_commit": "aadd8853a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N1282_pos/2027-01-01-lm1909-d94610fe.tests.json"
+ },
+ "label": "the word-internal piece 'is' or 'ask' that follows the first piece of a split surname (Pe|is|ner, We|is|ner, P|ask|ov)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N1282_pos/2027-01-01-lm1909-d94610fe.tests.json",
+   "prereg_commit": "aadd8853a",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.035,
+     "peak": "is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.478,
+     "peak": "is"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.494,
+     "peak": "is"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.632,
+     "peak": "is"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.016,
+     "peak": "is"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.647,
+     "peak": "ask"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.027,
+     "peak": "is"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.59,
+     "peak": "ask"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.214,
+     "peak": "ir"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " from"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.367,
+     "peak": "esc"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.03,
+     "peak": " Peterson"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.007,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.023,
+     "peak": " Amy"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": " brother"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.611,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "aadd8853a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "name piece is/ask",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Probes: Pe|is|istratus 0.87, Pe|is|ner 1.13, P|ask 0.75, Re|is|ner/Ge|is|ler 0.67, P|ask|in 0.50; whole-token ' mask'/' task' 0.01; Parker/Peterson 0.009. The card also shows 'oes', 'ес', 'ис' pieces after P/П, not tested here. Tokenizer-checked: every fire name splits with 'is' or 'ask' as its second piece; near-miss names are whole tokens or split into other pieces (Pe|ir|ce, Pe|ase, P|esc|ara, Po|ehler, Poll|ard).",
+ "selection": "random draw"
+}

@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-8da90195",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N4769+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:28:46+00:00",
+ "recipe": {
+  "toolchain_commit": "aadd8853a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N4769_pos/2027-01-01-lm1909-8da90195.tests.json"
+ },
+ "label": "the token ' Tu' / ' tu' as the first piece of a split word (Tu|fts, Tu|valu, Tu|ft|ed, Tu|are|g); whole-token Tu- words (Tucson, Tulsa, Tuesday) and other pieces (Tur|in, Tul|ane) do not fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N4769_pos/2027-01-01-lm1909-8da90195.tests.json",
+   "prereg_commit": "aadd8853a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.845,
+     "peak": " Tu"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.794,
+     "peak": " Tu"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.916,
+     "peak": " Tu"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.827,
+     "peak": " Tu"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.8,
+     "peak": " Tu"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.718,
+     "peak": " tu"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.868,
+     "peak": " Tu"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.874,
+     "peak": " Tu"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.035,
+     "peak": " Tul"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.046,
+     "peak": " Tur"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " Turkey"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": " Turkish"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " Oklahoma"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.043,
+     "peak": " Tud"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.836,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "aadd8853a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' Tu' first piece",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "Probes: Tufts 0.87, Tuvalu 0.86 (peak ' Tu'); Tucson/Tulsa/Tuesday 0.001; Tuscany/Turin/Tunis 0.06. Tuareg, Tuolumne and lowercase tufted are untested generalisations (tokenizer-checked to start with ' Tu'/' tu').",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " Tu",
+   " tu"
+  ]
+ }
+}
