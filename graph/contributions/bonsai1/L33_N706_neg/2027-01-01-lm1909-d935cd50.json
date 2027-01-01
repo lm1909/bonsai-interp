@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d935cd50",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N706-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:07:29+00:00",
+ "recipe": {
+  "toolchain_commit": "a4c609be1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N706_neg/2027-01-01-lm1909-d935cd50.tests.json"
+ },
+ "label": "An instruction to agitate or go over something (stir, mix, shake, 'give it a ... once-over', 'take a ... look') at the point where 'well' / 'good' / 'thoroughly' is the expected next word",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N706_neg/2027-01-01-lm1909-d935cd50.tests.json",
+   "prereg_commit": "a4c609be1",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.477,
+     "peak": " stir"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.706,
+     "peak": " mix"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.052,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.691,
+     "peak": " stir"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.626,
+     "peak": " mix"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.568,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.806,
+     "peak": " shake"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.457,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.276,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.177,
+     "peak": " spices"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.174,
+     "peak": " jar"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.105,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.058,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.052,
+     "peak": " wait"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.162,
+     "peak": " door"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.173,
+     "peak": " is"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.658,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a4c609be1",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "stir/mix/shake (+well)",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "The - pole's output promotes well / good / nice / bien. Probes: shake 0.73, mix 0.61, 'a good look' 0.44, stir 0.37; 'cook for five minutes' 0.10, 'is covered' 0.12.",
+ "selection": "random draw"
+}

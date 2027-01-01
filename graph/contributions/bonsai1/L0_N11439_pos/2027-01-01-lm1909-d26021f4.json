@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d26021f4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N11439+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:07:23+00:00",
+ "recipe": {
+  "toolchain_commit": "a4c609be1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N11439_pos/2027-01-01-lm1909-d26021f4.tests.json"
+ },
+ "label": "A word-piece beginning with 'i' (iel, ibe, iber, ine, iac) that directly follows a lone capital letter G, B or D inside a name ('G|iel|gud', 'G|ibe|on', 'B|iber', 'G|ine|vra')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N11439_pos/2027-01-01-lm1909-d26021f4.tests.json",
+   "prereg_commit": "a4c609be1",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.052,
+     "peak": "iel"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.884,
+     "peak": "ibe"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.861,
+     "peak": "iber"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.893,
+     "peak": "ine"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.802,
+     "peak": "iel"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.971,
+     "peak": "ibe"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.943,
+     "peak": "iber"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.869,
+     "peak": "ine"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.046,
+     "peak": " season"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": "en"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.03,
+     "peak": "atas"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.08,
+     "peak": " Cec"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.013,
+     "peak": " his"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.111,
+     "peak": " violin"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": "rice"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.889,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a4c609be1",
+  "minutes": 7,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "i-piece after capital G/B",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Layer 0, so tested as bare tokens. Probes: Gielgud 0.98, Gibeon 0.92, Biber 0.92, Ginevra 0.87; Gabor 0.18, Goshen 0.01.",
+ "selection": "random draw"
+}

@@ -1,0 +1,160 @@
+{
+ "id": "2027-01-01-lm1909-8fa9db25",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N2264-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:07:39+00:00",
+ "recipe": {
+  "toolchain_commit": "a4c609be1",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N2264_neg/2027-01-01-lm1909-8fa9db25.tests.json"
+ },
+ "label": "The word stems 'sensual' and 'senesc' (' sensual', ' Sens|uality', 'sen|esc|ence')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N2264_neg/2027-01-01-lm1909-8fa9db25.tests.json",
+   "prereg_commit": "a4c609be1",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.716,
+     "peak": " sensual"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.669,
+     "peak": "esc"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.726,
+     "peak": "uality"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.623,
+     "peak": " sensual"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.83,
+     "peak": "esc"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.909,
+     "peak": "esc"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.685,
+     "peak": " sensual"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.693,
+     "peak": " sensual"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " students"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": "ologists"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " admired"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.444,
+     "peak": " sensible"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.0,
+     "peak": " cold"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.076,
+     "peak": " sensor"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " sensitive"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " simple"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.704,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a4c609be1",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "sensual / senescence",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Layer 4, tested as tokens. Probes: senescence 0.85-0.94, sensuality 0.79, sensual 0.59; 'sensible' 0.42 (a leak, so one near miss uses it), 'sensitive sensor' 0.06.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "sensual",
+   "sensuality",
+   "senescence"
+  ]
+ }
+}
