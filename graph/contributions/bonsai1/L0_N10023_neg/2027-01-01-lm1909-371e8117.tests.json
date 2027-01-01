@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-371e8117",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N10023-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:15:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N10023",
+   "pole": "-",
+   "label": "byte-piece tokens of rare CJK characters whose UTF-8 starts with byte E9 and that are not single tokens, chiefly fish-radical characters (鮭 鯨 鯊 鳳)",
+   "fire": [
+    "爺爺最喜歡吃烤鰻魚和清蒸鱸魚。",
+    "水族館裡有一隻很大的鯨鯊。",
+    "漁夫今天捕到了很多鯖魚和鱈魚。",
+    "池塘裡養了幾條紅色的鯉魚。",
+    "這家餐廳的鮪魚壽司和鮭魚卵很有名。",
+    "船長說遠處有一群鯨魚在噴水。",
+    "晚餐我們點了一碗鰹魚湯和一盤炸鱔魚。",
+    "弟弟在河邊釣到一條鯽魚和一條鯰魚。"
+   ],
+   "quiet": [
+    "爺爺最喜歡吃烤羊肉和清蒸豆腐。",
+    "動物園裡有一隻很大的老虎。",
+    "農夫今天收了很多玉米和南瓜。",
+    "院子裡養了幾隻白色的兔子。",
+    "這家餐廳的牛肉麵和蔥油餅很有名。",
+    "老師說遠處有一群蝴蝶在飛舞。",
+    "晚餐我們點了一碗螃蟹湯和一盤炒蝦仁。",
+    "弟弟在樹下抓到一隻蟋蟀和一隻蜻蜓。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "rare fish-radical CJK bytes",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: all top-32 peaks are partial-byte tokens inside 鳳 鯨 鲍 鈞 鮭 鍵 (all UTF-8 lead byte E9). Probe: sentences with 鮭 / 鯨 鯊 0.73-0.86; 鑰 鍵 only 0.09; rare insect-radical characters (蝴蝶蜻) 0.02; common characters 0.01. So it is narrower than 'any E9 character': fish/bird-radical block."
+}

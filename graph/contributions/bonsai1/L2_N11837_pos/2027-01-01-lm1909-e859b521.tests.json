@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-e859b521",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N11837+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:15:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N11837",
+   "pole": "+",
+   "label": "dense unit (on at 0.1 of max for ~48% of tokens, gate-closed regime); best guess at what pushes it highest: mid-word Cyrillic pieces and an immediately repeated token",
+   "fire": [
+    "Мой дедушка много лет работал на заводе и заботился о семье.",
+    "В этом городе зимой очень холодно, а летом бывает жарко.",
+    "Сестра разработала новую программу для школьной библиотеки.",
+    "Мы долго разговаривали о работе, о погоде и о старых друзьях.",
+    "The movie was REALLY REALLY REALLY REALLY long, but we stayed.",
+    "Преподаватель объяснил задачу и попросил всех поработать самостоятельно.",
+    "She said no no no no no and then shut the door.",
+    "Вчера вечером соседи праздновали день рождения своей бабушки."
+   ],
+   "quiet": [
+    "My grandfather worked at the factory for many years and cared for his family.",
+    "In this town it is very cold in winter, and summers can be hot.",
+    "My sister wrote a new program for the school library.",
+    "We talked for a long time about work, the weather and old friends.",
+    "The movie was really long, but we stayed until the end.",
+    "The teacher explained the problem and asked everyone to work alone.",
+    "She said no and then shut the door behind her.",
+    "Last night the neighbours celebrated their grandmother's birthday."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "dense; Cyrillic / repeats",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags the pole dense (47.8% of tokens reach 0.1 of max) and gate-closed (-x- echo 100%). Probe: Russian sentence 1.08, 'VERY VERY VERY' 0.94, but a plain English sentence 0.40 and a '#' banner 0.41. The near misses are expected to exceed 0.30; this test records the density, not a meaning."
+}
