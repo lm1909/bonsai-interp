@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-6f445676",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N6126-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:06:22+00:00",
+ "recipe": {
+  "toolchain_commit": "2d8e79e29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N6126_neg/2027-01-01-lm1909-6f445676.tests.json"
+ },
+ "label": "word right before a partitive or source 'of' (eat ⟦of⟧ it, ⟦out⟧ of them, what ⟦became⟧ of them): the pole fires where 'of' is the expected next token",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N6126_neg/2027-01-01-lm1909-6f445676.tests.json",
+   "prereg_commit": "2d8e79e29",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.221,
+     "peak": " eat"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.339,
+     "peak": " out"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.446,
+     "peak": " become"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.537,
+     "peak": " became"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.251,
+     "peak": " out"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.06,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.399,
+     "peak": " out"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.58,
+     "peak": " became"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.056,
+     "peak": " eat"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.044,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " city"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " famous"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.043,
+     "peak": " eat"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " out"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " letters"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.369,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2d8e79e29",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "expects 'of' next",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Output direction (reversed for the - pole) promotes ' of', ' from'.",
+ "selection": "random draw"
+}

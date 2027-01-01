@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-1cf22638",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N6509+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:06:52+00:00",
+ "recipe": {
+  "toolchain_commit": "2d8e79e29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N6509_pos/2027-01-01-lm1909-1cf22638.tests.json"
+ },
+ "label": "a space-led lowercase word-start fragment (' elect', ' chrom', ' sub', ' cos', ' exec') that the following token completes into a longer technical word (electrodynamics, chromosomal, subnets, cosplays)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N6509_pos/2027-01-01-lm1909-1cf22638.tests.json",
+   "prereg_commit": "2d8e79e29",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.819,
+     "peak": " elect"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.56,
+     "peak": " chrom"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.34,
+     "peak": " sub"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.662,
+     "peak": " cos"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.597,
+     "peak": " elect"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.31,
+     "peak": " chrom"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.305,
+     "peak": " sub"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.565,
+     "peak": " exec"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " extra"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " zones"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " sew"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": "His"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " radiation"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": "Traffic"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " calls"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.562,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2d8e79e29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "incomplete word-start fragment",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Depends on tokenizer splits. The - pole shows the same kind of fragment capitalised or without the leading space (' Chrom', 'sub', 'comp').",
+ "selection": "random draw"
+}

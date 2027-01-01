@@ -1,0 +1,157 @@
+{
+ "id": "2027-01-01-lm1909-6d1a6d8d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N7479+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:06:30+00:00",
+ "recipe": {
+  "toolchain_commit": "2d8e79e29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N7479_pos/2027-01-01-lm1909-6d1a6d8d.tests.json"
+ },
+ "label": "the token ' age' used as a bare noun right before a number, as in 'until they reach ⟦age⟧ 4'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N7479_pos/2027-01-01-lm1909-6d1a6d8d.tests.json",
+   "prereg_commit": "2d8e79e29",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.642,
+     "peak": " age"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.195,
+     "peak": " age"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.462,
+     "peak": " age"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.063,
+     "peak": " age"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.403,
+     "peak": " age"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.18,
+     "peak": " age"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.194,
+     "peak": " age"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.018,
+     "peak": "He"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.084,
+     "peak": " school"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.031,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.044,
+     "peak": " claim"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.036,
+     "peak": "9"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.143,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.077,
+     "peak": " grade"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.022,
+     "peak": "1"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.828,
+    "median_fire": 0.195,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2d8e79e29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' age' before a number",
+ "unit_kind": "lexical",
+ "confidence": 0.3,
+ "notes": "Early layer, so the bare token is tested first. ' age' is only 3 of the top 32; the rest (isNumber, assertValue, Geschichte, Begin) are not covered by this label.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   " age"
+  ]
+ }
+}

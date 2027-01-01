@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-8fb1fc58",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N7638+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:07:23+00:00",
+ "recipe": {
+  "toolchain_commit": "2d8e79e29",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N7638_pos/2027-01-01-lm1909-8fb1fc58.tests.json"
+ },
+ "label": "' fire' as the first word of a fire-service compound, where engine / station / department / men comes next (⟦fire⟧ department, ⟦fire⟧ station, ⟦fire⟧men, second ⟦fire⟧ engines)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N7638_pos/2027-01-01-lm1909-8fb1fc58.tests.json",
+   "prereg_commit": "2d8e79e29",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.701,
+     "peak": " fire"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.65,
+     "peak": " fire"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.569,
+     "peak": " fire"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.537,
+     "peak": " fire"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.343,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.596,
+     "peak": " fire"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.307,
+     "peak": " fire"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.921,
+     "peak": " fire"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.14,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.072,
+     "peak": " railway"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.034,
+     "peak": "ough"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.042,
+     "peak": " volunteer"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.106,
+     "peak": " fire"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.083,
+     "peak": " old"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " minutes"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.225,
+     "peak": " fire"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.583,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2d8e79e29",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "fire-service compound",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Output direction promotes ' engine', ' station'. Two near misses keep the token ' fire' in its flame sense to separate the word from the compound.",
+ "selection": "random draw"
+}
