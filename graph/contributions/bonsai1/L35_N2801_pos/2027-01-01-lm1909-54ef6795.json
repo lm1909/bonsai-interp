@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-54ef6795",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N2801+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:01:56+00:00",
+ "recipe": {
+  "toolchain_commit": "f6b05fb5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N2801_pos/2027-01-01-lm1909-54ef6795.tests.json"
+ },
+ "label": "Chinese or Japanese prose: the first half of a word or the connective right before its continuation (书面|征求, 外科|医生, 与|分析)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N2801_pos/2027-01-01-lm1909-54ef6795.tests.json",
+   "prereg_commit": "f6b05fb5d",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.583,
+     "peak": "书面"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.516,
+     "peak": "成功"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.811,
+     "peak": "与"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.105,
+     "peak": "定义"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.357,
+     "peak": "转载请"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.804,
+     "peak": "呼"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.405,
+     "peak": "会议"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.164,
+     "peak": "呼び"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": "'s"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.016,
+     "peak": " can"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.0,
+     "peak": " monitoring"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.461,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6b05fb5d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "CJK word-start pieces",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card gives no single token; all top examples are Chinese or Japanese. A guess at script plus position; the near misses are English versions of the same content, which is an easy contrast, so a hold would only show the language, not the position.",
+ "selection": "random draw"
+}

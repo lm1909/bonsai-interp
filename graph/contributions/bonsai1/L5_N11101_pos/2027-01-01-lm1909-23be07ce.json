@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-23be07ce",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N11101+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:02:47+00:00",
+ "recipe": {
+  "toolchain_commit": "f6b05fb5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N11101_pos/2027-01-01-lm1909-23be07ce.tests.json"
+ },
+ "label": "the piece 'esthetic' of a capitalised 'Aesthetic' (A|esthetic) opening a sentence or heading after earlier text",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N11101_pos/2027-01-01-lm1909-23be07ce.tests.json",
+   "prereg_commit": "f6b05fb5d",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.333,
+     "peak": "esthetic"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.329,
+     "peak": "esthetic"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.454,
+     "peak": "esthetic"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.442,
+     "peak": "esthetic"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.362,
+     "peak": "esthetic"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.208,
+     "peak": "esthetic"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.495,
+     "peak": "esthetic"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.287,
+     "peak": "esthetic"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.011,
+     "peak": " aesthetic"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.083,
+     "peak": " aesthetic"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.097,
+     "peak": " aesthetic"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.124,
+     "peak": " aesthetic"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.084,
+     "peak": " aesthetic"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " architects"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.184,
+     "peak": " aesthetic"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.048,
+     "peak": " aesthetic"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.348,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6b05fb5d",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'esthetic' in 'Aesthetic'",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card: gate-closed regime dominates and max is only 2.08; 'esthetic' x4 of the top 32, the rest are mixed (title colons, 'Cool|ing'). Depends on the tokenizer splitting 'Aesthetic' as A+esthetic; near misses use the lowercase word mid-sentence.",
+ "selection": "random draw"
+}

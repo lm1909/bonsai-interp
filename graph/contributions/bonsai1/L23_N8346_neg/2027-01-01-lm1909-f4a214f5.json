@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-f4a214f5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N8346-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:02:43+00:00",
+ "recipe": {
+  "toolchain_commit": "f6b05fb5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N8346_neg/2027-01-01-lm1909-f4a214f5.tests.json"
+ },
+ "label": "made-up sample values in code and worked examples: placeholder literals in test fixtures and docs (name=\"Chris\", {'A': [1, 2]}, 'description text', 'This is a sample file')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N8346_neg/2027-01-01-lm1909-f4a214f5.tests.json",
+   "prereg_commit": "f6b05fb5d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.86,
+     "peak": "\","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.884,
+     "peak": "({'"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.421,
+     "peak": " '"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.443,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.373,
+     "peak": " test"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.836,
+     "peak": " yellow"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.728,
+     "peak": " \""
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.672,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.332,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.174,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.24,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.13,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.245,
+     "peak": " lookup"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.196,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.097,
+     "peak": "       "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.39,
+     "peak": ".is"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.7,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6b05fb5d",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "placeholder example values",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: no single token; peaks at the start of or between dummy literals in tests, docstring examples and textbook sample problems. Near misses are code of the same style with no dummy data.",
+ "selection": "random draw"
+}

@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-49ffa478",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N6114-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:02:56+00:00",
+ "recipe": {
+  "toolchain_commit": "f6b05fb5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N6114_neg/2027-01-01-lm1909-49ffa478.tests.json"
+ },
+ "label": "concessive 'even': 'even though', 'even when', 'even if' (peaks on ' even' or on the when/if that follows 'Even')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N6114_neg/2027-01-01-lm1909-49ffa478.tests.json",
+   "prereg_commit": "f6b05fb5d",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.251,
+     "peak": " even"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.229,
+     "peak": " when"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.195,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.328,
+     "peak": " even"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.259,
+     "peak": " still"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.284,
+     "peak": " when"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.337,
+     "peak": " though"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.205,
+     "peak": " even"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.124,
+     "peak": " came"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": " tonight"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.091,
+     "peak": " smoothly"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.028,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " pale"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.021,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.02,
+     "peak": " when"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.255,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6b05fb5d",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "concessive 'even if/when'",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' even' x6, ' when' x6, ' if' x4 of the top 32, the when/if ones following 'Even'. Near misses use causal or temporal clauses; one keeps a plain 'when'.",
+ "selection": "random draw"
+}

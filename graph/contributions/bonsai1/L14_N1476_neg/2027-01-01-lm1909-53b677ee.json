@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-53b677ee",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N1476-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T03:03:07+00:00",
+ "recipe": {
+  "toolchain_commit": "f6b05fb5d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N1476_neg/2027-01-01-lm1909-53b677ee.tests.json"
+ },
+ "label": "stock discourse-transition formulas opening a sentence in stiff essay prose: 'In the event that', 'In the wake of', 'It is worth noting', 'Be that as it may', 'Additionally'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N1476_neg/2027-01-01-lm1909-53b677ee.tests.json",
+   "prereg_commit": "f6b05fb5d",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.012,
+     "peak": " porter"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.041,
+     "peak": " wake"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.355,
+     "peak": " noting"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.123,
+     "peak": " may"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.112,
+     "peak": " Additionally"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.029,
+     "peak": " that"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.053,
+     "peak": " wake"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.242,
+     "peak": " noting"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " porter"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.013,
+     "peak": " inland"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.009,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": " It"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.012,
+     "peak": " letters"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.028,
+     "peak": " any"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " March"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " steep"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.083,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "f6b05fb5d",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "stock transition phrases",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: no single token; peaks inside formulaic sentence openers (wake, event, noting, may) and on ' Additionally'. Near misses keep the content and the two-sentence shape but open the second sentence plainly.",
+ "selection": "random draw"
+}
