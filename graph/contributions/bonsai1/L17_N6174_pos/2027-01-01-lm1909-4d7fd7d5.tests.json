@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-4d7fd7d5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N6174+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:43:34+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N6174",
+   "pole": "+",
+   "label": "Eight-space indentation token that starts a further statement line deep inside a Python method body (after earlier self.… lines)",
+   "fire": [
+    "class Account(Base):\n    def __init__(self, owner):\n        Base.__init__(self, owner)\n        self.owner = owner\n        self.balance = 0\n\n    def close(self):\n        self.notify(self.owner)\n        self._closed = True\n",
+    "class Cache(Store):\n    def __init__(self, path):\n        Store.__init__(self, path)\n        self.path = path\n        self.items = {}\n\n    def reset(self):\n        self.flush(self.path)\n        self._dirty = False\n",
+    "class Worker(Thread):\n    def __init__(self, queue):\n        Thread.__init__(self)\n        self.queue = queue\n        self.alive = True\n\n    def stop(self):\n        self.queue.put(None)\n        self.alive = False\n",
+    "class Page(View):\n    def __init__(self, request):\n        View.__init__(self, request)\n        self.request = request\n        self.title = ''\n\n    def render(self):\n        self.load(self.request)\n        self._rendered = True\n",
+    "class Timer(object):\n    def __init__(self, label):\n        object.__init__(self)\n        self.label = label\n        self.start = None\n\n    def begin(self):\n        self.log(self.label)\n        self.start = time.time()\n",
+    "class Mailbox(Folder):\n    def setUp(self):\n        self._path = tempfile.mktemp()\n        self._clean(self._path)\n        self._box = self._open(self._path)\n        self._count = 0\n",
+    "class Sensor(Device):\n    def __init__(self, port):\n        Device.__init__(self, port)\n        self.port = port\n        self.value = 0.0\n\n    def read(self):\n        self.poll(self.port)\n        self._fresh = True\n",
+    "class Parser(Reader):\n    def __init__(self, source):\n        Reader.__init__(self, source)\n        self.source = source\n        self.line = 1\n\n    def advance(self):\n        self.skip(self.source)\n        self.line = self.line + 1\n"
+   ],
+   "quiet": [
+    "def close_account(owner):\n    notify(owner)\n    balance = 0\n    closed = True\n    return closed\n",
+    "def reset_cache(path):\n    flush(path)\n    items = {}\n    dirty = False\n    return items\n",
+    "def stop_worker(queue):\n    queue.put(None)\n    alive = False\n    return alive\n",
+    "def render_page(request):\n    load(request)\n    title = ''\n    rendered = True\n    return title\n",
+    "def begin_timer(label):\n    log(label)\n    start = time.time()\n    return start\n",
+    "def make_box():\n    path = tempfile.mktemp()\n    clean(path)\n    box = open_box(path)\n    return box\n",
+    "def read_sensor(port):\n    poll(port)\n    value = 0.0\n    fresh = True\n    return value\n",
+    "def advance(source, line):\n    skip(source)\n    line = line + 1\n    return line\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "method-body indent token",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peak token is the 7-space indent piece after a newline inside class methods; the - pole peaks on the 4-space (3-space piece) indent. Probes: a two-method class body 0.51, a short setUp body 0.21, short snippets 0.02-0.08, so it needs a long run of method-body lines. Near misses are the same kind of code at function level (4-space indent)."
+}

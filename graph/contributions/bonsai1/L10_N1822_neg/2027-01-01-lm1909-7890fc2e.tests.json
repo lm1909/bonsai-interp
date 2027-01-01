@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7890fc2e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N1822-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:43:34+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L10/N1822",
+   "pole": "-",
+   "label": "pandas DataFrame method calls on tabular data: the 'axis=' argument and '.to_csv' after a frame operation (weaker: statistical 'standard errors')",
+   "fire": [
+    "clean = survey.dropna(axis=0)\nclean.to_csv('clean.csv', index=False)\n",
+    "wide = pd.concat([scores, ages], axis=1)\nwide.to_csv('wide.csv')\n",
+    "    frame = results[column].to_frame().dropna(axis=0)\n    frame.to_csv(out_dir + name, index=False)\n",
+    "trimmed = prices.drop(['notes'], axis=1)\ntrimmed.to_csv('prices_trimmed.csv', index=False)\n",
+    "stacked = pd.concat([jan, feb, mar], axis=0)\nstacked.to_csv('quarter.csv', index=False)\n",
+    "    df = raw.dropna(axis=1, how='all')\n    df.to_csv(path, sep=';')\n",
+    "ranked = table.sort_index(axis=0)\nranked.to_csv('ranked.csv')\n",
+    "    joined = pd.concat([train, test], axis=0).dropna(axis=0)\n    joined.to_csv('all_rows.csv', index=False)\n"
+   ],
+   "quiet": [
+    "clean = text.strip().lower()\nwords = clean.split(' ')\n",
+    "wide = scores + ages\nprint(len(wide))\n",
+    "    names = [item.name for item in results]\n    names.sort()\n",
+    "trimmed = line.replace('notes', '')\nhandle.write(trimmed + '\\n')\n",
+    "stacked = jan + feb + mar\nwith open('quarter.txt', 'w') as f:\n    f.write(str(stacked))\n",
+    "    url = base + '/' + path\n    reply = requests.get(url, timeout=5)\n",
+    "ranked = sorted(players, key=len)\nprint(ranked[0])\n",
+    "    joined = ', '.join(train + test)\n    logger.info(joined)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "pandas axis= / .to_csv",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks on '(axis', '.to', ' axis' in pandas code and on ' sample', ' errors', ' sampling', ' estimating' in statistics prose; the + pole is 'column' in data code. Probes: dropna(axis=0) + to_csv 0.98, concat(axis=1) + to_csv 0.56, sum(axis=1) alone 0.15, standard errors 0.32-0.35, sample (N=) 0.17, sampling 0.13. The test covers the pandas form only; the statistics-prose side is weaker and untested."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-d940a7ed",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N619+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:43:34+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N619",
+   "pole": "+",
+   "label": "About to say 'negative': the operand just before a '< 0' lower-bound check in code, mostly in a two-sided range check ('if i >= n or i < 0')",
+   "fire": [
+    "    def get(self, row):\n        if row >= self._rows or row < 0:\n            raise IndexError('row out of range')\n        return self._data[row]\n",
+    "def put_at(slots, slot, item):\n    if slot >= len(slots) or slot < 0:\n        raise ValueError('bad slot')\n    slots[slot] = item\n",
+    "    def seek(self, offset):\n        if offset > self._size or offset < 0:\n            raise ValueError('offset outside file')\n        self._pos = offset\n",
+    "def pixel(image, x, y):\n    if x >= image.width or x < 0:\n        return None\n    return image.data[y][x]\n",
+    "    def set_level(self, level):\n        if level > self.MAX_LEVEL or level < 0:\n            raise ValueError('invalid level')\n        self.level = level\n",
+    "def char_at(text, k):\n    if k >= len(text) or k < 0:\n        raise IndexError('no such character')\n    return text[k]\n",
+    "    def move_to(self, col):\n        if col >= self._cols or col < 0:\n            raise ValueError('column off the board')\n        self._col = col\n",
+    "def nth_day(days, n):\n    if n >= len(days) or n < 0:\n        raise IndexError('day out of range')\n    return days[n]\n"
+   ],
+   "quiet": [
+    "    def get(self, row):\n        if row is None or row in self._hidden:\n            raise KeyError('row not visible')\n        return self._data[row]\n",
+    "def put_at(slots, slot, item):\n    if slot in slots or item is None:\n        raise ValueError('bad slot')\n    slots[slot] = item\n",
+    "    def seek(self, offset):\n        if self._closed or offset is None:\n            raise ValueError('file is closed')\n        self._pos = offset\n",
+    "def pixel(image, x, y):\n    if image is None or image.empty:\n        return None\n    return image.data[y][x]\n",
+    "    def set_level(self, level):\n        if level == self.level or level > self.MAX_LEVEL:\n            raise ValueError('invalid level')\n        self.level = level\n",
+    "def char_at(text, k):\n    if not text or k >= len(text):\n        raise IndexError('no such character')\n    return text[k]\n",
+    "    def move_to(self, col):\n        if col == self._col or self._locked:\n            raise ValueError('cannot move')\n        self._col = col\n",
+    "def nth_day(days, n):\n    if not days or n >= len(days):\n        raise IndexError('day out of range')\n    return days[n]\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "operand before '< 0' check",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks on the token right before '< 0' (' pos', ' j', '(xi') and before 'negative' (' be', ' actual'); output direction promotes ' negative' and its variants. Probes: 'index >= len(items) or index < 0' 0.73; a lone 'if x < 0' 0.07-0.18; prose 'actually negative' 0.22, 'cannot be negative' 0.16 (same as 'cannot be changed'). So the test uses the two-sided range check; the prose reading is weak and not tested."
+}

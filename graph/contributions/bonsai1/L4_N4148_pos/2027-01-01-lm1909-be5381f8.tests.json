@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-be5381f8",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N4148+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:43:34+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N4148",
+   "pole": "+",
+   "label": "The token ' mutation' as the GraphQL operation keyword inside a query string in code",
+   "fire": [
+    "const ADD_COMMENT = gql`\n  mutation AddComment($body: String!) {\n    addComment(body: $body) { id }\n  }\n`;\n",
+    "    query_str = '''\n    mutation RegisterNode {\n        nodes(input: $input) { ok }\n    }'''\n",
+    "const DELETE_POST = gql`\n  mutation DeletePost($id: ID!) {\n    deletePost(id: $id) { id }\n  }\n`;\n",
+    "    payload = \"\"\"\n    mutation UpdateUser($name: String) {\n        updateUser(name: $name) { name }\n    }\"\"\"\n",
+    "export const LIKE_PHOTO = gql`\n  mutation LikePhoto($photoId: ID!) {\n    likePhoto(id: $photoId) { likes }\n  }\n`;\n",
+    "    body = '''\n    mutation CreateOrder {\n        orders(input: $order) { id total }\n    }'''\n",
+    "const SIGN_UP = gql`\n  mutation SignUp($email: String!) {\n    signUp(email: $email) { token }\n  }\n`;\n",
+    "    doc = \"\"\"\n    mutation RenameBoard($id: ID!, $title: String!) {\n        renameBoard(id: $id, title: $title) { title }\n    }\"\"\"\n"
+   ],
+   "quiet": [
+    "const GET_COMMENTS = gql`\n  query GetComments($postId: ID!) {\n    comments(postId: $postId) { id }\n  }\n`;\n",
+    "    query_str = '''\n    query ListNodes {\n        nodes(first: 10) { ok }\n    }'''\n",
+    "const ON_POST = gql`\n  subscription OnPost($id: ID!) {\n    postChanged(id: $id) { id }\n  }\n`;\n",
+    "    payload = \"\"\"\n    query FindUser($name: String) {\n        user(name: $name) { name }\n    }\"\"\"\n",
+    "A rare mutation in this gene leaves carriers unable to digest milk sugar.",
+    "The virus picked up a new mutation that made it spread faster in winter.",
+    "const SIGN_UP_URL = `${API_ROOT}/users/signup`;\nfetch(SIGN_UP_URL, { method: 'POST' });\n",
+    "    doc = \"\"\"\n    fragment BoardParts on Board {\n        id\n        title\n    }\"\"\"\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "GraphQL 'mutation' keyword",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: very sparse pole (0.005% of tokens at 0.1 of max); top example is ' mutation' opening a GraphQL mutation, then 'clear', 'request' / 'REQUEST' in code. Probes: gql mutation 0.98 and 0.46; gql query 0.12, genetic 'mutation' in prose 0.04, request.args 0.05, REQUEST_METHOD 0.21 then 0.03. So the word needs the code context; the request-identifier part of the card is weak and not tested."
+}
