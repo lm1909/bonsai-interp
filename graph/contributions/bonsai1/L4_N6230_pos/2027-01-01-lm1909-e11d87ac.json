@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-01-lm1909-e11d87ac",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N6230+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:56:29+00:00",
+ "recipe": {
+  "toolchain_commit": "7b0ba95d7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N6230_pos/2027-01-01-lm1909-e11d87ac.tests.json"
+ },
+ "label": "the tokens ' price(s)' and ' distance'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N6230_pos/2027-01-01-lm1909-e11d87ac.tests.json",
+   "prereg_commit": "7b0ba95d7",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.357,
+     "peak": " prices"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.866,
+     "peak": " distance"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.376,
+     "peak": " price"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.723,
+     "peak": " prices"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.282,
+     "peak": " distance"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.501,
+     "peak": " prices"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.453,
+     "peak": " distance"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.445,
+     "peak": " price"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.294,
+     "peak": " colours"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.053,
+     "peak": " classes"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.062,
+     "peak": " be"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.376,
+     "peak": " colour"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.444,
+     "peak": " counted"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.128,
+     "peak": " season"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.043,
+     "peak": " weather"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.039,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.898,
+    "median_fire": 0.449,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7b0ba95d7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "price / distance tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card flags the pole broad (4% of tokens reach 0.1 of max) and gate-closed; near misses may fire weakly.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "price",
+   "prices",
+   "distance"
+  ]
+ }
+}

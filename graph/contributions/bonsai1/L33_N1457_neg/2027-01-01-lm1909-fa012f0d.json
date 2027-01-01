@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-fa012f0d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N1457-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:56:08+00:00",
+ "recipe": {
+  "toolchain_commit": "7b0ba95d7",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N1457_neg/2027-01-01-lm1909-fa012f0d.tests.json"
+ },
+ "label": "the word right before an expected 'with' (get away with, From Russia With, ends with, Model with)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N1457_neg/2027-01-01-lm1909-fa012f0d.tests.json",
+   "prereg_commit": "7b0ba95d7",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.966,
+     "peak": " away"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.009,
+     "peak": " away"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.724,
+     "peak": " Russia"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.215,
+     "peak": " ends"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.004,
+     "peak": " forth"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.266,
+     "peak": " away"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.134,
+     "peak": " away"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.259,
+     "peak": " ends"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " cheated"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " away"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " still"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.215,
+     "peak": " ends"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": " back"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " late"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " stayed"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.259,
+     "peak": " ends"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.263,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7b0ba95d7",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "about to say 'with'",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Output direction suppresses ' with' tokens on the + side, so the - pole promotes them.",
+ "selection": "random draw"
+}
