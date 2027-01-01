@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-4bc966e6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N1800+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:55:47+00:00",
+ "recipe": {
+  "toolchain_commit": "d6e0d53e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N1800_pos/2027-01-01-lm1909-4bc966e6.tests.json"
+ },
+ "label": "pointing-out / identifying construction just before a definite noun phrase: 'Is ⟦this⟧ the…', 'Can you ⟦see⟧ the…', 'So we ⟦have⟧ the…', 'considered ⟦as⟧ the…'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N1800_pos/2027-01-01-lm1909-4bc966e6.tests.json",
+   "prereg_commit": "d6e0d53e2",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.44,
+     "peak": " this"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.441,
+     "peak": " see"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.204,
+     "peak": " answer"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.092,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.325,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.43,
+     "peak": " see"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.129,
+     "peak": " wanted"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.379,
+     "peak": "This"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.026,
+     "peak": " cried"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.058,
+     "peak": " your"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.035,
+     "peak": " together"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.042,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": " paper"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.017,
+     "peak": " balloon"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": " equations"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.026,
+     "peak": " alphabet"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.352,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6e0d53e2",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "identifying 'X the Y' frame",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card only. Top examples peak on the word before 'the' in presentational frames ('So we ⟦have⟧ the product', 'Is ⟦this⟧ the bus for us', 'Can you ⟦see⟧ the wheels', '⟦It⟧'s child's name'). The opposite (-) pole is recorded as the verb that introduces the outcome of a process, so this side may be the static 'this is the thing' counterpart. Near misses keep the same scenes without the identifying frame.",
+ "selection": "random draw"
+}

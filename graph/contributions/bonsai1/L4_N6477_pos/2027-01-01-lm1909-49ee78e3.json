@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-49ee78e3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N6477+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:56:44+00:00",
+ "recipe": {
+  "toolchain_commit": "d6e0d53e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N6477_pos/2027-01-01-lm1909-49ee78e3.tests.json"
+ },
+ "label": "molecular-scale structure and binding vocabulary in biochemistry (binding pocket, quadruplex, conformation, tertiary structure, electrostatic contacts, molecular recognition); the - pole is the cell-scale side ('cell', 'cells', 'cellular')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N6477_pos/2027-01-01-lm1909-49ee78e3.tests.json",
+   "prereg_commit": "d6e0d53e2",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.694,
+     "peak": " pocket"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.552,
+     "peak": "lex"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.847,
+     "peak": " site"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.711,
+     "peak": " contacts"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.063,
+     "peak": "static"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.349,
+     "peak": " recognition"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.863,
+     "peak": " groove"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.616,
+     "peak": " interaction"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.011,
+     "peak": " bacteria"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " divide"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": " plant"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": " cell"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.017,
+     "peak": " cells"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " weeks"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": " cells"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " cells"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.655,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6e0d53e2",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "molecular structure / binding terms",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card only. Peak tokens of the top 32: 'al' x4, 'lex' x2 (quadruplex), ' processed' x2, ' tertiary' x2, ' recognition' x2, ' interaction' x2, plus ' pocket', 'static', ' contacts', 'formation' (conformation). The opposite pole peaks on ' cell' / ' cells', so the unit may separate molecular-scale from cell-scale description. Near misses are biology sentences at the cell, tissue or organism scale.",
+ "selection": "random draw"
+}

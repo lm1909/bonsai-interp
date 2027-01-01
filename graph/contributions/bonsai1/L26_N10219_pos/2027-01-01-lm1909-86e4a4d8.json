@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-86e4a4d8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N10219+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:56:56+00:00",
+ "recipe": {
+  "toolchain_commit": "d6e0d53e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N10219_pos/2027-01-01-lm1909-86e4a4d8.tests.json"
+ },
+ "label": "the stems ' outrage', ' shame', ' joy', ' power' (feeling / force nouns), strongest when the word continues into an adverb or adjective suffix (outrage|ously, shame|lessly, joy|fully, power|fully)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N10219_pos/2027-01-01-lm1909-86e4a4d8.tests.json",
+   "prereg_commit": "d6e0d53e2",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.614,
+     "peak": " outrage"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.49,
+     "peak": " shame"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.153,
+     "peak": " power"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.191,
+     "peak": " joy"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.253,
+     "peak": " shame"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.442,
+     "peak": " joy"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.014,
+     "peak": "fully"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.799,
+     "peak": " outrage"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.023,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.021,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " written"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": " children"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " smaller"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": " she"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.348,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6e0d53e2",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "outrage/shame/joy/power + suffix",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card only. Peak tokens of the top 32: ' outrage' x2, ' shame' x2, ' power' x2, ' joy' x2, 'av' x2, ' Joy' x1; the strongest are split adverbs ('⟦ outrage⟧ously expensive', '⟦ shame⟧lessly given', '⟦ power⟧fully charged', '⟦ joy⟧fully recalling') but a bare ' Joy' also reached 0.63 of max, so the label is the stems, with the suffix as the stronger case. Near misses use other manner adverbs and feeling words in the same sentences.",
+ "selection": "random draw"
+}

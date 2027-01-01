@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-71569424",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N8121-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:55:49+00:00",
+ "recipe": {
+  "toolchain_commit": "d6e0d53e2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N8121_neg/2027-01-01-lm1909-71569424.tests.json"
+ },
+ "label": "the identifier pieces 'null' and '_none' inside code names (os.devnull, test_..._none)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N8121_neg/2027-01-01-lm1909-71569424.tests.json",
+   "prereg_commit": "d6e0d53e2",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.674,
+     "peak": "null"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.682,
+     "peak": "_none"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.697,
+     "peak": "null"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.572,
+     "peak": "_none"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.519,
+     "peak": "null"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.6,
+     "peak": "_none"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.656,
+     "peak": "null"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.734,
+     "peak": "_none"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.124,
+     "peak": ".cur"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.323,
+     "peak": ".assertTrue"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.077,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.09,
+     "peak": "_parse"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.117,
+     "peak": " runner"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.447,
+     "peak": "_default"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.09,
+     "peak": " '"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.32,
+     "peak": "_empty"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.665,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6e0d53e2",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'null' / '_none' in identifiers",
+ "unit_kind": "lexical",
+ "confidence": 0.3,
+ "notes": "Card only. The card flags this pole broad (8.1% of tokens reach 0.1 of max) with the gate-closed regime dominating (leak 98%) and a max of only 0.30; its + pole is flagged dense. Peak tokens of the top 32: 'null' x6, '_none' x4, ' Lowe' x3, 'brush' x2. This is a best guess at the strongest tokens; a fail here would mostly record the breadth.",
+ "selection": "random draw"
+}
