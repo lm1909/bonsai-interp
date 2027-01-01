@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-9b1bd885",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N5363-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:54:44+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N5363",
+   "pole": "-",
+   "label": "Python source: the name token of a constructor or library call nested inside another call's arguments (np.array(…), QgsPointXY(…), Matrix3(…))",
+   "fire": [
+    "def test_geometry(self):\n    feat = QgsFeature()\n    feat.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(12, 4)))\n    self.assertTrue(feat.isValid())",
+    "import numpy as np\n\ndef build():\n    data = {\n        \"weights\":\n            np.array([[1.0], [2.0], [3.0]]),\n    }\n    return data",
+    "def test_user(self):\n    # Setup Test\n    key = AccountEntity(username=\"alice1\").put()\n    self.assertIsNotNone(key)",
+    "from yade import pack\n\nO.periodic = True\nO.cell.hSize = Matrix3(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2)\nO.cell.refresh()",
+    "import numpy as np\n\nclass Grid:\n    def reset(self):\n        self.cells = self.clip(np.zeros((8, 8)), np.ones((8, 8)))",
+    "def on_key(self, widget, event):\n    # check if the hotkey was pressed\n    if event.keyval == Gdk.keyval_from_name('s'):\n        self.save()",
+    "def make_layer(self):\n    layer = QgsVectorLayer('Point', 'pts', 'memory')\n    layer.dataProvider().addFeature(self.wrap(QgsPointXY(3, 7)))\n    return layer",
+    "import numpy as np\n\ndef stack(a, b):\n    out = merge(\n        np.asarray(a),\n        np.asarray(b),\n    )\n    return out"
+   ],
+   "quiet": [
+    "def test_geometry(self):\n    count = 0\n    for item in self.items:\n        count = count + 1\n    return count",
+    "# This module keeps the weights in a plain table.\n# Each row holds one value and the rows are\n# read from top to bottom when the model starts.\ntotal = 0",
+    "def test_user(self):\n    # Setup Test\n    name = \"alice1\"\n    other = name\n    return other",
+    "# The cell is periodic and its size is fixed.\n# Refresh it after every change to the size.\nsize = 0.2\nperiodic = True",
+    "class Grid:\n    def reset(self):\n        width = 8\n        height = 8\n        return width * height",
+    "def on_key(self, widget, event):\n    # check if the hotkey was pressed\n    pressed = True\n    if pressed:\n        return 1",
+    "def make_layer(self):\n    # points are kept in memory only\n    x = 3\n    y = 7\n    return x + y",
+    "def stack(a, b):\n    first = a\n    second = b\n    total = first + second\n    return total"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "nested constructor call",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card gives no single token (' np', 'gs', 'val', '3', 'info'); the common frame I can see is a library/class call inside Python call arguments. Low confidence; near misses are Python passages with no such calls."
+}
