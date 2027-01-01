@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-64f119ad",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N10569-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:45:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L19/N10569",
+   "pole": "-",
+   "label": "going through the items of a collection one by one, mostly in code (for x in [choices], # for each voxel select one, list elements, whichever)",
+   "fire": [
+    "def pick(points):\n    out = []\n    # for each cell, select one point\n    for cell in grid:\n        out.append(cell[0])\n    return out",
+    "total = sum(w for _name, w in options)\nreturn [x[0] for x in options if x[1] > 0]",
+    "matrix = [[1, 2], [3, 4], [5, 6]]\nfor row in matrix:\n    print(row[0])",
+    "items.sort(key=lambda it: it.rank)\ncurrent = items[-1]  # use the highest rank\nfor it in items:\n    it.draw()",
+    "If two banks are present in a group, whichever bank holds more deposits decides the category.",
+    "names = [n.strip() for n in lines if n]\nfor name in names:\n    if firstname:\n        result.append(name)",
+    "    # for every pixel, keep the nearest sample\n    for px in pixels:\n        best[px] = min(samples[px])",
+    "pairs = [(a, b) for a in left for b in right]\nchosen = [p for p in pairs if keep(p)]"
+   ],
+   "quiet": [
+    "def area(width, height):\n    result = width * height\n    return result",
+    "import os\npath = os.path.join(base, 'data.csv')\nprint(path)",
+    "x = 3.5\ny = x * 2 + 1\nprint(y)",
+    "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y",
+    "If two banks merge, the new bank must file a report within ninety days.",
+    "name = input('Your name: ')\ngreeting = 'Hello, ' + name\nprint(greeting)",
+    "    # open the file and read the header\n    handle = open(path)\n    header = handle.readline()",
+    "try:\n    value = int(text)\nexcept ValueError:\n    value = 0"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "per-item iteration in code",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card only; weak pole (max 15.1). The + pole is 'can only choose one'; this side may be the take-each-item counterpart. Near misses are code or prose without iteration over a collection."
+}

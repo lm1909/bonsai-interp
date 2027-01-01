@@ -1,0 +1,46 @@
+{
+ "contribution": "2027-01-01-lm1909-3d257068",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N11280+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:45:37+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N11280",
+   "pole": "+",
+   "label": "the unit word right before a running counter in a progress message, mostly code print statements (iteration %d/%d, slide {0} of {1}, step N)",
+   "fire": [
+    "for i in range(n_steps):\n    loss = train(batch)\n    print(\"Finished iteration %d/%d\" % (i + 1, n_steps))",
+    "for k, url in enumerate(urls):\n    print('Downloading page {0} of {1}'.format(k + 1, len(urls)))\n    fetch(url)",
+    "for epoch in range(epochs):\n    run(epoch)\n    print(\"Epoch %d/%d done\" % (epoch + 1, epochs))",
+    "while n < total:\n    n += 1\n    log.info(\"Processing file %d of %d\", n, total)",
+    "for idx, frame in enumerate(frames):\n    sys.stdout.write('\\rRendering frame %d/%d' % (idx + 1, len(frames)))",
+    "for trial in range(n_trials):\n    if verbose:\n        print(\"Trial %d/%d with seed %d\" % (trial + 1, n_trials, seed))",
+    "for step in range(max_steps):\n    state = update(state)\n    print(\"Time elapsed at start of step %d: %.1f\" % (step, clock()))",
+    "for j, chunk in enumerate(chunks):\n    print(f\"Uploading chunk {j + 1} of {len(chunks)}\")\n    send(chunk)"
+   ],
+   "quiet": [
+    "for i in range(n_steps):\n    loss = train(batch)\n    print(\"Training finished without errors\")",
+    "for url in urls:\n    print('Downloading from the mirror, please wait')\n    fetch(url)",
+    "for epoch in range(epochs):\n    run(epoch)\nprint(\"All done, saving the model\")",
+    "while queue:\n    item = queue.pop()\n    log.info(\"Connection closed by the server\")",
+    "for frame in frames:\n    sys.stdout.write('\\rRendering, press q to quit')",
+    "for trial in trials:\n    if verbose:\n        print(\"Warning: the seed was not set\")",
+    "for state in states:\n    state = update(state)\n    print(\"Clock reset by the user\")",
+    "for chunk in chunks:\n    print(\"Uploading to the backup server\")\n    send(chunk)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "progress-counter unit word",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card only. Near misses are the same loops printing a message with no counter."
+}
