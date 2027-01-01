@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e7de13e6",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N974-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:58:30+00:00",
+ "recipe": {
+  "toolchain_commit": "d36000368",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N974_neg/2027-01-01-lm1909-e7de13e6.tests.json"
+ },
+ "label": "The subject pronoun of an embedded clause that is about to end on a bare 'is/are' ('that's just who she is', 'leave them where they are', 'as they are'); the output promotes ' is' / ' are'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N974_neg/2027-01-01-lm1909-e7de13e6.tests.json",
+   "prereg_commit": "d36000368",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.382,
+     "peak": " he"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.682,
+     "peak": " they"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.278,
+     "peak": " they"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.439,
+     "peak": " she"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.237,
+     "peak": " we"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.269,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.261,
+     "peak": " they"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.305,
+     "peak": " you"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": " he"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": "'t"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": "I"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": " map"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": " they"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " all"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " too"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.291,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d36000368",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pronoun before clause-final is/are",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: top examples 'as it is', 'who she is', 'where they are', output promotes is/are (and zijn, sein, есть). Probes: 'who she is' 0.49, 'where they are' 0.62, 'as they are' 0.67; but 'as it is without' 0.07, 'what it is that' 0.06, 'how you are' 0.00, and 'who he met' fired like 'who he was' (0.35), since the peak comes before the verb. Near misses vary the lead-in so the pronoun is an ordinary subject.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6f6782ca",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N8766+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:16+00:00",
+ "recipe": {
+  "toolchain_commit": "d36000368",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N8766_pos/2027-01-01-lm1909-6f6782ca.tests.json"
+ },
+ "label": "Ordinary topic nouns (oil, coast, railways, prices, tea) in a sentence that has just been placed in Japan; the same sentence about another country stays low (the output suppresses ' Japanese' / ' anime')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N8766_pos/2027-01-01-lm1909-6f6782ca.tests.json",
+   "prereg_commit": "d36000368",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.776,
+     "peak": " beef"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.898,
+     "peak": " coast"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.569,
+     "peak": " steel"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.268,
+     "peak": " coal"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.463,
+     "peak": " northern"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.379,
+     "peak": " cars"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.178,
+     "peak": " steep"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.185,
+     "peak": " interest"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.073,
+     "peak": " beef"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " storms"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.012,
+     "peak": "After"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.018,
+     "peak": "How"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " eastern"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": "For"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.421,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d36000368",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "nouns in a Japan context",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks on ' Indian', ' oil', ' meat', ' plains', ' coast', ' tea', digits, all in passages about Japan; output suppresses Japanese/anime/Fuk. Probes: 'Japan import so much oil' 0.89, 'Japan's northeast coast' 0.79, 'Japan rebuilt its railways' 0.45, 'In Japan, green tea' 0.29; 'Brazil import so much oil' 0.00, Korea's farmers 0.04, 'In Korea, green tea' 0.21.",
+ "selection": "random draw"
+}

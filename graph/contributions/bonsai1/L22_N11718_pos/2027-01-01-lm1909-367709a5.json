@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-367709a5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N11718+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:58:06+00:00",
+ "recipe": {
+  "toolchain_commit": "d36000368",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N11718_pos/2027-01-01-lm1909-367709a5.tests.json"
+ },
+ "label": "Broad pole; best guess: in code, the name and '=' of an assignment that defines a tuple of constants (e.g. 'unary_ops = (...)', 'metric=help')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N11718_pos/2027-01-01-lm1909-367709a5.tests.json",
+   "prereg_commit": "d36000368",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.355,
+     "peak": "_ops"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.535,
+     "peak": "_ops"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.312,
+     "peak": "_ops"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.524,
+     "peak": "_ops"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.331,
+     "peak": " math"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.645,
+     "peak": " relational"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.37,
+     "peak": "_ops"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.911,
+     "peak": "_ops"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.089,
+     "peak": ".reset"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.109,
+     "peak": ".split"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.277,
+     "peak": ".exit"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.197,
+     "peak": ".is"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.081,
+     "peak": " def"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.178,
+     "peak": " sort"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.218,
+     "peak": " queue"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.116,
+     "peak": ".children"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.447,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d36000368",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "code constant assignment (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card flags the pole broad (4.9% of tokens reach 0.1 of max) and shows no single token (' =', ' of', ' with', '_ops'). Probes: '_ops =' assignments 0.42 and 0.62, 'letter of your' 0.47 and 0.28. Tested the code reading; prose near 'letter of' also fires, so this label is at best partial.",
+ "selection": "random draw"
+}

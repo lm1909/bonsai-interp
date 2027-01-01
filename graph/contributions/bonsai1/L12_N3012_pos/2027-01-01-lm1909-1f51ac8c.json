@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1f51ac8c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N3012+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:59:22+00:00",
+ "recipe": {
+  "toolchain_commit": "d36000368",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N3012_pos/2027-01-01-lm1909-1f51ac8c.tests.json"
+ },
+ "label": "The word 'subtraction' in arithmetic, extending more weakly to other taking-away or cooling words ('minus', 'volcanic winter', 'colder'); addition, multiplication and warming stay low (the output promotes ' reduce', ' cooler' and suppresses ' warm')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N3012_pos/2027-01-01-lm1909-1f51ac8c.tests.json",
+   "prereg_commit": "d36000368",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.527,
+     "peak": " subtraction"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.614,
+     "peak": " subtraction"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.588,
+     "peak": " subtraction"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.672,
+     "peak": " subtraction"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.19,
+     "peak": " subtraction"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.519,
+     "peak": " subtraction"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.44,
+     "peak": " winter"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.575,
+     "peak": " winter"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.031,
+     "peak": " carrying"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.017,
+     "peak": " first"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " counting"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": " app"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.028,
+     "peak": " place"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.081,
+     "peak": " drought"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": " ro"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.551,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d36000368",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "subtraction / cooling",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: peaks ' subtraction' x5, 'traction' x2, ' subtract' x2, ' negative' x2, plus ' winter' (volcanic winter, top example) and ' colder'. Probes: 'addition and subtraction' 0.74, 'volcanic winter ... colder' 0.47, 'seven minus three' 0.20, 'subtract the smaller' 0.08; 'addition and multiplication' 0.04, 'long summer ... warmer' 0.01. Six fire items use 'subtraction', two use the winter sense.",
+ "selection": "random draw"
+}

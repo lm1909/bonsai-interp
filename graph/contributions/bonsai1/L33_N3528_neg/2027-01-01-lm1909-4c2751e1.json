@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-4c2751e1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N3528-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:58:55+00:00",
+ "recipe": {
+  "toolchain_commit": "d36000368",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N3528_neg/2027-01-01-lm1909-4c2751e1.tests.json"
+ },
+ "label": "The thing being hunted, on the token right before a seeker word: ' treasure' / ' bargain' / ' gold' in 'treasure hunters', 'bargain hunters', 'gold-seekers' (the output promotes ' prospect', ' dig'); the same nouns as plain objects stay low",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N3528_neg/2027-01-01-lm1909-4c2751e1.tests.json",
+   "prereg_commit": "d36000368",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.294,
+     "peak": " treasure"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.192,
+     "peak": " bargain"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.717,
+     "peak": "-se"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.466,
+     "peak": " by"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.278,
+     "peak": " treasure"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.711,
+     "peak": " bargain"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.819,
+     "peak": " gold"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.265,
+     "peak": " dogs"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " wreck"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " shops"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.067,
+     "peak": " gold"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " sells"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.035,
+     "peak": " treasure"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": " flea"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.243,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.042,
+     "peak": "uffles"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.589,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d36000368",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "quarry before 'hunters'/'seekers'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks on ' gold', ' treasure', ' over', 'those' before seekers / prospectors / exploitation; output promotes prospect/Prospect/dig. Probes: 'treasure hunters' 1.06, 'bargain hunters' 0.85, 'gold-seekers' 0.72; 'job seekers' 0.16, 'thrill-seekers' 0.11, 'gold necklace' 0.04, 'searched the creek for gold' 0.14. ' over' (over-exploitation, 6 of the top 32) is not covered by this label.",
+ "selection": "random draw"
+}
