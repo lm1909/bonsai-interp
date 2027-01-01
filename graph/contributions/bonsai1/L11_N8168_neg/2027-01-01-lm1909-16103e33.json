@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-16103e33",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N8168-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:06:40+00:00",
+ "recipe": {
+  "toolchain_commit": "79973b07a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N8168_neg/2027-01-01-lm1909-16103e33.tests.json"
+ },
+ "label": "a word marking the full extent of a span of time (her whole life, the entire two years, any period of time, has always been, from the beginning); quiet when whole/entire/period are not about time",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N8168_neg/2027-01-01-lm1909-16103e33.tests.json",
+   "prereg_commit": "79973b07a",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.466,
+     "peak": " whole"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.451,
+     "peak": " period"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.186,
+     "peak": " always"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.557,
+     "peak": " entire"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.316,
+     "peak": " beginning"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.38,
+     "peak": " entire"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.054,
+     "peak": " for"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.14,
+     "peak": " always"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.051,
+     "peak": " page"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.053,
+     "peak": " festival"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.047,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.028,
+     "peak": " door"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.033,
+     "peak": " page"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.045,
+     "peak": " between"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.348,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "79973b07a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "whole span of time",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' period', ' always', ' beginning', ' entire', ' whole', ' time'. Probes: 'any period of time' 1.15, 'from the beginning' 0.46, 'has always been' 0.43, 'her whole life' 0.41, 'the entire three days' 0.31; 'whole cake' 0.02, 'entire building' 0.04, 'period' as punctuation 0.03.",
+ "selection": "random draw"
+}

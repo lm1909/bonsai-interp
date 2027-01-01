@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-cee54063",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N3122+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:07:12+00:00",
+ "recipe": {
+  "toolchain_commit": "79973b07a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N3122_pos/2027-01-01-lm1909-cee54063.tests.json"
+ },
+ "label": "Japanese case particle を or が right before the predicate in Japanese prose (object/subject marker followed by a verb)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N3122_pos/2027-01-01-lm1909-cee54063.tests.json",
+   "prereg_commit": "79973b07a",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.138,
+     "peak": "に"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.273,
+     "peak": "を"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.214,
+     "peak": "を"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.12,
+     "peak": "風"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.228,
+     "peak": "を"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.077,
+     "peak": "から"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.166,
+     "peak": "で"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.171,
+     "peak": "必ず"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.104,
+     "peak": "映"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.161,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.179,
+     "peak": "気に"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.126,
+     "peak": "しい"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.167,
+     "peak": "近"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.076,
+     "peak": "から"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.084,
+     "peak": "日に"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.147,
+     "peak": "受"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.703,
+    "median_fire": 0.169,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "79973b07a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Japanese を / が before verb",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: が x6, を x3, 近 x2 of top 32, plus the first piece of foreign proper names (' Ban'jar, ' Thy'agaraja). Probes were weak: を sentences 0.23, a が sentence 0.35 (peak on a later noun), ' Ban'jar 0.26; Japanese without を/が 0.03-0.13.",
+ "selection": "random draw"
+}

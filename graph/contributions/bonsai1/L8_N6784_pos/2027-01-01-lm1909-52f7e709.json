@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-52f7e709",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N6784+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:06:36+00:00",
+ "recipe": {
+  "toolchain_commit": "79973b07a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N6784_pos/2027-01-01-lm1909-52f7e709.tests.json"
+ },
+ "label": "the word 'minority' (and, more weakly, 'majority'): the smaller or larger share of a group",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N6784_pos/2027-01-01-lm1909-52f7e709.tests.json",
+   "prereg_commit": "79973b07a",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.336,
+     "peak": " minority"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.188,
+     "peak": " minority"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.367,
+     "peak": " minority"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.358,
+     "peak": " minority"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.358,
+     "peak": " minority"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.133,
+     "peak": " majority"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.125,
+     "peak": " majority"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.4,
+     "peak": " minority"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.044,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": " most"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.056,
+     "peak": " group"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.347,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "79973b07a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "minority / majority",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: ' minority' x10, ' majority' x9, also Spanish minoría and Russian меньшинство. Probes: 'ethnic minority' 0.35, 'plurality' 0.17, 'large majority' 0.11 (peak on the next token); no such word 0.04.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "minority",
+   "majority",
+   "Minority",
+   "Majority"
+  ]
+ }
+}

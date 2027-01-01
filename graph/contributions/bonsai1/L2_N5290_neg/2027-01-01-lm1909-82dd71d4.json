@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-82dd71d4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N5290-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:06:38+00:00",
+ "recipe": {
+  "toolchain_commit": "79973b07a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N5290_neg/2027-01-01-lm1909-82dd71d4.tests.json"
+ },
+ "label": "dense early-layer unit (20% of tokens reach 0.1 of max); best guess at its strongest drivers: the tokens ' funeral', ' narrower', ' males', ' subjected'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N5290_neg/2027-01-01-lm1909-82dd71d4.tests.json",
+   "prereg_commit": "79973b07a",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.528,
+     "peak": " funeral"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.727,
+     "peak": " narrower"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.659,
+     "peak": " males"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.424,
+     "peak": " subjected"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.309,
+     "peak": " held"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.699,
+     "peak": " narrower"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.666,
+     "peak": " males"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.592,
+     "peak": " subjected"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.229,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.273,
+     "peak": " rocky"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.164,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.217,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.3,
+     "peak": " held"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.216,
+     "peak": " older"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.319,
+     "peak": "Young"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.221,
+     "peak": " kept"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.625,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "79973b07a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; funeral / narrower / males",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags the pole DENSE (20.4% of tokens >= 0.1 of max, 1.7% >= 0.3) with the gate-closed regime at 99%. Probes: ' narrower' 0.71, ' males' 0.59, ' funeral' 0.36, but unrelated text reaches 0.13-0.20. Recorded as dense; this test is expected to fail.",
+ "selection": "random draw"
+}

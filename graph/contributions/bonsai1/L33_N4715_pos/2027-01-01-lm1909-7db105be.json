@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-7db105be",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N4715+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:06:54+00:00",
+ "recipe": {
+  "toolchain_commit": "79973b07a",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N4715_pos/2027-01-01-lm1909-7db105be.tests.json"
+ },
+ "label": "a size adjective (small, large, high) as the classifying first word of a category compound, especially scale of farming or building: small family farms, large industrial farms, small-scale, high-rise; quiet when the adjective describes one object",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N4715_pos/2027-01-01-lm1909-7db105be.tests.json",
+   "prereg_commit": "79973b07a",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.635,
+     "peak": " small"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.268,
+     "peak": " buy"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.643,
+     "peak": " commercial"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.298,
+     "peak": " small"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.474,
+     "peak": " high"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.114,
+     "peak": " small"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.442,
+     "peak": " dairy"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.386,
+     "peak": " high"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " subsidy"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.053,
+     "peak": "Nearly"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.031,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.063,
+     "peak": " low"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.092,
+     "peak": " high"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": "Prices"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.025,
+     "peak": " wall"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.414,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "79973b07a",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "classifying small/large/high",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' high' x7 (high-rise, high street, Highveld), ' small' x5 (smallholders, small scale, small ruminant), dairy farms. Probes: 'small family farms' 0.99, 'large industrial farms' 0.42, 'small-scale' 0.38, 'high-rise' 0.34, 'high street' 0.23, 'dairy farms' 0.19; 'too small', 'too high', 'a small smile' 0.01-0.02.",
+ "selection": "random draw"
+}
