@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-1d67540b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N8550-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N8550",
+   "pole": "-",
+   "label": "the golden-ratio computation (1 ± sqrt(5)) / 2 being written out, mainly in Python code (peaks on the ' =', '(' or ')' of the expression); not other sqrt or arithmetic assignments",
+   "fire": [
+    "import math\n\ndef fib(n):\n    phi = (1 + math.sqrt(5.0)) / 2\n    return round(phi ** n / math.sqrt(5.0))",
+    "from math import sqrt\n\n# golden section search\ndef search(f, a, b):\n    tau = (sqrt(5.0) - 1) / 2\n    c = b - tau * (b - a)",
+    "import numpy as np\n\nGOLDEN = (1 + np.sqrt(5)) / 2\nwidth = 6.0\nheight = width / GOLDEN",
+    "def binet(n):\n    s5 = math.sqrt(5)\n    phi = (1 + s5) / 2\n    psi = (1 - s5) / 2\n    return (phi ** n - psi ** n) / s5",
+    "import math\n\nclass Spiral:\n    def __init__(self):\n        self.ratio = (math.sqrt(5.0) + 1) / 2\n        self.angle = 2 * math.pi / self.ratio ** 2",
+    "def golden_section(lo, hi):\n    invphi = (math.sqrt(5) - 1) / 2\n    x1 = hi - invphi * (hi - lo)\n    return x1",
+    "import math\n\ndef figsize(w):\n    golden_mean = (math.sqrt(5.0) - 1.0) / 2.0\n    return [w, w * golden_mean]",
+    "from math import sqrt\n\ndef is_fib(n):\n    phi = 0.5 + 0.5 * sqrt(5.0)\n    a = phi * n\n    return n == 0 or abs(round(a) - a) < 1.0 / n"
+   ],
+   "quiet": [
+    "import math\n\ndef circle(r):\n    area = math.pi * r * r\n    return round(area, 2)",
+    "from math import sqrt\n\n# euclidean distance\ndef dist(a, b):\n    d = sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)\n    return d",
+    "import numpy as np\n\nSCALE = (1 + np.log(3)) / 2\nwidth = 6.0\nheight = width / SCALE",
+    "def mean(xs):\n    total = sum(xs)\n    count = len(xs)\n    avg = total / count\n    return avg",
+    "import math\n\nclass Wheel:\n    def __init__(self):\n        self.radius = (12.0 + 1) / 2\n        self.length = 2 * math.pi * self.radius",
+    "def midpoint(lo, hi):\n    half = (hi - lo) / 2\n    x1 = lo + half\n    return x1",
+    "import math\n\ndef figsize(w):\n    aspect = (4.0 - 1.0) / 4.0\n    return [w, w * aspect]",
+    "from math import floor\n\ndef is_even(n):\n    half = 0.5 * n\n    a = floor(half)\n    return n == 0 or a == half"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "golden-ratio sqrt(5) formula",
+ "unit_kind": "sparse feature",
+ "confidence": 0.4,
+ "notes": "Card: very sparse (0.02% above 0.1 of max); the top example, at 52.75, is 'tau = (math.sqrt(5.0)…' and the rest (about 20-27) are maths code (erfi, sqrt(pi), square-root wiki link, ceil). Probes: the tau line 0.83, 'phi = (1 + math.sqrt(5)) / 2' 0.45, prose 'tau = 0.618 … golden ratio' 0.47, prose golden ratio 0.22; hypotenuse sqrt 0.16, non-maths assignments with the same layout 0.03-0.07, math.ceil 0.09."
+}

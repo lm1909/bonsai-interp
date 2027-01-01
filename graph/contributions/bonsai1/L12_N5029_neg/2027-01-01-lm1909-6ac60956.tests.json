@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-6ac60956",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N5029-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N5029",
+   "pole": "-",
+   "label": "a digit 1 or 5 (less often 0) that continues a number inside code or a numeric list ('1.⟦1⟧', '(8⟦5⟧, 100)', '10.⟦1⟧'); the + pole takes the other digits (6, 4, 3, 9, 2, 7) in the same slot",
+   "fire": [
+    "optimizer = SGD(lr=0.1, momentum=1.5)\noptimizer.step(loss, 2.1)",
+    "bounds = [(10, 15), (35, 55), (75, 95), (11, 51)]",
+    "limit = int(batch_size * 1.1)\nscale = 0.5\noffset = 3.1",
+    "weights = [0.15, 0.25, 0.55, 0.05]\nbias = 1.5",
+    "grid = {(11, 11): 5, (11, 15): 1, (15, 15): 2}",
+    "timeout = retries * 2.5\ndelay = base * 1.1\njitter = 0.15",
+    "levels = [0, 1, 5, 9.5, 10.1, 11.5, 15.1]",
+    "clf = Ridge(alpha=1.5, tol=0.11)\nclf.fit(X_train, y_train)"
+   ],
+   "quiet": [
+    "optimizer = SGD(lr=0.3, momentum=2.7)\noptimizer.step(loss, 4.6)",
+    "bounds = [(23, 47), (38, 62), (74, 96), (28, 43)]",
+    "limit = int(batch_size * 3.4)\nscale = 0.7\noffset = 6.2",
+    "weights = [0.27, 0.36, 0.48, 0.09]\nbias = 2.3",
+    "grid = {(23, 24): 7, (26, 32): 4, (37, 42): 9}",
+    "timeout = retries * 4.7\ndelay = base * 3.2\njitter = 0.26",
+    "levels = [3, 4, 6, 7.4, 8.3, 9.7, 12.6]",
+    "clf = Ridge(alpha=2.4, tol=0.03)\nclf.fit(X_train, y_train)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "digit 1/5 inside a code number",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peak tokens '5' x10, '1' x8, '0' x4 for this pole and '6', '4', '3', '9', '2', '7' for the + pole, all inside numbers in code. Probes: '1.1' in code 0.33 and 0.55, '(85, 100)' list 0.59; the same code with 0.7/3.8 0.03, a list with 24/36/62/84 0.14, prose '1.5 cups' 0.02."
+}

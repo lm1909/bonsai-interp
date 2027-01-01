@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-2ebd9dc7",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N6590-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:12:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N6590",
+   "pole": "-",
+   "label": "a byte-fragment token inside certain characters that the tokenizer splits into raw bytes: the emoji 🥰 and the kanji 瀬; not whole-token emoji (😅, ❤️) or common kanji",
+   "fire": [
+    "My sister sent me a photo of her new puppy this morning 🥰\nHe is so small.",
+    "Grandma's apple pie is finally out of the oven 🥰\nCome over before it's gone.",
+    "We got the keys to our first flat today 🥰\nMoving in next week.",
+    "Thank you all for the kind messages yesterday 🥰\nI read every one.",
+    "夏休みに家族で瀬戸内海の小さな島へ行きました。",
+    "私の友達の早瀬さんは東京で働いています。",
+    "川の浅瀬で子供たちが魚を探して遊んでいた。",
+    "年の瀬になると商店街はとてもにぎやかになります。"
+   ],
+   "quiet": [
+    "My sister sent me a photo of her new puppy this morning 😊\nHe is so small.",
+    "Grandma's apple pie is finally out of the oven 😋\nCome over before it's gone.",
+    "We got the keys to our first flat today 🎉\nMoving in next week.",
+    "Thank you all for the kind messages yesterday!\nI read every one.",
+    "夏休みに家族で北海道の小さな町へ行きました。",
+    "私の友達の田中さんは東京で働いています。",
+    "川の近くで子供たちが魚を探して遊んでいた。",
+    "年の終わりになると商店街はとてもにぎやかになります。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "byte fragments of 🥰 / 瀬",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: all 32 top peaks are '�' (partial UTF-8) tokens: 🥰, mojibake, a rare Hangul syllable, 瀬名, n̪. Probes: 🥰 0.98, 瀬 0.65, n̪ 0.43; 🥺 0.22, 🧡 0.14, 🦊 0.14, ɻ/ʈ 0.12; 😅, 🚚, 🤔, ❤️ and 憂鬱/麒麟 under 0.02. So it is specific byte sequences, not every split character; I test the two strongest ones and did not work out which byte is shared."
+}
