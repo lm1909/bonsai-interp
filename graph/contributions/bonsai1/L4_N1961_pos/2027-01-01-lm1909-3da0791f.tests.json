@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-3da0791f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N1961+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:36:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N1961",
+   "pole": "+",
+   "label": "Python option-parsing script code: line-initial ' parser' and the assignments around it in argparse/optparse blocks (parser = ...Parser(); parser.add_argument(...)); weaker on other Python statements, silent on prose and other languages",
+   "fire": [
+    "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='Convert a table')\n    parser.add_argument('--input', default='data.csv')\n    parser.add_argument('--output', default='out.json')\n    parser.add_argument('--verbose', default=False)\n    args = parser.parse_args()",
+    "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='Train the classifier')\n    parser.add_argument('--epochs', default=20)\n    parser.add_argument('--batch-size', default=64)\n    parser.add_argument('--seed', default=1)\n    args = parser.parse_args()",
+    "from optparse import OptionParser\n\n\ndef main():\n    parser = OptionParser(description='Ping a list of hosts')\n    parser.add_option('--timeout', default=30)\n    parser.add_option('--retries', default=3)\n    parser.add_option('--quiet', default=False)\n    args = parser.parse_args()",
+    "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='Resize images')\n    parser.add_argument('--width', default=800)\n    parser.add_argument('--height', default=600)\n    parser.add_argument('--format', default='png')\n    args = parser.parse_args()",
+    "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='Dump the user table')\n    parser.add_argument('--database', default='app.db')\n    parser.add_argument('--limit', default=100)\n    parser.add_argument('--header', default=True)\n    args = parser.parse_args()",
+    "from optparse import OptionParser\n\n\ndef run():\n    parser = OptionParser(description='Rotate old logs')\n    parser.add_option('--logfile', default='run.log')\n    parser.add_option('--keep', default=7)\n    parser.add_option('--compress', default=True)\n    args = parser.parse_args()",
+    "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='Fetch the weather')\n    parser.add_argument('--city', default='Oslo')\n    parser.add_argument('--units', default='metric')\n    parser.add_argument('--days', default=5)\n    args = parser.parse_args()",
+    "import argparse\n\n\ndef main():\n    parser = argparse.ArgumentParser(description='Count lines of code')\n    parser.add_argument('--source', default='src')\n    parser.add_argument('--exclude', default='tests')\n    parser.add_argument('--depth', default=4)\n    args = parser.parse_args()"
+   ],
+   "quiet": [
+    "function main() {\n    const program = new Command();\n    program.option('--input <file>', 'input table', 'data.csv');\n    program.option('--output <file>', 'output file', 'out.json');\n    program.parse(process.argv);\n}",
+    "int main(int argc, char **argv) {\n    int opt;\n    while ((opt = getopt(argc, argv, \"e:b:s:\")) != -1) {\n        if (opt == 'e') epochs = atoi(optarg);\n    }\n    return 0;\n}",
+    "while getopts \"t:r:q\" flag; do\n    case \"$flag\" in\n        t) timeout=\"$OPTARG\" ;;\n        r) retries=\"$OPTARG\" ;;\n    esac\ndone",
+    "The script accepts a width, a height and an output format on the command line, and falls back to sensible defaults when they are left out.",
+    "Run the tool with the name of the database and an optional row limit; pass the header flag if you want column names in the dump.",
+    "The parser for command-line options was rewritten last spring, so every option now has a default and a help text.",
+    "def area(shape, scale):\n    width = shape.width * scale\n    height = shape.height * scale\n    result = width * height\n    return result",
+    "class Counter:\n    def __init__(self):\n        self.lines = 0\n\n    def feed(self, text):\n        self.lines += text.count('\\n')"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "Python argparse code",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "8 of the top 32 peak on line-initial ' parser'; others on ' =', ' (', 'class' at statement starts in Python. Probes: argparse block 0.40, optparse block 0.47, plain Python assignments 0.18-0.25, a JavaScript 'const parser = new Parser()' block -0.00, SQL 0.00, prose about a parser 0.00. Two near misses are ordinary Python (expected around 0.2), three are option parsing in JS/C/shell, three are prose."
+}

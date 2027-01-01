@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-21d840da",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N3756+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:36:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N3756",
+   "pole": "+",
+   "label": "The comma after `self` (or a leading `self.attr` argument) in Python method signatures and calls inside a class body, e.g. 'def swap(self, a, b)', 'db.set_value(self.doctype, ...)'",
+   "fire": [
+    "class Playlist:\n    def remove_track(self, position):\n        del self.tracks[position]\n\n    def swap_tracks(self, left, right):\n        self.tracks[left], self.tracks[right] = self.tracks[right], self.tracks[left]",
+    "class Ledger:\n    def delete_entry(self, entry_id):\n        del self.entries[entry_id]\n\n    def move_entry(self, entry_id, account):\n        db.set_value(self.table, entry_id, account)",
+    "class Board:\n    def clear_square(self, square):\n        self.grid[square] = None\n\n    def swap_pieces(self, origin, target):\n        self.grid[origin], self.grid[target] = self.grid[target], self.grid[origin]",
+    "class Roster:\n    def drop_player(self, number):\n        del self.players[number]\n\n    def trade_players(self, ours, theirs):\n        registry.update(self.team, ours, theirs)",
+    "class Shelf:\n    def remove_book(self, slot):\n        del self.books[slot]\n\n    def exchange_books(self, first_slot, second_slot):\n        self.books[first_slot], self.books[second_slot] = self.books[second_slot], self.books[first_slot]",
+    "class Schedule:\n    def cancel_shift(self, day):\n        del self.shifts[day]\n\n    def swap_shifts(self, day_a, day_b):\n        store.set_value(self.name, day_a, day_b)",
+    "class Cart:\n    def remove_line(self, sku):\n        del self.lines[sku]\n\n    def change_quantity(self, sku, amount):\n        frappe.db.set_value(self.doctype, sku, amount)",
+    "class Deck:\n    def discard_card(self, index):\n        del self.cards[index]\n\n    def swap_cards(self, upper, lower):\n        self.cards[upper], self.cards[lower] = self.cards[lower], self.cards[upper]"
+   ],
+   "quiet": [
+    "class Playlist:\n    def clear(self):\n        self.tracks = []\n\n    def shuffle(self):\n        random.shuffle(self.tracks)",
+    "class Ledger:\n    def close(self):\n        self.open = False\n\n    def total(self):\n        return sum(self.entries)",
+    "def swap_pieces(grid, origin, target):\n    grid[origin], grid[target] = grid[target], grid[origin]\n\n\ndef clear_square(grid, square):\n    grid[square] = None",
+    "def trade_players(team, ours, theirs):\n    registry.update(team, ours, theirs)\n\n\ndef drop_player(players, number):\n    del players[number]",
+    "The librarian removed a book from the shelf, swapped two others, and wrote the changes in the register.",
+    "The manager cancelled one shift, swapped two more, and pinned the new schedule to the door.",
+    "class Cart:\n    def empty(self):\n        self.lines = {}\n\n    def count(self):\n        return len(self.lines)",
+    "function swapCards(deck, upper, lower) {\n    const kept = deck[upper];\n    deck[upper] = deck[lower];\n    deck[lower] = kept;\n}"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "comma after self in methods",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "13 of the top 32 peak on ',' after '(self' / '(self.doctype'. Probes were uneven: a remove/swap two-method class 0.76, a set_status method 0.20, get_status 0.25, find_item 0.09, a short Stack class 0.09, module-level max(a, b) 0.02. I could not tell from probes whether it is the comma after self or the swap/remove/set vocabulary (top examples also include set_value, swap_reflections, update_loan_status, remove_private_link, changeAttributeValues, while the - pole is '.read'), so the fire items have both, and the near misses split them: methods with only self, and the same operations as module-level functions."
+}

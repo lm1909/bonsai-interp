@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-76feee33",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N4089+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:36:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N4089",
+   "pole": "+",
+   "label": "The space token ' ' right before the year in a written date ('May 27,| |2014'); weaker on the space before other numerals",
+   "fire": [
+    "The bridge was officially opened on September 9, 2014 by the mayor.",
+    "Accessed February 27, 2008, via the library's online catalogue.",
+    "The final episode aired on November 18, 2012 to record audiences.",
+    "Archived from the original on July 6, 2010 and checked again later.",
+    "Her first novel was published on January 23, 2007 in London.",
+    "Published: August 30, 2015 by the county news desk.",
+    "The treaty was signed on April 11, 1996 in Geneva.",
+    "The store closed for good on December 2, 2017 after forty years."
+   ],
+   "quiet": [
+    "The bridge was officially opened last September by the mayor.",
+    "Accessed late in February via the library's online catalogue.",
+    "The final episode aired on a Sunday evening to record audiences.",
+    "The recipe calls for 3 eggs and a cup of flour.",
+    "Her first novel was published in London in the early spring.",
+    "The hall has seats for 45 guests at the long tables.",
+    "The treaty was signed in Geneva after months of talks.",
+    "The store closed for good in December after forty years."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "space before year in date",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "29 of the top 32 peak on ' ' before a year after 'Month day,'. Probes: dates 0.34-0.50 (also 'June 2011' 0.34 and '5 April 2012' 0.39), but the space before any numeral fires somewhat: '12 miles' 0.23, '14, 2011 and 37 units' 0.20. So the honest reading is 'space before a number, strongest before a year in a date'. Two near misses contain non-date numerals; the rest have the date without digits."
+}

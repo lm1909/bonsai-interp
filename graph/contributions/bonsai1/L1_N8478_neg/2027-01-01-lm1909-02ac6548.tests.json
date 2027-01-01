@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-02ac6548",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N8478-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:36:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N8478",
+   "pole": "-",
+   "label": "Dense unit (21.7% of tokens reach 0.1 of max, max only 0.16, gate-closed leak regime). Best guess at what is strongest: tokens ' gran' / '-grand' / ' enorm' (bigness words across Spanish, English, German)",
+   "fire": [
+    "Fue un gran día para toda la familia.",
+    "Her great-grand-mother came from a village in Norway.",
+    "Die Firma hat einen enormen Gewinn gemeldet.",
+    "La gran mayoría de los alumnos aprobó el examen.",
+    "His great-grand-children visit him every summer.",
+    "Das Projekt war ein enormer Erfolg für die Stadt.",
+    "Vivimos en una gran casa cerca del río.",
+    "They traced the line back to a great-grand-uncle in Ohio."
+   ],
+   "quiet": [
+    "Fue un buen día para toda la familia.",
+    "Her mother came from a village in Norway.",
+    "Die Firma hat einen kleinen Gewinn gemeldet.",
+    "La mayoría de los alumnos aprobó el examen.",
+    "His children visit him every summer.",
+    "Das Projekt war ein schöner Erfolg für die Stadt.",
+    "Vivimos en una casa cerca del río.",
+    "They traced the line back to an uncle in Ohio."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "dense; gran/grand/enorm",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags the pole dense and gate-closed. Probes: ' gran' 0.88, '-grand' 0.94, ' enorm' 0.75, but also ' serial' 0.72 and an unrelated sentence ('The cat sat on the mat') 0.32 on ' cat', so near misses are expected to cross 0.30. Registered to record the density honestly, not to claim a meaning."
+}

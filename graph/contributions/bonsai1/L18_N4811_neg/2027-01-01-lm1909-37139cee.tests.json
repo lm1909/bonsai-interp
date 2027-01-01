@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-37139cee",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N4811-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:36:30+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N4811",
+   "pole": "-",
+   "label": "Unclear, weak and broad (max 4.9): best guess is Python code at the point where a function hands back a named value ('return <name>' closing a function body)",
+   "fire": [
+    "    rows = fetch(cursor, query)\n    messages = validate(rows)\n    return messages\n\n\ndef store(cursor, rows):\n    cursor.insert(rows)",
+    "    lines = text.split('\\n')\n    cleaned = [l.strip() for l in lines]\n    return cleaned\n\n\ndef join(lines):\n    return '\\n'.join(lines)",
+    "    score = model.evaluate(batch, labels)\n    report = summarise(score)\n    return report\n\n\ndef train(model, batch):\n    model.fit(batch)",
+    "    tokens = lexer.scan(source)\n    tree = build(tokens)\n    return tree\n\n\ndef emit(tree, out):\n    out.write(str(tree))",
+    "    users = session.query(User).all()\n    names = sorted(u.name for u in users)\n    return names\n\n\ndef count(session):\n    return session.query(User).count()",
+    "    image = camera.capture(exposure, gain)\n    frame = crop(image, box)\n    return frame\n\n\ndef show(frame, window):\n    window.draw(frame)",
+    "    prices = table.column('price')\n    total = sum(prices)\n    return total\n\n\ndef mean(table):\n    return sum(table.column('price')) / len(table)",
+    "    path = os.path.join(root, name)\n    handle = open(path)\n    return handle\n\n\ndef close(handle):\n    handle.close()"
+   ],
+   "quiet": [
+    "The clerk fetched the rows of figures, checked them twice and handed the messages to the manager.",
+    "She split the text into lines, cleaned each one by hand and gave the pages back to the editor.",
+    "The teacher marked the batch of essays, wrote a short report and sent it to the parents.",
+    "The linguist scanned the source text, drew a tree for each sentence and showed it to the class.",
+    "The secretary looked up all the members, sorted their names and read the list aloud.",
+    "The photographer took the picture, cropped the frame and hung it in the window.",
+    "The grocer added up the prices, wrote the total on a slip and passed it across the counter.",
+    "The porter found the path to the cellar, grabbed the handle and pulled the door shut."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "unclear (return <name> in code?)",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card flags the pole broad; top examples mix code (closing brackets, returned names) with prose (' anymore', ' of'). Probes reached at most 0.47 (' anymore' once, not reproduced) and 0.28 on a return-then-def snippet. Registered as a best guess; expected to fail."
+}
