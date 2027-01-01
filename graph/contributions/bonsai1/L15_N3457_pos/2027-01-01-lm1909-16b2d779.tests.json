@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-16b2d779",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N3457+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:22:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N3457",
+   "pole": "+",
+   "label": "end of a sentence-opening framing phrase that sets the scope or time of the statement to come ('Generally speaking,', 'As of this writing,', 'At present,'); weak, broad unit",
+   "fire": [
+    "Kittens are weaned at about eight weeks. Generally speaking, bigger litters take a little longer.",
+    "The bridge has been closed since spring. As of this writing, no date has been set for repairs.",
+    "Rents in the city keep climbing. Generally speaking, older flats are still the cheapest.",
+    "The vaccine trial began two years ago. As of this writing, nine sites have enrolled patients.",
+    "Frost can arrive early in the hills. Generally speaking, tomatoes should be picked before October.",
+    "The app was released last month. As of this writing, it supports only three languages.",
+    "Most students finish in four years. Strictly speaking, the degree can be done in three.",
+    "The museum reopened after the flood. At present, only the ground floor is open to visitors."
+   ],
+   "quiet": [
+    "Kittens are weaned at about eight weeks. Bigger litters take a little longer to finish.",
+    "The bridge has been closed since spring. No date has been set for the repairs yet.",
+    "Rents in the city keep climbing. The mayor was speaking about older flats yesterday.",
+    "The vaccine trial began two years ago. Nine sites have enrolled patients so far.",
+    "Frost can arrive early in the hills. Tomatoes should be picked before October there.",
+    "The app was released last month. She enjoys writing about the three languages it supports.",
+    "Most students finish in four years. The degree can be done in three by a few of them.",
+    "The museum reopened after the flood. Only the ground floor is open to visitors now."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "sentence-opening frame phrase",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: max 4.34, broad (1.1% of tokens reach 0.1 of max), mixed regimes; top examples 'Generally speaking', '目前，', 'As of this writing,' but also mock.patch(' and 'The original name of'. Probes: 'Generally speaking,' 0.48, 'As of this writing,' 0.48, 'The original name of' 0.74, mock.patch(' 0.29, 'Broadly speaking' at the very start of a text 0.16, literal 'speaking to her mother' 0.05. The label covers only the framing phrases."
+}

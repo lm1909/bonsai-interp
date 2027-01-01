@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-03e5c522",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N5785+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:22:50+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L7/N5785",
+   "pole": "+",
+   "label": "a short list of specific word pieces inside rare terms: Creutz|feld|t, pseudoex|fol|iation, Pre-R|aphael|ite, and the journal abbreviations 'Respir| Dis' / 'Crit Care| Med'; does not extend to other eponyms",
+   "fire": [
+    "Two cases of Creutzfeldt-Jakob disease were reported in the county.",
+    "Her grandmother collected prints by the Pre-Raphaelite Brotherhood.",
+    "Pseudoexfoliation material was seen on the lens during the exam.",
+    "See the review in Am Rev Respir Dis. 1991;143:1005.",
+    "The trial was reported in Am J Respir Crit Care Med. 2008;177:253.",
+    "Variant Creutzfeldt-Jakob disease has been linked to infected beef.",
+    "The gallery devoted a whole room to Pre-Raphaelite portraits.",
+    "Glaucoma is more likely in eyes with pseudoexfoliation, the surgeon said."
+   ],
+   "quiet": [
+    "Two cases of Huntington disease were reported in the county.",
+    "Her grandmother collected prints by the Impressionist painters.",
+    "Waldenström protein was seen in the blood during the exam.",
+    "See the review in J Biol Chem. 1991;266:1005.",
+    "The trial was reported in N Engl J Med. 2008;358:253.",
+    "Variant Alzheimer disease has been linked to a rare mutation.",
+    "The gallery devoted a whole room to Baroque portraits.",
+    "Glaucoma is more likely in eyes with Fuchs dystrophy, the surgeon said."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "pieces of Creutzfeldt, exfoliation, Raphaelite",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: no single token; top peaks are mid-word pieces of rare medical and proper terms. Probes: the four card terms in new sentences scored 0.65-0.91 of max, but other eponyms and abbreviations (Guillain-Barré, Hirschsprung, Schwarzschild, 'J Clin Invest') all scored about 0.01. So this is a list, not 'any rare eponym'; the near misses are other eponyms and journal abbreviations."
+}
