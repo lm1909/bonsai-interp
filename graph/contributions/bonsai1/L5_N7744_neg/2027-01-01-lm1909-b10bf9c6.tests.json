@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b10bf9c6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N7744-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:51:31+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N7744",
+   "pole": "-",
+   "label": "the spelling piece that completes '-il(a)' inside a name the tokenizer splits there (Hu|ila, Mah|ila, Tu|il|eries, moch|il|as); not whole-token words such as Manila or tequila",
+   "fire": [
+    "Coffee from the hills of Huila is sold at a premium in Bogotá.",
+    "She volunteers at a Mahila centre that trains women as weavers.",
+    "The students left their mochilas by the classroom door.",
+    "The painter rented a studio near the Tuileries for the winter.",
+    "The desert state of Coahuila borders Texas along the river.",
+    "Historians still argue about where Attila was buried.",
+    "Старик медленно подошёл к могиле своего брата.",
+    "A bus runs every morning from Neiva, the capital of Huila, to the coast."
+   ],
+   "quiet": [
+    "Coffee from the hills of Brazil is sold at a premium in Lisbon.",
+    "She volunteers at a youth centre that trains girls as weavers.",
+    "The students left their backpacks by the classroom door.",
+    "The painter rented a studio near Manila for the winter.",
+    "The desert state of Sonora borders Arizona along the fence.",
+    "The barman poured a tequila for the man at the counter.",
+    "Старик медленно подошёл к дому своего брата.",
+    "A bus runs every morning from Basildon to the coast."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split-off '-ila' piece",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Spelling-unit pole; the + pole takes 'il' after other stems (Bas|ild|on, Öz|il). Probes: Huila 0.63, Mahila 0.64, mochilas 0.66, Tuileries 0.33, Attila 0.31; tequila 0.02, Manila 0.04, Basildon 0.02. The test depends on how the tokenizer splits the new words."
+}
