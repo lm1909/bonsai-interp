@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-65ba3e26",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N8161+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:37:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N8161",
+   "pole": "+",
+   "label": "Next-piece prediction: a word piece whose continuation begins with the letter n (⟦mal⟧nourished, ⟦kings⟧nakes, ⟦Bon⟧n, ⟦パート⟧ナー); the output direction promotes 'n'-initial tokens",
+   "fire": [
+    "Aid workers found that most of the toddlers in the village were severely malnourished.",
+    "The rescued horses arrived thin and malnourished, with cracked hooves.",
+    "Without regular meals at school, many pupils would become malnourished within months.",
+    "Beethoven was born in Bonn and moved to Vienna as a young man.",
+    "For forty years the West German government sat in Bonn on the Rhine.",
+    "Unlike vipers, kingsnakes kill their prey by squeezing it.",
+    "The zoo's reptile house keeps two kingsnakes and a python.",
+    "私たちは新しいビジネスパートナーを探しています。"
+   ],
+   "quiet": [
+    "Aid workers found that most of the toddlers in the village were severely underweight.",
+    "The rescued horses arrived thin and exhausted, with cracked hooves.",
+    "Without regular meals at school, many pupils would become hungry within months.",
+    "Beethoven was born in a small town and moved to Vienna as a young man.",
+    "For forty years the West German government sat in a quiet city on the Rhine.",
+    "Unlike vipers, pythons kill their prey by squeezing it.",
+    "The zoo's reptile house keeps two lizards and a python.",
+    "私たちは新しいビジネスの機会を探しています。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before a piece starting with n",
+ "unit_kind": "sparse feature",
+ "confidence": 0.65,
+ "notes": "Card: the output promotes 'n', ' n', '_n', '(n' and the top examples are pieces followed by n (über|nachten, pre|nne, mal|nourished, kings|nakes, Bon|n). Probes: malnourished 0.81, Bonn 0.73, kingsnakes 0.56, malnutrition 0.27; 'badly treated' 0.07, Glenn and unnecessary 0.00 (these do not split before an n)."
+}

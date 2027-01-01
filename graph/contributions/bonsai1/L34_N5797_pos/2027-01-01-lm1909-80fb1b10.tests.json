@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-80fb1b10",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N5797+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:37:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N5797",
+   "pole": "+",
+   "label": "Python block headers whose last token sits inside a quote or parenthesis: the token just before the closing \"':\" or \"):\" plus newline (if request.method == '⟦POST⟧':, def tearDown⟦(self⟧):); the output promotes \"':\\n\" and \"):\\n\". The same tokens in ordinary statements, and headers ending in a bare name (for x in items:), stay quiet",
+   "fire": [
+    "@app.route('/signup', methods=['GET', 'POST'])\ndef signup():\n    message = None\n    if request.method == 'POST':\n        email = request.form['email']\n",
+    "class CartTests(TestCase):\n    def setUp(self):\n        self.cart = Cart()\n\n    def test_empty(self):\n        self.assertEqual(len(self.cart), 0)\n",
+    "    reply = fetch(url)\n    if reply['status'] == 'ok':\n        data = reply['content']\n",
+    "        for child in tree.children:\n            if child.kind == 'branch':\n                walk(child)\n",
+    "class Worker(Thread):\n    def run(self):\n        while self.alive:\n            self.step()\n\n    def stop(self):\n        self.alive = False\n",
+    "    mode = options.get('mode')\n    if mode == 'fast':\n        steps = 10\n    elif mode == 'slow':\n        steps = 100\n",
+    "def edit(request, pk):\n    note = get_object_or_404(Note, pk=pk)\n    if request.method == 'POST':\n        form = NoteForm(request.POST)\n",
+    "class Shape(object):\n    def area(self):\n        return 0\n\n    def name(self):\n        return 'shape'\n"
+   ],
+   "quiet": [
+    "methods = ['GET', 'POST']\nmessage = None\nchosen = 'POST'\nemail = form['email']\nprint(chosen, email)\n",
+    "cart = Cart()\ntests = CartTests()\ntests.check(self, cart)\nsize = len(cart)\nprint(size)\n",
+    "    reply = fetch(url)\n    status = 'ok'\n    data = reply['content']\n    print(status, data)\n",
+    "        for child in children:\n            kind = 'branch'\n            walk(child, kind)\n",
+    "worker = Worker()\nworker.start()\nregister(self, worker)\nworker.alive = False\nworker.join()\n",
+    "    mode = options.get('mode')\n    fast = 'fast'\n    slow = 'slow'\n    steps = table[mode]\n    print(fast, slow, steps)\n",
+    "note = get_object_or_404(Note, pk=pk)\nverb = 'POST'\nform = NoteForm(request.POST)\nform.save()\n",
+    "shape = Shape()\nvalue = area(self, shape)\nlabel = 'shape'\nprint(value, label)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "before ':\\n / ):\\n closing a header",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: '(self' x14, 'POST' x4, all at the end of an if or def header; promoted tokens are colon-newline variants with a closing quote or bracket. Probes: if request.method == 'POST': 0.74, def tearDown(self): 0.66; method = 'POST' with client.send(self, method) 0.03; for item in items: 0.04."
+}

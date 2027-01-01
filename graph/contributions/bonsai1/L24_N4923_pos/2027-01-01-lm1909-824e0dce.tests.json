@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-824e0dce",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N4923+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:37:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L24/N4923",
+   "pole": "+",
+   "label": "In indented Python code, the first piece of a snake_case variable name at the start of an assignment line, when that stem was already used a few lines above (spectrum ... ⟦spec⟧_alias =, axes_list ... ⟦axes⟧_list.sort)",
+   "fire": [
+    "    if len(cmd_macro) > 1 and cmd_macro[0] == \"_\":\n        cmd_macro = cmd_macro[1:]\n        cmd_name = cmd_macro.lower()\n",
+    "    fig = plt.figure(figsize=(10, 5))\n    ax = fig.add_subplot(111)\n    plot_values = np.load(plot_path)\n    plot_title = 'rainfall'\n",
+    "        if spectrum in rename_table:\n            spec_name = rename_table[spectrum]\n            spec_index = names.index(spec_name)\n",
+    "    elif len(axes_list) > 1:\n        # keep the one drawn last\n        axes_list.sort(key=lambda a: a.zorder)\n        axes_top = axes_list[-1]\n",
+    "    def set_timebase(self, value):\n        self.timebase = value\n        time_steps = [0.5, 1, 2, 5]\n        time_index = time_steps.index(value)\n",
+    "    info = dialog.data\n    refresh_rate = info['refresh']\n    refresh_period = 1.0 / refresh_rate\n",
+    "        for node in graph.nodes:\n            node_depth = depth_of(node)\n            node_label = '%s:%d' % (node.name, node_depth)\n",
+    "    with open(log_path) as handle:\n        log_lines = handle.readlines()\n        log_count = len(log_lines)\n"
+   ],
+   "quiet": [
+    "    if len(macro) > 1 and macro[0] == \"_\":\n        macro = macro[1:]\n        name = macro.lower()\n",
+    "    fig = plt.figure(figsize=(10, 5))\n    ax = fig.add_subplot(111)\n    values = np.load(path)\n    title = 'rainfall'\n",
+    "        if key in table:\n            name = table[key]\n            index = names.index(name)\n",
+    "    elif len(items) > 1:\n        # keep the one drawn last\n        items.sort(key=lambda a: a.zorder)\n        top = items[-1]\n",
+    "    def configure(self, value):\n        self.value = value\n        steps = [0.5, 1, 2, 5]\n        index = steps.index(value)\n",
+    "    info = dialog.data\n    rate = info['rate']\n    period = 1.0 / rate\n",
+    "        for node in graph.nodes:\n            depth = measure(node)\n            label = '%s:%d' % (node.name, depth)\n",
+    "    with open(path) as handle:\n        lines = handle.readlines()\n        count = len(lines)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "line-start snake_case stem",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: no single token; every top example is the first piece of a compound identifier opening an indented code line. Probes were weak (best 0.41 on ' plot' in plot_data; camelCase and one-word names under 0.15), so this may well fail on the median."
+}

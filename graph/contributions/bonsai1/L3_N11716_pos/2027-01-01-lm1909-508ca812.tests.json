@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-508ca812",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N11716+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:37:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N11716",
+   "pole": "+",
+   "label": "Spelling unit: the vowel piece that follows a word-opening N / ن, in Arabic the و-piece after ن (ن⟦وع⟧, الن⟦وم⟧, ن⟦ود⟧) and in Spanish N⟦ue⟧vas; weak everywhere (max 0.81, broad pole)",
+   "fire": [
+    "تحسنت نوعية الخدمات في المستشفى بعد افتتاح القسم الجديد.",
+    "في الختام نود أن نذكر الطلاب بموعد الامتحان.",
+    "ينصح الأطباء بعدم استخدام الهاتف قبل النوم بساعة.",
+    "تختلف نوعية التربة من منطقة إلى أخرى في هذا البلد.",
+    "قبل أن نبدأ الاجتماع نود أن نرحب بالضيوف الكرام.",
+    "قلة النوم تؤثر في التركيز والذاكرة عند الأطفال.",
+    "El libro fue publicado por la editorial Nuevas Fronteras en Bogotá.",
+    "La orquesta presentó sus Nuevas Canciones en el teatro municipal."
+   ],
+   "quiet": [
+    "تحسنت الخدمات في المستشفى بعد افتتاح القسم الجديد.",
+    "في الختام أذكر الطلاب بموعد الامتحان.",
+    "ينصح الأطباء بعدم استخدام الهاتف في المساء.",
+    "تختلف التربة من منطقة إلى أخرى في هذا البلد.",
+    "قبل أن يبدأ الاجتماع رحب المدير بالضيوف الكرام.",
+    "قلة الحركة تؤثر في التركيز والذاكرة عند الأطفال.",
+    "El libro fue publicado por la editorial Grandes Fronteras en Bogotá.",
+    "La orquesta presentó sus Mejores Canciones en el teatro municipal."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "و-piece after ن (نوع، نوم)",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card flags the pole as broad (5.8% of tokens reach 0.1 of max) and gate-closed. Peak tokens 'وم' x7, 'وع' x3, 'ote' x3, 'ue' x2, each right after an n-piece; the opposite pole is the word 'note'. Probes: Nuevas 1.10, نوعية 0.80, نود 0.79, النوم 0.62; 'هذا النوع' only 0.18, Nueva 0.13, other Arabic sentences 0.16. Depends on how the tokenizer splits each word."
+}

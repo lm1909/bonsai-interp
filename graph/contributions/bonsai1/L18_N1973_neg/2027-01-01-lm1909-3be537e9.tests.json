@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-3be537e9",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N1973-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:37:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N1973",
+   "pole": "-",
+   "label": "Best guess from one probe: the ' =' of an assignment that repeats the shape of the assignment just above it (asset_account = get_asset_account(...) ... cwip_account ⟦ =⟧ get_asset_account(...)); the card's prose examples (' will', ' can', ',') did not reproduce",
+   "fire": [
+    "        stock_account = get_stock_account(\"stock_in_hand\", company = self.company)\n\n        expense_account = get_stock_account(\"stock_adjustment\")\n",
+    "        debit_ledger = get_ledger_entry(\"debit\", company = self.company)\n\n        credit_ledger = get_ledger_entry(\"credit\")\n",
+    "    left_margin = read_margin_setting(\"left\", page = self.page)\n\n    right_margin = read_margin_setting(\"right\")\n",
+    "        home_address = get_party_address(\"billing\", party = self.customer)\n\n        ship_address = get_party_address(\"shipping\")\n",
+    "    start_marker = find_marker_position(\"begin\", text = self.body)\n\n    end_marker = find_marker_position(\"end\")\n",
+    "        income_account = get_tax_account(\"income_tax\", company = self.company)\n\n        sales_account = get_tax_account(\"sales_tax\")\n",
+    "    red_channel = load_image_channel(\"red\", image = self.image)\n\n    blue_channel = load_image_channel(\"blue\")\n",
+    "        first_owner = lookup_owner_record(\"primary\", asset = self.asset)\n\n        second_owner = lookup_owner_record(\"secondary\")\n"
+   ],
+   "quiet": [
+    "        validate_stock_levels(\"stock_in_hand\", company = self.company)\n\n        return self.company\n",
+    "        post_ledger_entry(\"debit\", company = self.company)\n\n        self.refresh()\n",
+    "    apply_margin_setting(\"left\", page = self.page)\n\n    self.page.redraw()\n",
+    "        print_party_address(\"billing\", party = self.customer)\n\n        self.customer.save()\n",
+    "    remove_marker(\"begin\", text = self.body)\n\n    return self.body\n",
+    "        submit_tax_return(\"income_tax\", company = self.company)\n\n        self.notify()\n",
+    "    show_image_channel(\"red\", image = self.image)\n\n    self.image.close()\n",
+    "        delete_owner_record(\"primary\", asset = self.asset)\n\n        self.asset.reload()\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' =' in a repeated parallel assignment",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card: no single token (',' x4, ' =' x3, ' will' x2, ' can'), density 0.58%. Probes: prose rewrites of the card's ' will', ' can' and 'in the US,' examples all under 0.11; a lone 'cwip_account = get_asset_account(name)' 0.02; the same line after a parallel 'asset_account = get_asset_account(...)' 0.76. One positive probe is thin evidence, so this may fail."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7ea7d1bc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N5369+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:37:25+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L2/N5369",
+   "pole": "+",
+   "label": "Broad code-context unit: fires weakly on identifier pieces in Python source (self⟦.type⟧, self⟦.work⟧ing_dir, claimed⟦type⟧, ⟦(values⟧), about 0.6-0.9 of max on almost any code line and near 0.1 in prose that uses the same words",
+   "fire": [
+    "    def describe(self):\n        if self.type == 'folder':\n            return self.working_path\n",
+    "        record = build_record(name)\n        print(record.kind + \" \" + claimedtype + \" \" + str(epoch))\n",
+    "    cache_dir = os.path.join(self.workdir, 'cache')\n    os.makedirs(cache_dir)\n",
+    "    for token in tokens:\n        counts = analyse(counts, token, width)\n",
+    "        if not cls.__metadata__:\n            return type.__new__(cls, name, bases)\n",
+    "    result = self.meta.get('outcome')\n    self.virtual = bool(result)\n",
+    "        angle = np.arctan(large_pair.flatten() + 1e-6)\n        self.angles.append(angle)\n",
+    "    assert node.type in allowed, 'bad node'\n    node.work_done = True\n"
+   ],
+   "quiet": [
+    "The clerk asked what type of folder I wanted and where my working papers were kept.",
+    "The record showed the kind of claim, the claimed type and the year it was made.",
+    "She keeps a cache of old letters in the work room beside the kitchen.",
+    "For each word in the poem, the students analyse how often it appears.",
+    "The meta question is whether a new type can ever replace the old bases.",
+    "The outcome of the virtual meeting surprised everyone who had seen the result.",
+    "A large pair of swans turned at a sharp angle and landed on the lake.",
+    "The nurse said that a bad node was found, but the work was done."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "identifier pieces in code (broad)",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card flags the pole as broad (5.5% of tokens reach 0.1 of max, 1.9% reach 0.3) and gate-closed (echo regime, max only 2.16). Probes: three different code snippets 0.59-0.91, including one with none of the card's peak tokens; prose 'a new type of work' 0.14. So the test is code against prose on the same words; it does not isolate which identifiers matter."
+}
