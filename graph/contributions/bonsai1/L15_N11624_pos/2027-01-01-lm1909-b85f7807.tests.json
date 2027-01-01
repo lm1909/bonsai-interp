@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b85f7807",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N11624+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:56:57+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N11624",
+   "pole": "+",
+   "label": "the second word of a fresh sentence that starts a new line after a cut-off line ('…might have⏎This| is|', '…into the⏎Are you| looking|') - best guess for a broad, positional unit",
+   "fire": [
+    "the council did not reveal how much they would\nThis is the first part of the document.",
+    "steam rises off the pavement and into the\nAre you searching for a simple way to save money?",
+    "a number of ferns, such as the common (\nBased on field studies, the plant spreads quickly.",
+    "and the driver never told us where he had\nWe are pleased to welcome you to the guide.",
+    "Definition of kerning 3\nThe word \"kerning\" has seven letters.",
+    "the report failed to mention which of the\nThere are several reasons to read this chapter.",
+    "rain collects in the gutter and drains to the\nDo you need a quiet place to study?",
+    "the minister declined to say when they might\nHere is the summary of the main points."
+   ],
+   "quiet": [
+    "The council did not reveal that this is the first part of the document.",
+    "Steam rises off the pavement while you are searching for a way to save money.",
+    "A number of ferns spread quickly, based on field studies of the common kind.",
+    "The driver told us that we are welcome to keep the guide.",
+    "In printing, the word kerning has a narrow technical definition.",
+    "The report failed to mention that there are several reasons to read this chapter.",
+    "Rain collects in the gutter, so you need a quiet and dry place to study.",
+    "The minister declined to say whether here is where the summary belongs."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "2nd word of a fresh line",
+ "unit_kind": "dense / positional",
+ "confidence": 0.25,
+ "notes": "Card flags the pole broad (1.1% of tokens reach 0.1 of max) and gate-closed (echo regime 77%); max only 4.69. Top examples all sit one or two tokens after a line break that follows a truncated line. Probe: two-line items 0.59 and 0.89, but a plain sentence starting 'This is' also reached 0.43, so the near misses (same openers, mid-sentence, no break) may leak. Recorded to document the breadth honestly."
+}
