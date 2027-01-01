@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-9b68d2f2",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N612+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:57:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L9/N612",
+   "pole": "+",
+   "label": "Python threading code: '.join' called on a thread/process handle, and the 'daemon' attribute of a thread (not str.join or os.path.join)",
+   "fire": [
+    "import threading\n\ndef launch(jobs):\n    threads = []\n    for job in jobs:\n        t = threading.Thread(target=job)\n        t.start()\n        threads.append(t)\n    for t in threads:\n        t.join()\n",
+    "    def stop(self):\n        self.running = False\n        self.reader_thread.join()\n        self.sock.close()\n",
+    "from multiprocessing import Process\n\nprocs = [Process(target=crunch, args=(n,)) for n in range(8)]\nfor p in procs:\n    p.start()\nfor p in procs:\n    p.join()\n",
+    "    monitor = threading.Thread(target=self.watch_queue)\n    monitor.daemon = True\n    monitor.start()\n",
+    "class Poller(threading.Thread):\n    def __init__(self, url):\n        threading.Thread.__init__(self)\n        self.url = url\n        self.daemon = True\n",
+    "    producer.start()\n    consumer.start()\n    producer.join()\n    consumer.join()\n    print('all done')\n",
+    "    heartbeat = threading.Thread(target=send_ping, args=(conn,))\n    heartbeat.daemon = True\n    heartbeat.start()\n    return heartbeat\n",
+    "    for worker in self.pool:\n        worker.start()\n    try:\n        for worker in self.pool:\n            worker.join()\n    except KeyboardInterrupt:\n        pass\n"
+   ],
+   "quiet": [
+    "def show(items):\n    words = [str(i) for i in items]\n    text = ' | '.join(words)\n    print(text)\n",
+    "import os\n\ndef config_file(home):\n    target = os.path.join(home, '.config', 'app.ini')\n    return target\n",
+    "    def stop(self):\n        self.running = False\n        self.logfile.flush()\n        self.sock.close()\n",
+    "    rows = cursor.fetchall()\n    header = '\\t'.join(columns)\n    out.write(header + '\\n')\n",
+    "class Poller(object):\n    def __init__(self, url):\n        self.url = url\n        self.verbose = True\n        self.retries = 3\n",
+    "    reader.open()\n    writer.open()\n    reader.close()\n    writer.close()\n    print('all done')\n",
+    "    timer = time.time()\n    result = compute(values, depth=4)\n    elapsed = time.time() - timer\n    return result, elapsed\n",
+    "    for item in self.cart:\n        item.validate()\n    try:\n        for item in self.cart:\n            item.save()\n    except ValueError:\n        pass\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "thread .join() / daemon",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks '.join', 'emon', ' Thread'. Probe: thread .join 0.72, .daemon 0.64; ', '.join and os.path.join ~0.01."
+}

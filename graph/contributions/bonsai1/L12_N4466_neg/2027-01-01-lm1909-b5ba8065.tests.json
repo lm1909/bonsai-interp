@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-b5ba8065",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N4466-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:57:36+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N4466",
+   "pole": "-",
+   "label": "Separator (comma, '|', repeated chunk) deep inside a long uniform list, from about the 15th-16th item on; short lists of the same kind stay quiet (the + pole fires on separators around the 9th-10th item)",
+   "fire": [
+    "Those present were Abbott, Barnes, Carter, Dalton, Ellis, Fisher, Gibson, Hughes, Ingram, Jensen, Knight, Lawson, Miller, Norris, Osborn, Palmer, Quigley, Rhodes, Sutton, Tanner, Upton, Vance.",
+    "The tour stops in Amsterdam, Berlin, Cairo, Dublin, Edinburgh, Florence, Geneva, Hamburg, Istanbul, Jakarta, Kyoto, Lisbon, Madrid, Nairobi, Oslo, Prague, Quito, Riga, Seoul, Tunis, Utrecht, Vienna.",
+    "sizes = [17, 3, 52, 8, 41, 29, 64, 5, 36, 12, 77, 20, 9, 48, 33, 61, 14, 2, 55, 26, 70, 38]",
+    "Index: A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V",
+    "The smoothie menu lists apple, banana, cherry, date, elderberry, fig, grape, honeydew, kiwi, lemon, mango, nectarine, orange, papaya, quince, raspberry, strawberry, tangerine, ugli, vanilla, watermelon.",
+    "Reports are available for 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011.",
+    "labels = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a07', 'a08', 'a09', 'a10', 'a11', 'a12', 'a13', 'a14', 'a15', 'a16', 'a17', 'a18', 'a19', 'a20', 'a21', 'a22']",
+    "mask = [True, False, False, True, True, False, True, False, False, True, True, True, False, True, False, False, True, False, True, True, False, True]"
+   ],
+   "quiet": [
+    "Those present were Abbott, Barnes, Carter, Dalton, Ellis, Fisher, Gibson.",
+    "The tour stops in Amsterdam, Berlin, Cairo, Dublin, Edinburgh, Florence, Geneva.",
+    "sizes = [17, 3, 52, 8, 41, 29, 64, 5]",
+    "Index: A | B | C | D | E | F | G | H",
+    "The smoothie menu lists apple, banana, cherry, date, elderberry, fig.",
+    "Reports are available for 1990, 1991, 1992, 1993, 1994, 1995, 1996.",
+    "labels = ['a01', 'a02', 'a03', 'a04', 'a05', 'a06', 'a07']",
+    "mask = [True, False, False, True, True, False, True, False]"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "list separator ~16th item",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card/look: commas and '|' after the ~15th-16th element of long lists (15th country, 'N | O |', 'k6,k7', 16th digit); + pole peaks after the ~9th. Probe: 20-name list 0.71, 20-number list 0.60, long 'aaaa' run 0.64; 3-item list 0.02, 10-item '||' list 0.03, 15-item list (no separator after the 15th) 0.02. Near misses are the same lists cut to 6-8 items."
+}
