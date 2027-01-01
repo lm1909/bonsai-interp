@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-4f065d8b",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N10982+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:42:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N10982",
+   "pole": "+",
+   "label": "Python declaration syntax: the ' =' of a default value after a type annotation in a function signature (also decorator and base-class name pieces such as '@api.depends', 'asyncio.Protocol'); plain un-annotated assignments stay quiet",
+   "fire": [
+    "import json\n\ndef read_config(name: str, fallback: Optional[dict] = None, verbose: bool = True) -> dict:\n    return {}",
+    "class Cache:\n    def get(self, key: str, default: Optional[bytes] = None) -> bytes:\n        return b''",
+    "async def fetch_user(self, user_id: int, timeout: Optional[float] = None, retries: int = 3) -> User:\n    pass",
+    "def render(template: str, context: Optional[Mapping[str, Any]] = None) -> str:\n    return template",
+    "class Mailer:\n    def send(self, to: str, subject: str, cc: Optional[List[str]] = None) -> None:\n        pass",
+    "def parse_date(text: str, fmt: Optional[str] = None, strict: bool = False) -> datetime:\n    return datetime.now()",
+    "async def open_channel(self, label: str, region: Optional[Region] = None) -> Channel:\n    pass",
+    "def build_index(rows: Iterable[Row], key: Optional[Callable] = None) -> Dict[str, Row]:\n    return {}"
+   ],
+   "quiet": [
+    "import json\n\ndef read_config(name, fallback, verbose):\n    data = {}\n    return data",
+    "class Cache:\n    def get(self, key, default):\n        value = b''\n        return value",
+    "def fetch_user(self, user_id, timeout, retries):\n    attempts = 0\n    return attempts",
+    "def render(template, context):\n    output = template\n    return output",
+    "class Mailer:\n    def send(self, to, subject, cc):\n        sent = 0\n        return sent",
+    "def parse_date(text, fmt, strict):\n    result = datetime.now()\n    return result",
+    "def open_channel(self, label, region):\n    channel = label\n    return channel",
+    "def build_index(rows, key):\n    index = {}\n    for row in rows:\n        index[row.id] = row\n    return index"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' =' default after a type annotation",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' =' x7 after 'Optional[...]' annotations, 'ends' in '@api.depends', 'Var' in 'TypeVar', '.Protocol'. Probes: annotated default 0.80, '@api.depends' 0.60, 'asyncio.Protocol' 0.84; un-annotated def with plain assignments 0.06, plain class 0.08. The test covers the annotated-default form only. The - pole is flagged dense."
+}

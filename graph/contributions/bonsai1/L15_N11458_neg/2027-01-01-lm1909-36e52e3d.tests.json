@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-36e52e3d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L15/N11458-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:42:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L15/N11458",
+   "pole": "-",
+   "label": "In a recipe ingredient list, the token that completes an alternative or add-on to a measured amount ('butter or margarine', '1/2 cup plus 2 tablespoons', 'plus extra for'); much weaker for 'or'/'plus' outside ingredient lists",
+   "fire": [
+    "Ingredients:\n3 c oats\n1 c raisins\n¾ c shortening or margarine, melted\n2 eggs",
+    "Ingredients:\n2 cups flour\n1 cup plus 1 tablespoon milk\n1 egg\n1 tsp salt",
+    "For the dough:\n4 tablespoons lard or margarine\n2 cups flour\n1 pinch salt",
+    "Ingredients:\n1 lb carrots\n2 tablespoons honey, plus extra for glazing\n1 tsp cumin",
+    "Ingredients:\n1 c brown sugar\n⅓ c oil or margarine\n2 c flour\n1 tsp cinnamon",
+    "For the sauce:\n3/4 cup plus 2 teaspoons vinegar\n1 onion\n2 cloves garlic",
+    "Ingredients:\n6 apples\n1/3 cup sugar, plus extra for sprinkling\n1 sheet pastry",
+    "Ingredients:\n2 c cornmeal\n½ c lard or margarine, chilled\n1 c buttermilk"
+   ],
+   "quiet": [
+    "Ingredients:\n3 c oats\n1 c raisins\n2 eggs\n1 tsp nutmeg",
+    "Ingredients:\n2 cups flour\n1 cup milk\n1 egg\n1 tsp salt",
+    "For the dough:\n2 cups flour\n1 pinch salt\n1 cup water",
+    "Ingredients:\n1 lb carrots\n2 tablespoons honey\n1 tsp cumin",
+    "For the craft you need string or ribbon, a hole punch and some card.",
+    "The hike takes three hours, plus a short climb to the viewpoint.",
+    "Guests can choose tea or coffee after the meal in the lounge.",
+    "The kit comes with four bolts plus a small wrench for the frame."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "recipe amount add-ons / alternatives",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' onwards', ' +', 'arine', ' or', ' total', ' more' after amounts, mostly recipes. Probes: ingredient list 'butter or margarine' 0.86, 'cup plus 2 tablespoons' 0.72, 'plus extra for' 0.58; a plain ingredient line ('butter, softened') still 0.32; 'glue or tape' 0.06, '$40 onwards' 0.16. Plain ingredient lists may leak."
+}

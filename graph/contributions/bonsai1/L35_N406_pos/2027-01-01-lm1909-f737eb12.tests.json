@@ -1,0 +1,54 @@
+{
+ "contribution": "2027-01-01-lm1909-f737eb12",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N406+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:42:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N406",
+   "pole": "+",
+   "label": "The capitalised word-start piece ' Ex' or ' Al' when the tokenizer splits it off as its own token (Ex|position, Ex|periences, Ex|changes, Al|arms); quiet when the word is one token or splits differently (Exhibition, Explorers, Alabama)",
+   "fire": [
+    "Thousands of visitors came to the Louisiana Purchase Exposition in St. Louis.",
+    "Her grandfather worked as a guide at the Paris Exposition of 1900.",
+    "The new handset will be offered Exclusively at the company's own stores.",
+    "The gallery has a programme called Family Experiences on Saturday mornings.",
+    "Both universities run Student Exchanges every second year.",
+    "The landlord fitted Carbon Monoxide Alarms on each floor.",
+    "A poster for the Great Exposition hung above the desk.",
+    "The kit includes two Door Alarms and a siren."
+   ],
+   "quiet": [
+    "Thousands of visitors came to the Spring Flower Exhibition in St. Louis.",
+    "Her grandfather worked as a guide for the Polar Explorers of 1900.",
+    "The new handset will be offered Everywhere at the company's own stores.",
+    "The gallery has a programme called Family Example on Saturday mornings.",
+    "Both universities hired an Executive every second year.",
+    "The landlord fitted Carbon Monoxide Detectors on each floor.",
+    "A poster for the Great Expansion hung above the desk.",
+    "The kit was shipped from Alabama with a siren."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "pieces ' Ex' / ' Al'",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Card: ' Ex' x21, ' Al' x8, ' EX' x3 of the top 32. Probes: Exposition 0.72-1.03, Experiences 0.77, Exchanges 0.67, Alarms 0.57, Exclusively 0.42; Exhibition, Executive, Expansion, Alabama, Example about 0.00; Explorers (' Expl') 0.19.",
+ "trigger": {
+  "tokens": [
+   " Ex",
+   " Al",
+   " EX"
+  ]
+ }
+}

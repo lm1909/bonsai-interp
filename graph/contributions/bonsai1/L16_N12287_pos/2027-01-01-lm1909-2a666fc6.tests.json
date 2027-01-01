@@ -1,0 +1,52 @@
+{
+ "contribution": "2027-01-01-lm1909-2a666fc6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N12287+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:42:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L16/N12287",
+   "pole": "+",
+   "label": "The token '_true' in argparse's action='store_true' (boolean command-line flags in Python code)",
+   "fire": [
+    "import argparse\n\nparser = argparse.ArgumentParser(description='sync files')\nparser.add_argument('--force', action='store_true', help='overwrite existing files')",
+    "ap = argparse.ArgumentParser()\nap.add_argument('-q', '--quiet', action='store_true')\nap.add_argument('path')\nargs = ap.parse_args()",
+    "def build_parser():\n    p = argparse.ArgumentParser()\n    p.add_argument('--debug', action='store_true', default=False,\n                   help='enable debug output')\n    return p",
+    "parser.add_argument('--no-cache', dest='no_cache', action='store_true',\n                    help='do not read the cache')\nargs = parser.parse_args()",
+    "parser = argparse.ArgumentParser()\nparser.add_argument('input')\nparser.add_argument('--recursive', '-r', action='store_true', help='descend into folders')",
+    "group = parser.add_mutually_exclusive_group()\ngroup.add_argument('--json', action='store_true')\ngroup.add_argument('--csv', action='store_true')",
+    "cli = argparse.ArgumentParser(prog='backup')\ncli.add_argument('--all', action='store_true', help='include hidden files')\nopts = cli.parse_args()",
+    "parser.add_argument('-v', '--version', action='store_true',\n                    help='show the version and exit')\nparser.add_argument('-n', '--dry', action='store_true')"
+   ],
+   "quiet": [
+    "import argparse\n\nparser = argparse.ArgumentParser(description='sync files')\nparser.add_argument('--retries', type=int, help='how often to retry')",
+    "ap = argparse.ArgumentParser()\nap.add_argument('-o', '--output', default='out.txt')\nap.add_argument('path')\nargs = ap.parse_args()",
+    "def build_parser():\n    p = argparse.ArgumentParser()\n    p.add_argument('--level', type=str, default='info',\n                   help='logging level')\n    return p",
+    "parser.add_argument('--cache', dest='no_cache', action='store_false',\n                    help='read the cache')\nargs = parser.parse_args()",
+    "parser = argparse.ArgumentParser()\nparser.add_argument('input')\nparser.add_argument('--depth', '-d', type=int, help='how far to descend')",
+    "group = parser.add_mutually_exclusive_group()\ngroup.add_argument('--format', choices=['json', 'csv'])\ngroup.add_argument('--raw', action='count')",
+    "cli = argparse.ArgumentParser(prog='backup')\ncli.add_argument('--target', nargs='+', help='folders to include')\nopts = cli.parse_args()",
+    "parser.add_argument('-t', '--threads', type=int, default=4,\n                    help='number of worker threads')\nparser.add_argument('-n', '--name', action='append')"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "'_true' in action='store_true'",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: '_true' x5 of the top 32 (all action='store_true'), then '_enabled', 'True' in quotes, ' status'; the gate-closed echo regime is 70% of activations. Probes: two store_true lines 0.58; store_false 0.13, type=int arguments 0.06, '_enabled >= 0' 0.06, quoted 'True' 0.08, prose 'was true' 0.07.",
+ "trigger": {
+  "tokens": [
+   "_true"
+  ]
+ }
+}

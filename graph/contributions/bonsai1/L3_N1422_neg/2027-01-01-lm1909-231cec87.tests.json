@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-231cec87",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N1422-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:42:33+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N1422",
+   "pole": "-",
+   "label": "Best guess for a broad, mostly gate-closed pole: in Japanese text, the kanji that follows '転' inside a compound (転校, 自転車)",
+   "fire": [
+    "妹は四月から新しい町の小学校に転校します。",
+    "兄は駅まで自転車で十分かかります。",
+    "友だちが先週、北海道の中学へ転校してしまった。",
+    "公園の前に古い自転車が置いてあります。",
+    "父の仕事の都合で、三回も転校しました。",
+    "雨の日は自転車に乗らないでください。",
+    "彼女は高校二年のときに京都へ転校した。",
+    "駅前で新しい自転車を買いました。"
+   ],
+   "quiet": [
+    "妹は四月から新しい町の小学校に入学します。",
+    "兄は駅まで歩いて十分かかります。",
+    "友だちが先週、北海道の中学を卒業してしまった。",
+    "公園の前に古い時計が置いてあります。",
+    "父の仕事の都合で、三回も引っ越しました。",
+    "雨の日は階段を走らないでください。",
+    "彼女は高校二年のときに京都へ旅行した。",
+    "駅前で新しい帽子を買いました。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "kanji after '転' (weak guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card flags the pole broad (3.4% of tokens reach 0.1 of max, max only 0.63) with the gate-closed regime at 74%; top examples are the second character of CJK compounds (転校, 自宅, 荷葉) and word pieces in Russian and Spanish. Probes: 転校 0.41-0.44, 自転車 0.50; 帰宅 0.14, 出張 0.18, kana-only 0.15, Korean 0.22, Chinese 转学 0.11, English 'Tokyo' 0.29. Near misses are expected to sit close to the fire items."
+}
