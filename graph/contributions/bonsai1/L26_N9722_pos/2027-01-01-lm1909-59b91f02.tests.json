@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-59b91f02",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N9722+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:20:44+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L26/N9722",
+   "pole": "+",
+   "label": "Python code: the ' =' after a variable whose name marks it as the integer version of a float computed just above (percent = ... * 100.0 / int_percent = | int(...)); the output direction promotes ' int'. Ordinary assignments, including int() calls with no such cue, stay low.",
+   "fire": [
+    "def progress(self):\n    self.ratio = (self.done - self.start) / (self.total - self.start) * 100.0\n    int_ratio = int(self.ratio)\n    return int_ratio",
+    "def brightness(self, level):\n    self.scaled = level / self.max_level * 255.0\n    int_scaled = int(self.scaled)\n    return int_scaled",
+    "def seconds_left(self):\n    self.remaining = (self.end - time.time()) * 1.0\n    int_remaining = int(self.remaining)\n    return int_remaining",
+    "def volume(self):\n    self.gain = (self.value - self.low) / (self.high - self.low) * 100.0\n    int_gain = int(self.gain)\n    return int_gain",
+    "def width_px(self, fraction):\n    self.width = fraction * self.screen_width * 1.0\n    int_width = int(self.width)\n    return int_width",
+    "def score(self):\n    self.average = sum(self.marks) / len(self.marks) * 10.0\n    int_average = int(self.average)\n    return int_average",
+    "def battery(self):\n    self.charge = (self.volts - self.v_min) / (self.v_max - self.v_min) * 100.0\n    int_charge = int(self.charge)\n    return int_charge",
+    "def zoom(self, factor):\n    self.height = self.base_height * factor * 1.5\n    int_height = int(self.height)\n    return int_height"
+   ],
+   "quiet": [
+    "def progress(self):\n    self.ratio = (self.done - self.start) / (self.total - self.start) * 100.0\n    label = 'Progress: ' + self.name\n    return label",
+    "def brightness(self, level):\n    self.scaled = level / self.max_level * 255.0\n    self.dirty = True\n    return self.scaled",
+    "def seconds_left(self):\n    self.remaining = (self.end - time.time()) * 1.0\n    message = self.format(self.remaining)\n    return message",
+    "def volume(self):\n    self.gain = (self.value - self.low) / (self.high - self.low) * 100.0\n    names = list(self.channels)\n    return names",
+    "def width_px(self, fraction):\n    self.width = fraction * self.screen_width * 1.0\n    title = self.title.strip()\n    return title",
+    "def score(self):\n    self.average = sum(self.marks) / len(self.marks) * 10.0\n    best = max(self.marks)\n    return best",
+    "def battery(self):\n    self.charge = (self.volts - self.v_min) / (self.v_max - self.v_min) * 100.0\n    status = 'ok' if self.charge else 'empty'\n    return status",
+    "def zoom(self, factor):\n    self.height = self.base_height * factor * 1.5\n    self.redraw()\n    return self.height"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "' =' before expected int() cast",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Probe: 'int_percent = int(self.percent)' after a float line 0.90; 'd_size = math.ceil(...)' 0.23; '[0x00] * int(round(...))' 0.07; 'n_pages = int(total / per_page)' 0.06; string assignment 0.00. Fire items are multi-line, as the brief advises for code."
+}
