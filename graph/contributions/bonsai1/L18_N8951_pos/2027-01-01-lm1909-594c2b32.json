@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-594c2b32",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N8951+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:10:50+00:00",
+ "recipe": {
+  "toolchain_commit": "1a345b8cb",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N8951_pos/2027-01-01-lm1909-594c2b32.tests.json"
+ },
+ "label": "The casualty tally in an incident report, chiefly absent or small ones ('no one was injured', 'no injuries were reported', 'at least two people killed'), as against the same incident reported without a casualty statement",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N8951_pos/2027-01-01-lm1909-594c2b32.tests.json",
+   "prereg_commit": "1a345b8cb",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.37,
+     "peak": " no"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.411,
+     "peak": " was"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.399,
+     "peak": " injuries"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.295,
+     "peak": " one"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.665,
+     "peak": " no"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.385,
+     "peak": " injured"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.384,
+     "peak": " injuries"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.525,
+     "peak": " no"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.056,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.029,
+     "peak": " way"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.089,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.261,
+     "peak": " though"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.045,
+     "peak": "led"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.158,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.099,
+     "peak": " but"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.392,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a345b8cb",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "casualty tally (none / few)",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Probes: 'no injuries were reported' 0.49, 'nobody was hurt' 0.30, 'two people dead' 0.27, 'no one was injured' 0.26; a large toll ('killed more than 20,000') 0.20; 'two people attended the meeting' also 0.31, so a bare small count of people leaks.",
+ "selection": "random draw"
+}

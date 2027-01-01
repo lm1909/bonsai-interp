@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-2e599530",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N3361+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:11:01+00:00",
+ "recipe": {
+  "toolchain_commit": "1a345b8cb",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N3361_pos/2027-01-01-lm1909-2e599530.tests.json"
+ },
+ "label": "The word piece right after a word-initial 'п'/'пр' in Russian прыг- ('jump') words, where the tokenizer splits п|ры or пр|ы (прыгнул, выпрыгнул); weaker on other пр- words and on 'Pr|av|da'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N3361_pos/2027-01-01-lm1909-2e599530.tests.json",
+   "prereg_commit": "1a345b8cb",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.608,
+     "peak": "ы"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.503,
+     "peak": "ы"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.53,
+     "peak": "ы"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.524,
+     "peak": "ы"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.163,
+     "peak": "ры"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.527,
+     "peak": "ы"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.713,
+     "peak": "ы"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.705,
+     "peak": "ы"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": "С"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.037,
+     "peak": "и"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.05,
+     "peak": "я"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.016,
+     "peak": "я"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.154,
+     "peak": " прямо"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": "М"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": "Д"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.059,
+     "peak": "К"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.569,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a345b8cb",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "piece after п in прыг- words",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card flags the gate-closed regime (echo 99%). Probes: прыгнула/выпрыгнула 0.86, прыгал 0.62, Pravda 0.46, принёс/приехал 0.26, other Russian 0.01-0.05.",
+ "selection": "random draw"
+}

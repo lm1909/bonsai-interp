@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-e9607725",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N3335-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:10:09+00:00",
+ "recipe": {
+  "toolchain_commit": "1a345b8cb",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N3335_neg/2027-01-01-lm1909-e9607725.tests.json"
+ },
+ "label": "The word that completes a fixed name or term of art: an ordinary noun taking a technical sense after its modifier (expected utility, equal protection, differential privacy, due process, expected shortfall) or the closing piece of a rare place name (Etos-ha, Is-eng-ard); not the same nouns in everyday use",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N3335_neg/2027-01-01-lm1909-e9607725.tests.json",
+   "prereg_commit": "1a345b8cb",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.855,
+     "peak": " utility"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.806,
+     "peak": " protection"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.58,
+     "peak": " privacy"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.361,
+     "peak": " process"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.505,
+     "peak": " shortfall"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.945,
+     "peak": "ha"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.757,
+     "peak": "eng"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.001,
+     "peak": " company"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.095,
+     "peak": " utility"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.027,
+     "peak": " school"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.027,
+     "peak": " census"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " process"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.019,
+     "peak": " this"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.029,
+     "peak": " down"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.017,
+     "peak": " watched"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": " no"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.668,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "1a345b8cb",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "completes a term of art / name",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Probes: expected utility 1.15, differential privacy 0.82, equal protection 0.72, due process 0.48, expected shortfall 0.38, Etosha 0.87, Isengard 0.79; but natural selection 0.01, comparative advantage 0.03, expected value 0.11, Nashville 0.03. So this is closer to a list than a rule; the test adds one untried term (limited liability).",
+ "selection": "random draw"
+}
