@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-929b4bd2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N4317-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:45:06+00:00",
+ "recipe": {
+  "toolchain_commit": "08bc2cb33",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N4317_neg/2027-01-01-lm1909-929b4bd2.tests.json"
+ },
+ "label": "Explanatory 'that is' after a comma, glossing or drawing a consequence from the clause before it (', that is why ...', ', that is to say ...'); fires on ' is'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N4317_neg/2027-01-01-lm1909-929b4bd2.tests.json",
+   "prereg_commit": "08bc2cb33",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.408,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.246,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.346,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.507,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.274,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.116,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.215,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.16,
+     "peak": " is"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": "ts"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.028,
+     "peak": " take"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.008,
+     "peak": " dark"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.129,
+     "peak": "I"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " knew"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " shop"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.026,
+     "peak": " doubled"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.26,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "08bc2cb33",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "', that is why' gloss",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks on ' that', ' is', 'That', 'Like' with no single token; the + pole is 'Or, in other words' (reformulation), so this looks like the other side: pointing back at the previous clause. Probes: ', that is why' 0.40-0.49, ', that is to say' 0.22, sentence-initial 'Like' 0.33, 'which is why' 0.10, complementizer 'that' 0.02. The label leaves the sentence-initial 'Like' cases unexplained.",
+ "selection": "random draw"
+}

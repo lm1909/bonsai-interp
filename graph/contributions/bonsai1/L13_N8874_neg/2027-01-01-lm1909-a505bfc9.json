@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a505bfc9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N8874-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:37+00:00",
+ "recipe": {
+  "toolchain_commit": "08bc2cb33",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N8874_neg/2027-01-01-lm1909-a505bfc9.tests.json"
+ },
+ "label": "Arabic: a consonant token (most reliably ق) that starts the stem directly after an attached one-letter preposition بـ / لـ (بقلمه, بقوة); separate prepositions and unprefixed words stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N8874_neg/2027-01-01-lm1909-a505bfc9.tests.json",
+   "prereg_commit": "08bc2cb33",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.745,
+     "peak": "ق"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.021,
+     "peak": " ال"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.771,
+     "peak": "ق"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.032,
+     "peak": " نحو"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.009,
+     "peak": "قرار"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.558,
+     "peak": "ق"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.845,
+     "peak": "س"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.014,
+     "peak": "سد"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.021,
+     "peak": " الم"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.02,
+     "peak": " ال"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " ق"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " نحو"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " يوم"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.111,
+     "peak": "يت"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.035,
+     "peak": " مع"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.797,
+    "median_fire": 0.295,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "08bc2cb33",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Arabic stem letter after بـ/لـ",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: peak tokens are single Arabic letters (ق x5, س x4, د x4, ج, ك) right after a proclitic (لـ, بـ, فـ, و). Probes: sentences with بقلمه 0.58-0.68 (peak 'ق'); بمفتاحه / بجانب 0.02, لشراء / فوجد 0.03, فضرب 0.10; no-proclitic Arabic 0.003-0.02. Only بق… reproduced, so every fire sentence carries one; depends on how the tokenizer splits each word.",
+ "selection": "random draw"
+}

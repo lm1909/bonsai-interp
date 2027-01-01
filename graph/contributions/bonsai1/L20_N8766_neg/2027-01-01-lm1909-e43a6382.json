@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e43a6382",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N8766-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:20+00:00",
+ "recipe": {
+  "toolchain_commit": "08bc2cb33",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N8766_neg/2027-01-01-lm1909-e43a6382.tests.json"
+ },
+ "label": "The next-stage token in a described progression of change (became X, then Y; grows into X and then into Y; from clerk to manager to director): a sequence of successive states, not a static list or a list of instructions",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N8766_neg/2027-01-01-lm1909-e43a6382.tests.json",
+   "prereg_commit": "08bc2cb33",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.697,
+     "peak": " then"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.421,
+     "peak": " into"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.274,
+     "peak": " then"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.448,
+     "peak": " then"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.482,
+     "peak": " into"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.473,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.303,
+     "peak": " then"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.512,
+     "peak": " then"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": "s"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " family"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.048,
+     "peak": " river"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.08,
+     "peak": " email"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " Monday"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": "au"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.461,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "08bc2cb33",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "next stage of a progression",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks on ' to', ' and', ' into', ' then' where one state gives way to the next (orange and later red; typewriters into calculators and later computers; galaxy to star to planet); the output direction suppresses then, followed, subsequently, gradually, eventually. Probes: 'became a town, then a city' 0.57, 'froglet and then into a frog' 0.48, 'progress to bronchitis and then' 0.41, 'from yellow to orange' 0.21; static lists 0.004-0.04, recipe steps 0.04.",
+ "selection": "random draw"
+}
