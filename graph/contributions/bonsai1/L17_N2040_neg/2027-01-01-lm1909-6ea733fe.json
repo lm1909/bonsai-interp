@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6ea733fe",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N2040-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:51:02+00:00",
+ "recipe": {
+  "toolchain_commit": "3eff9a518",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N2040_neg/2027-01-01-lm1909-6ea733fe.tests.json"
+ },
+ "label": "The stepped-up second member of a parallel pair or series of quantities: 'to A in one year, and B in three ⟦years⟧', 'For N=1 ... For N=2⟦,⟧', 'one ... ⟦even⟧ improves'; a lone quantity does not fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N2040_neg/2027-01-01-lm1909-6ea733fe.tests.json",
+   "prereg_commit": "3eff9a518",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.498,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.59,
+     "peak": " years"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.191,
+     "peak": " even"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.186,
+     "peak": " sixteen"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.529,
+     "peak": " weeks"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.179,
+     "peak": " even"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.197,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.323,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": " would"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": " use"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " near"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " four"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.016,
+     "peak": " ice"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " warm"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.075,
+     "peak": " year"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": " last"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.26,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "3eff9a518",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "second, escalated item of a series",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: ' months' in '150K, and 75K in four months', ' even', ' obese' in 'of them more than 600 million were obese', ' by' in 'by as much as'; the + pole's output promotes ' especially' / ' even' / ' particularly'. Probes were moderate: '40 dollars in one year, and 20 dollars in three years' 0.44, 'one, thyme, even improves' 0.48, 'For N=2, the answer is 7' 0.37; '10 percent in 2010, and 25 percent in 2020' 0.20, 'a few minutes at 35, and an hour after 45' 0.12, single quantities under 0.05.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-537ca9b7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N391-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:51:10+00:00",
+ "recipe": {
+  "toolchain_commit": "3eff9a518",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N391_neg/2027-01-01-lm1909-537ca9b7.tests.json"
+ },
+ "label": "The start of what someone gets from an experience: the token opening the benefit after give / gain ('the accident gave ⟦the⟧ agency a chance', 'your child will gain more than ⟦a⟧ ...', 'give students ⟦a⟧ sense of'); giving a concrete object ('gave the dog a bone') stays quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N391_neg/2027-01-01-lm1909-537ca9b7.tests.json",
+   "prereg_commit": "3eff9a518",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.261,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.852,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.329,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.7,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.257,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.555,
+     "peak": " chance"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.229,
+     "peak": " gain"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.161,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": "anded"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": " director"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.042,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " coach"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.019,
+     "peak": " broke"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": " council"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.036,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.028,
+     "peak": " handed"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.295,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "3eff9a518",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "benefit gained: gives X a chance",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: function words ' to', ' a', ' the', ' an' plus ' gain' / ' pain', always where an abstract benefit or cost to someone is being introduced. Probes: 'your child will gain more than a tan' 0.58, 'gave the students a chance to work with real data' 0.27; 'give our young readers a sense' 0.14, 'offers teachers an opportunity' 0.01, 'gave the dog a bone' 0.00. Weak and uneven, so the median may miss 0.20.",
+ "selection": "random draw"
+}

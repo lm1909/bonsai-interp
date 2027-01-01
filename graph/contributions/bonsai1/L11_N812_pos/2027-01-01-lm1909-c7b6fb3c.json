@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-c7b6fb3c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N812+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:50:29+00:00",
+ "recipe": {
+  "toolchain_commit": "3eff9a518",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N812_pos/2027-01-01-lm1909-c7b6fb3c.tests.json"
+ },
+ "label": "Stage theatre as an institution: ' production', ' directors', ' theatre', 'Broad⟦way⟧' when the text is about plays being staged; the same words in the industrial or corporate sense (steel production, board of directors) stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N812_pos/2027-01-01-lm1909-c7b6fb3c.tests.json",
+   "prereg_commit": "3eff9a518",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.381,
+     "peak": " sets"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.727,
+     "peak": " theatre"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.441,
+     "peak": " production"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.298,
+     "peak": " on"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.25,
+     "peak": " plays"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.671,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.172,
+     "peak": " production"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.646,
+     "peak": " stage"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.14,
+     "peak": " role"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.024,
+     "peak": " production"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.007,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.009,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " production"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " in"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.411,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "3eff9a518",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "theatre production / stage",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: ' production' x5, ' directors', 'way' (Broadway), ' theatre'. Probes: 'new production of Hamlet opens at the city theatre' 0.70 (peak ' theatre'), off-Broadway 0.44, guest directors with student actors 0.21; factory production 0.03, board of directors 0.02. The opposite pole is ' knowledge' / ' trivia' / ' tour'.",
+ "selection": "random draw"
+}

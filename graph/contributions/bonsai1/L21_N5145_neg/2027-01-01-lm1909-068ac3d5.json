@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-068ac3d5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L21/N5145-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:50:52+00:00",
+ "recipe": {
+  "toolchain_commit": "3eff9a518",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L21_N5145_neg/2027-01-01-lm1909-068ac3d5.tests.json"
+ },
+ "label": "Best guess, weakly supported: the head noun that completes a fixed technical compound, mainly '... ⟦depth⟧' (compensation depth, crush depth) and 'GSI ⟦file⟧'; the same nouns in everyday use stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L21_N5145_neg/2027-01-01-lm1909-068ac3d5.tests.json",
+   "prereg_commit": "3eff9a518",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.056,
+     "peak": " compensation"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.209,
+     "peak": " depth"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.369,
+     "peak": " depth"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.099,
+     "peak": " calculated"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.688,
+     "peak": " file"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.391,
+     "peak": "SI"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.343,
+     "peak": " depth"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.091,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": "ells"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.037,
+     "peak": " began"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.017,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.026,
+     "peak": " depth"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.04,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.13,
+     "peak": " image"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.015,
+     "peak": " taken"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.276,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "3eff9a518",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "compound head: crush depth, GSI file",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card: no shared token ('ched', ' file', 'collector', ' depth', ' point', 'as'), density 0.83%. Probes reached only 0.2-0.35 of max: 'GSI file.' 0.34, 'crush depth' 0.33, 'compensation depth' 0.22; 'PDF file', 'Curie point', 'was finally quenched', 'thesis statement' all under 0.05. I expect this to fail on the median; it records that the card's top examples did not yield a pattern.",
+ "selection": "random draw"
+}
