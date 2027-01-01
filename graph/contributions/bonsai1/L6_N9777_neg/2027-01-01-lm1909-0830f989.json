@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0830f989",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N9777-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:20+00:00",
+ "recipe": {
+  "toolchain_commit": "be98ccdd4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N9777_neg/2027-01-01-lm1909-0830f989.tests.json"
+ },
+ "label": "an ownership stake in a company or property (stake in, share in, stockholder/shareholder, German Anteile); the verb 'share' and firms without ownership stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N9777_neg/2027-01-01-lm1909-0830f989.tests.json",
+   "prereg_commit": "be98ccdd4",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.805,
+     "peak": " stake"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.557,
+     "peak": " shareholder"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.404,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.628,
+     "peak": "ile"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.579,
+     "peak": " stake"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.594,
+     "peak": "holder"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.738,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.765,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.01,
+     "peak": " published"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.009,
+     "peak": " newspaper"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.052,
+     "peak": " share"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": "it"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": " then"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.015,
+     "peak": " boat"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " book"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.611,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be98ccdd4",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "ownership stake / share in",
+ "unit_kind": "contextual",
+ "confidence": 0.75,
+ "notes": "Card: Arabic 'هم' x7, ' in' x6, ' share' x5, '式' x3 (株式), 'ile' (Anteile); examples 'stockholder in', 'half-share in', 'share of stock in'. Probes: 'stake in the brewery' 0.95, 'stockholder in' 0.68, 'her share in the family farm' 0.63, 'Shares of the company' 0.47; 'Please share this story' 0.04, brewery without ownership 0.01.",
+ "selection": "random draw"
+}

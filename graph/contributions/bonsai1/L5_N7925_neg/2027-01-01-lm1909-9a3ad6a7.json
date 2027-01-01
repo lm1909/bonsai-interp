@@ -1,0 +1,166 @@
+{
+ "id": "2027-01-01-lm1909-9a3ad6a7",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N7925-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:45:20+00:00",
+ "recipe": {
+  "toolchain_commit": "be98ccdd4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N7925_neg/2027-01-01-lm1909-9a3ad6a7.tests.json"
+ },
+ "label": "motorcycle-family words: motorcycle, motorbike, Moto, German Motorrad, and also scooter, moped, biker (motorised two-wheelers; not bicycles, cars or trucks)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N7925_neg/2027-01-01-lm1909-9a3ad6a7.tests.json",
+   "prereg_commit": "be98ccdd4",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.524,
+     "peak": " motorcycles"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.859,
+     "peak": "cycl"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.857,
+     "peak": "rad"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.611,
+     "peak": " Moto"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.828,
+     "peak": "bike"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.706,
+     "peak": " scooter"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.405,
+     "peak": "oped"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.633,
+     "peak": " motorcycles"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " cars"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " hospital"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": "äh"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " town"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.099,
+     "peak": " bicycle"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.01,
+     "peak": "ing"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": " all"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": " house"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.669,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be98ccdd4",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "motorcycle words",
+ "unit_kind": "lexical",
+ "confidence": 0.8,
+ "notes": "Card: ' motorcycle' x7, ' Moto' x4, 'rad' x4, 'cycl' x3, 'bike' x2. Probes: motorcycle 0.60, Moto 0.79, Motorrad 0.76, motorbike 0.93, scooter 0.68, moped 0.39, biker 0.41; bicycle 0.05, truck 0.01, Harley 0.02. The + pole is ' locom' (locomotive/locomotion).",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "motorcycle",
+   "motorcycles",
+   "motorcyclist",
+   "motorbike",
+   "Moto",
+   "Motorrad",
+   "scooter",
+   "moped",
+   "biker"
+  ]
+ }
+}

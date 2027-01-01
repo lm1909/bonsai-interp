@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-c807b94f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N7116-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:15+00:00",
+ "recipe": {
+  "toolchain_commit": "be98ccdd4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N7116_neg/2027-01-01-lm1909-c807b94f.tests.json"
+ },
+ "label": "a short list of unrelated tokens on a very weak, leaky pole: '番' in Japanese 番号, the German suffix piece 'heit', and ' char' in C code",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N7116_neg/2027-01-01-lm1909-c807b94f.tests.json",
+   "prereg_commit": "be98ccdd4",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.182,
+     "peak": "番"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.293,
+     "peak": "用"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.188,
+     "peak": "ass"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.355,
+     "peak": " jeden"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.218,
+     "peak": " char"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.244,
+     "peak": " char"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.133,
+     "peak": " end"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.523,
+     "peak": "番"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.068,
+     "peak": "で"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.278,
+     "peak": "用"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.076,
+     "peak": " Pres"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.377,
+     "peak": " jeden"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.068,
+     "peak": " takes"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.039,
+     "peak": "s"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.107,
+     "peak": " end"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.04,
+     "peak": "の"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.812,
+    "median_fire": 0.231,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be98ccdd4",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "tokens 番 / heit / char",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags the pole broad (6.6% of tokens reach 0.1 of max) and gate-closed (94% leak regime); max is 0.46. Probes: '番' 0.44, 'heit' 0.41, ' char' 0.36; the card's other peak tokens were weak (' raise' 0.13, ' panic' 0.14-0.25, 'ention' 0.11); plain English 0.17. I found no shared pattern, so this is a token list and says so.",
+ "selection": "random draw"
+}

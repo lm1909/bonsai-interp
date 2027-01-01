@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2c139aa4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N6146+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:26+00:00",
+ "recipe": {
+  "toolchain_commit": "be98ccdd4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N6146_pos/2027-01-01-lm1909-2c139aa4.tests.json"
+ },
+ "label": "a party's proportional portion of something divided among several holders (an equal share, a one-third interest, each gets N percent, split among the heirs, equally weighted votes)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N6146_pos/2027-01-01-lm1909-2c139aa4.tests.json",
+   "prereg_commit": "be98ccdd4",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.988,
+     "peak": " shares"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.497,
+     "peak": " interest"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.385,
+     "peak": " evenly"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.932,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.175,
+     "peak": " percent"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.38,
+     "peak": " weighted"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.506,
+     "peak": " equal"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.531,
+     "peak": " share"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.021,
+     "peak": " patients"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.039,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.056,
+     "peak": " daughter"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.01,
+     "peak": " are"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.015,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.041,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.022,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.502,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be98ccdd4",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "apportioned share among parties",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' of' x4, ' share' x2, '-share', ' weighted'; examples 'undivided half-share', 'equally weighted vote', 'each get 45 percent of'. Probes: 'one-third interest in' 0.74, 'equal share of the farm' 0.63, 'split into four equal parts among' 0.55, 'equally weighted vote' 0.47, 'lent her two cousins some money' 0.32, 'each get 30 percent of' 0.28; 'Market share grew' 0.03, handing out pencils 0.04, 'slice of the cake' 0.10. The - pole is redistribution and flows of wealth, income and heat.",
+ "selection": "random draw"
+}

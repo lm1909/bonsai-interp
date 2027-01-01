@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-47be935a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N699+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:44:55+00:00",
+ "recipe": {
+  "toolchain_commit": "be98ccdd4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N699_pos/2027-01-01-lm1909-47be935a.tests.json"
+ },
+ "label": "which storey or level of a building something is on (Nth floor, storeys, German Stock, upstairs): vertical level, not 'floor' as a surface",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N699_pos/2027-01-01-lm1909-47be935a.tests.json",
+   "prereg_commit": "be98ccdd4",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.601,
+     "peak": " sixth"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.486,
+     "peak": "ys"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.991,
+     "peak": " Stock"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.001,
+     "peak": " ground"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.394,
+     "peak": " over"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.725,
+     "peak": " floor"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.48,
+     "peak": "-story"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.737,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": "opped"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.029,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.066,
+     "peak": " tower"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.06,
+     "peak": " Wohnung"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": " room"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.047,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.054,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " sofa"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.663,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be98ccdd4",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "building storey / level",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' floor' x12, Arabic and Korean storey words, ' ground'. Probes: 'fourth floor' 0.89, 'dritten Stock' 1.01, 'forty storeys' 0.57, 'upstairs in a flat above' 0.65; 'kitchen floor' 0.01, 'took the floor' 0.03.",
+ "selection": "random draw"
+}

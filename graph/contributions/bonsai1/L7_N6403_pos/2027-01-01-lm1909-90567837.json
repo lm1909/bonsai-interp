@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-90567837",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N6403+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:45:56+00:00",
+ "recipe": {
+  "toolchain_commit": "be98ccdd4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N6403_pos/2027-01-01-lm1909-90567837.tests.json"
+ },
+ "label": "the speaker setting up an illustration or explanation for the listener ('You see,', 'Take for example', 'think of X as', 'Now, here…'); the same words used literally stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N6403_pos/2027-01-01-lm1909-90567837.tests.json",
+   "prereg_commit": "be98ccdd4",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.182,
+     "peak": " grew"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.614,
+     "peak": " example"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.39,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.26,
+     "peak": " instance"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.215,
+     "peak": " see"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.348,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.419,
+     "peak": " example"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.319,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.048,
+     "peak": " grew"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.03,
+     "peak": " its"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.07,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.08,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.117,
+     "peak": "From"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.051,
+     "peak": " had"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.066,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.06,
+     "peak": " one"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.334,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be98ccdd4",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "setting up an illustration",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' to' x5, ' see' x2, ' what' x2, ' so' x2; examples 'if you think of', 'You see,', 'Prenons un exemple', 'Take for example'. Probes: 'Take for example' 0.61, 'You see,' 0.46, 'think of the brain as' 0.39, 'Now, here in' 0.34; literal 'see the mountains' 0.06, 'gave an example of' 0.16; a story opening ('There was a man who') 0.30. The - pole is the same move made with 'Suppose', 'Here's' and 'let's'.",
+ "selection": "random draw"
+}

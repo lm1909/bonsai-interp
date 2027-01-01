@@ -1,0 +1,161 @@
+{
+ "id": "2027-01-01-lm1909-3bdd0106",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N11885-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:46:31+00:00",
+ "recipe": {
+  "toolchain_commit": "be98ccdd4",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N11885_neg/2027-01-01-lm1909-3bdd0106.tests.json"
+ },
+ "label": "a few US city names: Lexington, Lancaster, Louisville and Covington (Kentucky-area '-ington' and L- towns); most other city names stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N11885_neg/2027-01-01-lm1909-3bdd0106.tests.json",
+   "prereg_commit": "be98ccdd4",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.5,
+     "peak": " Louisville"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.606,
+     "peak": " Lexington"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.373,
+     "peak": " Lancaster"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.807,
+     "peak": "ington"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.469,
+     "peak": " Lexington"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.413,
+     "peak": " Louisville"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.6,
+     "peak": " Lancaster"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.698,
+     "peak": "ington"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.206,
+     "peak": " Memphis"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.026,
+     "peak": " grandparents"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.01,
+     "peak": "A"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.275,
+     "peak": " Newport"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.029,
+     "peak": " university"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.014,
+     "peak": " this"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.29,
+     "peak": " Omaha"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": "Police"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.55,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "be98ccdd4",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Lexington / Lancaster / Louisville / Covington",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: ' Lexington' x4, 'ington' x3 (Covington), ' Lancaster' x3, ' Louisville' x2, and Urbana once. Probes: Lexington 0.68, Lancaster 0.67, Louisville 0.46, Wilmington 0.33, Burlington 0.12; Chicago 0.02, Denver 0.05, Paris 0.02. A list: I did not find what separates these names from Burlington. The + pole is held as multiple-sclerosis vocabulary.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "Lexington",
+   "Lancaster",
+   "Louisville",
+   "Covington"
+  ]
+ }
+}
