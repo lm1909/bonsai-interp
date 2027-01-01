@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0c74bde5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N10089-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:15:24+00:00",
+ "recipe": {
+  "toolchain_commit": "cf4fa77df",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N10089_neg/2027-01-01-lm1909-0c74bde5.tests.json"
+ },
+ "label": "weak guess: the full stop (or closing quote and line break) that ends a sentence where the text then jumps to an unrelated fragment, as in scraped or concatenated text",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N10089_neg/2027-01-01-lm1909-0c74bde5.tests.json",
+   "prereg_commit": "cf4fa77df",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.008,
+     "peak": "ic"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.014,
+     "peak": "),"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.017,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.018,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.008,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.01,
+     "peak": "),"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.005,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.009,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": "ic"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": "per"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " lift"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.009,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cf4fa77df",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "sentence end before a text jump (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.1,
+ "notes": "Card: sparse pole (0.026% above 0.1 of max) peaking on '.', '.\\n', '.\"\\n' where a finished sentence is followed by unrelated text ('outside the liver. manifestations including', 'increasing pain. alternate forms of travel'). Eight probes of sentence ends, quote ends and glossary lines all stayed under 0.03, so I could not find the trigger. Registered as an honest guess that I expect to fail.",
+ "selection": "random draw"
+}

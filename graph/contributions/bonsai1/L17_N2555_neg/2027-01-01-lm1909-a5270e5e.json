@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a5270e5e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N2555-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:14:46+00:00",
+ "recipe": {
+  "toolchain_commit": "cf4fa77df",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N2555_neg/2027-01-01-lm1909-a5270e5e.tests.json"
+ },
+ "label": "the first literal (usually a digit) right after an opening bracket or quote in Python code: the first element of a list or argument literal",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N2555_neg/2027-01-01-lm1909-a5270e5e.tests.json",
+   "prereg_commit": "cf4fa77df",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.615,
+     "peak": "6"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.274,
+     "peak": "9"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.359,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.321,
+     "peak": "6"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.592,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.587,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.08,
+     "peak": "():\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.395,
+     "peak": "6"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.055,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.062,
+     "peak": "():\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.111,
+     "peak": " limit"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.096,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.066,
+     "peak": " left"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.064,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.078,
+     "peak": ".low"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.377,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cf4fa77df",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "first literal in a code list",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks on a digit right after '[', '=' or '\"' in test code ([4, 5], [0, 1, [-1., \"zoo). Probes: np.array([4, 7, 9]) 0.29, DataFrame({\"a\": [0, 1], \"b\": [3, 5]}) 0.49, code without literals 0.07, prose numbers 0.01. The + pole fires on later digits inside a number.",
+ "selection": "random draw"
+}

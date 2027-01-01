@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9be29ee2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N9700+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:15:01+00:00",
+ "recipe": {
+  "toolchain_commit": "cf4fa77df",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L20_N9700_pos/2027-01-01-lm1909-9be29ee2.tests.json"
+ },
+ "label": "additive ' too' / ' also' placed right after a new subject that repeats what was just said of someone else ('I too got up early', 'the countries also cut theirs')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L20_N9700_pos/2027-01-01-lm1909-9be29ee2.tests.json",
+   "prereg_commit": "cf4fa77df",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.357,
+     "peak": " too"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.344,
+     "peak": " also"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.166,
+     "peak": " too"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.545,
+     "peak": " also"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.376,
+     "peak": " turned"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.587,
+     "peak": " also"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.829,
+     "peak": " too"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.324,
+     "peak": " also"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.1,
+     "peak": " next"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " too"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.067,
+     "peak": " neighbours"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " windy"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": " also"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.16,
+     "peak": " went"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.038,
+     "peak": " also"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.366,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cf4fa77df",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "subject + too/also (same act)",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' also' x10, ' too', ' aussi', ' тоже', ' equally'. Probes: 'her brother too learned to swim' 0.71, 'I too got up early' 0.80, 'the neighboring countries also cut theirs' 0.81; but 'have also been shown' 0.12, 'her husband also plays in the orchestra' 0.05, degree 'too late' 0.01. So the word alone is not enough; the near misses keep 'too'/'also' in other roles.",
+ "selection": "random draw"
+}

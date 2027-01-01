@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-31ef497b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N8487-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:15:52+00:00",
+ "recipe": {
+  "toolchain_commit": "cf4fa77df",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N8487_neg/2027-01-01-lm1909-31ef497b.tests.json"
+ },
+ "label": "the '1' / '1.' that opens a numbered list on a new line, strongest when the numbering starts right after other text or restarts after an earlier list",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N8487_neg/2027-01-01-lm1909-31ef497b.tests.json",
+   "prereg_commit": "cf4fa77df",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.503,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.203,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.107,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.663,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.267,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.301,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.149,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.56,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.151,
+     "peak": "-"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.025,
+     "peak": " deciding"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.026,
+     "peak": " garden"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.084,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.141,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.062,
+     "peak": "*"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " finally"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.284,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cf4fa77df",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'1.' opening a list",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: '.' x16 and '1' x6 at a line-initial '1.', plus name endings ('berg', 'itz') that did not probe (0.03). Probes: '.\\n1. Historical view' 0.54, restart after '6. ...' 0.41, '(12)\\n1- ' 0.33, after a question 0.22, after a caption 0.16, plain 'steps:\\n1.' 0.10; bullets 0.02, decimal '1.5' 0.01. Activation is modest, so this may miss the 0.20 median.",
+ "selection": "random draw"
+}

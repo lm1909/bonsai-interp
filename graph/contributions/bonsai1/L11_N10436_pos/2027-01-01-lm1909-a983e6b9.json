@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a983e6b9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N10436+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:15:04+00:00",
+ "recipe": {
+  "toolchain_commit": "cf4fa77df",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N10436_pos/2027-01-01-lm1909-a983e6b9.tests.json"
+ },
+ "label": "the second digit of a teens number (13-19) used as an item, section or citation number ('15. Witnesses', '[13, 16]'), not a quantity",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N10436_pos/2027-01-01-lm1909-a983e6b9.tests.json",
+   "prereg_commit": "cf4fa77df",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.474,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.299,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.29,
+     "peak": "7"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.405,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.321,
+     "peak": "5"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.34,
+     "peak": "7"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.679,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.301,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.562,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.038,
+     "peak": " villages"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.061,
+     "peak": " Costs"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.016,
+     "peak": " closed"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.031,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " club"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.907,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.016,
+     "peak": " bridges"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.766,
+    "median_fire": 0.331,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cf4fa77df",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "2nd digit of item number 1x",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: digits 3/1/5/4/6/8 (the - pole takes '2') inside list, section and footnote numbers. Probes: '14. / 15. / 16.' contents list 0.64, citation '[13, 16]' 0.41, 'Chapter 22' 0.10, quantities '35 apples and 48 pears' 0.01. Near misses keep teens as quantities, plus numbering outside the teens.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-3ce18a15",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N7392+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:15:11+00:00",
+ "recipe": {
+  "toolchain_commit": "cf4fa77df",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N7392_pos/2027-01-01-lm1909-3ce18a15.tests.json"
+ },
+ "label": "the closing quote or bracket of a string in Python code when the expression continues after it (a dict key before ':', a subscript inside a longer expression, a compared string before 'and')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N7392_pos/2027-01-01-lm1909-3ce18a15.tests.json",
+   "prereg_commit": "cf4fa77df",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.691,
+     "peak": "'"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.067,
+     "peak": "]"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.302,
+     "peak": "'"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.856,
+     "peak": "'"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.686,
+     "peak": "'"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.806,
+     "peak": "]"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.397,
+     "peak": "'"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.823,
+     "peak": "'"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.0,
+     "peak": "(count"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.327,
+     "peak": ")"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.0,
+     "peak": "(editor"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.0,
+     "peak": "(prefix"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.0,
+     "peak": "_options"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.0,
+     "peak": " config"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.0,
+     "peak": "(parent"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.0,
+     "peak": " ratios"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.748,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "cf4fa77df",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "string close, more to come",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: \"'\" x10, \"']\", ')', ']' at the close of a string key; the output promotes ' :' and '{'. Probes: {'total' : ...} 0.66, name+'_count' : 0.73, row['from'] for ... 0.77, == 'BUTTON_save' and 0.40; but cfg['server']['host'] at the end of a statement 0.00, label = 'ready' 0.00, prose 'hello' 0.22. Near misses keep strings that end their statement.",
+ "selection": "random draw"
+}
