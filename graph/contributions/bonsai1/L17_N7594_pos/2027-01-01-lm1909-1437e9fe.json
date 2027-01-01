@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1437e9fe",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N7594+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:18+00:00",
+ "recipe": {
+  "toolchain_commit": "fe21f3b6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N7594_pos/2027-01-01-lm1909-1437e9fe.tests.json"
+ },
+ "label": "best guess: an identifier in code that names a roster or body of people (playerlist, roster, memberships, population)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N7594_pos/2027-01-01-lm1909-1437e9fe.tests.json",
+   "prereg_commit": "fe21f3b6d",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.228,
+     "peak": "ster"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.323,
+     "peak": "list"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.096,
+     "peak": " population"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.775,
+     "peak": "list"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.064,
+     "peak": "\":"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.087,
+     "peak": "ster"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.355,
+     "peak": "list"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.166,
+     "peak": "ster"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.149,
+     "peak": "table"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.059,
+     "peak": "from"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.035,
+     "peak": "       "
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.039,
+     "peak": "import"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.049,
+     "peak": "\":"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": "shop"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.019,
+     "peak": "from"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.041,
+     "peak": "       "
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.197,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fe21f3b6d",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "roster identifiers in code",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: no single token ('overn' in governance_name, 'members' in memberships, ' population', 'list' in getproplayerlist, ' talent', 'atters' in batters). Probes: the same nouns in prose are silent (0.01-0.07); only code fired, and only weakly: 'teamapi.roster' 0.65, '.members' 0.18. I do not have a confident reading; the test records the guess.",
+ "selection": "random draw"
+}

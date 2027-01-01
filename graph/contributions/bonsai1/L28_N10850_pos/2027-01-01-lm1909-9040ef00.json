@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-9040ef00",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N10850+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:25+00:00",
+ "recipe": {
+  "toolchain_commit": "fe21f3b6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N10850_pos/2027-01-01-lm1909-9040ef00.tests.json"
+ },
+ "label": "the full stop and line break that close a paragraph of encyclopedic political or historical narrative, where a new dated sentence follows",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N10850_pos/2027-01-01-lm1909-9040ef00.tests.json",
+   "prereg_commit": "fe21f3b6d",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.16,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.257,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.258,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.152,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.173,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.347,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.245,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.149,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": " off"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": "To"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.131,
+     "peak": "Start"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " not"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.001,
+     "peak": " we"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.013,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.209,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fe21f3b6d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "paragraph-final stop, history prose",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: '.\\n' x15, '.' x8 and digits in citations, all in encyclopedia-style history (elections, wars, parties). Probes: short two-sentence items are silent (0.00-0.06), also for casual or instructional text; two longer encyclopedic paragraphs ending '.\\n' reached 0.30 and 0.26, a casual diary paragraph 0.00. The pole seems to need a long formal passage, so the fire items are paragraphs. Near misses keep the length and the '.\\n' but are personal or instructional.",
+ "selection": "random draw"
+}

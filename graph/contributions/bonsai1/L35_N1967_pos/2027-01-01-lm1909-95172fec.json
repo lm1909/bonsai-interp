@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-95172fec",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N1967+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:38+00:00",
+ "recipe": {
+  "toolchain_commit": "fe21f3b6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N1967_pos/2027-01-01-lm1909-95172fec.tests.json"
+ },
+ "label": "the opening fragment ' D' of a German Doppel- word (Doppelbett, Doppelzimmer) at the point where a single item was just named, so 'double' is the expected next word",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N1967_pos/2027-01-01-lm1909-95172fec.tests.json",
+   "prereg_commit": "fe21f3b6d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.14,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.025,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.869,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.83,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.799,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.706,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.346,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.829,
+     "peak": " D"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.058,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.028,
+     "peak": " vier"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.136,
+     "peak": " D"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.011,
+     "peak": "stag"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " über"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.01,
+     "peak": " mit"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.023,
+     "peak": " Fr"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.849,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fe21f3b6d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "expected 'Doppel-' after Einzel",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' م' x8, ' D' x3 (1 D|oppelbett after '2 Einzelbetten', D|oppelname after 'double name', Arabic words for double/adjacent/together after 'two'); the output suppresses ' double', ' dual', ' twin'. Probes: '1 Einzelbett und 1 D|oppelbett' 1.28, 'Einzelzimmer und D|oppelzimmer' 0.85, 'zwei Einzelbetten oder ein D|oppelbett' 0.73. The reading is the same on '2 Einzelbetten und 1 D|usche' (1.22), since the pole fires on ' D' before the rest of the word is seen; without the single/double set-up ' D' is quiet ('1 Dusche und 1 WC' 0.01, 'im Doppelzimmer' 0.16). English 'double bed' 0.12. Near misses keep German listings and ' D' words but drop the single-then-double expectation.",
+ "selection": "random draw"
+}

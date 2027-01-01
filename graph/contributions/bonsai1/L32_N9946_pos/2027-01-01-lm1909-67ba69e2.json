@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-67ba69e2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N9946+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:30:06+00:00",
+ "recipe": {
+  "toolchain_commit": "fe21f3b6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N9946_pos/2027-01-01-lm1909-67ba69e2.tests.json"
+ },
+ "label": "the German adjective 'schriftliche' in a rights notice, before Genehmigung / Zustimmung (ohne ausdrückliche schriftliche Genehmigung); weaker on other German attributive adjectives",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N9946_pos/2027-01-01-lm1909-67ba69e2.tests.json",
+   "prereg_commit": "fe21f3b6d",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 6,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.882,
+     "peak": "liche"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.896,
+     "peak": "liche"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.813,
+     "peak": "liche"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.798,
+     "peak": "licher"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.926,
+     "peak": "liche"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.856,
+     "peak": "liche"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.601,
+     "peak": "liche"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.786,
+     "peak": "liche"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.392,
+     "peak": " ohne"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.166,
+     "peak": " Kind"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.401,
+     "peak": " ohne"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.258,
+     "peak": " gegen"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.614,
+     "peak": " ohne"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.629,
+     "peak": " ohne"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.49,
+     "peak": " ohne"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.325,
+     "peak": " ohne"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.835,
+    "near_misses_at_0.3": 6
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fe21f3b6d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'schriftliche' before Genehmigung",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' Gott' x4, 'liche' x3 (all 'ohne schriftliche Genehmigung'), 'chten', 'ße' (weiße LED), plus one French 'Éditeur:' and one English ' and'. The - pole fires before 'Verlag' and the output suppresses ' Ver'. Probes: 'ohne schriftliche Genehmigung' 0.93, 'weiße LED' 0.66, 'weil er krank ist' 0.46, 'rote Farbe' 0.36, 'schriftliche Bestätigung' 0.33, 'vorherige Zustimmung' 0.28; English 'written permission' 0.02, 'Springer Verlag' 0.01. German text as such reaches 0.1-0.5, so the German near misses may leak.",
+ "selection": "random draw"
+}

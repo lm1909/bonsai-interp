@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-70fd096c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N10902+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:10+00:00",
+ "recipe": {
+  "toolchain_commit": "fe21f3b6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N10902_pos/2027-01-01-lm1909-70fd096c.tests.json"
+ },
+ "label": "a verb of getting rid of or catching something unwanted, stated as what a method is for: exclude, remove, rule out, detect, eliminate",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N10902_pos/2027-01-01-lm1909-70fd096c.tests.json",
+   "prereg_commit": "fe21f3b6d",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.239,
+     "peak": " exclude"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.241,
+     "peak": " remove"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.015,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.613,
+     "peak": " rule"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.126,
+     "peak": " eliminate"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.941,
+     "peak": " remove"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.283,
+     "peak": " detect"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.69,
+     "peak": " exclude"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.096,
+     "peak": " measure"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.081,
+     "peak": " flavour"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " across"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.741,
+     "peak": " plan"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.038,
+     "peak": " campaign"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.759,
+     "peak": " soften"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.126,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.507,
+     "peak": " guide"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.625,
+    "median_fire": 0.262,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fe21f3b6d",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "remove/exclude/detect verbs",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' to' x5, ' detect' x4, ' rule', ' help', ' remove'. Probes: 'exclude other causes' 0.99, 'to remove plaque' 0.65, 'to detect small tumors' 0.60, 'to preserve' 0.42, 'to kill weeds' 0.34; other purpose verbs are quiet (celebrate 0.07, measure 0.07, decorate 0.11, travel 0.02). The - pole takes know/identify/understand.",
+ "selection": "random draw"
+}

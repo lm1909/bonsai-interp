@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-da4e041a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N2409-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:47+00:00",
+ "recipe": {
+  "toolchain_commit": "fe21f3b6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N2409_neg/2027-01-01-lm1909-da4e041a.tests.json"
+ },
+ "label": "the token ' food' named as one domain among others in a coordination (food and drug, food, budget and schedule); weak, and silent on ordinary uses of the word",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N2409_neg/2027-01-01-lm1909-da4e041a.tests.json",
+   "prereg_commit": "fe21f3b6d",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.275,
+     "peak": " food"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.127,
+     "peak": " food"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.228,
+     "peak": " food"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.102,
+     "peak": " food"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.072,
+     "peak": " food"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.225,
+     "peak": " food"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.105,
+     "peak": " food"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.099,
+     "peak": " food"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.083,
+     "peak": " clothing"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.146,
+     "peak": " alcohol"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.077,
+     "peak": " move"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.032,
+     "peak": " planner"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.049,
+     "peak": " imports"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.029,
+     "peak": " marriage"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.066,
+     "peak": " politics"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.116,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fe21f3b6d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' food' as a listed domain",
+ "unit_kind": "lexical",
+ "confidence": 0.3,
+ "notes": "Card: ' food' x17 of the top 32 (one token dominates), max only 4.28, 30% leak regime. Probes of the bare token were near zero ('bought some food' 0.02, 'gives out food and blankets' 0.04, 'food industry' 0.06), so the word alone is not enough. The best readings were coordinations of abstract domains: 'your food, budget and schedule' 0.29, 'domains of food and sex' 0.25, 'food and drug inspectors' 0.20. That is barely at the 0.20 bar, so I expect this to fail; it records that the pole is weak on its own top token.",
+ "selection": "random draw"
+}

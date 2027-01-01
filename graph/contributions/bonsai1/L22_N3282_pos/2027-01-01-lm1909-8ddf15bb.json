@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-8ddf15bb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N3282+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:29:55+00:00",
+ "recipe": {
+  "toolchain_commit": "fe21f3b6d",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N3282_pos/2027-01-01-lm1909-8ddf15bb.tests.json"
+ },
+ "label": "a plain-form verb that ends a subordinate clause in Japanese or Korean, where a time word follows (出る|前に, 食べる|時, 見た|後で, 실행할|때); it predicts before/after/when",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N3282_pos/2027-01-01-lm1909-8ddf15bb.tests.json",
+   "prereg_commit": "fe21f3b6d",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.387,
+     "peak": "に入る"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.418,
+     "peak": "む"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.525,
+     "peak": "える"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.335,
+     "peak": "いた"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.413,
+     "peak": "る"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.395,
+     "peak": "を作る"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.297,
+     "peak": "할"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.493,
+     "peak": "業"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.078,
+     "peak": "屋"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.038,
+     "peak": "きます"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.128,
+     "peak": "事"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.247,
+     "peak": "の"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.084,
+     "peak": "口"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.064,
+     "peak": "料理"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.028,
+     "peak": "서"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.075,
+     "peak": "の"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.404,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fe21f3b6d",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "verb before 前に / 時 / 때",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: 'する' x3, 'る' x2, 'める', '聞く', 'える', Korean '할', each the verb right before 前に / 時 / 時間 / と / 때; the output promotes ' before', ' after', ' during'. Probes: '卒業すると' 0.55, '家を出る前に' 0.47, '食べる時は' 0.45, '실행할 때' 0.44, '見た後で' 0.35; also '読むことが' 0.45, so a plain verb before a nominaliser fires too. Polite main-clause sentences are lower (行きます 0.21, 見ました 0.17, です sentences 0.04-0.07); English 'before you leave' 0.01. The margin over the near misses is small.",
+ "selection": "random draw"
+}
