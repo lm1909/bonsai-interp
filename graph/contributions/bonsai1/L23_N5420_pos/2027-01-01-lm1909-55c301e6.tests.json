@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-55c301e6",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N5420+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:29:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L23/N5420",
+   "pole": "+",
+   "label": "Python call sites: the comma (or first-argument token) right after the first argument of a method call, strongest after an ALL-CAPS constant argument, e.g. s.sendmail(FROM, TO, ...)",
+   "fire": [
+    "import smtplib\n\ndef notify(msg):\n    conn = smtplib.SMTP(SERVER, PORT)\n    conn.sendmail(FROM, TO, msg.as_string())\n    conn.quit()",
+    "class Uploader(object):\n    def push(self, data):\n        ftp = ftplib.FTP(HOST, USER, PASSWORD)\n        ftp.storbinary(COMMAND, data)\n        ftp.close()",
+    "def connect():\n    sock = socket.socket(FAMILY, KIND)\n    sock.connect((ADDRESS, PORT))\n    sock.settimeout(TIMEOUT)\n    return sock",
+    "class Reporter(object):\n    def mail(self, body):\n        server = smtplib.SMTP(MAIL_HOST, MAIL_PORT)\n        server.sendmail(MAIL_FROM, MAIL_TO, body)\n        server.quit()",
+    "def open_db():\n    db = MySQLdb.connect(DB_HOST, DB_USER, DB_PASS, DB_NAME)\n    cur = db.cursor()\n    cur.execute(QUERY, PARAMS)\n    return cur",
+    "class CacheTest(unittest.TestCase):\n    def test_store(self):\n        client = Client(ENDPOINT, TOKEN)\n        client.put(KEY, VALUE, ttl=EXPIRY)\n        self.assertEqual(client.get(KEY, DEFAULT), VALUE)",
+    "def publish(text):\n    api = twitter.Api(CONSUMER_KEY, CONSUMER_SECRET, ACCESS_KEY, ACCESS_SECRET)\n    api.PostUpdate(text)\n    log.info(PREFIX, text)",
+    "class Archiver(object):\n    def run(self, names):\n        bucket = storage.bucket(BUCKET, REGION)\n        bucket.copy(SOURCE, TARGET, names)\n        bucket.close()"
+   ],
+   "quiet": [
+    "import smtplib\n\ndef notify():\n    conn = smtplib.SMTP()\n    conn.connect()\n    conn.noop()\n    conn.quit()",
+    "class Uploader(object):\n    def push(self):\n        self.ready = True\n        self.count += 1\n        return self.count",
+    "def total():\n    amount = 0\n    for item in basket:\n        amount += item.price\n    return amount",
+    "class Reporter(object):\n    name = None\n    body = None\n    sent = False\n    retries = 3",
+    "SERVER = 'mail.example.org'\nPORT = 25\nFROM = 'robot@example.org'\nTO = 'ops@example.org'\nTIMEOUT = 30",
+    "class CacheTest(unittest.TestCase):\n    def setUp(self):\n        self.items = []\n\n    def tearDown(self):\n        del self.items",
+    "def describe(text):\n    text = text.strip()\n    text = text.lower()\n    words = text.split()\n    return len(words)",
+    "# Send the report to the team, the manager, and the auditors.\n# Remember the sender, the recipient, and the subject line.\nwhile running:\n    step()"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "call first-arg comma (code)",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: peaks on ',' and \"',\" and '(self' inside Python call argument lists. Probes were weak (0.06-0.37 of max); best was an smtplib sendmail call with ALL-CAPS arguments. Low confidence; may fail on median."
+}

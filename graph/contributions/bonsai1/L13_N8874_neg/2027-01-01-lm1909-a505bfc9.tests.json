@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-a505bfc9",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N8874-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:29:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N8874",
+   "pole": "-",
+   "label": "Arabic: a consonant token (most reliably ق) that starts the stem directly after an attached one-letter preposition بـ / لـ (بقلمه, بقوة); separate prepositions and unprefixed words stay quiet",
+   "fire": [
+    "وقّع المدير العقد بقلم أزرق أمام الموظفين.",
+    "دفع اللاعب الكرة بقوة نحو المرمى.",
+    "كتبت البنت الرسالة بقلمها الجديد لسهولة القراءة.",
+    "تحرك الجيش بقيادة ضابط شاب نحو الحدود.",
+    "أغلق التاجر المحل بقرار من البلدية.",
+    "رسم الطفل بيتا صغيرا بقلم رصاص.",
+    "ضرب الحداد الحديد بقوة شديدة لساعات طويلة.",
+    "صدر القانون بقرار رسمي لسد النقص."
+   ],
+   "quiet": [
+    "وقّع المدير العقد في المكتب أمام الموظفين.",
+    "دفع اللاعب الكرة نحو المرمى.",
+    "هذا قلم جديد من المكتبة.",
+    "تحرك الجيش نحو الحدود في الصباح.",
+    "أغلق التاجر المحل يوم الجمعة.",
+    "رسم الطفل بيتا صغيرا على الورقة.",
+    "القوة في العمل مع الصبر.",
+    "صدر القانون في الشهر الماضي."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Arabic stem letter after بـ/لـ",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: peak tokens are single Arabic letters (ق x5, س x4, د x4, ج, ك) right after a proclitic (لـ, بـ, فـ, و). Probes: sentences with بقلمه 0.58-0.68 (peak 'ق'); بمفتاحه / بجانب 0.02, لشراء / فوجد 0.03, فضرب 0.10; no-proclitic Arabic 0.003-0.02. Only بق… reproduced, so every fire sentence carries one; depends on how the tokenizer splits each word."
+}
