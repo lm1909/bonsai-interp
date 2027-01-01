@@ -1,0 +1,45 @@
+{
+ "contribution": "2027-01-01-lm1909-e56a01d0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N5523+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T02:51:44+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L5/N5523",
+   "pole": "+",
+   "label": "doubled-character tokens in code or technical text ('..', 'XX', 'xx', 'aa', '.cc')",
+   "fire": [
+    "The docs end with this line:\n\n.. include:: /glossary.txt\n",
+    "    M_SIZE = 7\n    L_SIZE = 8\n    XL_SIZE = 9\n    XXL_SIZE = 10\n",
+    "The module is described below.\n\n.. autoclass:: GridStep\n",
+    "    #   raw  |------xxxxxxxx\n    # annot  |---xx\n",
+    "for key in ['dist-nuc', 'dist-aa']:\n    add_key(key)\n",
+    "See the notes below.\n\n.. note:: This function is slow.\n",
+    "The shirt is sold in sizes M, L, XL and XXL for the same price",
+    "Build the files main.cc and util.cc before linking the tests"
+   ],
+   "quiet": [
+    "The docs end with this line:\n\n# include /glossary.txt\n",
+    "    M_SIZE = 7\n    L_SIZE = 8\n    S_SIZE = 9\n    T_SIZE = 10\n",
+    "The module is described below.\n\nclass GridStep:\n",
+    "    #   raw  |------ yes\n    # annot  |--- no\n",
+    "for key in ['dist-nuc', 'dist-b']:\n    add_key(key)\n",
+    "See the notes below.\n\n- note: This function is slow.\n",
+    "The shirt is sold in sizes S, M and L for the same price",
+    "Build the files main.py and util.py before running the tests"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card"
+  ]
+ },
+ "short": "doubled-character tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.45
+}
