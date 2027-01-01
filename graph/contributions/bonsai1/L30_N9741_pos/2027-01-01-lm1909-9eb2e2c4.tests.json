@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-9eb2e2c4",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N9741+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:41:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L30/N9741",
+   "pole": "+",
+   "label": "' __' opening a double-underscore (dunder) method name in Python — 'def __x__', '.__getitem__'; not plain method names, not '__name__ == \"__main__\"'. Also fires after a list of Python data libraries ('Numpy, Matplotlib and')",
+   "fire": [
+    "class Money:\n    def __init__(self, amount, currency):\n        self.amount = amount\n        self.currency = currency\n\n    def __eq__(self, other):\n        return self.amount == other.amount\n\n    def __str__(self):\n        return str(self.amount)",
+    "class Matrix:\n    def __init__(self, rows):\n        self.rows = rows\n\n    def __mul__(self, other):\n        return Matrix(multiply(self.rows, other.rows))\n\n    def __len__(self):\n        return len(self.rows)",
+    "class Stack:\n    def __init__(self):\n        self.items = []\n\n    def __iter__(self):\n        return iter(self.items)\n\n    def __contains__(self, item):\n        return item in self.items",
+    "class Fraction:\n    def __init__(self, num, den):\n        self.num = num\n        self.den = den\n\n    def __sub__(self, other):\n        return Fraction(self.num * other.den - other.num * self.den, self.den * other.den)\n\n    def __neg__(self):\n        return Fraction(-self.num, self.den)",
+    "class Grid:\n    def __init__(self, cells):\n        self.cells = cells\n\n    def __setitem__(self, key, value):\n        self.cells[key] = value\n\n    def __getitem__(self, key):\n        return self.cells[key]",
+    "class Timer:\n    def __init__(self):\n        self.start = None\n\n    def __enter__(self):\n        self.start = time.time()\n        return self\n\n    def __exit__(self, exc_type, exc, tb):\n        self.elapsed = time.time() - self.start",
+    "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __hash__(self):\n        return hash((self.x, self.y))\n\n    def __lt__(self, other):\n        return self.x < other.x",
+    "class Polynomial:\n    def __init__(self, coeffs):\n        self.coeffs = coeffs\n\n    def __call__(self, x):\n        return sum(c * x ** i for i, c in enumerate(self.coeffs))\n\n    def __radd__(self, other):\n        return self.add(other)"
+   ],
+   "quiet": [
+    "class Money:\n    def convert(self, rate):\n        return Money(self.amount * rate, self.currency)\n\n    def equals(self, other):\n        return self.amount == other.amount\n\n    def show(self):\n        return str(self.amount)",
+    "class Matrix:\n    def transpose(self):\n        return Matrix(list(zip(*self.rows)))\n\n    def times(self, other):\n        return Matrix(multiply(self.rows, other.rows))\n\n    def size(self):\n        return len(self.rows)",
+    "class Stack:\n    def push(self, item):\n        self.items.append(item)\n\n    def pop(self):\n        return self.items.pop()\n\n    def has(self, item):\n        return item in self.items",
+    "def subtract(a, b):\n    return a - b\n\n\ndef negate(a):\n    return -a\n\n\nif __name__ == \"__main__\":\n    print(subtract(5, negate(3)))",
+    "class Grid:\n    def put(self, key, value):\n        self.cells[key] = value\n\n    def get(self, key):\n        return self.cells[key]\n\n    def clear(self):\n        self.cells = {}",
+    "class Timer:\n    def begin(self):\n        self.start = time.time()\n        return self\n\n    def finish(self):\n        self.elapsed = time.time() - self.start\n        return self.elapsed",
+    "class Point:\n    def _key(self):\n        return (self.x, self.y)\n\n    def distance(self, other):\n        return abs(self.x - other.x) + abs(self.y - other.y)\n\n    def before(self, other):\n        return self.x < other.x",
+    "class Polynomial:\n    def evaluate(self, x):\n        return sum(c * x ** i for i, c in enumerate(self.coeffs))\n\n    def degree(self):\n        return len(self.coeffs) - 1\n\n    def add(self, other):\n        return Polynomial(self.coeffs + other.coeffs)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dunder method '__'",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' __' x14 of the top 32, output promotes ' array', ' plot', ' methods' and suppresses ' list', ' function', ' module'. Probes: class with def __init__/__add__/__repr__ 0.76, df.__getitem__ 0.88, comment '# series __getitem__' 0.77; plain methods 0.26, if __name__ == \"__main__\" 0.07, plain script 0.07. Prose 'Pandas, Numpy, Matplotlib and' 1.08 (peak on the next library): a second trigger, not tested here."
+}
