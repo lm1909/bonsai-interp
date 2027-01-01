@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-3db34ba5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N3226-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:30:21+00:00",
+ "recipe": {
+  "toolchain_commit": "9aa448761",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N3226_neg/2027-01-01-lm1909-3db34ba5.tests.json"
+ },
+ "label": "Best guess for a broad pole: tokens around a hard line break inside a sentence in verse or hard-wrapped text (the last word before the newline or the first word of the next line), strongest in Romance-language verse",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N3226_neg/2027-01-01-lm1909-3db34ba5.tests.json",
+   "prereg_commit": "9aa448761",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.162,
+     "peak": ",\n"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.318,
+     "peak": "sur"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.256,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.384,
+     "peak": ",\n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.67,
+     "peak": "ans"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.188,
+     "peak": ".\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.313,
+     "peak": "et"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.204,
+     "peak": ".\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.111,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.294,
+     "peak": " et"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.197,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.216,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.637,
+     "peak": " dans"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.134,
+     "peak": " y"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.338,
+     "peak": " et"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.126,
+     "peak": ","
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.656,
+    "median_fire": 0.284,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9aa448761",
+  "minutes": 57,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "hard line break mid-sentence (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card flag: broad (5.8% of tokens above 0.1 of max, 0.33% above 0.3); the + pole is dense. Top examples are line-end / line-start tokens in Spanish and Old French verse and hard-wrapped English, plus a digit in a repeated code line. Probes were weak and mixed: Spanish verse 0.39, a repeated code line 0.38, hard-wrapped English prose only 0.05-0.09 (the same prose unwrapped 0.08), an English rhyme 0.11. I expect this test to fail; it records the best guess for a broad unit.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d3c9a8f1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L14/N10906+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:29:40+00:00",
+ "recipe": {
+  "toolchain_commit": "9aa448761",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L14_N10906_pos/2027-01-01-lm1909-d3c9a8f1.tests.json"
+ },
+ "label": "A non-teaching matter (health, religion: nurse, asthma, prayer, allergies) named in a school setting, e.g. 'school nurse', 'prayer in schools', 'schools manage asthma'; the same word outside a school context stays quiet, and so do school words themselves (teacher, students)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L14_N10906_pos/2027-01-01-lm1909-d3c9a8f1.tests.json",
+   "prereg_commit": "9aa448761",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.835,
+     "peak": " nurse"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.261,
+     "peak": " prayer"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.729,
+     "peak": " asthma"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.796,
+     "peak": " nurse"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.652,
+     "peak": " asthma"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.806,
+     "peak": " prayer"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.922,
+     "peak": " nurse"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.707,
+     "peak": " asthma"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.118,
+     "peak": " nurse"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.261,
+     "peak": " prayer"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.375,
+     "peak": " asthma"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " training"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.033,
+     "peak": " district"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.806,
+     "peak": " prayer"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.102,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.21,
+     "peak": " asthma"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.762,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9aa448761",
+  "minutes": 56,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "non-academic matter at school",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks ' nurse' x3, ' asthma' x2, ' pregnancy' x2, ' food' x2, ' prayer', all in school contexts; output promotes school / student / classroom. Probes: 'school nurse' 0.78 vs 'hospital nurse' 0.00; 'schools manage asthma' 0.74 vs asthma among older adults 0.22; 'prayer in public schools' 0.45; 'school teacher ... students' 0.01. The - pole fires on school/students tokens themselves.",
+ "selection": "random draw"
+}

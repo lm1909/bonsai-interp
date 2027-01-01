@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-5bc75bfd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N2265+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:30:06+00:00",
+ "recipe": {
+  "toolchain_commit": "9aa448761",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N2265_pos/2027-01-01-lm1909-5bc75bfd.tests.json"
+ },
+ "label": "The closing quotation mark (',\"') that ends a short exclamation of pity or feeling in dialogue: \"Poor thing,\" / \"What a shame,\" / \"Good grief,\" (a wistful or emotive aside that could trail off); matter-of-fact quoted statements stay much lower",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N2265_pos/2027-01-01-lm1909-5bc75bfd.tests.json",
+   "prereg_commit": "9aa448761",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.955,
+     "peak": " child"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.891,
+     "peak": ",\""
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.48,
+     "peak": ",\""
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.487,
+     "peak": ",\""
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.572,
+     "peak": " thing"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.711,
+     "peak": ",\""
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.356,
+     "peak": ",\""
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.585,
+     "peak": " lad"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.239,
+     "peak": ",\""
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.19,
+     "peak": ",\""
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.103,
+     "peak": ",\""
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.33,
+     "peak": ",\""
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.098,
+     "peak": ",\""
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.062,
+     "peak": ",\""
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.091,
+     "peak": ",\""
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.098,
+     "peak": ",\""
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.579,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9aa448761",
+  "minutes": 57,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "end of a short emotive quote",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks ',\"' x5, closing quotes in several scripts, top example \"'Poor boy, poor fellow,'\"; output promotes '...' and '…\"'. Probes: \"Poor thing,\" 0.91, \"What a shame,\" 0.52, \"Such a pity…\" 0.47, \"Lucky devil,\" 0.44, \"Poor fellow,\" 0.41, \"Good grief,\" 0.30; factual quotes 0.05-0.13, but the short command \"Pass the salt,\" 0.27, so length also matters.",
+ "selection": "random draw"
+}

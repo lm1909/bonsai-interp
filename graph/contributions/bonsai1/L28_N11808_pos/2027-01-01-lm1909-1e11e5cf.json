@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1e11e5cf",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N11808+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:29:20+00:00",
+ "recipe": {
+  "toolchain_commit": "9aa448761",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N11808_pos/2027-01-01-lm1909-1e11e5cf.tests.json"
+ },
+ "label": "The slot just before a casualty count in a news-style report: ' at' of 'at least' (or the verb itself) after a verb of harm such as killed / injured / claimed, where a number of victims is about to be stated",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N11808_pos/2027-01-01-lm1909-1e11e5cf.tests.json",
+   "prereg_commit": "9aa448761",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.763,
+     "peak": " killed"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.441,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.814,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.61,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.303,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.419,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.657,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.604,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.164,
+     "peak": " said"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.217,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.046,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.129,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.051,
+     "peak": " reported"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.141,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.187,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " six"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.607,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9aa448761",
+  "minutes": 56,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before a casualty count",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks ' at', ' are', ' until', ' killed', ' left'; output promotes 'at least' in many languages. Probes: 'killed at least' 0.64, 'injured at least' 0.53, 'claimed at least' 0.49, 'killed twelve' 0.41; 'at least' outside casualty reports 0.10-0.16, 'at most two houses' 0.24, disaster without a count 0.13. The - pole is 'more/over' before a count, the other side of the same lower-bound distinction.",
+ "selection": "random draw"
+}

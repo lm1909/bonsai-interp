@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0ebeb66b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N3141-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:30:42+00:00",
+ "recipe": {
+  "toolchain_commit": "9aa448761",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N3141_neg/2027-01-01-lm1909-0ebeb66b.tests.json"
+ },
+ "label": "Apple developer-tool names: the piece 'code' in 'Xcode' and '-C' in 'Objective-C' (weaker on ' iOS'); 'code' in other words and other IDEs or languages stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N3141_neg/2027-01-01-lm1909-0ebeb66b.tests.json",
+   "prereg_commit": "9aa448761",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.554,
+     "peak": "code"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.393,
+     "peak": "-C"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.535,
+     "peak": "code"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.569,
+     "peak": " Swift"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.686,
+     "peak": "code"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.341,
+     "peak": "-C"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.309,
+     "peak": "code"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.854,
+     "peak": " Swift"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.012,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.016,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.113,
+     "peak": " Studio"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.019,
+     "peak": "Our"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": " library"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.047,
+     "peak": " form"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.001,
+     "peak": " its"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.544,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9aa448761",
+  "minutes": 57,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Xcode / Objective-C",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: peaks ' (' x4, ' iOS' x3, ' iP' x2, ' SB' x2, Xcode, setter; weak pole (max 3.9, 10% leak regime). Probes: Xcode 0.76 and 0.36, Objective-C 0.52, iOS 0.12-0.23; iPhone 0.02, setter 0.02, zip code 0.09, barcode 0.01, Android / Windows / Visual Studio 0.01-0.02. The ' (' and regex examples on the card are not explained by this label.",
+ "selection": "random draw"
+}

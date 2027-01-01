@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-3b7e070b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N9494-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:30:39+00:00",
+ "recipe": {
+  "toolchain_commit": "9aa448761",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N9494_neg/2027-01-01-lm1909-3b7e070b.tests.json"
+ },
+ "label": "A token list: ' vote' / ' votes' / ' voters' and the piece 'acle' in 'tabernacle' (two unrelated triggers on a broad, mostly gate-closed pole; not 'elections' as a topic)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N9494_neg/2027-01-01-lm1909-3b7e070b.tests.json",
+   "prereg_commit": "9aa448761",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.348,
+     "peak": " voters"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.2,
+     "peak": " votes"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.93,
+     "peak": "acle"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.398,
+     "peak": " voters"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.9,
+     "peak": " votes"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.867,
+     "peak": "acle"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.388,
+     "peak": " voters"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.427,
+     "peak": " votes"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": " end"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": -0.021,
+     "peak": " week"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.17,
+     "peak": " their"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.168,
+     "peak": "Nearly"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " held"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.116,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.0,
+     "peak": " distrust"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.193,
+     "peak": " closing"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.412,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9aa448761",
+  "minutes": 57,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "vote(s) / voters; tabern-acle",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card flags: broad (7.2% of tokens above 0.1 of max), gate-closed leak regime 94%, max only 0.32; the + pole is dense. Peaks 'acle' x11 (tabernacle), ' voters' x3, ' vote' x2, ' votes' x2. Probes: voters 0.62, votes 0.54, vote 0.34, tabernacle 0.82; 'miracle' / 'oracle' 0.02, 'readers rejected' -0.02. Only the list is supported; I found no shared pattern between voting and 'tabernacle'.",
+ "selection": "random draw"
+}

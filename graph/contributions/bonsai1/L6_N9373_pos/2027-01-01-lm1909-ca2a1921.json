@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ca2a1921",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N9373+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:29:08+00:00",
+ "recipe": {
+  "toolchain_commit": "9aa448761",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N9373_pos/2027-01-01-lm1909-ca2a1921.tests.json"
+ },
+ "label": "The token ' carrier' / ' carriers' in 'aircraft carrier(s)' (the warship sense; not mail, phone, troop or gene carriers)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N9373_pos/2027-01-01-lm1909-ca2a1921.tests.json",
+   "prereg_commit": "9aa448761",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.731,
+     "peak": " carrier"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.723,
+     "peak": " carriers"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.533,
+     "peak": " carrier"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.581,
+     "peak": " carriers"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.715,
+     "peak": " carrier"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.789,
+     "peak": " carriers"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.505,
+     "peak": " carrier"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.485,
+     "peak": " carriers"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.097,
+     "peak": "hip"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.084,
+     "peak": "ers"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.013,
+     "peak": "ar"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.016,
+     "peak": " leaves"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.031,
+     "peak": " carrier"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": " rare"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " housed"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": " insurance"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.648,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "9aa448761",
+  "minutes": 56,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "aircraft carrier(s)",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Card: ' carriers' x8, ' carrier' x6 of the top 32, all after 'aircraft'. Probes: aircraft carrier(s) 0.72-0.75; mail / phone / troop / gene carrier 0.00-0.02; 'destroyers' 0.31, cruiser 0.10. ' Confirmation' is a second, unrelated trigger (0.69 after 'church organ', 0.10 alone) that this label does not cover.",
+ "selection": "random draw"
+}
