@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-db6d3ade",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N1185-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:52:12+00:00",
+ "recipe": {
+  "toolchain_commit": "d6dbd6e3f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N1185_neg/2027-01-01-lm1909-db6d3ade.tests.json"
+ },
+ "label": "federal-agency context (FBI, CIA, J. Edgar Hoover, FBI directors) on the token before a person or unit name; output promotes ' agent'. The + pole is the local-police side (promotes ' officer')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N1185_neg/2027-01-01-lm1909-db6d3ade.tests.json",
+   "prereg_commit": "d6dbd6e3f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.54,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.442,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.832,
+     "peak": " James"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.377,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.026,
+     "peak": " John"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.763,
+     "peak": " John"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.546,
+     "peak": " Robert"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.344,
+     "peak": " John"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.003,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " spoke"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.033,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " county"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " so"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.007,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " said"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.655,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6dbd6e3f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "FBI/CIA federal-agent context",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card only. Near misses swap the federal agency for local police or council, which should drive the + pole instead.",
+ "selection": "random draw"
+}

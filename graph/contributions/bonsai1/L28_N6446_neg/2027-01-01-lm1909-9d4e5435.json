@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-9d4e5435",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N6446-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:52:45+00:00",
+ "recipe": {
+  "toolchain_commit": "d6dbd6e3f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N6446_neg/2027-01-01-lm1909-9d4e5435.tests.json"
+ },
+ "label": "the word-start pieces of cryo- and nano- words (' cry'opreservation, ' nan'omaterial, ' nano'engineered, Nano)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N6446_neg/2027-01-01-lm1909-9d4e5435.tests.json",
+   "prereg_commit": "d6dbd6e3f",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.872,
+     "peak": " cry"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.188,
+     "peak": " nanoparticles"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.782,
+     "peak": " cry"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.774,
+     "peak": "om"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.715,
+     "peak": " nan"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.714,
+     "peak": " cry"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.723,
+     "peak": " nano"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.419,
+     "peak": "ost"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.182,
+     "peak": " free"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.015,
+     "peak": " conductivity"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.064,
+     "peak": " cold"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.062,
+     "peak": "pl"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.009,
+     "peak": " human"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.106,
+     "peak": " laser"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.09,
+     "peak": " polymer"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.05,
+     "peak": " detector"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.719,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6dbd6e3f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "cryo- / nano- word starts",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card only. The + pole is also word-start pieces (Ken, Ren, Henry). Near misses replace the cryo-/nano- word with a plain equivalent.",
+ "selection": "random draw"
+}

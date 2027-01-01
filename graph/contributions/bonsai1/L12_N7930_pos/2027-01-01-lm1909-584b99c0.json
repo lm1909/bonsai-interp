@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-584b99c0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N7930+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:52:06+00:00",
+ "recipe": {
+  "toolchain_commit": "d6dbd6e3f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N7930_pos/2027-01-01-lm1909-584b99c0.tests.json"
+ },
+ "label": "a middle digit inside a multi-digit number (1[3]2-pound, 1.[3]9, 20898-8126); the top examples also include word-initial capital pieces (C, App, Ar), which this test does not cover",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N7930_pos/2027-01-01-lm1909-584b99c0.tests.json",
+   "prereg_commit": "d6dbd6e3f",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.03,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.096,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.026,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.027,
+     "peak": " bridge"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.501,
+     "peak": "4"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.197,
+     "peak": "2"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.027,
+     "peak": "3"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.065,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.015,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": "Send"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.025,
+     "peak": " bridge"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.015,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.189,
+     "peak": " noon"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": " sample"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " invoice"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.048,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6dbd6e3f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "digit inside a number",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card only; mixed top examples, so the label is the commonest pattern (digits 3/2/0/4). Near misses say the same thing with the numbers spelled out or removed.",
+ "selection": "random draw"
+}

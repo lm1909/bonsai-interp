@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-8955f8fd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N4544-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:52:47+00:00",
+ "recipe": {
+  "toolchain_commit": "d6dbd6e3f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N4544_neg/2027-01-01-lm1909-8955f8fd.tests.json"
+ },
+ "label": "Korean words containing the syllable 향 (향후, 향상, 향해서, 고향으로): one byte-piece token, with a very small activation (max 0.76)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N4544_neg/2027-01-01-lm1909-8955f8fd.tests.json",
+   "prereg_commit": "d6dbd6e3f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.918,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.738,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.832,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.893,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.803,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.814,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.802,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.838,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.038,
+     "peak": "격"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.037,
+     "peak": "입니다"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.047,
+     "peak": "을"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.133,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.133,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.019,
+     "peak": " 많은"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.05,
+     "peak": "했습니다"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.107,
+     "peak": " �"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.823,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d6dbd6e3f",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Korean syllable 향",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Card only: all 32 top examples peak on one byte-piece token, five of the six shown inside a Korean word with 향 (the sixth is Chinese 健康, not covered here). Near misses are the same Korean sentences with the 향 word replaced.",
+ "selection": "random draw"
+}
