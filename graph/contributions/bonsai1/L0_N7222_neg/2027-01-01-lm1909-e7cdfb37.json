@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-e7cdfb37",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N7222-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:43:01+00:00",
+ "recipe": {
+  "toolchain_commit": "0bb080f99",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N7222_neg/2027-01-01-lm1909-e7cdfb37.tests.json"
+ },
+ "label": "the token ' of' directly after ' resilience' (resilience of …); a broad, mostly gate-closed layer-0 pole that also peaks on unrelated tokens (Korean ' 주', ' clothes')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N7222_neg/2027-01-01-lm1909-e7cdfb37.tests.json",
+   "prereg_commit": "0bb080f99",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.822,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.804,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.772,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.932,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.705,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.873,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.775,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.866,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.045,
+     "peak": " earthquakes"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.203,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.267,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.151,
+     "peak": " classes"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.151,
+     "peak": " only"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.371,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.085,
+     "peak": " compares"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.227,
+     "peak": " chains"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.813,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0bb080f99",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' of' after ' resilience'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card FLAGs: broad (9.2% of tokens reach 0.1 of max) and gate-closed regime dominates (95%); pole max only 0.36. Peak tokens ' 주' x13, ' of' x8 (all six shown follow ' resilience'), ' clothes' x2. Probe: 'resilience of' 0.78 / 0.75, 'strength of' 0.13, 'colour of' 0.12, ' clothes' 0.63, ' 주' 0.68. The label covers one of at least three unrelated token triggers.",
+ "selection": "random draw"
+}

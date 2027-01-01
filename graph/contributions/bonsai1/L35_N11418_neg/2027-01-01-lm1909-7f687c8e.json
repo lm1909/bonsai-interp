@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7f687c8e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N11418-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:43:28+00:00",
+ "recipe": {
+  "toolchain_commit": "0bb080f99",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N11418_neg/2027-01-01-lm1909-7f687c8e.tests.json"
+ },
+ "label": "the word-initial fragment token ' c' when it begins a longer word completed by later pieces (c|ataracts, c|left, Spanish c|ónica), chiefly in medical text; Arabic 'ك' / ' الك' fragments behave the same way; not other c- words that tokenise differently and not the stand-alone letter C",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N11418_neg/2027-01-01-lm1909-7f687c8e.tests.json",
+   "prereg_commit": "0bb080f99",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.621,
+     "peak": " c"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.417,
+     "peak": " c"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.686,
+     "peak": " c"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.651,
+     "peak": " c"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.442,
+     "peak": " c"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.339,
+     "peak": " c"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.765,
+     "peak": " c"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.549,
+     "peak": " c"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": " tum"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " exposure"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.378,
+     "peak": " b"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " bread"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " dog"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.035,
+     "peak": "Di"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.585,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0bb080f99",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "word-start fragment ' c'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: ' c' x14, ' الك' x5, 'ك' x3, ' C' x3. Probe: c|ataracts 0.54, c|ónica 0.53, c|left 0.40; c|umin in a recipe 0.14, stand-alone 'C' / 'c' 0.11, glaucoma 0.08, ' cyst' / ' ca|uterized' 0.01. Tokenisation checked without scoring: cataract(s), cleft, croup and celiac all begin with the piece ' c'. Whether the pole is the fragment or the following continuation is not separated by this test.",
+ "selection": "random draw"
+}

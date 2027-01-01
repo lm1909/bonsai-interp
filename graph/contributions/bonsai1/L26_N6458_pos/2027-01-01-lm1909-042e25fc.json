@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-042e25fc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N6458+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:43:13+00:00",
+ "recipe": {
+  "toolchain_commit": "0bb080f99",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N6458_pos/2027-01-01-lm1909-042e25fc.tests.json"
+ },
+ "label": "the determiner (' the', also ' my' / ' its') after a copula, opening a predicate noun phrase that identifies or ranks something (is only the first …, is the latest …, is the property of …): the slot before an ordinal or superlative — the - pole fires on the ordinal itself (' first', ' second'); not ' the' after an action verb or a locative preposition",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N6458_pos/2027-01-01-lm1909-042e25fc.tests.json",
+   "prereg_commit": "0bb080f99",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.874,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.112,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.102,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.773,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.554,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.111,
+     "peak": " and"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.205,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.285,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": " boxes"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.019,
+     "peak": "Most"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.052,
+     "peak": "Last"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.013,
+     "peak": " without"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.016,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.005,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.188,
+     "peak": " turned"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.245,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0bb080f99",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'the' after copula, before a ranking word",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' the' x12, ' my' x3, ' its' x2; - pole ' first' x18, ' second' x4. Probe: 'is only the first step' 0.83, 'is the property of' 0.53, 'was my first day' 0.39, 'is the latest' 0.25, 'as the leading' 0.16, 'walked the dog' 0.01, 'on the table' 0.01, 'splits on the feature' 0.05 (although that is the card's top example).",
+ "selection": "random draw"
+}

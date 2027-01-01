@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-651a7c4e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N964+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:42:28+00:00",
+ "recipe": {
+  "toolchain_commit": "0bb080f99",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N964_pos/2027-01-01-lm1909-651a7c4e.tests.json"
+ },
+ "label": "the first ' as' of 'as soon as / as quickly as possible' after a request or promise to act or get in touch (contact us / we will reply to you as soon as …), where the output promotes urgency words (immediately, promptly, ASAP); not comparative or role 'as', and not a sentence-initial 'As soon as'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N964_pos/2027-01-01-lm1909-651a7c4e.tests.json",
+   "prereg_commit": "0bb080f99",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.99,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.938,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.852,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.926,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.849,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.818,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 1.274,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.67,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.17,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.092,
+     "peak": " please"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.09,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.021,
+     "peak": " worse"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.038,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.093,
+     "peak": " acts"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.585,
+     "peak": " fee"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.312,
+     "peak": " it"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.889,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0bb080f99",
+  "minutes": 13,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "' as' opening 'as soon as possible'",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: ' as' x24 of top 32; output promotes ' immediately', ' promptly', ' ASAP', ' soon'. Probe: 'reply to you as quickly as possible' 0.80, 'call the office as soon as' 0.60, 'take it as soon as you remember' 0.16, 'works as a nurse' 0.01, 'as tall as' 0.00, 'immediately' 0.13, sentence-initial 'As soon as' 0.02.",
+ "selection": "random draw"
+}

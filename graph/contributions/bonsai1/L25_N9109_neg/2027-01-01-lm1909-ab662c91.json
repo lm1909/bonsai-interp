@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ab662c91",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N9109-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:42:15+00:00",
+ "recipe": {
+  "toolchain_commit": "0bb080f99",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N9109_neg/2027-01-01-lm1909-ab662c91.tests.json"
+ },
+ "label": "match-report narration of a score or margin being built: runs added 'in just N overs', a side 'opening up a N-N lead', 'a difficult start'; weaker on ' hard' in 'a hard X to do'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N9109_neg/2027-01-01-lm1909-ab662c91.tests.json",
+   "prereg_commit": "0bb080f99",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.611,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.617,
+     "peak": " open"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.297,
+     "peak": "0"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.784,
+     "peak": " just"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.307,
+     "peak": " pull"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.306,
+     "peak": " cushion"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.645,
+     "peak": " total"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.511,
+     "peak": " open"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.023,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.114,
+     "peak": " before"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.032,
+     "peak": " open"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.047,
+     "peak": " this"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": " stay"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.215,
+     "peak": " covered"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " squad"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.561,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "0bb080f99",
+  "minutes": 13,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "match-report margin narration",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: ' hard' x6, ' the' x4, ' in' x2, ' a' x2; the strongest examples are cricket and rugby reports. Probe: 'open up a 2-0 lead' 0.56, 'added 150 runs in just 30 overs' 0.53, 'a hard thing to admit' 0.37, 'a difficult start' 0.26, 'a hard time' 0.22, 'a low total' 0.07. The link between the sports reading and 'a hard X' is not established; this test covers the sports reading.",
+ "selection": "random draw"
+}
