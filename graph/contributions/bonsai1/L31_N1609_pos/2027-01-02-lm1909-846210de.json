@@ -1,0 +1,157 @@
+{
+ "id": "2027-01-02-lm1909-846210de",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N1609+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:41:24+00:00",
+ "recipe": {
+  "toolchain_commit": "24dfa9241",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N1609_pos/2027-01-02-lm1909-846210de.tests.json"
+ },
+ "label": "Peaks on the lead-in to a civil suit, especially where a legal modifier or filing verb makes ‘suit’ or ‘lawsuit’ a likely continuation.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N1609_pos/2027-01-02-lm1909-846210de.tests.json",
+   "prereg_commit": "24dfa9241",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.71,
+     "peak": " dismissal"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.667,
+     "peak": "-action"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.742,
+     "peak": " defamation"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.6,
+     "peak": " infringement"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.593,
+     "peak": " injury"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.304,
+     "peak": " plagiarism"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.611,
+     "peak": " negligence"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.619,
+     "peak": " fraud"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.122,
+     "peak": " dismissal"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.038,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.038,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.057,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.141,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": " plagiarism"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.033,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.073,
+     "peak": " fraud"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.615,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "bands",
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [
+   "bands"
+  ],
+  "toolchain_commit": "24dfa9241",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Anticipating a lawsuit",
+ "unit_kind": "contextual",
+ "confidence": 0.9,
+ "notes": "The output favors suit, sue and related tokens. Probes can fire before a different continuation, so this is a prediction about the lead-in.",
+ "selection": "random draw"
+}

@@ -1,0 +1,157 @@
+{
+ "id": "2027-01-02-lm1909-e6595b64",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N6697+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:42:04+00:00",
+ "recipe": {
+  "toolchain_commit": "24dfa9241",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N6697_pos/2027-01-02-lm1909-e6595b64.tests.json"
+ },
+ "label": "Completes a comparative phrase where the benchmark after ‘than’ is a prediction or an expectation.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N6697_pos/2027-01-02-lm1909-e6595b64.tests.json",
+   "prereg_commit": "24dfa9241",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.542,
+     "peak": " anticipated"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.412,
+     "peak": " expected"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.583,
+     "peak": " would"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.155,
+     "peak": " might"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.09,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.26,
+     "peak": " expected"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.247,
+     "peak": " imagined"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.155,
+     "peak": " than"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.282,
+     "peak": " lower"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.099,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.014,
+     "peak": " line"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.052,
+     "peak": " than"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.101,
+     "peak": " little"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " than"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.024,
+     "peak": " canvas"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.181,
+     "peak": " than"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.844,
+    "median_fire": 0.254,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "bands",
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [
+   "bands"
+  ],
+  "toolchain_commit": "24dfa9241",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Comparing with expectations",
+ "unit_kind": "contextual",
+ "confidence": 0.92,
+ "notes": "Tests several ways to express the prediction. Controls compare with observed values or describe expectations without a comparison.",
+ "selection": "random draw"
+}
