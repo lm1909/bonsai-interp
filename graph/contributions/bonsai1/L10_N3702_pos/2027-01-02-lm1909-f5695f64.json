@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-02-lm1909-f5695f64",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N3702+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:23:47+00:00",
+ "recipe": {
+  "toolchain_commit": "995ac3726",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N3702_pos/2027-01-02-lm1909-f5695f64.tests.json"
+ },
+ "label": "The early ‘of’ in a lowercase opening such as ‘the start of’ or ‘the course of’. Capitalizing the opening article should reduce this response.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N3702_pos/2027-01-02-lm1909-f5695f64.tests.json",
+   "prereg_commit": "995ac3726",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.379,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.627,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.494,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.444,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.921,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.329,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.295,
+     "peak": " of"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.088,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.016,
+     "peak": " until"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.071,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " contains"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.02,
+     "peak": " surprised"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.197,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.156,
+     "peak": " decade"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.037,
+     "peak": " here"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.017,
+     "peak": " on"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.411,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "995ac3726",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Lowercase temporal openings",
+ "unit_kind": "dense / positional",
+ "confidence": 0.71,
+ "notes": "Half of the top peaks fall in the first 16 window positions. Case is the only change within each pair. The standard preambles mean these are passage openings inside a longer sequence.",
+ "selection": "random draw"
+}

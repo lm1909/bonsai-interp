@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-02-lm1909-c080593d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N11074-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:25:23+00:00",
+ "recipe": {
+  "toolchain_commit": "995ac3726",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N11074_neg/2027-01-02-lm1909-c080593d.tests.json"
+ },
+ "label": "The noun ‘effort’ or ‘efforts’ directly modified by a nationality adjective to identify a country's role in an undertaking.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N11074_neg/2027-01-02-lm1909-c080593d.tests.json",
+   "prereg_commit": "995ac3726",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.303,
+     "peak": " effort"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.751,
+     "peak": " efforts"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.479,
+     "peak": " effort"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.439,
+     "peak": " effort"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.297,
+     "peak": " effort"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.142,
+     "peak": " efforts"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.369,
+     "peak": " effort"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.407,
+     "peak": " efforts"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.062,
+     "peak": " effort"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.133,
+     "peak": " led"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.144,
+     "peak": " grant"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.069,
+     "peak": " effort"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.057,
+     "peak": " joined"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.03,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.145,
+     "peak": " efforts"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.388,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "995ac3726",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "National efforts",
+ "unit_kind": "contextual",
+ "confidence": 0.76,
+ "notes": "Compares national attribution at the noun with the same effort attributed locally, or with a country mentioned elsewhere in the sentence. Other card peaks identify a side or version.",
+ "selection": "random draw"
+}

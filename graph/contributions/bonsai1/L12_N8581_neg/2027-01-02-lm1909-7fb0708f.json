@@ -1,0 +1,159 @@
+{
+ "id": "2027-01-02-lm1909-7fb0708f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N8581-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:23:52+00:00",
+ "recipe": {
+  "toolchain_commit": "995ac3726",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L12_N8581_neg/2027-01-02-lm1909-7fb0708f.tests.json"
+ },
+ "label": "The uppercase token ‘ NFL’ in football reporting, particularly at mentions of the draft or a player's career.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L12_N8581_neg/2027-01-02-lm1909-7fb0708f.tests.json",
+   "prereg_commit": "995ac3726",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.525,
+     "peak": " NFL"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.312,
+     "peak": " NFL"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.371,
+     "peak": " NFL"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.324,
+     "peak": " NFL"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.371,
+     "peak": " NFL"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.366,
+     "peak": " NFL"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.527,
+     "peak": " NFL"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.598,
+     "peak": " NFL"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.266,
+     "peak": " rookie"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.073,
+     "peak": " football"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " Friday"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.048,
+     "peak": " playoffs"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.033,
+     "peak": " football"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.148,
+     "peak": " football"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.158,
+     "peak": " sack"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.371,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "995ac3726",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "NFL in football reporting",
+ "unit_kind": "lexical",
+ "confidence": 0.85,
+ "notes": "Tests one prominent peak token. The control reports still describe football. The card also shows unrelated peaks on other capitalized terms.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   " NFL"
+  ]
+ }
+}

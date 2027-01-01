@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-02-lm1909-c255f333",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N3731+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:25:16+00:00",
+ "recipe": {
+  "toolchain_commit": "995ac3726",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L13_N3731_pos/2027-01-02-lm1909-c255f333.tests.json"
+ },
+ "label": "French age groups named by a cutoff in the form ‘les moins de N ans’ or ‘les plus de N ans’ (also with aux), often peaking on ‘ans’.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L13_N3731_pos/2027-01-02-lm1909-c255f333.tests.json",
+   "prereg_commit": "995ac3726",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.421,
+     "peak": " de"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.303,
+     "peak": " ans"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.513,
+     "peak": " ans"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.319,
+     "peak": " de"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.674,
+     "peak": " ans"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.391,
+     "peak": " ans"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.653,
+     "peak": " ans"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.795,
+     "peak": " ans"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.031,
+     "peak": " mus"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.039,
+     "peak": " gar"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.043,
+     "peak": " vo"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.044,
+     "peak": " pa"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.168,
+     "peak": " ans"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.02,
+     "peak": " les"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.025,
+     "peak": " acc"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.056,
+     "peak": " ans"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.467,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "995ac3726",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "French age cutoffs",
+ "unit_kind": "contextual",
+ "confidence": 0.79,
+ "notes": "Tests the nominal group construction against exact ages or bounded age ranges in French. Bare ages and English age comparisons gave weaker exploratory responses.",
+ "selection": "random draw"
+}
