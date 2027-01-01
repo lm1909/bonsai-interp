@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b054ce52",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N10825+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:04:10+00:00",
+ "recipe": {
+  "toolchain_commit": "8f3073931",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N10825_pos/2027-01-01-lm1909-b054ce52.tests.json"
+ },
+ "label": "range connector (' to' or '-') right after the number 8 in a numeric range (8 to 12, 8-10); other range starts fire much less",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N10825_pos/2027-01-01-lm1909-b054ce52.tests.json",
+   "prereg_commit": "8f3073931",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.468,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.34,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.393,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.433,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.555,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.571,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.308,
+     "peak": "-"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.461,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " need"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.058,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.014,
+     "peak": "3"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " ferry"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.004,
+     "peak": " rounds"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.011,
+     "peak": " recipe"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.447,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8f3073931",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "range after 8",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: top examples are '8 to 12', '8-10', '8 to 10' plus one '7 x 11'. Probes: ranges starting at 8 reached 0.35-0.48 of max, ranges starting at 6, 7 or 10 about 0.1-0.2, at 3 or 20 about 0. Near misses are ranges with other starts and an 8 that is not followed by a range.",
+ "selection": "random draw"
+}

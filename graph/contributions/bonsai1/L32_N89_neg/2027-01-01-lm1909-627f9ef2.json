@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-627f9ef2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N89-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:05:16+00:00",
+ "recipe": {
+  "toolchain_commit": "8f3073931",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L32_N89_neg/2027-01-01-lm1909-627f9ef2.tests.json"
+ },
+ "label": "'it's / it is' opening the main clause after a fronted scene-setting phrase, where an evaluative 'no wonder / no surprise / only a matter of time' is expected (With X, it's no wonder…)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L32_N89_neg/2027-01-01-lm1909-627f9ef2.tests.json",
+   "prereg_commit": "8f3073931",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.638,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.552,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.659,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.608,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.377,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.322,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.471,
+     "peak": "'s"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.378,
+     "peak": "'s"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": " lid"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.004,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": "She"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " easy"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.039,
+     "peak": "'s"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.512,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8f3073931",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'…, it's' before 'no wonder'",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peak tokens '’s' x15, \"'s\" x4, ' is' x2, all 'it's' after a fronted 'With…/As…' phrase followed by 'no wonder', 'no surprise', 'only a matter of time', 'always interesting'; the + direction suppresses ' no', so this pole promotes it. Probes: 0.41-0.56 for the construction, 0.20 with 'it is', and 0.01-0.14 for 'it's' after 'and', 'because' or 'said'.",
+ "selection": "random draw"
+}

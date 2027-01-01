@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-62a10928",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N10071+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:04:47+00:00",
+ "recipe": {
+  "toolchain_commit": "8f3073931",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N10071_pos/2027-01-01-lm1909-62a10928.tests.json"
+ },
+ "label": "words for concentrated economic power and reward in talk about wealth and inequality: 'a few' powerful holders, 'pay' as wages, 'high finance'; the same words in everyday senses stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N10071_pos/2027-01-01-lm1909-62a10928.tests.json",
+   "prereg_commit": "8f3073931",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.068,
+     "peak": " few"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.238,
+     "peak": " pay"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.423,
+     "peak": " finance"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.227,
+     "peak": " few"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.255,
+     "peak": " pay"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.365,
+     "peak": " finance"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.13,
+     "peak": " few"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.13,
+     "peak": " pay"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.039,
+     "peak": " months"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.051,
+     "peak": "urses"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.127,
+     "peak": " high"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.003,
+     "peak": " guests"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.146,
+     "peak": " bring"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.151,
+     "peak": " society"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.03,
+     "peak": " falls"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.146,
+     "peak": " high"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.844,
+    "median_fire": 0.232,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8f3073931",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "few / pay / finance (economic power)",
+ "unit_kind": "unclear",
+ "confidence": 0.3,
+ "notes": "Card flags the pole broad (1.5% of tokens reach 0.1 of max, max only 4.19). Peaks: ' few' x5, ' pay', ' sources', ' finance', ' brains', 'achat' (pouvoir d'achat). Probes: 'high finance' 0.35, 'higher pay' 0.34, 'a few wealthy families' 0.21, 'a few powerful banks' 0.23; 'a few minutes' and 'pay the bill' about 0. Fire values sit near the 0.20 bar, so this may well fail.",
+ "selection": "random draw"
+}

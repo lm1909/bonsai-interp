@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-90378857",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N10177-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:05:25+00:00",
+ "recipe": {
+  "toolchain_commit": "8f3073931",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N10177_neg/2027-01-01-lm1909-90378857.tests.json"
+ },
+ "label": "the point where something is about to be called well known or an established fact: the token before 'well known / well documented / a known fact / common knowledge'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N10177_neg/2027-01-01-lm1909-90378857.tests.json",
+   "prereg_commit": "8f3073931",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.767,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.685,
+     "peak": " well"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 1.108,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.596,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.527,
+     "peak": " undeniable"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.494,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.683,
+     "peak": "-known"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.23,
+     "peak": " well"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " table"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": "Among"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.02,
+     "peak": " garden"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.006,
+     "peak": " two"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.004,
+     "peak": " this"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.639,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8f3073931",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before 'well known' / 'fact'",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks ' is' x5, ' well' x4, ' fact' x4, ' are' x2 in 'are well documented', 'is common knowledge', 'an indisputable fact', 'a well-known rule'; the + direction suppresses ' well', ' known', ' fact', ' widely', so this pole promotes them. Probes: 'are well documented' 0.68, 'a well-known fact' 0.68, 'is common knowledge' 0.54. It predicts the phrase: 'The dangers of smoking are hard to measure' also gave 0.68 on ' are', so the near misses change the lead-in and not only the next word.",
+ "selection": "random draw"
+}

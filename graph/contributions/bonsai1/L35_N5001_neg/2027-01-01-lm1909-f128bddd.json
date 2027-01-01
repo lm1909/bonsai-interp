@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-f128bddd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N5001-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:05:09+00:00",
+ "recipe": {
+  "toolchain_commit": "8f3073931",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L35_N5001_neg/2027-01-01-lm1909-f128bddd.tests.json"
+ },
+ "label": "the point where a 'Jul…' name or word is about to be said again: the opening of a bracketed nickname after Julian/Julianne/Julia (Julian (\"Jules\")), and 'int(j' before a repeated 'julian' in code",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L35_N5001_neg/2027-01-01-lm1909-f128bddd.tests.json",
+   "prereg_commit": "8f3073931",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.467,
+     "peak": "J"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.525,
+     "peak": " (\""
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.435,
+     "peak": "J"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.263,
+     "peak": "J"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.622,
+     "peak": "(j"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.624,
+     "peak": "(j"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.576,
+     "peak": " (\""
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.339,
+     "peak": "J"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.017,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.001,
+     "peak": " aunt"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " Rom"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.012,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": "('"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": " parse"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.0,
+     "peak": " Pere"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " for"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.496,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8f3073931",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before a repeated Jul- name",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: Arabic month names for June/July (' ج' of جويلية/جوان, '/' between حزيران and يونيو), 'int(j|ulian)', 'Julianne (“|Julz”)'; the + pole's output direction promotes Jun/Jan/Jul/June/Julian tokens, so the - pole reverses that. Probes: 'Julianne (\"Julz\")' 0.46, 'Julian (\"Jules\")' 0.46, 'int(julian)' 0.47, 'int(june)' 0.27; 'Margaret (\"Maggie\")' 0.01, 'int(month)' 0.15, English dates with June/July 0.11-0.15.",
+ "selection": "random draw"
+}

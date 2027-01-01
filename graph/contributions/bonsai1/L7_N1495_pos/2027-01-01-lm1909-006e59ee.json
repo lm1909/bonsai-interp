@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-006e59ee",
+ "kind": "interpret",
+ "neuron": "bonsai1/L7/N1495+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:05:19+00:00",
+ "recipe": {
+  "toolchain_commit": "8f3073931",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L7_N1495_pos/2027-01-01-lm1909-006e59ee.tests.json"
+ },
+ "label": "the noun that completes a figurative stock phrase (brighten your day, the calm before the storm, flip a switch, hold their attention); the same nouns in literal use stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L7_N1495_pos/2027-01-01-lm1909-006e59ee.tests.json",
+   "prereg_commit": "8f3073931",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.104,
+     "peak": " day"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.625,
+     "peak": " attention"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.458,
+     "peak": " storm"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.814,
+     "peak": " switch"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.933,
+     "peak": " day"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.899,
+     "peak": " attention"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.311,
+     "peak": " storm"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.714,
+     "peak": " switch"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.068,
+     "peak": " friend"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.1,
+     "peak": " day"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.052,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.032,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.004,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.049,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.031,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.059,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.669,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "8f3073931",
+  "minutes": 6,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "noun completing a stock phrase",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: no single token (' attention' x3, ' storm' x2, ' memory' x2, ' day', ' Switch', ' Places'), each closing a set phrase. Probes: 'brighten your day' 0.95, 'flipping a switch' 0.85, 'focus their attention' 0.77, 'calm before the storm' 0.65, 'made my day' 0.29, 'turned the tide' 0.26; literal storm, switch and day 0.05-0.09. Not every idiom fires ('break the ice' 0.12, 'pay attention' 0.04), so the pattern is narrower than 'any idiom'.",
+ "selection": "random draw"
+}
