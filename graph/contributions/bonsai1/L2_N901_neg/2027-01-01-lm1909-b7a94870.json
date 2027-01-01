@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b7a94870",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N901-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:38:43+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N901_neg/2027-01-01-lm1909-b7a94870.tests.json"
+ },
+ "label": "The word piece that completes 'equival-' (equival|ente, equival|entes, equival|ents) in Spanish, Portuguese, Italian or code identifiers; the pole is dense, so this is one strong trigger among many weak ones",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N901_neg/2027-01-01-lm1909-b7a94870.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.622,
+     "peak": "ente"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.512,
+     "peak": "ente"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.456,
+     "peak": "ente"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.812,
+     "peak": "ente"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.489,
+     "peak": "ente"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 1.007,
+     "peak": "ents"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.799,
+     "peak": "ente"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.37,
+     "peak": "es"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.095,
+     "peak": " mult"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.15,
+     "peak": "ja"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.196,
+     "peak": " pr"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.268,
+     "peak": "c"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.092,
+     "peak": "Il"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.123,
+     "peak": "row"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.161,
+     "peak": "tb"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.064,
+     "peak": " lo"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.567,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "suffix after 'equival'",
+ "unit_kind": "dense / positional",
+ "confidence": 0.5,
+ "notes": "Card flags dense (10.4% of tokens above 0.1 of max; gate-closed regime 96%). Top peaks: 'ente' x5, 'ivalent' x3, 'ents', 'ant' after 'equival', plus 'ille' (veille) and ' prevented'. Probes: 'equivalente' 0.58, 0.68, 0.54; 'square_equivalents' 0.94; English ' equivalent' (one token) 0.08; same Spanish sentence with 'parecido' 0.06; 'was prevented by' 0.65-0.74 but active 'prevented' 0.18-0.21. Recorded as dense / positional per the card; the lexical trigger may still separate.",
+ "selection": "random draw"
+}

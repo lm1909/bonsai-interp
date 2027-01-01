@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-57eeeac2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N5511+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:38:41+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N5511_pos/2027-01-01-lm1909-57eeeac2.tests.json"
+ },
+ "label": "The unit noun closing a second, contrasted quantity in a different unit (… weighs 63 tons; … weighs 105 pounds / 15 integers, not 17 bytes): strongest on ' pounds' after a heavier quantity in tons",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N5511_pos/2027-01-01-lm1909-57eeeac2.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.403,
+     "peak": " pounds"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.333,
+     "peak": " pounds"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.502,
+     "peak": " bytes"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.605,
+     "peak": " pounds"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.178,
+     "peak": " pounds"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.447,
+     "peak": " bytes"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.265,
+     "peak": " pounds"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.433,
+     "peak": " pounds"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": ";"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.029,
+     "peak": ";"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.017,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": ";"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.035,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.012,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.038,
+     "peak": " span"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.027,
+     "peak": ";"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.418,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "contrasted unit noun",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Top examples have no common token (' bytes', ' music', 'uppet', ' pounds', ' bottle', '.'). Probes: 'weighs 63 tons; … weighs 105 pounds' 0.66, '40 tons; … 900 pounds' 0.29, '17 bytes' after integers 0.26, '32 words, not 32 bytes' 0.16, '10.0 … 0.0' 0.33; single quantity '12 pounds' 0.02, '50 gallons, not 50 litres' 0.03, '5 miles; … 800 metres' 0.07, gospel music 0.04, bottle 0.03. Low-confidence guess at one thread among several; likely to fail.",
+ "selection": "random draw"
+}

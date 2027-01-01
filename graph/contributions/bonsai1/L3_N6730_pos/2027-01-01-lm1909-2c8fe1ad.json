@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2c8fe1ad",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N6730+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:39:00+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N6730_pos/2027-01-01-lm1909-2c8fe1ad.tests.json"
+ },
+ "label": "Traditional-Chinese institutional vocabulary in traditional script: the tokens 單位, 經營, 國 (in 兩國) and similar; the simplified-character spellings of the same sentences are silent",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N6730_pos/2027-01-01-lm1909-2c8fe1ad.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.944,
+     "peak": "單位"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.625,
+     "peak": "經營"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.194,
+     "peak": "國"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 1.016,
+     "peak": "單位"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.295,
+     "peak": "經營"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.266,
+     "peak": "國"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.987,
+     "peak": "單位"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.259,
+     "peak": "經營"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.004,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": -0.003,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.003,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.004,
+     "peak": "注意"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": -0.003,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.002,
+     "peak": "。"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": -0.005,
+     "peak": "重新"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": -0.004,
+     "peak": "。"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.46,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Traditional-script 單位/經營/國",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Peak tokens '評' x4, '經營' x3, '會' x3, '這個' x3, '因為' x3, '單位' x2, all Traditional Chinese. Probes: '各單位' 1.01, '轉手經營' 0.48, '美中兩國' 0.34; the simplified versions of the same sentences 0.00, and a Traditional sentence without these words ('今天天氣很好') 0.00; '因為這個…會' only 0.06. So the label is the specific traditional-script tokens, not Traditional Chinese in general. Near misses are simplified-script sentences with the same meaning.",
+ "selection": "random draw"
+}

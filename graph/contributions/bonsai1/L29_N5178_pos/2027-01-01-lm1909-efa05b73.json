@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-efa05b73",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N5178+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:38:08+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N5178_pos/2027-01-01-lm1909-efa05b73.tests.json"
+ },
+ "label": "Watching-a-screen context: the word just before what is watched or aired on television/video (watch a … on TV, the tv show, MP3/MP4 movie formats), vs reading, stage or audio-only entertainment",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N5178_pos/2027-01-01-lm1909-efa05b73.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.991,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.76,
+     "peak": " tv"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.849,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.614,
+     "peak": "MP"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 1.018,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.459,
+     "peak": " tv"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.977,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.552,
+     "peak": " tv"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.018,
+     "peak": " after"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.042,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.099,
+     "peak": " room"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.006,
+     "peak": " holds"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.013,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.074,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.032,
+     "peak": " midnight"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.27,
+     "peak": " stage"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.804,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before TV/video content",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Top examples peak on ' a', ' the', ' its', 'tv', 'MP', '电视' where TV or video content follows. Probes: 'sat down to watch a baseball game on TV' 0.99, 'watched the tv show' 0.77, 'movies (MP4' 0.73; read a novel 0.11, animated film 0.06; radio broadcast 0.27 and 'switched on the television' 0.42 are intermediate. Near misses keep the evening-entertainment topic without a screen.",
+ "selection": "random draw"
+}

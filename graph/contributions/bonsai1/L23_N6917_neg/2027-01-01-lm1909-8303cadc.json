@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-8303cadc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N6917-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:38:54+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N6917_neg/2027-01-01-lm1909-8303cadc.tests.json"
+ },
+ "label": "Best guess for a broad pole: the final word piece of a long derived or coined word that is hyphenated or set in quotes (off-reserv|ation, 'parapol|itics', ideal|istic) in expository prose; weak and not clearly separable",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N6917_neg/2027-01-01-lm1909-8303cadc.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.244,
+     "peak": "itics"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.261,
+     "peak": "ervation"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.122,
+     "peak": " cold"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.262,
+     "peak": "istic"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.33,
+     "peak": "itics"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.104,
+     "peak": " land"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.099,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.096,
+     "peak": "istic"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.039,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.102,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.078,
+     "peak": "ics"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.039,
+     "peak": " be"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.122,
+     "peak": " arrangement"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.114,
+     "peak": " land"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.045,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.093,
+     "peak": " was"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.867,
+    "median_fire": 0.183,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "suffix of coined word (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.15,
+ "notes": "Card flags broad (8.6% of tokens above 0.1 of max); top peaks are '.', '’t', '.\\n', \"')\\n\", 'itics', ' side', ' outside', 'istic' with no shared token, and the output direction is the reverse of a product-review feature. Probes on re-typed top contexts gave 0.25-0.40 ('parapolitics' 0.40, 'off-reservation' 0.40, 'idealistic, though' 0.27) but new suffix words gave 0.03-0.07 (simplistic, materialistic, linguistics) and short sentence ends 0.13. No label supported; this test records the best guess and is expected to fail.",
+ "selection": "random draw"
+}

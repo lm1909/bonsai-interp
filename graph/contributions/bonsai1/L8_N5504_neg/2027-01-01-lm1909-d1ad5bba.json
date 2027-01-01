@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d1ad5bba",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N5504-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:38:01+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N5504_neg/2027-01-01-lm1909-d1ad5bba.tests.json"
+ },
+ "label": "End of a long Title-Case headline: the newline or punctuation (' (', '!\\n', ',') that closes a multi-word capitalised title, vs the same punctuation after an ordinary lower-case sentence",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N5504_neg/2027-01-01-lm1909-d1ad5bba.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.558,
+     "peak": " ("
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.936,
+     "peak": "!\n"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.52,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.531,
+     "peak": " ("
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.229,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.746,
+     "peak": "!\n"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.737,
+     "peak": "\n"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.607,
+     "peak": " ("
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.025,
+     "peak": ")"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.071,
+     "peak": "!\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.03,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.054,
+     "peak": ")"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.042,
+     "peak": " could"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.027,
+     "peak": "!\n"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.027,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.026,
+     "peak": ")"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.583,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "end of Title-Case headline",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Top examples peak on '\\n' (16 of 32), ':' ' –' '!\\n' ' (' right after long capitalised titles. Probes: Title-Case headline + ' (' 0.62, '!\\n' 0.49, ',' 0.37, '\\n' 0.27; lower-case rewrites 0.02-0.03. A colon after a title scored only 0.05, so the fire items use newline, '!', ' (' and ','.",
+ "selection": "random draw"
+}

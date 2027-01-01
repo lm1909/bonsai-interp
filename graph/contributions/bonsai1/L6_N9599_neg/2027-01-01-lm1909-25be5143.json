@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-25be5143",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N9599-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:38:57+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N9599_neg/2027-01-01-lm1909-25be5143.tests.json"
+ },
+ "label": "Electrical connection hardware: the noun for the part where current is picked up or passed on (battery terminals, switch terminal, commutator, contact points, battery pack) in wiring or electrical-repair text, vs the same words in non-electrical senses",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N9599_neg/2027-01-01-lm1909-25be5143.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.989,
+     "peak": " terminals"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.421,
+     "peak": " terminal"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.595,
+     "peak": "ator"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.609,
+     "peak": " points"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.368,
+     "peak": " pack"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.735,
+     "peak": " terminal"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.338,
+     "peak": " points"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.649,
+     "peak": " terminals"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.005,
+     "peak": " ferry"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.012,
+     "peak": " firm"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.012,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.049,
+     "peak": " points"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.037,
+     "peak": " pack"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.032,
+     "peak": " terminal"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " cover"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.602,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "electrical terminals/contacts",
+ "unit_kind": "sparse feature",
+ "confidence": 0.6,
+ "notes": "Peak tokens ' pack' x4, ' points' x3, ' terminals' x2, ' contact' x2, 'ак' (контакты), 'ator' (commutator), 'ition' (ignition). Probes: 'battery terminals' 0.93, 'switch terminal' 0.71, 'commutator brush' 1.08, 'contact points in the distributor' 0.41, 'battery pack' 0.37, 'ignition wire' 0.43; 'good points' 0.06, 'pack of cards' 0.04, but 'bus terminals' 0.32 (the word leaks a little). The + pole of this neuron is already held as actions on machine parts in hands-on mechanical instructions; this pole is the electrical-contact side of the same hardware register.",
+ "selection": "random draw"
+}

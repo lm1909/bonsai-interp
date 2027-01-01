@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-a754d71d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L19/N8141-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:38:20+00:00",
+ "recipe": {
+  "toolchain_commit": "c8ef9e608",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L19_N8141_neg/2027-01-01-lm1909-a754d71d.tests.json"
+ },
+ "label": "Call-to-action complement: the ' to' + verb of an action people are urged, asked or persuaded to take, strongest for contacting officials (called on residents to contact their legislators), vs plain narration of the same actions",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L19_N8141_neg/2027-01-01-lm1909-a754d71d.tests.json",
+   "prereg_commit": "c8ef9e608",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.767,
+     "peak": " contact"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.65,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.35,
+     "peak": " contact"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.194,
+     "peak": " their"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.318,
+     "peak": " call"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.358,
+     "peak": " contact"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.461,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.518,
+     "peak": " contact"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.021,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.067,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.043,
+     "peak": " its"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.007,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.074,
+     "peak": " met"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.043,
+     "peak": " gathered"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.012,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.026,
+     "peak": "Workers"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.409,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "c8ef9e608",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "urged-to-act verb",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Top examples peak on the action verb after an urging/causing predicate (called on … to contact, inspired … to start, make … seek, persuade … to withdraw). Probes: 'called on residents to contact' 0.58, 'urged its members to write' 0.43, 'persuade the witnesses to withdraw' 0.34, 'inspired … to start' 0.25, 'encouraged viewers to visit' 0.23; but 'told the players to drink' 0.01 and 'force the firm to change' 0.01, and plain 'contacted their councillors' 0.23, 'wrote to the minister' 0.24, so civic-petition content also contributes. Modest, low-max pole.",
+ "selection": "random draw"
+}
