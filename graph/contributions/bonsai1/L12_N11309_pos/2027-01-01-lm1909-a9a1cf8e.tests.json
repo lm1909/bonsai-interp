@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-a9a1cf8e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L12/N11309+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:17:03+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L12/N11309",
+   "pole": "+",
+   "label": "inside a grant or DOI identifier: the letter code and first digit (DK0…, EB0…, GL0…) of a funding award number or journal article id",
+   "fire": [
+    "This research was funded by the National Institutes of Health (grant DK058404) and a university fellowship.",
+    "The authors acknowledge support from NIH grants EB002136 and HL071568.",
+    "Funding was provided by the National Science Foundation under award DMS-0504589.",
+    "J. Geophys. Res. 112, doi:10.1029/2006JD007485.",
+    "Supported in part by the National Cancer Institute (CA016672) and a private foundation.",
+    "This study was supported by NIH grant AI045008 to the senior author.",
+    "Geophys. Res. Lett. 35, doi:10.1029/2008GL034614.",
+    "The project was financed through NSF grant number EAR-0310283."
+   ],
+   "quiet": [
+    "This research was funded by the National Institutes of Health and a university fellowship.",
+    "The authors acknowledge support from two federal agencies and a local charity.",
+    "Funding was provided by the National Science Foundation over a period of five years.",
+    "The article appeared in a geophysics journal in the spring of 2006.",
+    "Supported in part by the National Cancer Institute, which awarded 16,672 dollars.",
+    "This study enrolled 45,008 patients at twelve hospitals.",
+    "The paper was published in volume 35 of the journal in 2008.",
+    "The project cost 310,283 dollars and took three years."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "grant / DOI identifier",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Top examples peak on '0' or the letter code inside NIH/NSF grant numbers and AGU DOIs; '.zeros' is 10 of the top 32 peaks but weaker. Probes: 'NIH grant DK072345' 1.01, 'np.zeros(10)' 0.19, 'The grant was large' 0.00. The label covers the identifiers, not '.zeros'."
+}
