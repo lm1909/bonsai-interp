@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-db146afc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N1411+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:18:14+00:00",
+ "recipe": {
+  "toolchain_commit": "d1aa14610",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N1411_pos/2027-01-01-lm1909-db146afc.tests.json"
+ },
+ "label": "web static assets in code or config: 'static' in STATIC_URL / '/static/', and asset words next to it (css, js), not the 'static' keyword",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N1411_pos/2027-01-01-lm1909-db146afc.tests.json",
+   "prereg_commit": "d1aa14610",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.618,
+     "peak": "_URL"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.597,
+     "peak": "ATIC"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.729,
+     "peak": " js"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.387,
+     "peak": "/static"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.817,
+     "peak": "static"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.689,
+     "peak": "static"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.794,
+     "peak": "static"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 1.049,
+     "peak": "static"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.071,
+     "peak": "_SIZE"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.094,
+     "peak": "static"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.007,
+     "peak": " one"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.034,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.086,
+     "peak": "DEBUG"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.017,
+     "peak": "<p"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.053,
+     "peak": "('/"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.005,
+     "peak": "#"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.709,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d1aa14610",
+  "minutes": 102,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "web static-assets context",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks 'static', ' static', '.static', '/static', '-content', ' asset', 'css', all in web settings for static files. Probe: Django STATIC_URL lines 1.06, a comment about serving static css and js files 0.83 (peak ' js'), C 'static int' 0.09, TEMPLATE_DIRS settings 0.13, 'the air was static' 0.01. Near misses are the C/Java keyword, other web settings, and everyday 'static'.",
+ "selection": "random draw"
+}

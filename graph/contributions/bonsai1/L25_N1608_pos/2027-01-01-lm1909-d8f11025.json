@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-d8f11025",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N1608+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:17:25+00:00",
+ "recipe": {
+  "toolchain_commit": "d1aa14610",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N1608_pos/2027-01-01-lm1909-d8f11025.tests.json"
+ },
+ "label": "a preposition right after a noun where a relative 'which/whom' is about to follow ('the service for | which', 'the subject about | which')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N1608_pos/2027-01-01-lm1909-d8f11025.tests.json",
+   "prereg_commit": "d1aa14610",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.898,
+     "peak": " for"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.407,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.111,
+     "peak": " under"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.158,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.276,
+     "peak": " in"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.532,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.199,
+     "peak": " by"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.478,
+     "peak": " about"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.024,
+     "peak": " on"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.011,
+     "peak": " must"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.072,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " often"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.342,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d1aa14610",
+  "minutes": 101,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "preposition before 'which'",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks are ' with', ' for', ' to', ' about', ' into', all directly before 'which' or 'whom', and the output direction promotes ' which', ' whom', ' whose' and Russian relatives. Label from the card alone (not probed). Fire sentences are formal definitions with pied-piped relatives; near misses use the same nouns and prepositions with an ordinary noun phrase after them.",
+ "selection": "random draw"
+}

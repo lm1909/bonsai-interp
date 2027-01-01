@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-5a7eafbb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N6865-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:17:43+00:00",
+ "recipe": {
+  "toolchain_commit": "d1aa14610",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N6865_neg/2027-01-01-lm1909-5a7eafbb.tests.json"
+ },
+ "label": "in an 'If ..., then ...' arithmetic word problem, the 'then' clause that states what is asked ('..., then the age of ... is')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N6865_neg/2027-01-01-lm1909-5a7eafbb.tests.json",
+   "prereg_commit": "d1aa14610",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.098,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.312,
+     "peak": " then"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.175,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.114,
+     "peak": " then"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.096,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.285,
+     "peak": " number"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.167,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.52,
+     "peak": " number"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.061,
+     "peak": " cheaper"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.044,
+     "peak": " daughter"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.03,
+     "peak": " holds"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.03,
+     "peak": "5"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.039,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.039,
+     "peak": " test"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.041,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.029,
+     "peak": " day"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.171,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d1aa14610",
+  "minutes": 102,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'then' clause of word problem",
+ "unit_kind": "contextual",
+ "confidence": 0.25,
+ "notes": "Card: top examples are maths word problems, peaking where the question begins (' then', ' what', ' How', '.calculate'), while the + pole fires on the givens. Probe: only the if/then form fired ('If a shirt costs $20 ..., then the sale price is' 0.35, peak ' is'); 'What is its average speed?', 'How many apples ...?' and 'Find its area.' all stayed under 0.07. So the label is narrowed to the if/then form on one probe; low confidence. Near misses are the same problems stated without if/then.",
+ "selection": "random draw"
+}

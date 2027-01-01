@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-5dccedfe",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N8696-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:18:26+00:00",
+ "recipe": {
+  "toolchain_commit": "d1aa14610",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N8696_neg/2027-01-01-lm1909-5dccedfe.tests.json"
+ },
+ "label": "a word-initial 'pr' / ' Pr' piece that the tokenizer split off from the rest of its word (\"pr|inciple after a quote mark, Pr|ima, Pr|actical)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N8696_neg/2027-01-01-lm1909-5dccedfe.tests.json",
+   "prereg_commit": "d1aa14610",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.22,
+     "peak": "pr"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.023,
+     "peak": " Pr"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.167,
+     "peak": "pr"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.004,
+     "peak": "Students"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.071,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.379,
+     "peak": "pr"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.001,
+     "peak": "The"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.226,
+     "peak": "pr"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": "ists"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " case"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": " often"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.002,
+     "peak": " first"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " refer"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.002,
+     "peak": " least"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.883,
+    "median_fire": 0.119,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d1aa14610",
+  "minutes": 102,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "split-off 'pr' word start",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card: peaks are 'pr', ' Pr', '-pr', 'Pr', '_Pr', almost all the first piece of principle/Prinzip/Prima/Practical; the + pole fires before a 'Pr' word (Nobel | Prize) and promotes ' Pr'. Probe: '\"principle' after a quote 0.29, 'Practical ... Prima facie' 0.28, but German 'Das Prinzip' only 0.03; whole-token ' principle' 0.00. So the piece alone is not enough and I do not know what else it needs; the test uses the two forms that reached about 0.3, which is close to the 0.20 median bar. Near misses use the same words where they are whole tokens, and other pr- words.",
+ "selection": "random draw"
+}

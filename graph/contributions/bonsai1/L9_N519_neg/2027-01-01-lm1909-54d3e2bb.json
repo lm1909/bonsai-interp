@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-54d3e2bb",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N519-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:17:46+00:00",
+ "recipe": {
+  "toolchain_commit": "d1aa14610",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L9_N519_neg/2027-01-01-lm1909-54d3e2bb.tests.json"
+ },
+ "label": "a predicate that links its subject to a form or source still to come: passive 'is expressed (as)', 'are drawn (from)', 'is represented (by)', and 'underlies'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L9_N519_neg/2027-01-01-lm1909-54d3e2bb.tests.json",
+   "prereg_commit": "d1aa14610",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.264,
+     "peak": " expressed"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.863,
+     "peak": " drawn"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.364,
+     "peak": " represented"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.606,
+     "peak": " expressed"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.354,
+     "peak": " from"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.28,
+     "peak": " pointing"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.058,
+     "peak": " simple"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.564,
+     "peak": " expressed"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.18,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.151,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.212,
+     "peak": " each"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.055,
+     "peak": " at"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.075,
+     "peak": " marched"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.04,
+     "peak": " until"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.016,
+     "peak": " chapter"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.015,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.938,
+    "median_fire": 0.359,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d1aa14610",
+  "minutes": 102,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "linking passive before as/from",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: no single token; peaks ' represented', ' included', ' drawn', ' expressed', 'lies' of 'underlies', plus 'by the way' and Russian 'in particular'. Probe: 'is expressed as' 0.97, 'by the way' 0.50, 'are drawn from' 0.44, 'underlies' 0.37, 'also includes' 0.07, an action sentence 0.01. The label takes the passive linking verbs and leaves out the 'by the way' cases, so it covers only part of the pole. Near misses keep the topics and use plain active verbs with direct objects.",
+ "selection": "random draw"
+}

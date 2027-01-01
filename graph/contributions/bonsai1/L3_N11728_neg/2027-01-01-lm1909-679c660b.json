@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-679c660b",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N11728-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:17:14+00:00",
+ "recipe": {
+  "toolchain_commit": "d1aa14610",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N11728_neg/2027-01-01-lm1909-679c660b.tests.json"
+ },
+ "label": "the 'our' piece inside 'ecotourism' (weak gate-closed leak pole; the + pole is 'courtesy')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N11728_neg/2027-01-01-lm1909-679c660b.tests.json",
+   "prereg_commit": "d1aa14610",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.402,
+     "peak": "our"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.575,
+     "peak": "our"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.4,
+     "peak": "our"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.412,
+     "peak": "our"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.508,
+     "peak": "our"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.502,
+     "peak": "our"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.429,
+     "peak": "our"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.487,
+     "peak": "our"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.131,
+     "peak": " tourism"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.065,
+     "peak": "watch"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.055,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.149,
+     "peak": " tourism"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.07,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.047,
+     "peak": "The"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.074,
+     "peak": " fees"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.05,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.458,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d1aa14610",
+  "minutes": 101,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'our' in ecotourism",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card: leak pole, max 2.05, flagged broad; peaks ' of' x11, ' complement' x9, 'our' x3 (all in 'ecotourism'), ' respectfully'. Probe: ecotourism 0.56 (peak 'our'); ' complement' only 0.09, 'respectfully' 0.09, 'complementary' 0.39 but peaking on another word. So only the ecotourism piece replicated and this label covers a small part of the pole. Near misses use ' tourism' as a whole token.",
+ "selection": "random draw"
+}

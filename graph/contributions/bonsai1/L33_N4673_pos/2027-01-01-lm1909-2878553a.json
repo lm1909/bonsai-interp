@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2878553a",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N4673+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:17:59+00:00",
+ "recipe": {
+  "toolchain_commit": "d1aa14610",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L33_N4673_pos/2027-01-01-lm1909-2878553a.tests.json"
+ },
+ "label": "in news about Ukraine and its neighbours, the point right after an official's title where the personal name is due ('the chief of National Police, | Khatia ...')",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L33_N4673_pos/2027-01-01-lm1909-2878553a.tests.json",
+   "prereg_commit": "d1aa14610",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.677,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.71,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.3,
+     "peak": " P"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.834,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.835,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.834,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.95,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.543,
+     "peak": " Ser"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.002,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.002,
+     "peak": " told"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.003,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.002,
+     "peak": " Tom"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": " the"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.772,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "d1aa14610",
+  "minutes": 102,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "before a Ukrainian official's name",
+ "unit_kind": "contextual",
+ "confidence": 0.3,
+ "notes": "Card: peaks on ',', ' said', '.', '»' right after an office or title and right before a personal name; the strongest three are Ukrainian news and the output promotes ' Ser', ' Vol', ' Iranian'. Probe was weak: 'the head of the regional administration, Serhiy Melnyk' 0.31 with the peak inside the name; an Arab spokesman 0.06, 'H.E. Mr. Karim Haddad' 0.05, a title with no name after it 0.03. Low confidence; the fire sentences add explicit Ukrainian context. Near misses keep the title-comma-name shape in American or British news.",
+ "selection": "random draw"
+}
