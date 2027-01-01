@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-749dd8a0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N8473+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N8473",
+   "pole": "+",
+   "label": "dense, low-amplitude pole; weakly strongest at structural tokens of code (assignment ' =', the end of a def line) and CJK clause punctuation",
+   "fire": [
+    "def area(w, h):\n    size = w * h\n    return size\n",
+    "def greet(name):\n    text = name.upper()\n    return text\n",
+    "count = 3\nlimit = count * 2\nstep = limit - 1\n",
+    "def load(path):\n    data = open(path).read()\n    return data\n",
+    "width = 40\nheight = width // 2\nratio = height / width\n",
+    "def scale(v, k):\n    out = v * k\n    return out\n",
+    "first = rows[0]\nlast = rows[-1]\nspan = last - first\n",
+    "def clamp(x, lo, hi):\n    y = max(lo, x)\n    return min(y, hi)\n"
+   ],
+   "quiet": [
+    "The area of the field is its width times its height.",
+    "She greeted each guest by name at the door.",
+    "The count was three and the limit was twice that.",
+    "He loaded the crates onto the truck before noon.",
+    "The room was forty feet wide and half as high.",
+    "They scaled the cliff with ropes and iron hooks.",
+    "The first row and the last row were left empty.",
+    "A clamp held the board to the bench while the glue dried."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense; code structure tokens",
+ "unit_kind": "dense / positional",
+ "confidence": 0.15,
+ "notes": "Card flags dense: 13.9% of tokens reach 0.1 of max, 100% gate-closed echo, max 2.95 (one 'oxide' outlier; ' =' x9 and '，' x6 in the top 32). Probes: a def block 0.22, assignments 0.11, Chinese 0.09-0.14, English prose 0.09-0.12. The test records the density; it is my best guess and will probably fail. The - pole is the clean one (' =' and \"':\" in code)."
+}

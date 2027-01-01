@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-58254b38",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N11296-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L0/N11296",
+   "pole": "-",
+   "label": "a vowel-initial word piece right after a split-off 'sh' or 'Bh' (sh|amb|les, Bh|arg|ava, sh|ack|les); not the same letters inside a whole-word token",
+   "fire": [
+    "After the merger the filing system was in shambles for months.",
+    "A paper by Bhargava and colleagues described the staining method.",
+    "The prisoners were led out in shackles before dawn.",
+    "Critics called the rollout a shambles from the first day.",
+    "The award went to Professor Bhargava for work on number theory.",
+    "The defence looked shambolic in the second half.",
+    "The lecture was given by Dr. Bhattacharya on Tuesday evening.",
+    "His plans lay in shambles once the funding was cut."
+   ],
+   "quiet": [
+    "After the merger the filing system was in disorder for months.",
+    "A paper by Gupta and colleagues described the staining method.",
+    "The prisoners were led out in chains before dawn.",
+    "Critics called the rollout a gamble from the first day.",
+    "The award went to Professor Sharma for work on number theory.",
+    "The defence looked shaky in the second half.",
+    "The lecture was given by Dr. Shaw on Tuesday evening.",
+    "His plans lay in ruins once the funding was cut."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "piece after split 'sh'/'Bh'",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Card: peaks 'ack' x6, 'amb' x4, 'ep' x3, 'arg' x2, 'az' x2, 'abb' x2, all directly after ' sh' or ' Bh'. Probes: sh|amb|les 0.77, Bh|arg|ava 0.87; ' shack' and ' shepherd' (whole tokens) 0.05 and 0.01; ramble/gamble 0.07. Layer 0, so token identity plus the previous piece. Splits of shackles, shabby, Bhattacharya, shambolic were not checked."
+}

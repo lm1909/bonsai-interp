@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b9f5f71f",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N9304+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N9304",
+   "pole": "+",
+   "label": "dense pole; strongest at the line ends of indented Python code (the newline after a statement), much weaker in ordinary prose",
+   "fire": [
+    "def save(self):\n    path = self.folder\n    name = self.title\n    self.write(path, name)\n",
+    "items = []\nfor row in table:\n    items.append(row.key)\nitems.sort()\n",
+    "class Timer:\n    def start(self):\n        self.t0 = now()\n        self.running = True\n",
+    "result = {}\nfor word in words:\n    result[word] = len(word)\nreturn result\n",
+    "def reset(self):\n    self.count = 0\n    self.errors = []\n    self.ready = True\n",
+    "lines = text.split(sep)\nfor line in lines:\n    line = line.strip()\n    out.append(line)\n",
+    "def parse(self, raw):\n    head = raw[:4]\n    body = raw[4:]\n    return head, body\n",
+    "if user is None:\n    user = default_user()\n    log.info(user)\nsession.add(user)\n"
+   ],
+   "quiet": [
+    "She saved the letter in a folder and wrote the title on the front.",
+    "The rows of the table were sorted by the clerk before lunch.",
+    "The timer started when the runner crossed the line.",
+    "Each word in the list was counted and its length written down.",
+    "He reset the counter and cleared the list of errors.",
+    "The text was split into lines and each line was trimmed.",
+    "The parser reads the head of the message and then the body.",
+    "If no user is named, the default one is used and logged."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "dense; code line ends",
+ "unit_kind": "dense / positional",
+ "confidence": 0.35,
+ "notes": "Card flags dense: 11.3% of tokens reach 0.1 of max; top examples are newlines and '()\\n' in Python (one prose comma). Probes: Python blocks 0.28, 0.36, 0.41; prose 0.07 and 0.09. Registered as dense; the test is my best guess at what drives the strong end."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-200dd7ca",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N1832-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L31/N1832",
+   "pole": "-",
+   "label": "in machine-learning code and docstrings, a token after which 'dataset' is the expected next word ('train_dataset: Training' -> dataset; 'self.' after a dataset argument); the output direction promotes ' dataset' / ' data'",
+   "fire": [
+    "def evaluate(model, eval_dataset):\n    \"\"\"Scores the model.\n\n    Args:\n      model: The network to score.\n      eval_dataset: Evaluation dataset\n    \"\"\"\n",
+    "class Sampler(object):\n  \"\"\"Draws batches from a `tf.data.Dataset`.\"\"\"\n\n  def __init__(self, dataset, seed):\n    self.dataset = dataset\n",
+    "def make_loaders(train_dataset, valid_dataset):\n    \"\"\"Builds the loaders.\n\n    Args:\n      train_dataset: Training dataset\n      valid_dataset: Validation dataset\n    \"\"\"\n",
+    "class Prefetcher(object):\n  \"\"\"Wraps one `tf.data.Dataset` per worker.\"\"\"\n\n  def __init__(self, dataset, num_workers):\n    self.dataset = dataset\n",
+    "def run_epoch(model, train_dataset):\n    \"\"\"One pass of training.\n\n    Args:\n      model: The model.\n      train_dataset: Training dataset\n    \"\"\"\n",
+    "  # Each replica reads the whole input so that every worker sees the\n  # entire dataset before the distributed dataset is rebatched.\n",
+    "def predict(model, test_dataset):\n    \"\"\"Runs inference.\n\n    Args:\n      model: Trained model.\n      test_dataset: Testing dataset\n    \"\"\"\n",
+    "class Shuffler(object):\n  \"\"\"Shuffles a single `tf.data.Dataset`.\"\"\"\n\n  def __init__(self, dataset, buffer_size):\n    self.dataset = dataset\n"
+   ],
+   "quiet": [
+    "def render(page, template):\n    \"\"\"Draws the page.\n\n    Args:\n      page: The page to draw.\n      template: Layout template\n    \"\"\"\n",
+    "class Mailer(object):\n  \"\"\"Sends mail through one SMTP server.\"\"\"\n\n  def __init__(self, server, port):\n    self.server = server\n",
+    "def make_buttons(ok_label, cancel_label):\n    \"\"\"Builds the buttons.\n\n    Args:\n      ok_label: Confirm text\n      cancel_label: Cancel text\n    \"\"\"\n",
+    "class Scheduler(object):\n  \"\"\"Keeps one timer per thread.\"\"\"\n\n  def __init__(self, clock, num_threads):\n    self.clock = clock\n",
+    "def send_reply(socket, message):\n    \"\"\"One network write.\n\n    Args:\n      socket: The socket.\n      message: Reply text\n    \"\"\"\n",
+    "  # Each thread takes the lock so that every caller sees the\n  # entire queue before the pending requests are flushed.\n",
+    "def resize(window, new_width):\n    \"\"\"Changes the width.\n\n    Args:\n      window: Open window.\n      new_width: Width in pixels\n    \"\"\"\n",
+    "class Painter(object):\n  \"\"\"Fills a single canvas with colour.\"\"\"\n\n  def __init__(self, canvas, brush_size):\n    self.canvas = canvas\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "about to say 'dataset'",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: top examples are TensorFlow tf.data code and docstrings with peaks just before 'dataset' (' Training', '`D' of DistributedDataset, ' entire'); the + pole fires ON ' data' and suppresses data/dataset, so this pole promotes them. Probes: docstring 'train_dataset: Training' 0.65 and 0.55, '__init__(self, dataset...): self.' 0.45, 'tf.data.Dataset' docstring 0.41, prose 'training set' 0.25, 'the entire dataset' 0.18, control 0.03. Fire items are multi-line code as the code tip advises."
+}

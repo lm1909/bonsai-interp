@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-72ad9c2c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L32/N3373+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:54:41+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L32/N3373",
+   "pole": "+",
+   "label": "the first word piece of a rare, learned adjective that the tokenizer splits (' inh'|ospitable, ' ov'|ate, ' ar'|dent, ' ple'|omorphic), in the slot where a describing word is due",
+   "fire": [
+    "The expedition crossed a cold and inhospitable plateau before reaching the coast.",
+    "Each stem bears small ovate leaves with a waxy surface.",
+    "He remained an ardent supporter of the reform until his death.",
+    "Biopsy revealed sheets of pleomorphic nuclei with frequent mitoses.",
+    "Settlers found the northern shore bleak and inhospitable in winter.",
+    "The shrub is recognised by its ovate bracts and pale flowers.",
+    "Prisoners described the conditions in the camp as inhumane and degrading.",
+    "The fossil is a smooth ovoid shell about two centimetres long."
+   ],
+   "quiet": [
+    "The expedition crossed a cold and empty plateau before reaching the coast.",
+    "Each stem bears small green leaves with a waxy surface.",
+    "He remained a loyal supporter of the reform until his death.",
+    "Biopsy revealed sheets of normal nuclei with no mitoses.",
+    "Settlers found the northern shore quiet and cold in winter.",
+    "The shrub is recognised by its large leaves and pale flowers.",
+    "Prisoners described the conditions in the camp as hard and crowded.",
+    "The fossil is a smooth round shell about two centimetres long."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "first piece of a split rare adjective",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks are word-initial fragments (' inh' x4, ' ar' x3, ' ov' x2, ' ple', German n|ü|chtern, Russian пу|шистые), all starts of descriptive adjectives. Probes: inhospitable 1.06, ovate 0.54, ardent 0.45, pleomorphic 0.45, perfunctory 0.20; the same frame with 'empty' 0.01. Fire items reuse the four words whose split is known, in new sentences, plus two untested ones (inhumane, ovoid)."
+}
