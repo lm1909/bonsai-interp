@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ff5394fe",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N3221-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:32:20+00:00",
+ "recipe": {
+  "toolchain_commit": "7d993d501",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N3221_neg/2027-01-01-lm1909-ff5394fe.tests.json"
+ },
+ "label": "the verb stem inside a noun+verb compound just before its -er / -ing suffix (meat eat|ers, chart-t|opping, guns|ling|ers, do-good|ers); the pole's output promotes 'ers' / 'ing'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N3221_neg/2027-01-01-lm1909-ff5394fe.tests.json",
+   "prereg_commit": "7d993d501",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.629,
+     "peak": " eat"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.796,
+     "peak": "-t"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.725,
+     "peak": "ling"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.878,
+     "peak": "-good"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.565,
+     "peak": "ink"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.436,
+     "peak": " eat"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.813,
+     "peak": "ling"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.349,
+     "peak": "-t"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " eat"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.029,
+     "peak": " chart"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.034,
+     "peak": " haunt"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.093,
+     "peak": " good"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": " who"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.104,
+     "peak": " eat"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.0,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.677,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7d993d501",
+  "minutes": 5,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "compound stem before -ers/-ing",
+ "unit_kind": "contextual",
+ "confidence": 0.65,
+ "notes": "Card: peaks '-good', ' t', ' hug', 'uck', '-t', ' eat', 'ling', 'ink' inside agentive or participial compounds; the output direction on this pole promotes 'ers', 'ing', 'ators'. Probe: 'meat eaters' 0.76, 'chart-topping' 0.92, 'gunslingers' 0.75, 'do-gooders' 0.97; 'award winning' 0.09 (' winning' is one token, so no exposed stem), 'eat meat' 0.01, 'topped the chart' 0.03. Fires only where the tokenizer splits the stem from the suffix. Near misses use the same words as plain verb phrases.",
+ "selection": "random draw"
+}

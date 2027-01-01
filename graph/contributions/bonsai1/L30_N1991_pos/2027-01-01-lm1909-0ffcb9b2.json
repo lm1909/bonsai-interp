@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0ffcb9b2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N1991+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:31:04+00:00",
+ "recipe": {
+  "toolchain_commit": "7d993d501",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N1991_pos/2027-01-01-lm1909-0ffcb9b2.tests.json"
+ },
+ "label": "the determiner or modifier slot right after a verb of deepening or gaining (deepen our, further our, gain a thorough) where 'understanding' is the expected next word; fires on that slot token, before the noun appears",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N1991_pos/2027-01-01-lm1909-0ffcb9b2.tests.json",
+   "prereg_commit": "7d993d501",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.172,
+     "peak": " improve"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.715,
+     "peak": " our"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.337,
+     "peak": " advance"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.4,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.677,
+     "peak": " our"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.081,
+     "peak": " our"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.15,
+     "peak": " your"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.06,
+     "peak": " enhance"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.007,
+     "peak": " telescope"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.007,
+     "peak": " into"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.008,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " essay"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " our"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.005,
+     "peak": " our"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.044,
+     "peak": " will"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.255,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7d993d501",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "slot before 'understanding'",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks ' to', ' our', ' a', ' common', ' thorough' each just before understand(ing); the opposite pole fires on the understand stem itself and the output direction concerns ' understanding'. Probe: 'deepen our understanding' 0.54 and 'deepen our knowledge' 0.54 (same peak on ' our', so it is the slot, not the noun), 'a thorough understanding' 0.34, 'come to understand' 0.14. Near misses keep 'our'/'a thorough' after verbs that do not lead to 'understanding'.",
+ "selection": "random draw"
+}

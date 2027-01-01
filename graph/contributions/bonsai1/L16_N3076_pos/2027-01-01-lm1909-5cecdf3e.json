@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-5cecdf3e",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N3076+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:30:42+00:00",
+ "recipe": {
+  "toolchain_commit": "7d993d501",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N3076_pos/2027-01-01-lm1909-5cecdf3e.tests.json"
+ },
+ "label": "time-zone designator: a zone abbreviation right after a clock time (EDT, CST, CET, PST) or the phrase 'time zone'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N3076_pos/2027-01-01-lm1909-5cecdf3e.tests.json",
+   "prereg_commit": "7d993d501",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.246,
+     "peak": " EST"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.548,
+     "peak": "EST"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.387,
+     "peak": " PST"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.37,
+     "peak": " EDT"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.207,
+     "peak": " UTC"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.08,
+     "peak": " zone"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.457,
+     "peak": " CST"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.157,
+     "peak": " GMT"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.028,
+     "peak": "0"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.024,
+     "peak": "Last"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.029,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.038,
+     "peak": " closes"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.028,
+     "peak": " launch"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.047,
+     "peak": " sync"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.015,
+     "peak": " morning"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.035,
+     "peak": " on"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.308,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "7d993d501",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "time-zone abbreviation",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks 'DT', ' EDT', ' CET', 'zone', ' Time' (and one ' mass' in 'center of mass'). Probe: '3:00 pm EDT' 0.28, '09:15:22 CET' 0.41, 'local time zone' 0.52, '5 pm' without zone 0.05, 'center of mass' 0.08. Activations are modest, so the median may sit near the 0.20 bar.",
+ "selection": "random draw"
+}
