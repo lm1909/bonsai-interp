@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-4894aa46",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N7305-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:38:24+00:00",
+ "recipe": {
+  "toolchain_commit": "2dbf6dbf2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L29_N7305_neg/2027-01-01-lm1909-4894aa46.tests.json"
+ },
+ "label": "determiner/adjective slot after a verb of getting or giving where 'education' is the expected object ('receive a', 'getting an', 'give her sons a', 'a quality' → education)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L29_N7305_neg/2027-01-01-lm1909-4894aa46.tests.json",
+   "prereg_commit": "2dbf6dbf2",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.73,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.877,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.515,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.141,
+     "peak": " an"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.61,
+     "peak": " excellent"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.365,
+     "peak": " good"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.919,
+     "peak": " quality"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.535,
+     "peak": " an"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.73,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.068,
+     "peak": " pupil"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.504,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.004,
+     "peak": " not"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.005,
+     "peak": " bland"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.15,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": "reg"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.057,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.867,
+    "median_fire": 0.573,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2dbf6dbf2",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "'receive a … education' slot",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Label from the card only. Near misses keep either the school setting (with another object) or the receive/give-a frame (with a non-school object).",
+ "selection": "random draw"
+}

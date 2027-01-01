@@ -1,0 +1,152 @@
+{
+ "id": "2027-01-01-lm1909-8f2ac4fd",
+ "kind": "interpret",
+ "neuron": "bonsai1/L0/N1344+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:37:21+00:00",
+ "recipe": {
+  "toolchain_commit": "2dbf6dbf2",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L0_N1344_pos/2027-01-01-lm1909-8f2ac4fd.tests.json"
+ },
+ "label": "finance-magnitude tokens: ' revenue' and ' billion' (weaker ' growth', ' ETF'; Chinese 盈利/有望)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L0_N1344_pos/2027-01-01-lm1909-8f2ac4fd.tests.json",
+   "prereg_commit": "2dbf6dbf2",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.336,
+     "peak": " revenue"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.2,
+     "peak": " billion"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.199,
+     "peak": " revenue"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.133,
+     "peak": " billion"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.126,
+     "peak": " year"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.179,
+     "peak": " billion"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.327,
+     "peak": " quarter"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.141,
+     "peak": " manages"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.186,
+     "peak": " reported"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.111,
+     "peak": " million"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.069,
+     "peak": " its"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.096,
+     "peak": " merger"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.067,
+     "peak": " year"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.013,
+     "peak": " borrow"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.257,
+     "peak": " quarter"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.162,
+     "peak": " savings"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.797,
+    "median_fire": 0.189,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "2dbf6dbf2",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "revenue / billion tokens",
+ "unit_kind": "lexical",
+ "confidence": 0.55,
+ "notes": "Label from the card only. Layer 0, so tested as bare tokens in finance sentences; near misses keep the finance topic with other money words.",
+ "selection": "random draw"
+}
