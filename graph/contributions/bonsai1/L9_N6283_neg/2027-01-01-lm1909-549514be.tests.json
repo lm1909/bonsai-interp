@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-549514be",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L9/N6283-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L9/N6283",
+   "pole": "-",
+   "label": "The unit or measure word that follows a fraction: 'half a billion', 'a quarter hour', '0.3 times', '1/2 large' (the same word after a whole number stays quiet)",
+   "fire": [
+    "The charity raised almost half a billion pounds during the appeal.",
+    "Exposure in the trial was 0.4 times the recommended daily limit.",
+    "Stir in 1/2 large carrot, grated, and simmer gently.",
+    "The deal was worth roughly a quarter billion euros to the city.",
+    "The drug was given at 0.2 times the dose used in adults.",
+    "Fry 1/2 large pepper, sliced, with the garlic.",
+    "The rocks formed more than half a billion years before the dinosaurs.",
+    "The new alloy is 0.6 times the weight of ordinary steel."
+   ],
+   "quiet": [
+    "The charity raised almost two billion pounds during the appeal.",
+    "Exposure in the trial was four times the recommended daily limit.",
+    "Stir in one large carrot, grated, and simmer gently.",
+    "The deal was worth roughly six billion euros to the city.",
+    "The drug was given at three times the dose used in adults.",
+    "Fry two large peppers, sliced, with the garlic.",
+    "The rocks formed more than four billion years before the dinosaurs.",
+    "The new alloy is six times the weight of ordinary steel."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "unit word after a fraction",
+ "unit_kind": "contextual",
+ "confidence": 0.7,
+ "notes": "Card: peaks ' billion' x7 (after 'half a' / 'a quarter'), ' times' x2 (after 0.1), ' ساعة' x2 (after ربع, a quarter), ' large' (after 1/2). Probes: 'half a billion' 0.63 vs 'three billion' 0.03; '0.3 times' 0.91 vs 'five times' 0.01; '1/2 large' 0.56; 'quarter hour' 0.29; 'half a million' 0.19. The + pole fires on digits and 'half' inside numbers."
+}

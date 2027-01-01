@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-33efc46a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N10116+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N10116",
+   "pole": "+",
+   "label": "The first byte-fragment token ('�') of a less common kanji that the tokenizer splits into bytes, as in 年齢 (齢), 聴く (聴), 未満 (満); Japanese text made only of common single-token kanji and kana stays quiet",
+   "fire": [
+    "参加者の年齢は二十歳から六十歳までです。",
+    "毎朝、電車の中でニュースを聴いています。",
+    "十八歳未満の方は入場できません。",
+    "申し込みには名前と年齢を書いてください。",
+    "祖父は古いレコードを聴くのが大好きでした。",
+    "五人未満のグループは予約が必要ありません。",
+    "この映画は年齢に関係なく楽しめます。",
+    "彼女は静かな部屋でピアノの曲を聴きました。"
+   ],
+   "quiet": [
+    "参加者の人数は二十人から六十人までです。",
+    "毎朝、電車の中で新聞を読んでいます。",
+    "十八時以後は入場できません。",
+    "申し込みには名前と住所を書いてください。",
+    "祖父は古い映画を見るのが大好きでした。",
+    "五人以上のグループは予約が必要です。",
+    "この映画は子供と一緒に楽しめます。",
+    "彼女は静かな部屋で手紙を書きました。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "first byte of a split kanji",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card: peak token '�' x14 of the top 32 (齢, 満, 聴 in Japanese), plus 'スピ', ' spe', ' 숨' as first pieces of a longer word. Probes: 年齢 0.47, 聴いて 0.45, 聴く 0.42, 未満 0.43, 高齢 0.19, 満員 0.20, スピーカー 0.25 but スピード 0.00; Japanese with common kanji 0.01-0.03. The pole may be predicting a specific next byte rather than 'any split kanji'; the test only covers these three characters."
+}

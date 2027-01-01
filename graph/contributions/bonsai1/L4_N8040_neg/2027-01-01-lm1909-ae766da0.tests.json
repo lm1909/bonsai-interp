@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-ae766da0",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N8040-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L4/N8040",
+   "pole": "-",
+   "label": "An opening punctuation mark that is the first token on a new line: '(' starting a wrapped line of prose, or an opening quote after the tabs of an indented code line; the same mark in the middle of a line stays quiet",
+   "fire": [
+    "Add the butter and the chopped herbs\n(around fifty grams) to the pan.",
+    "The hike takes most of a day\n(about eleven miles) and ends at the lake.",
+    "Fill in the form on the last page\n(see the example above) before you post it.",
+    "Pour the milk over the oats\n(roughly one cup) and leave them overnight.",
+    "settings = {\n\t\t\t'owner': 'admin',\n\t\t\t'limit': 'daily',\n\t\t\t'scope': 'local',\n\t\t}",
+    "The tank holds plenty of fuel\n(nearly sixty litres) for the whole trip.",
+    "columns = (\n\t\t\t'invoice/total.js',\n\t\t\t'invoice/lines.js',\n\t\t\t'invoice/notes.js',\n\t\t)",
+    "Check the wiring behind the panel\n(see the diagram below) before you switch it on."
+   ],
+   "quiet": [
+    "Add the butter and the chopped herbs (around fifty grams) to the pan.",
+    "The hike takes most of a day (about eleven miles) and ends at the lake.",
+    "Fill in the form on the last page (see the example above) before you post it.",
+    "Pour the milk over the oats,\nroughly one cup, and leave them overnight.",
+    "settings = {'owner': 'admin', 'limit': 'daily', 'scope': 'local'}",
+    "The tank holds plenty of fuel,\nnearly sixty litres, for the whole trip.",
+    "columns = ('invoice/total.js', 'invoice/lines.js', 'invoice/notes.js')",
+    "Check the wiring behind the panel (see the diagram below) before you switch it on."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "opening ( or quote at line start",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks '(' x10, '.' x7, \"'\" x5, '<' x4, '\"' x4, in the top examples right after a newline or a run of tabs. Probes: '\\n(about ten grams)' 0.66 vs the same inline 0.00; '\\n(roughly two cups)' 0.59, '\\n(see the table below)' 0.49, tab-indented \"'key'\" lines 0.52 (three tabs) and 0.11 (two tabs), '\\n\"' 0.29; but '\\n(and worst)' 0.00, so not every line-initial bracket fires. The + pole is the hyphen inside Russian compound words."
+}

@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-711fa910",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N6435+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N6435",
+   "pole": "+",
+   "label": "The start of a later item in a comma-separated series of parallel phrases in expository prose: the comma, ' and', or the first word of the next item (', format details,' / ', describes … , and assesses …'); a sentence with a single item, or 'and' joining two full clauses, stays quiet",
+   "fire": [
+    "The handbook reviews basic anatomy, explains how vaccines work, and provides sample exam questions.",
+    "The leaflet gives dosage guidance, storage instructions, and possible side effects.",
+    "The survey mapped the coastal wetlands, recorded the bird populations, and confirmed the loss of salt marsh.",
+    "Magnesium supports nerve function, helps to control blood pressure, and assists the body's use of vitamin D.",
+    "The policy covers billing records, contact details, passport number, and other personal data.",
+    "The chapter outlines the causes of the war, describes the main campaigns, and assesses the peace settlement.",
+    "The mission measured ocean temperatures, charted the sea floor, and tested a new kind of sonar.",
+    "The site lists opening hours, ticket prices, parking arrangements, and access information."
+   ],
+   "quiet": [
+    "The handbook reviews basic anatomy in its opening chapter.",
+    "The leaflet gives dosage guidance for children under twelve.",
+    "The survey mapped the coastal wetlands over two summers.",
+    "Magnesium supports nerve function in healthy adults.",
+    "The policy covers billing records, and we follow it closely.",
+    "The chapter was long, and the students found it dull.",
+    "The mission ended early, and the crew flew home.",
+    "The site was down all morning, so nobody could buy tickets."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "next item in a parallel list",
+ "unit_kind": "contextual",
+ "confidence": 0.4,
+ "notes": "Card: peaks ' and' x6, '-' x4, ',' x2, then item-initial words (point, format, address, offers) inside lists of parallel phrases. Probes were uneven: 0.81, 0.54, 0.42, 0.32, 0.25 on five lists but 0.09, 0.03, 0.03 on three others; one-item sentence 0.02-0.07, ', and he laughed' 0.01. So list structure seems necessary but not sufficient; longer, content-heavy items did better."
+}

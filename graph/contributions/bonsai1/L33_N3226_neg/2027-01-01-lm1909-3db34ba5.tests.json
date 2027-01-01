@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-3db34ba5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L33/N3226-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L33/N3226",
+   "pole": "-",
+   "label": "Best guess for a broad pole: tokens around a hard line break inside a sentence in verse or hard-wrapped text (the last word before the newline or the first word of the next line), strongest in Romance-language verse",
+   "fire": [
+    "Caminamos toda la noche por el monte,\ny no vimos la luz.\nPor eso volvimos al pueblo.",
+    "Le vent se lève sur la plaine,\net la nuit tombe\nsur les toits du village.",
+    "Pedimos pan en todas las casas,\ny no nos lo dieron.\nPor eso pasamos hambre.",
+    "Busqué tu nombre en las cartas viejas,\ny no lo encontré.\nPor eso te escribo ahora.",
+    "La pluie descend sur la rivière,\net le jour se perd\ndans les bois du château.",
+    "Llamamos a la puerta del convento,\ny nadie respondió.\nPor eso dormimos fuera.",
+    "Le soir descend sur la colline,\net le berger rentre\navec ses bêtes fatiguées.",
+    "Esperamos el barco toda la tarde,\ny no llegó.\nPor eso cruzamos a pie."
+   ],
+   "quiet": [
+    "Caminamos toda la noche por el monte y no vimos la luz, por eso volvimos al pueblo.",
+    "Le vent se lève sur la plaine et la nuit tombe sur les toits du village.",
+    "Pedimos pan en todas las casas y no nos lo dieron, por eso pasamos hambre.",
+    "Busqué tu nombre en las cartas viejas y no lo encontré, por eso te escribo ahora.",
+    "La pluie descend sur la rivière et le jour se perd dans les bois du château.",
+    "Llamamos a la puerta del convento y nadie respondió, por eso dormimos fuera.",
+    "Le soir descend sur la colline et le berger rentre avec ses bêtes fatiguées.",
+    "Esperamos el barco toda la tarde y no llegó, por eso cruzamos a pie."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "hard line break mid-sentence (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card flag: broad (5.8% of tokens above 0.1 of max, 0.33% above 0.3); the + pole is dense. Top examples are line-end / line-start tokens in Spanish and Old French verse and hard-wrapped English, plus a digit in a repeated code line. Probes were weak and mixed: Spanish verse 0.39, a repeated code line 0.38, hard-wrapped English prose only 0.05-0.09 (the same prose unwrapped 0.08), an English rhyme 0.11. I expect this test to fail; it records the best guess for a broad unit."
+}

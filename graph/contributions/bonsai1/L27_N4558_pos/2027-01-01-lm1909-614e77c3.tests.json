@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-614e77c3",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N4558+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:23:56+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L27/N4558",
+   "pole": "+",
+   "label": "A sub-word piece in the middle of a rare, non-English surname that the tokenizer splits into several pieces (Tsakarellos, Kahiurika, Capurso, Coetzee); common single-token English names stay quiet",
+   "fire": [
+    "Points went to R Hughes, D Tsakiridis and M Lowe in the final round.",
+    "The study was led by Uapingene Katjiuongua and two of her students.",
+    "Our pastry chef, Matteo Capriolo, trained for years in Lecce.",
+    "The winning try came from the flanker Ruan Coetzer late in the game.",
+    "Best on ground were P Marsh, L Sakellaridis and B Dunn.",
+    "The report quotes the economist Mbeuta Kandjeo at some length.",
+    "The vineyard is run by Salvatore Caputi and his two daughters.",
+    "The article was written by Chen Sau Wai and Piotr Gruszczak."
+   ],
+   "quiet": [
+    "Points went to R Hughes, D Carter and M Lowe in the final round.",
+    "The study was led by Mary Johnson and two of her students.",
+    "Our pastry chef, Peter Miller, trained for years in London.",
+    "The winning try came from the flanker James Taylor late in the game.",
+    "Best on ground were P Marsh, L Wilson and B Dunn.",
+    "The report quotes the economist Robert Clark at some length.",
+    "The vineyard is run by George Baker and his two daughters.",
+    "The article was written by David Green and Sarah King."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "piece inside a rare surname",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks are name-internal pieces 'r', 'ur', 'ai', 'ak', 'un', 'ul' inside rare surnames in lists of people. Probes: Tsakarellos 0.74, Kahiurika 0.70, Capurso 0.98, Coetzee 0.63; Tom Smith / John Brown list 0.02; place name Moorook 0.00. The test uses new surnames that were not probed; how each one is split by the tokenizer was not checked."
+}
