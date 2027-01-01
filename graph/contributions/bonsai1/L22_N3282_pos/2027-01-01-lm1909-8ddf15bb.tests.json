@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-8ddf15bb",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N3282+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N3282",
+   "pole": "+",
+   "label": "a plain-form verb that ends a subordinate clause in Japanese or Korean, where a time word follows (出る|前に, 食べる|時, 見た|後で, 실행할|때); it predicts before/after/when",
+   "fire": [
+    "部屋に入る前に、靴を脱いでください。",
+    "薬を飲む時は、水をたくさん飲みます。",
+    "仕事を終えると、彼女はすぐに家へ帰った。",
+    "手紙を書いた後で、郵便局へ行きました。",
+    "電車に乗る前に、切符を買います。",
+    "料理を作る時は、手をよく洗います。",
+    "파일을 저장할 때 이름을 확인하세요.",
+    "高校を卒業すると、兄は大阪で働き始めた。"
+   ],
+   "quiet": [
+    "部屋はとても広くて明るいです。",
+    "この薬は苦いですが、よく効きます。",
+    "彼女の仕事は銀行の受付です。",
+    "郵便局は駅の隣にあります。",
+    "切符は窓口で二千円でした。",
+    "今日の料理は魚と野菜のスープです。",
+    "파일 이름은 보고서입니다.",
+    "兄は大阪の会社の社員です。"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "verb before 前に / 時 / 때",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: 'する' x3, 'る' x2, 'める', '聞く', 'える', Korean '할', each the verb right before 前に / 時 / 時間 / と / 때; the output promotes ' before', ' after', ' during'. Probes: '卒業すると' 0.55, '家を出る前に' 0.47, '食べる時は' 0.45, '실행할 때' 0.44, '見た後で' 0.35; also '読むことが' 0.45, so a plain verb before a nominaliser fires too. Polite main-clause sentences are lower (行きます 0.21, 見ました 0.17, です sentences 0.04-0.07); English 'before you leave' 0.01. The margin over the near misses is small."
+}

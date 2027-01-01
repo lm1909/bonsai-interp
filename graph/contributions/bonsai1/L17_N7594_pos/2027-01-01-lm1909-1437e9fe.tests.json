@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-1437e9fe",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N7594+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N7594",
+   "pole": "+",
+   "label": "best guess: an identifier in code that names a roster or body of people (playerlist, roster, memberships, population)",
+   "fire": [
+    "from leagueapi.getteamroster import rosterDictionary\nfrom leagueapi.roster import Roster\n",
+    "from clubapi.getmemberlist import memberDictionary\nfrom clubapi.members import Member\n",
+    "class Town:\n    population = 0\n\n    def how_many(self):\n        '''Prints the current population.'''\n        print(Town.population)\n",
+    "import json\nfrom chessapi.getplayerlist import playerTable\nfrom chessapi.roster import Roster\n",
+    "{\n  \"name\": \"Reading Circle\",\n  \"memberships\": {\n    \"href\": \"/v1/memberships\"\n  }\n}",
+    "def load(team):\n    names = [p.roster_name for p in team.players]\n    return names\n",
+    "from gameapi.getcrewlist import crewDictionary\nfrom gameapi.crew import Crew\n",
+    "class Guild:\n    def size(self):\n        '''Returns the current membership.'''\n        return len(self.roster)\n"
+   ],
+   "quiet": [
+    "from leagueapi.getscoretable import scoreDictionary\nfrom leagueapi.table import Table\n",
+    "from clubapi.getpricelist import priceDictionary\nfrom clubapi.prices import Price\n",
+    "class Tank:\n    volume = 0\n\n    def how_much(self):\n        '''Prints the current volume.'''\n        print(Tank.volume)\n",
+    "import json\nfrom chessapi.getmovetree import moveTable\nfrom chessapi.board import Board\n",
+    "{\n  \"name\": \"Reading Circle\",\n  \"colours\": {\n    \"href\": \"/v1/colours\"\n  }\n}",
+    "def load(shop):\n    costs = [p.unit_price for p in shop.items]\n    return costs\n",
+    "from gameapi.getmapdata import mapDictionary\nfrom gameapi.terrain import Terrain\n",
+    "class Shelf:\n    def size(self):\n        '''Returns the current width.'''\n        return len(self.boards)\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "roster identifiers in code",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: no single token ('overn' in governance_name, 'members' in memberships, ' population', 'list' in getproplayerlist, ' talent', 'atters' in batters). Probes: the same nouns in prose are silent (0.01-0.07); only code fired, and only weakly: 'teamapi.roster' 0.65, '.members' 0.18. I do not have a confident reading; the test records the guess."
+}

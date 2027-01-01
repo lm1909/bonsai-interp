@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-504d309d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L29/N4226+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L29/N4226",
+   "pole": "+",
+   "label": "' import' in a Python 'from django.<module> import …' line, within a block of Django imports",
+   "fire": [
+    "from django.shortcuts import render\nfrom django.template import loader\nfrom django.contrib.auth.models import User\n",
+    "from django.conf import settings\nfrom django.template import Context\nfrom django.core.mail import send_mail\n",
+    "import datetime\n\nfrom django.http import Http404\nfrom django.template import Template\nfrom django.utils import timezone\n",
+    "from django.views.generic import ListView\nfrom django.template import defaultfilters\nfrom django.core.urlresolvers import reverse\n",
+    "from django.test import TestCase\nfrom django.template import TemplateDoesNotExist\nfrom django.core.cache import cache\n",
+    "from django.contrib import admin\nfrom django.template import Node\nfrom django.utils.translation import ugettext_lazy\n",
+    "from django.forms import ModelForm\nfrom django.template import Variable\nfrom django.contrib.sites.models import Site\n",
+    "from django.core.exceptions import PermissionDenied\nfrom django.template import Engine\nfrom django.http import JsonResponse\n"
+   ],
+   "quiet": [
+    "from os.path import join\nfrom string import Template\nfrom email.mime.text import MIMEText\n",
+    "from collections import OrderedDict\nfrom itertools import chain\nfrom functools import partial\n",
+    "import datetime\n\nfrom numpy import zeros\nfrom scipy.stats import norm\nfrom pandas import DataFrame\n",
+    "from tkinter import Frame\nfrom tkinter.ttk import Button\nfrom math import sqrt\n",
+    "from unittest import TestCase\nfrom unittest.mock import patch\nfrom tempfile import mkdtemp\n",
+    "import React from 'react';\nimport { render } from 'react-dom';\nimport App from './App';\n",
+    "from sklearn.svm import SVC\nfrom sklearn.metrics import accuracy_score\nfrom matplotlib import pyplot\n",
+    "from argparse import ArgumentParser\nfrom logging import getLogger\nfrom subprocess import check_call\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "Django 'from … import'",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' import' x8 (all after 'from django.template'), plus ').', ' self', ',' in Django view and test code. Probes: a Django import block 0.92; Flask imports 0.34; stdlib and numpy imports 0.10; 'from django.db import models' alone 0.22 (peak ' django'); C code and the English verb 'import' 0.00. Fire items are multi-line import blocks as the brief advises for code poles."
+}

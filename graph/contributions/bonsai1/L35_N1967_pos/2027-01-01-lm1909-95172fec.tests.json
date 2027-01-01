@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-95172fec",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L35/N1967+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L35/N1967",
+   "pole": "+",
+   "label": "the opening fragment ' D' of a German Doppel- word (Doppelbett, Doppelzimmer) at the point where a single item was just named, so 'double' is the expected next word",
+   "fire": [
+    "Die Wohnung bietet 3 Einzelbetten und 1 Doppelbett im Obergeschoss.",
+    "Im Gästehaus stehen vier Einzelzimmer und zwei Doppelzimmer zur Wahl.",
+    "Kinderzimmer: 2 Einzelbetten, Elternzimmer: 1 Doppelbett.",
+    "Sie können zwischen einem Einzelzimmer und einem Doppelzimmer wählen.",
+    "Das Ferienhaus verfügt über ein Einzelbett sowie ein Doppelbett.",
+    "Die Pension vermietet Einzelzimmer, Doppelzimmer und eine Suite.",
+    "Im ersten Stock gibt es 1 Einzelbett und 1 Doppelbett mit neuer Matratze.",
+    "Der Preis für ein Einzelzimmer beträgt 60 Euro, für ein Doppelzimmer 90 Euro."
+   ],
+   "quiet": [
+    "Die Wohnung bietet 3 Fenster und 1 Dachterrasse im Obergeschoss.",
+    "Im Gästehaus stehen vier Fahrräder und zwei Decken zur Wahl.",
+    "Kinderzimmer: 2 Schränke, Elternzimmer: 1 Dachfenster.",
+    "Sie können zwischen einem Dienstag und einem Donnerstag wählen.",
+    "Das Ferienhaus verfügt über eine Küche sowie eine Dusche.",
+    "Die Pension vermietet Fahrräder, Decken und eine Sauna.",
+    "Im ersten Stock gibt es 1 Küche und 1 Dusche mit neuer Armatur.",
+    "Der Preis für ein Frühstück beträgt 6 Euro, für ein Dessert 4 Euro."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "expected 'Doppel-' after Einzel",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' م' x8, ' D' x3 (1 D|oppelbett after '2 Einzelbetten', D|oppelname after 'double name', Arabic words for double/adjacent/together after 'two'); the output suppresses ' double', ' dual', ' twin'. Probes: '1 Einzelbett und 1 D|oppelbett' 1.28, 'Einzelzimmer und D|oppelzimmer' 0.85, 'zwei Einzelbetten oder ein D|oppelbett' 0.73. The reading is the same on '2 Einzelbetten und 1 D|usche' (1.22), since the pole fires on ' D' before the rest of the word is seen; without the single/double set-up ' D' is quiet ('1 Dusche und 1 WC' 0.01, 'im Doppelzimmer' 0.16). English 'double bed' 0.12. Near misses keep German listings and ' D' words but drop the single-then-double expectation."
+}

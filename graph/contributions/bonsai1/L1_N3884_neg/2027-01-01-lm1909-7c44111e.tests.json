@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-7c44111e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N3884-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:17:49+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L1/N3884",
+   "pole": "-",
+   "label": "a number above one: the digits 5, 0, 8, 9 inside a figure and the words five / ten; the + pole of the same neuron takes 1 / one",
+   "fire": [
+    "Nearly five hundred runners finished the race.",
+    "The farm sold 50 lambs at the spring market.",
+    "A ticket to the concert costs 85 euros.",
+    "The tower is 90 metres tall.",
+    "The village lies about five miles from the coast.",
+    "The library owns 8,500 books.",
+    "She waited ten minutes for the tram.",
+    "The shop opened 95 years ago."
+   ],
+   "quiet": [
+    "Only one runner finished the race.",
+    "The farm sold 1 lamb at the spring market.",
+    "A ticket to the concert costs very little.",
+    "The tower is the first thing you see.",
+    "The village lies about a mile from the coast.",
+    "The library owns one rare book.",
+    "She waited a while for the tram.",
+    "The shop opened a long time ago."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "numbers above one (5, 0, five)",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card flags the pole broad (4.1% of tokens reach 0.1 of max, 1.2% reach 0.3) and leak-dominated; peak tokens '5' x8, '0' x7, ' five' x6, '8' x5, '9' x4, while the + pole is '1' x19, ' one' x7. Probes: 'five thousand' 0.82, '50 percent' 0.74, '55 pounds' 0.62, '300' 0.61, ' ten' 0.51, '85' 0.50, '9 years' 0.49; ' one' 0.17, '1 brother' 0.19, ' first' 0.05, no number 0.00. Other digits fire too ('12' 0.53, ' two' 0.26, '3' 0.32), so the near misses use one / 1 / no number only."
+}
