@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-c027e8d8",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N2541+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:40:03+00:00",
+ "recipe": {
+  "toolchain_commit": "686e24a45",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L17_N2541_pos/2027-01-01-lm1909-c027e8d8.tests.json"
+ },
+ "label": "an offline, physical channel for content (in books, in magazines, in print, on DVD, a phone call); the - pole is the online side (via, posted on social media)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L17_N2541_pos/2027-01-01-lm1909-c027e8d8.tests.json",
+   "prereg_commit": "686e24a45",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.214,
+     "peak": " books"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.488,
+     "peak": " DVD"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.058,
+     "peak": " at"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.353,
+     "peak": " call"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.285,
+     "peak": " print"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.409,
+     "peak": " books"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.465,
+     "peak": " DVD"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.221,
+     "peak": " magazines"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.013,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.07,
+     "peak": " extra"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.094,
+     "peak": " commuters"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.061,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.141,
+     "peak": " portal"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " linked"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.014,
+     "peak": " after"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.107,
+     "peak": " bookmark"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.922,
+    "median_fire": 0.319,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "686e24a45",
+  "minutes": 9,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "offline media channel",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' books', ' magazines', ' print', ' DVD', ' livre', ' call' and phone digits; the - pole fires on ' via', ' posted', social media, 'Retrieved from', and the output suppresses ' online', ' streaming', ' posting'. Probes: in books 0.35, on DVD 0.43, call the office 0.30, magazines 0.21; websites and streaming services 0.02.",
+ "selection": "random draw"
+}

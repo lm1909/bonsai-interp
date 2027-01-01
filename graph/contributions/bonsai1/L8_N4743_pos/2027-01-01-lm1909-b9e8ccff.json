@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-b9e8ccff",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N4743+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:38:51+00:00",
+ "recipe": {
+  "toolchain_commit": "686e24a45",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N4743_pos/2027-01-01-lm1909-b9e8ccff.tests.json"
+ },
+ "label": "the qualifier standing between a numeral and its unit noun, saying which kind of unit (750 US dollars, 687 Earth days)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N4743_pos/2027-01-01-lm1909-b9e8ccff.tests.json",
+   "prereg_commit": "686e24a45",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.601,
+     "peak": " Swiss"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.845,
+     "peak": " Earth"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.531,
+     "peak": " Canadian"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.55,
+     "peak": " pesos"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.638,
+     "peak": " days"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.631,
+     "peak": "er"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.312,
+     "peak": " Australian"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.705,
+     "peak": " Earth"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.036,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.082,
+     "peak": "4"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " vase"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.341,
+     "peak": " pesos"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.127,
+     "peak": " Martian"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.088,
+     "peak": " Danish"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.03,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.008,
+     "peak": "The"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.616,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "686e24a45",
+  "minutes": 8,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "number + qualifier + unit",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' US' dollars, ' Earth' days, Swiss francs, dinars after a number. Probes: 40 Canadian dollars 0.73, 88 Earth days 0.59, 3,000 Swiss francs 0.99; '40 dollars' 0.24, 'Canadian ticket office' 0.01, '3 large eggs' 0.06. 'units of' also fired (0.97), which this label does not cover.",
+ "selection": "random draw"
+}

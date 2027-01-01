@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-7d106364",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N8741+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:39:35+00:00",
+ "recipe": {
+  "toolchain_commit": "686e24a45",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N8741_pos/2027-01-01-lm1909-7d106364.tests.json"
+ },
+ "label": "' world' as a ranking modifier (the world's largest, a world leader, world record), not 'the world' as a place",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N8741_pos/2027-01-01-lm1909-7d106364.tests.json",
+   "prereg_commit": "686e24a45",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.471,
+     "peak": " world"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.509,
+     "peak": " world"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.325,
+     "peak": " world"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.733,
+     "peak": " world"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.096,
+     "peak": " mile"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.478,
+     "peak": " world"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.663,
+     "peak": " world"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.507,
+     "peak": " world"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.297,
+     "peak": " busiest"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.071,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.154,
+     "peak": " electric"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.198,
+     "peak": " all"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.099,
+     "peak": " world"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.058,
+     "peak": " old"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.297,
+     "peak": " whole"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.14,
+     "peak": " suspension"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.492,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "686e24a45",
+  "minutes": 9,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "world as rank modifier",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: ' world' x12 in 'world's busiest', 'world leader', 'world's tallest'. Probes: world's largest 0.62, world expert 0.68, world pioneer 0.62; 'travel the world' 0.04, 'the whole world' 0.11, 'a world of their own' 0.16. Caveat: 'the country's largest indoor market' reached 0.42 on ' market', so two near misses keep the superlative without the word.",
+ "selection": "random draw"
+}

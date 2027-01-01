@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-0b99d7ab",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N7792-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:40:51+00:00",
+ "recipe": {
+  "toolchain_commit": "686e24a45",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N7792_neg/2027-01-01-lm1909-0b99d7ab.tests.json"
+ },
+ "label": "the degree word that opens a degree construction before an adjective: 'as big as', 'too fragile to', 'so deep that'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N7792_neg/2027-01-01-lm1909-0b99d7ab.tests.json",
+   "prereg_commit": "686e24a45",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.192,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.281,
+     "peak": " too"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.187,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.063,
+     "peak": " too"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.04,
+     "peak": " the"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.314,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.456,
+     "peak": " too"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.327,
+     "peak": " as"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.124,
+     "peak": " that"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.117,
+     "peak": " roof"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.118,
+     "peak": " l"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.001,
+     "peak": " soup"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.013,
+     "peak": " turn"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.082,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.048,
+     "peak": " carried"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.084,
+     "peak": " a"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.828,
+    "median_fire": 0.237,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "686e24a45",
+  "minutes": 10,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "as / too / so + adjective",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: ' as' big as, ' too' fragile to, ' most', ' very', ' extremely'. Probes: as large as 0.90, too delicate to 0.62, too narrow for 0.55, as dark as 0.42, so deep that 0.34; very 0.27, most 0.22, extremely 0.07; 'as a nurse' 0.01, 'tea too' 0.01. One odd probe: 'hailstones fell' reached 0.29 on 'stones'.",
+ "selection": "random draw"
+}

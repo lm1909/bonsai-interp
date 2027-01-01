@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1af33e79",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N8543+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:40:24+00:00",
+ "recipe": {
+  "toolchain_commit": "686e24a45",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N8543_pos/2027-01-01-lm1909-1af33e79.tests.json"
+ },
+ "label": "the token ' Ge' opening a surname (Geisler, Geertz, Gessner, Geddes)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N8543_pos/2027-01-01-lm1909-1af33e79.tests.json",
+   "prereg_commit": "686e24a45",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.853,
+     "peak": " Ge"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.693,
+     "peak": " Ge"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.345,
+     "peak": "ess"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.508,
+     "peak": " Ged"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.958,
+     "peak": " Ge"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.791,
+     "peak": " Ge"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.87,
+     "peak": " Ge"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.829,
+     "peak": " Ge"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.003,
+     "peak": " Martin"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " Conrad"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.002,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.057,
+     "peak": " Gall"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": " J"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.199,
+     "peak": " George"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.001,
+     "peak": " by"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.81,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "686e24a45",
+  "minutes": 10,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "surname piece ' Ge'",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: ' Ge' x21 of the top 32, all surname starts. Probes: Geisler 0.99, Gessner/Geiger 0.94, Geertz 0.83, Geddes/Geary 0.89; surnames that tokenise otherwise are weaker or silent (Gebhardt 0.60, Gehrig 0.31, Gentz 0.19, Geller 0.02); ' gel' 0.08, Germany 0.00. Fire items depend on the tokenizer splitting off ' Ge'.",
+ "selection": "random draw"
+}

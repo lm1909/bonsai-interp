@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-2deaf9c2",
+ "kind": "interpret",
+ "neuron": "bonsai1/L24/N6157+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:40:34+00:00",
+ "recipe": {
+  "toolchain_commit": "686e24a45",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L24_N6157_pos/2027-01-01-lm1909-2deaf9c2.tests.json"
+ },
+ "label": "the excit- word family (excited, exciting, excitement); near-synonyms such as thrilled or enthusiastic fire more weakly",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L24_N6157_pos/2027-01-01-lm1909-2deaf9c2.tests.json",
+   "prereg_commit": "686e24a45",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.6,
+     "peak": " excited"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.394,
+     "peak": " exciting"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.424,
+     "peak": " excitement"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.712,
+     "peak": " excited"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.463,
+     "peak": " exciting"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.288,
+     "peak": " excitement"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.621,
+     "peak": " excited"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.406,
+     "peak": " exciting"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " Monday"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": "It"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": "You"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " sleepy"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.011,
+     "peak": " trailer"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.008,
+     "peak": " counter"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.367,
+     "peak": " thrilled"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " changes"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.984,
+    "median_fire": 0.444,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "686e24a45",
+  "minutes": 10,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "excited / exciting",
+ "unit_kind": "lexical",
+ "confidence": 0.65,
+ "notes": "Card: ' excited' x15, ' excit', 'it' of excitement, Chinese 激 / 兴奋. Probes: excited 0.60, exciting 0.38, excitement 0.36; thrilled 0.35, enthusiastic 0.32, delighted 0.21, eager 0.20, happy 0.08, nervous 0.01. So it leans toward the meaning, strongest on the word; one near miss uses 'thrilled' on purpose.",
+ "selection": "random draw"
+}
