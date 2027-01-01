@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-9332f865",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N5225-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:56:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N5225",
+   "pole": "-",
+   "label": "a 'mock_…' parameter inside a multi-line Python test signature (best guess for a broad pole; it also fires on quoted identifier lists and digit strings)",
+   "fire": [
+    "    def test_delete_volume(self, mock_get_client, mock_check_state,\n                           mock_remove_export, mock_notify):\n        mock_get_client.return_value = self.client",
+    "    def test_boot_instance(self, mock_load_image, mock_plug_vifs,\n                           mock_create_disk, mock_power_on):\n        mock_load_image.return_value = None",
+    "    def test_sync_users(self, mock_open_session, mock_fetch_rows,\n                        mock_write_cache, mock_log_error):\n        mock_fetch_rows.return_value = []",
+    "    def test_resize_disk(self, mock_get_size, mock_extend_volume,\n                         mock_update_db, mock_send_event):\n        mock_get_size.return_value = 10",
+    "    def test_attach_port(self, mock_find_network, mock_bind_port,\n                         mock_update_status, mock_emit_signal):\n        mock_find_network.return_value = net",
+    "    def test_rebuild_index(self, mock_read_config, mock_drop_table,\n                           mock_build_tree, mock_commit_changes):\n        mock_read_config.return_value = {}",
+    "    def test_upload_file(self, mock_open_socket, mock_send_chunk,\n                         mock_verify_hash, mock_close_socket):\n        mock_send_chunk.return_value = True",
+    "    def test_migrate_host(self, mock_check_target, mock_copy_disks,\n                          mock_start_domain, mock_cleanup_source):\n        mock_check_target.return_value = True"
+   ],
+   "quiet": [
+    "    def area(self):\n        width = self.right - self.left\n        return width * self.height",
+    "    while queue:\n        node = queue.pop()\n        if node.visited:\n            continue",
+    "    try:\n        value = int(text)\n    except ValueError:\n        value = 0",
+    "    with open(path) as handle:\n        lines = handle.readlines()\n    return len(lines)",
+    "    if score > best:\n        best = score\n        winner = name",
+    "    for row in table:\n        total += row.price\n    average = total / len(table)",
+    "    class Point:\n        def __init__(self):\n            self.x = 0\n            self.y = 0",
+    "    result = sorted(names)\n    first = result[0]\n    print(first)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "mock_ args in test defs",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card FLAG broad: 4.2% of tokens reach 0.1 of max, no single token (\" '\", ' mock', newline, digits). Probes: mock_ signature 0.59, quoted 'creation_time' list 0.34, digit string 0.22, but a similar quoted list 0.09 and a plain argument list 0.05. Recorded as a broad unit; the test is a best guess."
+}

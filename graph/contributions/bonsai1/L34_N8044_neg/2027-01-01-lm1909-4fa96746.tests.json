@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-4fa96746",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N8044-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:56:13+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N8044",
+   "pole": "-",
+   "label": "a word-initial 's' piece split off as its own token (' s', ' S', ' Sa'): ' s' + 'avor', the lone ' S' of 'S waves', the first piece of S-words in a list",
+   "fire": [
+    "Take a moment to savor the smell of the bread before you cut it.",
+    "Seismographs record S waves a few seconds after the first jolt.",
+    "They stopped on the hill to savor the view of the harbour.",
+    "In liquids, S waves cannot travel, which is how we know the core is molten.",
+    "Grandfather liked to savor his coffee slowly on the porch.",
+    "The students learned that S waves move the ground from side to side.",
+    "She closed her eyes to savor the first bite of the peach.",
+    "The slower S waves arrived at the station a minute later."
+   ],
+   "quiet": [
+    "Take a moment to enjoy the smell of the bread before you cut it.",
+    "Seismographs record tremors a few seconds after the first jolt.",
+    "They stopped on the hill to admire the view of the harbour.",
+    "In liquids, sound travels faster than it does in air.",
+    "Grandfather liked to sip his coffee slowly on the porch.",
+    "The students learned that some waves move the ground from side to side.",
+    "She closed her eyes to taste the first bite of the peach.",
+    "The slower signals arrived at the station a minute later."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "split-off initial s",
+ "unit_kind": "lexical",
+ "confidence": 0.35,
+ "notes": "Card: ' s' x15, 'S' x7, ' S' x3 at the start of sa- words (Sailing, savor, sable, satisy). Probes: 'to savor' 0.61, 'S waves' 0.38, 'Sailing, …' list 0.26, sauté 0.20, but sable 0.05, savour 0.05, S-shaped 0.13. Depends on the tokenizer split."
+}
