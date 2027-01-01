@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b2466cbc",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L20/N8323+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:44:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L20/N8323",
+   "pole": "+",
+   "label": "In code and its comments, the point where a special 'no value' sentinel (None, null, empty string) is being named or compared against ('A value of None means', 'is not None', 'use a null string')",
+   "fire": [
+    "def connect(host, port=None):\n    # If a port is not needed pass a null value, ie None.\n    if port is not None and port != 'auto':\n        open_socket(host, port)",
+    "    :param label: text shown beside the field. A value of None means\n        no label is drawn at all.\n    \"\"\"\n    if label is not None:\n        draw(label)",
+    "# Separator between the fields. One must be given.\n# If a separator is not wanted use an empty string, ie \"\".\nif separator != '':\n    parts = line.split(separator)",
+    "def fetch(url, retries=None):\n    \"\"\"Fetch a page. A retries value of None means\n    never retry.\"\"\"\n    if retries is not None and retries != 0:\n        loop(url, retries)",
+    "    owner = record.get('owner')\n    # owner may be missing; treat a missing owner as None\n    if owner is not None and owner != 'nobody':\n        notify(owner)",
+    "def render(template, context=None):\n    # A context is optional. If it is not needed use a null\n    # value, ie None.\n    if not context == None:\n        template.bind(context)",
+    "    deadline = job['deadline']\n    if deadline and deadline != 'never':\n        schedule(deadline)\n    # A deadline of None means the job can wait forever.",
+    "# Default colour for the border.\n# If a border is not needed use a null string, ie \"\".\nif colour is not None and colour != '':\n    paint(colour)"
+   ],
+   "quiet": [
+    "def connect(host, port):\n    # Open a socket and send the greeting line.\n    sock = open_socket(host, port)\n    sock.send('hello')",
+    "    :param label: text shown beside the field. Long labels\n        are wrapped at forty characters.\n    \"\"\"\n    for line in wrap(label, 40):\n        draw(line)",
+    "# Split every line into fields and count them.\n# Lines are read one at a time from the log.\nfor line in log:\n    total += len(line.split(','))",
+    "def fetch(url, retries):\n    \"\"\"Fetch a page and retry a few times.\"\"\"\n    for attempt in range(retries):\n        download(url)",
+    "    owner = record.get('owner')\n    # send the owner a short summary by email\n    message = build_summary(record)\n    notify(owner, message)",
+    "def render(template, context):\n    # Bind the context and write the page to disk.\n    page = template.bind(context)\n    page.write('index.html')",
+    "    deadline = job['deadline']\n    start = deadline - job['length']\n    schedule(start, deadline)\n    # Jobs are sorted by their start time.",
+    "# Paint the border in the theme colour.\n# The width is given in pixels.\nfor side in ('top', 'left'):\n    paint(side, colour, width)"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "None/null sentinel in code",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: peaks on ' not', ' ==', ' !=', ' be', quote marks; output promotes Null/null/None/undefined/zero. Probes: docstring-plus-check passage 0.87, 'A value of None means' 0.46, bare '== None' / != '' lines only 0.16, arithmetic code 0.01. Fire items are multi-line passages with the comment context."
+}

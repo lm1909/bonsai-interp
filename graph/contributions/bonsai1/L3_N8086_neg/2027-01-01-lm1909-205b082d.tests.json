@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-205b082d",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N8086-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:44:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N8086",
+   "pole": "-",
+   "label": "A lowercase word that starts a new sentence or list item right after closing punctuation ('on stage! without counting', '. adjoining terrace', '- passport copy'): a sentence start that lacks its capital letter",
+   "fire": [
+    "The hotel was spotless and the breakfast was superb! definitely coming back next spring.",
+    "We waited an hour for a table. totally worth it for the grilled fish.",
+    "Great seller and fast shipping! would buy from this shop again.",
+    "My flight was delayed by three hours. never flying with them again.",
+    "The guide knew every street in the old town. highly recommended for families.",
+    "What a beautiful garden they have! wonderful place for a quiet afternoon.",
+    "The battery lasts two full days. perfect for long hiking trips.",
+    "They fixed my bike in ten minutes! friendly staff and fair prices."
+   ],
+   "quiet": [
+    "The hotel was spotless and the breakfast was superb, so we are coming back next spring.",
+    "We waited an hour for a table. Totally worth it for the grilled fish.",
+    "Great seller and fast shipping! Would buy from this shop again.",
+    "My flight was delayed by three hours and I am never flying with them again.",
+    "The guide knew every street in the old town. Highly recommended for families.",
+    "What a beautiful garden they have! Wonderful place for a quiet afternoon.",
+    "The battery lasts two full days, which is perfect for long hiking trips.",
+    "They fixed my bike in ten minutes! Friendly staff and fair prices."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "lowercase sentence start",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: peaks on the first lowercase word after '!', '.', or a list dash, in English, Russian and German (' without', ' справ', ' ad', ' ich'). Probes: '! without' 0.43, '. adjoining' 0.55, '- passport' 0.36, '. ich' 0.11; the same sentence with 'Without' capitalised 0.00, mid-sentence 'without' 0.00."
+}

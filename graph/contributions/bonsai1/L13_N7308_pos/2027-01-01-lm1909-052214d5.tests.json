@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-052214d5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N7308+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:44:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N7308",
+   "pole": "+",
+   "label": "The punctuation that closes a statement of failure, refusal or inability ('will not install.', 'I can't.', 'cannot be cancelled,'), where a reason is due next; the output promotes ' because' / ' due' / ' since'",
+   "fire": [
+    "I pressed the button again and again but the engine would not start. The battery had been dead for a week.",
+    "\"I would love to come to the wedding but I can't. My sister needs me at the hospital.\"",
+    "Your booking cannot be changed, as the flight leaves in less than a day.",
+    "We could not open the file. The disk seems to be damaged.",
+    "The committee refused to approve the budget. Nobody had explained the new costs.",
+    "He tried to stand up but his legs would not hold him. He had not eaten for three days.",
+    "Sorry, the refund cannot be processed: the card on file has expired.",
+    "She wanted to answer the letter and found that she couldn't. Every word sounded false."
+   ],
+   "quiet": [
+    "I pressed the button once and the engine started right away. The battery had been charged all night.",
+    "\"I would love to come to the wedding and I will. My sister is coming along too.\"",
+    "Your booking has been changed, and the new flight leaves on Friday.",
+    "We opened the file at once. The disk seems to be in good shape.",
+    "The committee approved the budget quickly. Everybody had read the new figures.",
+    "He stood up and stretched his legs for a while. He had slept for nine hours.",
+    "Thanks, the refund has been processed: the money will arrive on Monday.",
+    "She answered the letter the same evening and posted it. Every word came easily."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "end of a 'cannot' statement",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: 15 of the top 32 peaks are '.', after 'let me live', 'cannot be cancelled', 'Can't do it', 'will not install', 'Could not finalize archive'; output promotes because/due/since. Probes: negative statements 0.36-0.57, matching positive statements 0.04."
+}

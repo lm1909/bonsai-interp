@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-367709a5",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N11718+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:44:19+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L22/N11718",
+   "pole": "+",
+   "label": "Broad pole; best guess: in code, the name and '=' of an assignment that defines a tuple of constants (e.g. 'unary_ops = (...)', 'metric=help')",
+   "fire": [
+    "class Parser:\n    def __init__(self):\n        self.names = ('x', 'y')\n        self.binary_ops = ('+', '-', '*')",
+    "def tokenize(text):\n    \"\"\" Split the text into tokens \"\"\"\n    logic_ops = (Tokens.AND, Tokens.OR)\n    return scan(text, logic_ops)",
+    "import operator\n\nshift_ops = (operator.lshift, operator.rshift)\nbit_ops = (operator.and_, operator.or_)",
+    "def evaluate(node):\n    prefix_ops = ('-', '!', '~')\n    if node.kind in prefix_ops:\n        return apply(node)",
+    "class Config:\n    string_ops = ('concat', 'split', 'join')\n    math_ops = ('add', 'sub', 'mul')",
+    "def check(expr):\n    \"\"\" Validate any sort of comparison \"\"\"\n    relational_ops = (Tokens.LT, Tokens.GT)\n    return expr.op in relational_ops",
+    "ASSIGN = 1\nCOMPARE = 2\n\nassign_ops = (ASSIGN, COMPARE)\nset_ops = ('union', 'difference')",
+    "def build(tree):\n    postfix_ops = ('++', '--')\n    infix_ops = ('and', 'or')\n    return walk(tree, postfix_ops, infix_ops)"
+   ],
+   "quiet": [
+    "class Parser:\n    def __init__(self):\n        print('starting parser')\n        self.reset()",
+    "def tokenize(text):\n    \"\"\" Split the text into tokens \"\"\"\n    for word in text.split():\n        yield word",
+    "import operator\nimport sys\n\nif len(sys.argv) > 2:\n    sys.exit(1)",
+    "def evaluate(node):\n    if node.is_leaf():\n        return node\n    raise ValueError(node)",
+    "class Config:\n    def load(self):\n        with open(self.path) as handle:\n            return handle.read()",
+    "def check(expr):\n    \"\"\" Validate any sort of comparison \"\"\"\n    assert expr\n    return True",
+    "while queue:\n    item = queue.pop()\n    if item.done:\n        continue\n    process(item)",
+    "def build(tree):\n    for child in tree.children:\n        build(child)\n    return tree"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "code constant assignment (guess)",
+ "unit_kind": "unclear",
+ "confidence": 0.25,
+ "notes": "Card flags the pole broad (4.9% of tokens reach 0.1 of max) and shows no single token (' =', ' of', ' with', '_ops'). Probes: '_ops =' assignments 0.42 and 0.62, 'letter of your' 0.47 and 0.28. Tested the code reading; prose near 'letter of' also fires, so this label is at best partial."
+}
