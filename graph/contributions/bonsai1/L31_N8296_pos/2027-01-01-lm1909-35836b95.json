@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-35836b95",
+ "kind": "interpret",
+ "neuron": "bonsai1/L31/N8296+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:23:17+00:00",
+ "recipe": {
+  "toolchain_commit": "eedd1070e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L31_N8296_pos/2027-01-01-lm1909-35836b95.tests.json"
+ },
+ "label": "Spanish: the last word of a sentence-opening place (or 'here'/'already') phrase, at the point where the verb is due ('En la ciudad ya | hay', 'Aquí | os dejo', 'En el primer piso | están'); Spanish sentences that open with the subject stay low",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L31_N8296_pos/2027-01-01-lm1909-35836b95.tests.json",
+   "prereg_commit": "eedd1070e",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.679,
+     "peak": " ya"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.886,
+     "peak": "í"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.695,
+     "peak": "iso"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.866,
+     "peak": " ya"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.886,
+     "peak": "í"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.42,
+     "peak": " baja"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.37,
+     "peak": "les"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.76,
+     "peak": " ya"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.202,
+     "peak": "opa"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.216,
+     "peak": " compr"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.146,
+     "peak": " estud"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.156,
+     "peak": "uch"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.085,
+     "peak": "iven"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.251,
+     "peak": " nad"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.21,
+     "peak": "che"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.195,
+     "peak": " pens"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.728,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "eedd1070e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Spanish fronted place phrase",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: all Spanish; peaks 'Aquí', 'baja' (En la sillería baja | esta), 'piso' (En el primer piso,), ' ya' (en la ciudad ya | hay), 'jambas', ' no' x5. Probes: fronted place phrases 0.48-0.89 ('Aquí' 0.89, ' ya' 0.71-0.77), fronted time phrases only 0.18-0.22, subject-first sentences 0.07-0.20, but one subject-first sentence peaked 0.50 inside 'jardín'; English 0.003, French 0.06, Portuguese 0.14.",
+ "selection": "random draw"
+}

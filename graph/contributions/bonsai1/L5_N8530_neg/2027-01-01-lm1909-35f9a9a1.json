@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-35f9a9a1",
+ "kind": "interpret",
+ "neuron": "bonsai1/L5/N8530-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:23:45+00:00",
+ "recipe": {
+  "toolchain_commit": "eedd1070e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L5_N8530_neg/2027-01-01-lm1909-35f9a9a1.tests.json"
+ },
+ "label": "A 'u' / 'ou' / 'io' / 'uli' word-piece that comes right after a piece ending in 'ir' or after 'Fr(i)' inside one word (Nibir|u, Fir|ou|zeh, pir|ou|ette, Kabir|ou, Porfir|io, Fri|uli, Fri|oul); '-iro' names (Casimiro, Shapiro, Cairo) and 'ir' words without that split (Sirius, Kashmiri) stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L5_N8530_neg/2027-01-01-lm1909-35f9a9a1.tests.json",
+   "prereg_commit": "eedd1070e",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.032,
+     "peak": "u"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.784,
+     "peak": "ou"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.849,
+     "peak": "ou"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.595,
+     "peak": "uli"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.588,
+     "peak": "io"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.731,
+     "peak": "oul"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.896,
+     "peak": "ou"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.98,
+     "peak": "u"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.014,
+     "peak": "vers"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.01,
+     "peak": "ater"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.002,
+     "peak": " Shapiro"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.033,
+     "peak": "iro"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": " lakes"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.128,
+     "peak": "iro"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.007,
+     "peak": " documentary"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.817,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "eedd1070e",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "-ir|u / -ir|ou word-piece",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: 'rio' x6, 'ro' x6, 'ou' x4, 'u' x2, 'uli' x2, 'isson' x2 (Nibir|U, Fir|ou|zeh, Fri|uli, fr|isson, Porfir|io). Probes: Nibiru 0.96-1.04, Zafirou/Kabirou 0.85, Firouzeh 0.85, Frioul 0.77, Friuli 0.75, pirouette 0.75, Porfirio 0.65, frisson 0.59, Tiruvallur 0.30; Casimiro/Ramiro/Palmira 0.11, Kashmiri/emir 0.005, Shapiro/Cairo 0.01, Sirius/Mario 0.11. A spelling-piece pole: it depends on how the tokenizer splits each word.",
+ "selection": "random draw"
+}

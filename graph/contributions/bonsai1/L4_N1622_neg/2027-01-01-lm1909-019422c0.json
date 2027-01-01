@@ -1,0 +1,162 @@
+{
+ "id": "2027-01-01-lm1909-019422c0",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N1622-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:22:53+00:00",
+ "recipe": {
+  "toolchain_commit": "eedd1070e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N1622_neg/2027-01-01-lm1909-019422c0.tests.json"
+ },
+ "label": "Physical-fitness sense of a small word family: 'sed|ent|ary' (strongest), 'physical activity', 'stay active', 'get fit'; the same words in other senses (a dress that fits, an active volcano, sediment) stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N1622_neg/2027-01-01-lm1909-019422c0.tests.json",
+   "prereg_commit": "eedd1070e",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.689,
+     "peak": "ent"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.667,
+     "peak": "ent"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.36,
+     "peak": " activity"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.365,
+     "peak": " active"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.796,
+     "peak": "ent"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.499,
+     "peak": " fit"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.427,
+     "peak": " activity"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.673,
+     "peak": "ent"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": -0.0,
+     "peak": " dam"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.004,
+     "peak": " door"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": -0.0,
+     "peak": " big"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": -0.001,
+     "peak": " bank"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.001,
+     "peak": " drink"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": -0.001,
+     "peak": " pressure"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.066,
+     "peak": " sleep"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.0,
+     "peak": " bowl"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.583,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "eedd1070e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "sedentary / fitness words",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: 'ent' (of sedentary) x15, ' fit' x4, ' active' x4, ' activity' x3, ' shape' x2. Probes: sedentary 0.71, physical activity 0.43, stay active 0.32, get fit 0.29, in great shape 0.12; sediment 0.00, 'did not fit her' 0.01, 'volcano has been active' 0.00.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "sedentary",
+   "fit",
+   "active",
+   "activity",
+   "shape"
+  ]
+ }
+}

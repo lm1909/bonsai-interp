@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-037a7888",
+ "kind": "interpret",
+ "neuron": "bonsai1/L28/N5109+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:23:42+00:00",
+ "recipe": {
+  "toolchain_commit": "eedd1070e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L28_N5109_pos/2027-01-01-lm1909-037a7888.tests.json"
+ },
+ "label": "A noun naming activities, interactions or services (events, calls, visits, concerts, queries, aquaculture development) at a point where a means phrase could follow; the output direction promotes ' through', ' via', ' using', ' by'. Scene-setting sentences about physical objects stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L28_N5109_pos/2027-01-01-lm1909-037a7888.tests.json",
+   "prereg_commit": "eedd1070e",
+   "author": "lm1909",
+   "n_fire": 3,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.345,
+     "peak": " classes"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.083,
+     "peak": " trips"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.343,
+     "peak": " development"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.182,
+     "peak": " festivals"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.157,
+     "peak": " server"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.214,
+     "peak": " development"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.336,
+     "peak": " trips"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.152,
+     "peak": " visits"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " three"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": " slept"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " by"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.009,
+     "peak": " covered"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.006,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.003,
+     "peak": " coat"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.01,
+     "peak": " night"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.198,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "eedd1070e",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "activity noun before 'through/via'",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card: no common token (familias, events, calls, aquaculture, 'are'); logit effect promotes through / via / using / by in many spellings and languages. Probes: 'learn about local concerts' 0.54, 'role of women in aquaculture development' 0.57, 'number of calls to' 0.44, 'number of visits' 0.32, 'count of queries' 0.32, 'events and services' 0.24, 'families' 0.11-0.20; sentences that already contain 'through' or 'via' 0.06-0.08; a car parked outside 0.008, a committee approving a budget 0.013.",
+ "selection": "random draw"
+}

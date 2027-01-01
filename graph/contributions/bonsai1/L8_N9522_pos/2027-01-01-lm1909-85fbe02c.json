@@ -1,0 +1,164 @@
+{
+ "id": "2027-01-01-lm1909-85fbe02c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L8/N9522+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:23:30+00:00",
+ "recipe": {
+  "toolchain_commit": "eedd1070e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L8_N9522_pos/2027-01-01-lm1909-85fbe02c.tests.json"
+ },
+ "label": "Fungus words in any language, on the piece that completes the word: 'antif|ungal', ' fungi', ' fungus', ' fungal', French 'champign|ons', Italian 'fun|ghi', 'Ring|worm'; neighbouring microbes (bacteria, antibiotic, virus) stay quiet",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L8_N9522_pos/2027-01-01-lm1909-85fbe02c.tests.json",
+   "prereg_commit": "eedd1070e",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.697,
+     "peak": "ungal"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.456,
+     "peak": " fungi"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.483,
+     "peak": " fungus"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.966,
+     "peak": "ons"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.516,
+     "peak": "worm"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.465,
+     "peak": " fungal"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.835,
+     "peak": "ghi"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.622,
+     "peak": "ungal"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.009,
+     "peak": " antibiotic"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.037,
+     "peak": " form"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.026,
+     "peak": " wall"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.053,
+     "peak": "ons"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.024,
+     "peak": " behind"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.034,
+     "peak": " diseases"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.022,
+     "peak": " gam"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.23,
+     "peak": " mushrooms"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.569,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "eedd1070e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "fungus / fungal words",
+ "unit_kind": "lexical",
+ "confidence": 0.75,
+ "notes": "Card: 'ungal' x9, ' fungi' x5, ' fungus' x3, ' fungal' x3, plus champignons, funghi, Ringworm and Russian 'грибковые'. Probes: champignons 0.93, antifungal 0.69, ringworm 0.65, fungi 0.52, fungus 0.49; antibiotic 0.02, bacteria 0.02; a sentence with mushrooms, yeast and mold peaked 0.22 on ' mushrooms', so the meaning leaks weakly without the word.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "fungus",
+   "fungi",
+   "fungal",
+   "antifungal",
+   "champignons",
+   "funghi",
+   "ringworm"
+  ]
+ }
+}

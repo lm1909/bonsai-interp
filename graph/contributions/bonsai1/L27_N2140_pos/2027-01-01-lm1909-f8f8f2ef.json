@@ -1,0 +1,163 @@
+{
+ "id": "2027-01-01-lm1909-f8f8f2ef",
+ "kind": "interpret",
+ "neuron": "bonsai1/L27/N2140+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:23:06+00:00",
+ "recipe": {
+  "toolchain_commit": "eedd1070e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L27_N2140_pos/2027-01-01-lm1909-f8f8f2ef.tests.json"
+ },
+ "label": "'percent' / 'percentage' / '%' used as a relative measure ('as a percentage of', '% of income', 'percent change'); absolute amounts and a bare figure like '40%' stay quiet. The opposite pole fires where the text turns to absolute terms",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L27_N2140_pos/2027-01-01-lm1909-f8f8f2ef.tests.json",
+   "prereg_commit": "eedd1070e",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.609,
+     "peak": " percentage"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.585,
+     "peak": " %"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.545,
+     "peak": " percent"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.656,
+     "peak": " percentage"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.471,
+     "peak": " percent"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.495,
+     "peak": " percentage"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.639,
+     "peak": " %"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.586,
+     "peak": " percentage"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": " are"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.006,
+     "peak": " since"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.036,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.056,
+     "peak": " end"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.014,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.011,
+     "peak": " waste"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.073,
+     "peak": "%"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.024,
+     "peak": " jobs"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.585,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "eedd1070e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "percent as relative measure",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: ' percentage' x8, ' percent' x5, ' per' x3, '%' x2, 'relative' x2; the - pole peaks before 'absolute' and the output direction suppresses 'absolute'. Probes: 'as a percentage of' 0.65, 'as % of' 0.73, 'percent change' 0.49, 'larger percent of' 0.20; 'in millions of dollars' 0.01, 'per thousand' 0.03, '40% of the voters' 0.11.",
+ "selection": "random draw",
+ "trigger": {
+  "words": [
+   "percent",
+   "percentage"
+  ],
+  "tokens": [
+   " %",
+   "%"
+  ]
+ }
+}

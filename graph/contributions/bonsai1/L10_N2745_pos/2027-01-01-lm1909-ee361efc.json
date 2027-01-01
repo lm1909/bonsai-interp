@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-ee361efc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N2745+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:23:20+00:00",
+ "recipe": {
+  "toolchain_commit": "eedd1070e",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N2745_pos/2027-01-01-lm1909-ee361efc.tests.json"
+ },
+ "label": "An inner piece of certain well-known foreign surnames that the tokenizer splits into several pieces, as the name is being spelled out (Sa|akash|vili, Bal|anch|ine, Sark|ozy, Yastr|zem|ski, Ts|ip|ras, Ban Ki|-moon); other split foreign names (Shevardnadze, Szymborska, Kirilenko) and one-piece names stay low, so this is a list of names rather than a general rule",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N2745_pos/2027-01-01-lm1909-ee361efc.tests.json",
+   "prereg_commit": "eedd1070e",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.653,
+     "peak": "akash"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.514,
+     "peak": "anch"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.263,
+     "peak": " Sark"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.528,
+     "peak": "zem"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.288,
+     "peak": "ip"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.485,
+     "peak": "v"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.413,
+     "peak": " Ki"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.52,
+     "peak": "anch"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.049,
+     "peak": " Merkel"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": " Putin"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.027,
+     "peak": " his"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.035,
+     "peak": "vard"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.002,
+     "peak": " was"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.013,
+     "peak": "ymb"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.006,
+     "peak": "As"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.499,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "eedd1070e",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "pieces of famous foreign surnames",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: 'anch' x4 (Balanchine), ' Ki' x3, ' Sark' x3, 'akash', 'zem', 'ip' (Tsipras), 'v' (Gurevich). Probes: Saakashvili 0.94, Balanchine 0.77, Sarkozy 0.43, Yastrzemski 0.35, Tsipras 0.34; Smith 0.003, Merkel/Putin 0.03, Shevardnadze 0.07, Szymborska 0.02, Kirilenko 0.005, Lewandowski 0.21. ' Ki' (Ban Ki-moon) and Gurevich are taken from the card and were not probed.",
+ "selection": "random draw"
+}
