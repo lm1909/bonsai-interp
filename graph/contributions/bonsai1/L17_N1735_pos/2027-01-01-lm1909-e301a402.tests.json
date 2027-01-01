@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-e301a402",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L17/N1735+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:16:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L17/N1735",
+   "pole": "+",
+   "label": "In Python code, the ' return' that opens a new block right after a docstring or a comment (usually after a blank line), as against a return that follows ordinary statements",
+   "fire": [
+    "class Stack(object):\n    def __init__(self):\n        self.data = []\n        self.count = 0\n\n    def peek(self):\n        \"\"\"Return the item on top of the stack without removing it.\"\"\"\n\n        return self.data[-1]\n",
+    "class Account(object):\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\n\n    def is_empty(self):\n        \"\"\"Return True when nothing is left in the account.\"\"\"\n\n        return self.balance == 0\n",
+    "def load_settings(path):\n    handle = open(path)\n    text = handle.read()\n    handle.close()\n    if not text:\n        return DEFAULTS\n\n    # the file has content, so parse it\n    return parse(text)\n",
+    "def show_profile(request, name):\n    member = find_member(name)\n    if member is None:\n        return NOT_FOUND_PAGE\n\n    # the member exists, draw the page\n    return render(request, 'members/profile.html')\n",
+    "class Grid(object):\n    def __init__(self, rows, cols):\n        self.rows = rows\n        self.cols = cols\n\n    def shape(self):\n        \"\"\"Return the number of rows and columns as a tuple.\"\"\"\n\n        return (self.rows, self.cols)\n",
+    "def supported_modes(precision):\n    \"\"\"Return the list of modes available at this precision.\"\"\"\n\n    return product(BASE_MODES, ['FAST', 'EXACT'])\n\n\ndef default_mode():\n    \"\"\"Return the mode used when none is given.\"\"\"\n\n    return 'FAST'\n",
+    "class Parser(object):\n    def __init__(self, source):\n        self.source = source\n        self.pos = 0\n\n    def remaining(self):\n        \"\"\"\n        Characters that have not been consumed yet.\n        \"\"\"\n\n        return self.source[self.pos:]\n",
+    "def approve(self, order):\n        if order.total > self.limit:\n            return False\n\n        # accept the order\n        return self.service.accept_order(order, self.user)\n"
+   ],
+   "quiet": [
+    "class Stack(object):\n    def __init__(self):\n        self.data = []\n        self.count = 0\n\n    def peek(self):\n        top = self.data[-1]\n        self.count += 1\n        return top\n",
+    "class Account(object):\n    def __init__(self, owner, balance):\n        self.owner = owner\n        self.balance = balance\n\n    def is_empty(self):\n        empty = self.balance == 0\n        self.checked = True\n        return empty\n",
+    "def load_settings(path):\n    handle = open(path)\n    text = handle.read()\n    handle.close()\n    result = parse(text)\n    result.path = path\n    return result\n",
+    "def show_profile(request, name):\n    member = find_member(name)\n    page = 'members/profile.html'\n    response = render(request, page)\n    return response\n",
+    "class Grid(object):\n    def __init__(self, rows, cols):\n        self.rows = rows\n        self.cols = cols\n\n    def resize(self, rows, cols):\n        self.rows = rows\n        self.cols = cols\n        self.dirty = True\n",
+    "def supported_modes(precision):\n    modes = product(BASE_MODES, ['FAST', 'EXACT'])\n    modes = list(modes)\n    return modes\n\n\ndef default_mode():\n    mode = 'FAST'\n    return mode\n",
+    "class Parser(object):\n    def __init__(self, source):\n        self.source = source\n        self.pos = 0\n\n    def advance(self, steps):\n        self.pos += steps\n        self.moved = True\n        print(self.pos)\n",
+    "def approve(self, order):\n        total = order.total\n        limit = self.limit\n        accepted = total <= limit\n        return accepted\n"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "return after docstring/comment",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' return' x15 of top 32, after docstrings/comments. Probes: return after docstring+blank 0.36, after comment 0.41 (peak in the comment), after plain statements 0.07; one-line snippets ~0.1."
+}

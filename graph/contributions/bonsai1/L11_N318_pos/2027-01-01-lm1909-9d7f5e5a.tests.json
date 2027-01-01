@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-9d7f5e5a",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N318+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:16:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L11/N318",
+   "pole": "+",
+   "label": "The first word of a term that is restated as the subject of the next clause right after it was introduced (\"Myth: X is ... Reality: X is ...\"), as against a new subject in the same slot",
+   "fire": [
+    "Myth: Sea salt is better for you than table salt. Reality: Sea salt has the same sodium.",
+    "Myth: Raw honey never spoils in any condition. Reality: Raw honey can ferment if it gets wet.",
+    "Question: Is wind energy expensive to build? Answer: Wind energy is now among the cheapest sources.",
+    "Myth: Green tea burns fat while you sleep. Reality: Green tea has only a tiny effect on weight.",
+    "Claim: Electric cars pollute more than petrol cars. Fact: Electric cars pollute less over their lifetime.",
+    "Question: Does olive oil go bad quickly? Answer: Olive oil keeps for about two years unopened.",
+    "Myth: Organic milk contains no hormones at all. Reality: Organic milk contains natural hormones like any milk.",
+    "Claim: Nuclear plants emit a lot of carbon. Fact: Nuclear plants emit almost none while running."
+   ],
+   "quiet": [
+    "Myth: Sea salt is better for you than table salt. Reality: Both kinds have the same sodium.",
+    "Myth: Raw honey never spoils in any condition. Reality: Moisture can make it ferment.",
+    "Question: Is wind energy expensive to build? Answer: Costs have fallen sharply in ten years.",
+    "Myth: Green tea burns fat while you sleep. Reality: Diet and exercise matter far more.",
+    "Claim: Electric cars pollute more than petrol cars. Fact: Studies show lower emissions over a lifetime.",
+    "Question: Does olive oil go bad quickly? Answer: Most bottles keep for about two years.",
+    "Myth: Organic milk contains no hormones at all. Reality: Every kind of dairy has some.",
+    "Claim: Nuclear plants emit a lot of carbon. Fact: Their emissions are close to zero."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "restated term, first word",
+ "unit_kind": "contextual",
+ "confidence": 0.35,
+ "notes": "Card has no single token; top examples restate a term from just before (Myth: Multigrain / Reality: Mult; find edges; congestion control). Probes: restated 0.17-0.42, new subject 0.03-0.04. Weak pole (max 10.6, restated terms reach ~0.2-0.4), so the median may fall short."
+}

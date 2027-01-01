@@ -1,0 +1,47 @@
+{
+ "contribution": "2027-01-01-lm1909-b775b206",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N6979+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T00:16:48+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L3/N6979",
+   "pole": "+",
+   "label": "Two word pieces, not a meaning: 'раж' in a capitalised Russian 'Выраж-' (Выражение, Выражаю) and '매' in Korean 발매/판매, as against Russian and Korean sentences without those pieces",
+   "fire": [
+    "Мы долго молчали. Выражение её глаз стало другим.",
+    "Он ответил коротко. Выражаю надежду, что это поможет.",
+    "Так говорят часто. Выражение пришло из старой песни.",
+    "Письмо было вежливым. Выражаем вам искреннюю признательность.",
+    "그 가수의 새 음반은 다음 달에 발매된다.",
+    "이 게임은 작년 겨울에 처음 발매되었다.",
+    "그 서점은 중고 책을 싸게 판매한다.",
+    "한정판 신발은 내일 아침부터 발매된다고 한다."
+   ],
+   "quiet": [
+    "Мы долго молчали. Цвет её глаз стал другим.",
+    "Он ответил коротко. Надеюсь, что это поможет.",
+    "Так говорят часто. Слово пришло из старой песни.",
+    "Письмо было вежливым. Спасибо вам за помощь.",
+    "그 가수의 새 노래는 다음 달에 나온다.",
+    "이 영화는 작년 겨울에 처음 나왔다.",
+    "그 서점은 중고 책을 싸게 판다.",
+    "한정판 신발은 내일 아침부터 나온다고 한다."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe"
+  ]
+ },
+ "short": "pieces 'раж' (Выраж-) and '매'",
+ "unit_kind": "lexical",
+ "confidence": 0.45,
+ "notes": "Card flags the pole broad (2.7% of tokens reach 0.1 of max) and echo-dominated; top tokens are a list (' that', 'раж', ' of', '매', '설', ' input'). Probes: 발매 0.95/0.89, 판매 0.41, Выражение 0.72/0.71, Выражаю 0.48; lowercase ' выражение' 0.09 (other tokenisation), ' Lamb' 0.59 but lamb/Lambert 0.2/0.02. A token list, and only part of the pole."
+}
