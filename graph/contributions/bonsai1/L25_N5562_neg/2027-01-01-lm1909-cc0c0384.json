@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-cc0c0384",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N5562-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:43:33+00:00",
+ "recipe": {
+  "toolchain_commit": "86d9394d9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N5562_neg/2027-01-01-lm1909-cc0c0384.tests.json"
+ },
+ "label": "The slot in a time-spanning parallel where a future continuation is due: 'never has, and it NEVER will', 'the best there was and the best THERE ever will be', 'never before, NOR ever since' (output promotes will / future / later)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N5562_neg/2027-01-01-lm1909-cc0c0384.tests.json",
+   "prereg_commit": "86d9394d9",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.887,
+     "peak": " never"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.597,
+     "peak": " ever"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.38,
+     "peak": " ever"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.771,
+     "peak": " always"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.736,
+     "peak": " it"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.459,
+     "peak": " nor"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.213,
+     "peak": " always"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.551,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.081,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.023,
+     "peak": " there"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.2,
+     "peak": " nor"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.242,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.337,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.459,
+     "peak": " nor"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.067,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.135,
+     "peak": " and"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.93,
+    "median_fire": 0.574,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "86d9394d9",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "and never will: future slot",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card: peaks on ' and', ' ever', ' never', ' nor', ' or', ' there' in 'was ... is ... and ever will be' parallels, English and Spanish. Probe: 'greatest there ever will be' 0.72, 'and she never will' 0.44, 'nor have they since' 0.38, 'forever shall be' 0.35; the same opening continued in the past ('and she told me so yesterday') 0.08. Near misses share each opening and continue in the past or present.",
+ "selection": "random draw"
+}

@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-becf160c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L23/N10724-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:42:24+00:00",
+ "recipe": {
+  "toolchain_commit": "86d9394d9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L23_N10724_neg/2027-01-01-lm1909-becf160c.tests.json"
+ },
+ "label": "Python: the variable in an `if <name> is None` / `is not None` check on an optional argument (the default-filling idiom `if options is None: options = {}`)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L23_N10724_neg/2027-01-01-lm1909-becf160c.tests.json",
+   "prereg_commit": "86d9394d9",
+   "author": "lm1909",
+   "n_fire": 6,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.358,
+     "peak": " extras"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.312,
+     "peak": " timeout"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.511,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.133,
+     "peak": " axis"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.486,
+     "peak": " settings"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.349,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.205,
+     "peak": " if"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.333,
+     "peak": " environ"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.146,
+     "peak": " extras"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.241,
+     "peak": " timeout"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.104,
+     "peak": " tags"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.018,
+     "peak": "2"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.031,
+     "peak": " settings"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.092,
+     "peak": "()"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.038,
+     "peak": " rows"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.024,
+     "peak": " if"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.341,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "86d9394d9",
+  "minutes": 13,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "if x is None check",
+ "unit_kind": "contextual",
+ "confidence": 0.6,
+ "notes": "Card top examples are all `if <name> is None:`; the + pole is the other side (if/while conditions testing length or index). Probe: `if options is None` 0.31, `is not None` 0.34, `if len(args) == 2` 0.06. Fire level is close to the 0.20 median bar.",
+ "selection": "random draw"
+}

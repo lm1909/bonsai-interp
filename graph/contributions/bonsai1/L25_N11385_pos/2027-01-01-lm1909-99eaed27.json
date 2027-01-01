@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-99eaed27",
+ "kind": "interpret",
+ "neuron": "bonsai1/L25/N11385+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:42:08+00:00",
+ "recipe": {
+  "toolchain_commit": "86d9394d9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L25_N11385_pos/2027-01-01-lm1909-99eaed27.tests.json"
+ },
+ "label": "Python: the ' print' that opens a status-message statement after a finished block of code (and the opening quote of such a user-facing message string)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L25_N11385_pos/2027-01-01-lm1909-99eaed27.tests.json",
+   "prereg_commit": "86d9394d9",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.091,
+     "peak": "(\""
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.083,
+     "peak": "('"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.026,
+     "peak": "(\""
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.101,
+     "peak": "n"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.163,
+     "peak": "(\""
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.023,
+     "peak": "_dir"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.018,
+     "peak": " server"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.036,
+     "peak": ")\n"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.035,
+     "peak": " ="
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.023,
+     "peak": "()\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.025,
+     "peak": "\n\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.039,
+     "peak": " build"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.03,
+     "peak": " sorted"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.025,
+     "peak": " model"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.02,
+     "peak": " server"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.036,
+     "peak": ")\n"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.688,
+    "median_fire": 0.059,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "86d9394d9",
+  "minutes": 13,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "print status message",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: ' print' peaks 12 of top 32, plus opening quotes of message strings. A short probe snippet with print scored only 0.09, so the fire items copy the card's shape (finished block, blank line, print of a status message). Near misses are the same code with a non-print statement in that slot.",
+ "selection": "random draw"
+}

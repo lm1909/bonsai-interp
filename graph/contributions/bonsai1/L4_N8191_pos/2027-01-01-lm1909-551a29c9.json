@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-551a29c9",
+ "kind": "interpret",
+ "neuron": "bonsai1/L4/N8191+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:43:08+00:00",
+ "recipe": {
+  "toolchain_commit": "86d9394d9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L4_N8191_pos/2027-01-01-lm1909-551a29c9.tests.json"
+ },
+ "label": "Word-internal pieces 'nik' / 'iki' / 'ki' inside foreign names (Raskol|nik|ov, Wa|iki|ki), an early-layer spelling unit; weak pole (most of the top sits near 1.0 against a single 2.33 outlier)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L4_N8191_pos/2027-01-01-lm1909-551a29c9.tests.json",
+   "prereg_commit": "86d9394d9",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.325,
+     "peak": "ov"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.439,
+     "peak": "nik"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.333,
+     "peak": "iki"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.291,
+     "peak": "nik"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.121,
+     "peak": "inn"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.265,
+     "peak": "ov"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.394,
+     "peak": "iki"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.167,
+     "peak": "nik"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.095,
+     "peak": " Mikhail"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.054,
+     "peak": " confess"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.04,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.056,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.159,
+     "peak": " Stockholm"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.136,
+     "peak": "nov"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.033,
+     "peak": " hum"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.104,
+     "peak": " Yuri"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.969,
+    "median_fire": 0.308,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "86d9394d9",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "nik / iki name pieces",
+ "unit_kind": "lexical",
+ "confidence": 0.4,
+ "notes": "Probe: Raskolnikov 0.44, Waikiki 0.35, handwriting 0.22, Sputnik 0.10, so the piece fires in some words and not others and I have not seen how my test names tokenize. The - pole of this unit is the surname ending 'inski' / 'ski', so the unit as a whole reads Slavic-looking name pieces. The card flags the + pole as gate-closed (echo regime).",
+ "selection": "random draw"
+}

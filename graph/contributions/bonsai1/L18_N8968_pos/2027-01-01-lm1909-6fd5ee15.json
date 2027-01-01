@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-6fd5ee15",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N8968+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:42:57+00:00",
+ "recipe": {
+  "toolchain_commit": "86d9394d9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N8968_pos/2027-01-01-lm1909-6fd5ee15.tests.json"
+ },
+ "label": "The subject or verb that opens the clause after a setup connective: 'because people ARE', 'not only ..., I HAVE', 'not only ... BUT also', 'als WIR' (broad pole, weak everywhere)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N8968_pos/2027-01-01-lm1909-6fd5ee15.tests.json",
+   "prereg_commit": "86d9394d9",
+   "author": "lm1909",
+   "n_fire": 2,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.401,
+     "peak": " are"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.115,
+     "peak": " has"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.195,
+     "peak": " also"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.127,
+     "peak": " we"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.299,
+     "peak": "."
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.07,
+     "peak": " directed"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.156,
+     "peak": " repairs"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.385,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.127,
+     "peak": " are"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.099,
+     "peak": " near"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.122,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.042,
+     "peak": " surprise"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.151,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.061,
+     "peak": " script"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.048,
+     "peak": " music"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.056,
+     "peak": " of"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.867,
+    "median_fire": 0.175,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "86d9394d9",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "clause after setup connective",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card flags the pole broad (2.1% of tokens reach 0.1 of max) with no shared token; top examples span English, Chinese, German and Arabic. Probe gave at most 0.27 ('because people are'), 0.21 and 0.16 for the two 'not only' forms. This is a best guess and I expect it to fail.",
+ "selection": "random draw"
+}

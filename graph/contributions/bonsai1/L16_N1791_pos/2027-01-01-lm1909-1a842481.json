@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1a842481",
+ "kind": "interpret",
+ "neuron": "bonsai1/L16/N1791+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:43:22+00:00",
+ "recipe": {
+  "toolchain_commit": "86d9394d9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L16_N1791_pos/2027-01-01-lm1909-1a842481.tests.json"
+ },
+ "label": "The act of putting questions to someone: ' questions', ' questioning', ' asked' in an interview, hearing or press setting (the output direction promotes questions / interviews / answers)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L16_N1791_pos/2027-01-01-lm1909-1a842481.tests.json",
+   "prereg_commit": "86d9394d9",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.587,
+     "peak": " questions"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.822,
+     "peak": " questioning"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.796,
+     "peak": " questions"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.344,
+     "peak": " asked"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.419,
+     "peak": " to"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.516,
+     "peak": " questions"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.699,
+     "peak": " ask"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.497,
+     "peak": " questions"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.039,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.135,
+     "peak": " to"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.019,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.033,
+     "peak": " radio"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.036,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.111,
+     "peak": " difficult"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.05,
+     "peak": " can"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.134,
+     "peak": " for"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.551,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "86d9394d9",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "asking questions",
+ "unit_kind": "sparse feature",
+ "confidence": 0.65,
+ "notes": "Card: ' questions' x12, ' asked' x3, ' questioning'. Probe: ask ... questions 0.92, tough questioning 0.82, was asked to explain 0.42; a press scene with no questioning word still reached 0.40 ('reporters wrote down the senator's remarks'), so the setting leaks. Near misses keep the hearing / interview settings and remove the asking. The - pole of the unit is ' asked' / ' ask' as a request (asked to create, ask everyone to).",
+ "selection": "random draw"
+}

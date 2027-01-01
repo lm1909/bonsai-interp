@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-01-lm1909-1c55ca43",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N11053-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T00:43:40+00:00",
+ "recipe": {
+  "toolchain_commit": "86d9394d9",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N11053_neg/2027-01-01-lm1909-1c55ca43.tests.json"
+ },
+ "label": "The piece right after a single capital letter that starts a line or document (I|rr|itated, R|ide, R|ise): second token of a word split after its first letter. Dense pole (23% of tokens reach 0.1 of max)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N11053_neg/2027-01-01-lm1909-1c55ca43.tests.json",
+   "prereg_commit": "86d9394d9",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.923,
+     "peak": "rr"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.697,
+     "peak": "iders"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.659,
+     "peak": "ising"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.313,
+     "peak": "regular"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.577,
+     "peak": "iding"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.916,
+     "peak": "rr"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.629,
+     "peak": "isen"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.375,
+     "peak": " desk"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.403,
+     "peak": "Repair"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.26,
+     "peak": " gate"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.059,
+     "peak": " whole"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.173,
+     "peak": " away"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.215,
+     "peak": "Sw"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.229,
+     "peak": " bed"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.245,
+     "peak": " bread"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.364,
+     "peak": " desk"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.953,
+    "median_fire": 0.644,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "86d9394d9",
+  "minutes": 14,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "piece after initial capital",
+ "unit_kind": "dense / positional",
+ "confidence": 0.4,
+ "notes": "Card flags both poles dense (23.3% and 15.8%) and gate-closed; max is only 0.24. Peaks 'rr', 'ise', 'ide' after a line-initial 'I' / 'R'. Probe: Irritated 0.93, Ride 0.90, Rise 0.85, but 'Annoyed' at the same position 0.52 and an ordinary sentence 0.16, so near misses will fire; recorded mainly to document the density.",
+ "selection": "random draw"
+}
