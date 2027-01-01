@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-cff91520",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N2985+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:53:27+00:00",
+ "recipe": {
+  "toolchain_commit": "a351a7777",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N2985_pos/2027-01-01-lm1909-cff91520.tests.json"
+ },
+ "label": "the indentation (or first identifier) at the start of a Python statement that continues a run of parallel statements, repeating the previous line's leading identifier or call (mainLayout.addLayout(...) after mainLayout.addLayout(...)); the - pole sits on indentation before a statement that opens with a new name",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N2985_pos/2027-01-01-lm1909-cff91520.tests.json",
+   "prereg_commit": "a351a7777",
+   "author": "lm1909",
+   "n_fire": 0,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.139,
+     "peak": "       "
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.052,
+     "peak": " hidden"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.054,
+     "peak": "1"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.073,
+     "peak": "           "
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.178,
+     "peak": "       "
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.098,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.046,
+     "peak": "   "
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.053,
+     "peak": " new"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.116,
+     "peak": " title"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.049,
+     "peak": ")\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.054,
+     "peak": "1"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.033,
+     "peak": "           "
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.054,
+     "peak": "           "
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.112,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.011,
+     "peak": "   "
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.033,
+     "peak": " text"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.688,
+    "median_fire": 0.064,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a351a7777",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "line start in a run of parallel statements",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Best guess only, expected to fail: card and look show line starts after lines with the same leading identifier or call (mainLayout.addLayout, nbits, weighted_inputs/weighted_inputs2, self.assertIn, new_model), but three short probes of that pattern scored 0.10, 0.16 and 0.04. The top examples have longer preceding context than an 8 + 8 item can carry.",
+ "selection": "random draw"
+}

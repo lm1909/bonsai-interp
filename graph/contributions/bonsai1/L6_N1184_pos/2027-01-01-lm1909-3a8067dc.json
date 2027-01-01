@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-3a8067dc",
+ "kind": "interpret",
+ "neuron": "bonsai1/L6/N1184+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:52:37+00:00",
+ "recipe": {
+  "toolchain_commit": "a351a7777",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L6_N1184_pos/2027-01-01-lm1909-3a8067dc.tests.json"
+ },
+ "label": "Russian ' с' / ' от' (' у') as the first piece of a longer word, typically right after a preposition (к с|частью, в с|ущности, под от|крытым); not the same letters as a standalone preposition",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L6_N1184_pos/2027-01-01-lm1909-3a8067dc.tests.json",
+   "prereg_commit": "a351a7777",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.797,
+     "peak": " с"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.752,
+     "peak": " с"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.881,
+     "peak": " с"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.887,
+     "peak": " от"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.742,
+     "peak": " с"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.9,
+     "peak": " с"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.67,
+     "peak": " от"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.559,
+     "peak": " с"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.036,
+     "peak": "ции"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.171,
+     "peak": " от"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.058,
+     "peak": " друзья"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.144,
+     "peak": " больш"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.053,
+     "peak": " б"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.023,
+     "peak": "ч"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.505,
+     "peak": " с"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.161,
+     "peak": " сосед"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.774,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a351a7777",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Russian word-initial с/от piece",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: top-32 peaks ' с' x14, ' у' x8, ' от' x4. Probe: к счастью 0.90, в сущности 0.80, под открытым 0.88, к сожалению 0.45; standalone 'с другом' 0.04, 'от бабушки' 0.12.",
+ "selection": "random draw"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-3a2ff7aa",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N2847-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:53:10+00:00",
+ "recipe": {
+  "toolchain_commit": "a351a7777",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N2847_neg/2027-01-01-lm1909-3a2ff7aa.tests.json"
+ },
+ "label": "the character 青 (blue/green, young) when it is its own token (青い, 青衣, 青树, 青年人, 青城山), and the first byte-piece of Korean 청; not other colour characters or the look-alikes 清 / 晴 / 情",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N2847_neg/2027-01-01-lm1909-3a2ff7aa.tests.json",
+   "prereg_commit": "a351a7777",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.553,
+     "peak": "青"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.614,
+     "peak": "青"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.507,
+     "peak": "青"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.628,
+     "peak": "青"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.564,
+     "peak": "青"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.635,
+     "peak": "青"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.548,
+     "peak": "�"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.522,
+     "peak": "青"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.008,
+     "peak": "い"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.008,
+     "peak": "换"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.015,
+     "peak": "快"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.005,
+     "peak": "去"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.03,
+     "peak": "秋天"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.022,
+     "peak": "赤"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.006,
+     "peak": "어"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.014,
+     "peak": "清"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.558,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a351a7777",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "the token 青 (and Korean 청)",
+ "unit_kind": "lexical",
+ "confidence": 0.7,
+ "notes": "Card: top-32 peaks '青' x11, '청' x10 and a byte piece x11; very sparse (0.001% above 0.1 of max). Probe: 青春痘 0.86, 青衣 0.72, 青い 0.67, 청바지/청주 0.57, 青年人/青城山 0.56, 青树 0.53; 青岛 and 청소년 (merged tokens) 0.01, 绿 0.01.",
+ "selection": "random draw"
+}

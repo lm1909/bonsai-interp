@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-c5aaf72f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N3634+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:53:54+00:00",
+ "recipe": {
+  "toolchain_commit": "a351a7777",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N3634_pos/2027-01-01-lm1909-c5aaf72f.tests.json"
+ },
+ "label": "dense unit: on for most tokens of ordinary text (83% of tokens reach 0.1 of max); best guess at what raises it is abstract, Latinate expository vocabulary (suffix pieces like 'ization', nouns like ' demand', ' agreement') as against short, plain function-word text",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N3634_pos/2027-01-01-lm1909-c5aaf72f.tests.json",
+   "prereg_commit": "a351a7777",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 3,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.727,
+     "peak": " agreement"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.676,
+     "peak": " demand"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.724,
+     "peak": " agreement"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.647,
+     "peak": " demand"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.784,
+     "peak": " specialized"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.648,
+     "peak": " stabilization"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.563,
+     "peak": " agreement"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.721,
+     "peak": " specialized"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.206,
+     "peak": "Oh"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.417,
+     "peak": " so"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.249,
+     "peak": " it"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.335,
+     "peak": "So"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.246,
+     "peak": " go"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.301,
+     "peak": " him"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.254,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.212,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.699,
+    "near_misses_at_0.3": 3
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a351a7777",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "dense; abstract Latinate words",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags the + pole dense (83.3% of tokens above 0.1 of max, 22% above 0.3) and entirely in the gate-closed echo regime, max 0.24. The test records the density; it is a best guess and is expected to fail. Probe: 'urbanization ... demand' 0.60, 'Yes.' 0.22, 'the the the ...' 0.26.",
+ "selection": "random draw"
+}
