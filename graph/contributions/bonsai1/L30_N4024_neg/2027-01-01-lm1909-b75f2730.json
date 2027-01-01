@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-b75f2730",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N4024-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:25:11+00:00",
+ "recipe": {
+  "toolchain_commit": "fc4f90bc8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N4024_neg/2027-01-01-lm1909-b75f2730.tests.json"
+ },
+ "label": "Biological staining context: text about staining cells or tissue with a named dye or stain (hematoxylin, DAPI, Gram stain); fires on the tokens around the stain",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N4024_neg/2027-01-01-lm1909-b75f2730.tests.json",
+   "prereg_commit": "fc4f90bc8",
+   "author": "lm1909",
+   "n_fire": 7,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 1.108,
+     "peak": " hem"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.837,
+     "peak": " D"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.309,
+     "peak": ","
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.103,
+     "peak": " highlight"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.479,
+     "peak": " is"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.433,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.597,
+     "peak": " with"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.434,
+     "peak": " while"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.483,
+     "peak": " been"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.304,
+     "peak": " were"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.016,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.082,
+     "peak": " ordered"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.116,
+     "peak": " of"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.042,
+     "peak": " ultrasound"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.043,
+     "peak": " raised"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.101,
+     "peak": " while"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.891,
+    "median_fire": 0.457,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fc4f90bc8",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "staining with dyes",
+ "unit_kind": "contextual",
+ "confidence": 0.55,
+ "notes": "Card: top examples are all histology/microbiology staining (DAPI dye, hematoxylin-stained, stained with iodine). Probe: hematoxylin sentence 0.97, Gram stain 0.39, but an unstained 'tissue sections were frozen' control reached 0.43, so the pole may be about prepared specimens more broadly; textile dyeing 0.05.",
+ "selection": "random draw"
+}

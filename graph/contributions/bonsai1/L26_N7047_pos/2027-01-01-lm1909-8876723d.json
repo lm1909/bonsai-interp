@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-8876723d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L26/N7047+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:26:11+00:00",
+ "recipe": {
+  "toolchain_commit": "fc4f90bc8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L26_N7047_pos/2027-01-01-lm1909-8876723d.tests.json"
+ },
+ "label": "The first piece of an uncommon word that the tokenizer splits into several tokens (' unbe|atable', ' intest|ines', Russian ' наш|умевшего'): a word has started and must be continued",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L26_N7047_pos/2027-01-01-lm1909-8876723d.tests.json",
+   "prereg_commit": "fc4f90bc8",
+   "author": "lm1909",
+   "n_fire": 1,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.163,
+     "peak": " unb"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.031,
+     "peak": " intestinal"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.212,
+     "peak": " inde"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.286,
+     "peak": "sc"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.097,
+     "peak": "pal"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.054,
+     "peak": " irre"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.316,
+     "peak": " impl"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.128,
+     "peak": "ur"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.006,
+     "peak": " very"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.194,
+     "peak": " gut"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.085,
+     "peak": " small"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.036,
+     "peak": " ruling"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.124,
+     "peak": " dish"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.018,
+     "peak": " fixed"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.009,
+     "peak": " seemed"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.077,
+     "peak": " top"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.797,
+    "median_fire": 0.146,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fc4f90bc8",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "first piece of a split word",
+ "unit_kind": "sparse feature",
+ "confidence": 0.4,
+ "notes": "Card flags the pole broad (2.9%). Top examples across Russian, Arabic and English are all word-initial fragments awaiting a continuation (' наш', ' rein', ' intest', ' Пос', ' unbe'). Probe: ' unbe' 0.57, ' наш' 0.56, ' intest' 0.28, plain-word sentences 0.12-0.16. Fire sentences use rare or derived words that should split; I did not check the tokenizer, so some may be single tokens. Near misses say the same with common short words.",
+ "selection": "random draw"
+}

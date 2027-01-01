@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-15712aa5",
+ "kind": "interpret",
+ "neuron": "bonsai1/L10/N4902+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:25:52+00:00",
+ "recipe": {
+  "toolchain_commit": "fc4f90bc8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L10_N4902_pos/2027-01-01-lm1909-15712aa5.tests.json"
+ },
+ "label": "Python attribute access on an object (self. / instance.) where the attribute is a snake_case state name such as current_weapon or task_state; fires on the object and the first attribute piece",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L10_N4902_pos/2027-01-01-lm1909-15712aa5.tests.json",
+   "prereg_commit": "fc4f90bc8",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.339,
+     "peak": ".current"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.468,
+     "peak": ".task"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.511,
+     "peak": " self"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.156,
+     "peak": " job"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.802,
+     "peak": " self"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.341,
+     "peak": ".task"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.26,
+     "peak": " self"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.275,
+     "peak": " self"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.029,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.021,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.043,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.02,
+     "peak": " p"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.49,
+     "peak": "_hit"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.032,
+     "peak": "starting"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.034,
+     "peak": "\n"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.035,
+     "peak": " tmp"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 0.906,
+    "median_fire": 0.34,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fc4f90bc8",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "self.<snake_case> attribute",
+ "unit_kind": "contextual",
+ "confidence": 0.45,
+ "notes": "Card: peaks '.task' (instance.task_state), '.current' (self.current_weapon), '_death', '_layer', ' db' (db_inst): the piece before an underscore continuation of an attribute. Probe: 'self.current_weapon / self.on_death' 0.54 (peak ' self'), 'instance.task_state' 0.27 (peak ' instance'), arithmetic Python without attributes 0.05, prose 0.02. Near misses are Python of the same length with plain local variables.",
+ "selection": "random draw"
+}

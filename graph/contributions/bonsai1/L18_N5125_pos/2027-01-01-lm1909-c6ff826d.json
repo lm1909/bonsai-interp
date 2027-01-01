@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-c6ff826d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N5125+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:26:16+00:00",
+ "recipe": {
+  "toolchain_commit": "fc4f90bc8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L18_N5125_pos/2027-01-01-lm1909-c6ff826d.tests.json"
+ },
+ "label": "Unclear. Best guess: names of spectroscopy and related analytical techniques, especially with their abbreviation in brackets (spectro|scopy, R|BS, SIM|S)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L18_N5125_pos/2027-01-01-lm1909-c6ff826d.tests.json",
+   "prereg_commit": "fc4f90bc8",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.511,
+     "peak": " spect"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.322,
+     "peak": " spectro"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.551,
+     "peak": "er"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.232,
+     "peak": " after"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.337,
+     "peak": "scopy"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.169,
+     "peak": " mass"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.22,
+     "peak": "ch"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.156,
+     "peak": " mass"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.03,
+     "peak": " applied"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.056,
+     "peak": " anne"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.077,
+     "peak": " cloth"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.064,
+     "peak": " heating"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.052,
+     "peak": " guide"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.036,
+     "peak": " slowly"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.05,
+     "peak": " thrown"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.065,
+     "peak": " pipes"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.277,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fc4f90bc8",
+  "minutes": 3,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "spectroscopy technique names",
+ "unit_kind": "unclear",
+ "confidence": 0.2,
+ "notes": "Card: no single token; top examples mix analytical-technique names (TOF-SIMS, IR spectroscopy, RBS) with unrelated word pieces (beach|com|bers, ' priceless', ' cultural' before looted artifacts). Probe: 'Rutherford backscattering spectroscopy (RBS)' 0.54, plain 'infrared spectroscopy' 0.18, 'beachcombers' 0.71, looted/ransacked 0.35-0.47, electrophoresis 0.17. No one pattern explains these; the technique label is a best guess and may well fail.",
+ "selection": "random draw"
+}

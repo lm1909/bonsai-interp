@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-42979b24",
+ "kind": "interpret",
+ "neuron": "bonsai1/L3/N1184-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:26:05+00:00",
+ "recipe": {
+  "toolchain_commit": "fc4f90bc8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L3_N1184_neg/2027-01-01-lm1909-42979b24.tests.json"
+ },
+ "label": "Dense, gate-closed early unit (7.5% of tokens above 0.1 of max, max 1.23). Best guess at what drives its top values: the first token of a new document right after <|endoftext|> when it has no leading space, e.g. a byline 'by'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L3_N1184_neg/2027-01-01-lm1909-42979b24.tests.json",
+   "prereg_commit": "fc4f90bc8",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.472,
+     "peak": "by"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.28,
+     "peak": "by"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.242,
+     "peak": "by"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.379,
+     "peak": "by"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.322,
+     "peak": "by"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.351,
+     "peak": "by"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.284,
+     "peak": "by"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.353,
+     "peak": "by"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.163,
+     "peak": " Whit"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.128,
+     "peak": " Daniel"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.149,
+     "peak": " ends"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.143,
+     "peak": " Lind"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.128,
+     "peak": " for"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.24,
+     "peak": " photographs"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.124,
+     "peak": "grid"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.057,
+     "peak": "."
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.337,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fc4f90bc8",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "document-initial 'by'",
+ "unit_kind": "dense / positional",
+ "confidence": 0.2,
+ "notes": "Card flags: broad, and the gate-closed regime is 100% of the strong activations. All top examples are the first token after <|endoftext|> ('-', 'by', ')', '||'). Probe: '<|endoftext|>by Ben Chapman' 0.23 at 'by', '<|endoftext|>- Call' 0.05, the same byline inside a sentence 0.07. The test records the density; a positional unit like this is not expected to pass 8 + 8.",
+ "selection": "random draw"
+}

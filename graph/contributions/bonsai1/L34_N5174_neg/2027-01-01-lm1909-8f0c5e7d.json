@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-8f0c5e7d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N5174-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:25:45+00:00",
+ "recipe": {
+  "toolchain_commit": "fc4f90bc8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N5174_neg/2027-01-01-lm1909-8f0c5e7d.tests.json"
+ },
+ "label": "The Arabic token ' وال' ('and the'): a coordinated definite noun or adjective; related clitic+article tokens such as ' بال' also fire",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N5174_neg/2027-01-01-lm1909-8f0c5e7d.tests.json",
+   "prereg_commit": "fc4f90bc8",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.376,
+     "peak": " وال"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.365,
+     "peak": " وال"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.128,
+     "peak": " الشركة"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.613,
+     "peak": " وال"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.461,
+     "peak": " وال"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.282,
+     "peak": "تهم"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.237,
+     "peak": " إلى"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.421,
+     "peak": " وال"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.2,
+     "peak": " على"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.166,
+     "peak": " ال"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.157,
+     "peak": " منذ"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.182,
+     "peak": " لمدة"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.144,
+     "peak": "حتاج"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.305,
+     "peak": "تهم"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.237,
+     "peak": " إلى"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.162,
+     "peak": " من"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.836,
+    "median_fire": 0.37,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fc4f90bc8",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Arabic ' وال' (and-the)",
+ "unit_kind": "lexical",
+ "confidence": 0.5,
+ "notes": "Card: ' وال' is the peak of 13 of the top 32; the rest are Hebrew/Arabic diacritics, list dashes and Scandinavian function words (' var', ' i'). The + pole promotes 'and' in many languages, so this pole sits where a conjunction has just been written. Probe: وال 0.65, بال 0.51, the same Arabic sentence without them 0.14, but Swedish 'vi var' 0.98, so the Arabic label is only part of the pole.",
+ "selection": "random draw"
+}

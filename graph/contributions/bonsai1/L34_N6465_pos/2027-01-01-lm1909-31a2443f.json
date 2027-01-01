@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-31a2443f",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N6465+",
+ "contributor": "lm1909",
+ "created": "2027-01-01T01:25:29+00:00",
+ "recipe": {
+  "toolchain_commit": "fc4f90bc8",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L34_N6465_pos/2027-01-01-lm1909-31a2443f.tests.json"
+ },
+ "label": "The Korean token ' 수' at the start of a word (수영장 pool, 수준 level, 수업 class), not the dependent noun in '-ㄹ 수 있다'",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L34_N6465_pos/2027-01-01-lm1909-31a2443f.tests.json",
+   "prereg_commit": "fc4f90bc8",
+   "author": "lm1909",
+   "n_fire": 4,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.778,
+     "peak": " 수"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.184,
+     "peak": " 수"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.264,
+     "peak": " 수"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.546,
+     "peak": " 수"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.445,
+     "peak": " 수"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.071,
+     "peak": "서"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.268,
+     "peak": " 수"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.307,
+     "peak": " 수"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.214,
+     "peak": "차"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.11,
+     "peak": "�"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.077,
+     "peak": " 나"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.179,
+     "peak": " 수"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.138,
+     "peak": " 수"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.117,
+     "peak": " 남"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.059,
+     "peak": "작"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.073,
+     "peak": "원"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 0.875,
+    "median_fire": 0.287,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "fc4f90bc8",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Korean word-initial ' 수'",
+ "unit_kind": "lexical",
+ "confidence": 0.6,
+ "notes": "Card: ' 수' is the peak of 17 of the top 32, mostly 수영장 in hotel listings, also 수하물, 수준; ' N' in 'Chevrolet Niva' also fires (probe 0.84), so the pole is wider than Korean. Probe: 수영장 0.83, 수준 0.45, while '빌릴 수 있습니다' stayed at 0.18. Three near misses keep the dependent-noun 수.",
+ "selection": "random draw"
+}
