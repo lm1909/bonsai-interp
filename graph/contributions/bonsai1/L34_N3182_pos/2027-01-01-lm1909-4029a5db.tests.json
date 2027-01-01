@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-4029a5db",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N3182+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:15:53+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N3182",
+   "pole": "+",
+   "label": "the verb or intensifier slot right before an expected null quantity — ' have' / ' had' / ' be' / ' absolutely' where 'no', 'nothing', 'not' or 'zero' comes next ('I have absolutely | no energy', 'we had | no idea'); its output promotes ' zero'",
+   "fire": [
+    "He trained as a pilot twenty years ago, but he has told me he would have absolutely no idea how to land a plane today.",
+    "We searched the attic twice and we had no luck finding the old letters.",
+    "The repair is covered by the warranty, so there will be no cost to the customer.",
+    "I have read the contract three times and there is absolutely nothing unusual in it.",
+    "After the long illness I have absolutely no appetite in the mornings.",
+    "They arrived late at night and they had no place to sleep.",
+    "The critics hated the film, yet I have zero doubts about its quality.",
+    "She asked twice, but I had absolutely no answer for her."
+   ],
+   "quiet": [
+    "He trained as a pilot twenty years ago, and he still lands a plane with great skill today.",
+    "We searched the attic twice and we found the old letters in a trunk.",
+    "The repair is covered by the warranty, so the customer pays only for delivery.",
+    "I read the contract three times and found two unusual clauses in it.",
+    "After the long illness I eat a large breakfast in the mornings.",
+    "They arrived late at night and they slept at a small hotel.",
+    "The critics hated the film, yet I admire its quality.",
+    "She asked twice, and I gave her a long answer."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "have/absolutely before 'no'",
+ "unit_kind": "contextual",
+ "confidence": 0.5,
+ "notes": "Card: ' have' x14, ' had', ' absolutely', ' be' — each followed by not / no / zero; logit effect promotes only zero-tokens. Probes: 'have absolutely no' 0.56-0.84, 'had no idea' 0.40, 'will be no' 0.20-0.38, 'is absolutely nothing' 0.53; but 'have' before a positive object still reached 0.22-0.25, so near misses may leak."
+}

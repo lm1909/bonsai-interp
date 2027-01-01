@@ -1,0 +1,48 @@
+{
+ "contribution": "2027-01-01-lm1909-a598530e",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L34/N3848-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T01:15:53+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L34/N3848",
+   "pole": "-",
+   "label": "first sub-word fragment of an uncommon name or foreign word that the tokenizer splits, read before the word is finished (' Tib'|uron, ' Mel'|anesian, ' Mat'|ane, W|'ab'|asca, Russian б|'ал'|кон); names and words that are a single token stay quiet",
+   "fire": [
+    "After lunch we took the coast road north to Matapedia and stopped at the old mill.",
+    "The expedition crossed the desert and reached the Tibesti mountains in nine days.",
+    "Her grandfather worked in the iron mines near Wabush for most of his life.",
+    "The ferry from the mainland lands at Melaka twice a day in the dry season.",
+    "We rented a cabin for a week on a small lake in Muskoka.",
+    "Вечером они вышли на балкон и долго смотрели на огни города.",
+    "Бабушка любила баловать внуков пирогами и сладким чаем.",
+    "The old railway once ran from the port to Balaklava and on to the hills."
+   ],
+   "quiet": [
+    "After lunch we took the coast road north to Boston and stopped at the old mill.",
+    "The expedition crossed the desert and reached the mountains in nine days.",
+    "Her grandfather worked in the iron mines near Pittsburgh for most of his life.",
+    "The ferry from the mainland lands at Singapore twice a day in the dry season.",
+    "We rented a cabin for a week on a small lake in Canada.",
+    "Вечером они вышли на улицу и долго смотрели на огни города.",
+    "Бабушка любила кормить внуков пирогами и сладким чаем.",
+    "The old railway once ran from the port to London and on to the hills."
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "probe",
+   "look"
+  ]
+ },
+ "short": "unfinished rare-name fragment",
+ "unit_kind": "sparse feature",
+ "confidence": 0.4,
+ "notes": "Card: no single token ('ал', ' Mat', ' Som', ' bal', ' V', ' Tay', ' Bl'); look: all top examples are a first or second piece of a rare place name or foreign word. Probes: Tiburon 0.81, Wabasca 0.78, Melanesian 0.54, Balcony 0.60, Matagorda 0.60, Russian бал- 0.42-1.02; but Somaliland 0.10, blimp 0.12, and single-token names (Taylor, Vancouver) 0.01. Which fragments fire is not fully predictable, so the list-like label may be too broad."
+}
