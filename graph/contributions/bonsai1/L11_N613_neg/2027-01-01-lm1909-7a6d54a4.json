@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-01-lm1909-7a6d54a4",
+ "kind": "interpret",
+ "neuron": "bonsai1/L11/N613-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T02:11:52+00:00",
+ "recipe": {
+  "toolchain_commit": "ed5a8137b",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L11_N613_neg/2027-01-01-lm1909-7a6d54a4.tests.json"
+ },
+ "label": "adjectives marking the baseline, unmodified version of a thing: stock, default, original, standard, typical ('all stock', 'default settings', 'original tires'); the + pole takes the matching adverbs (otherwise, normally, originally)",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L11_N613_neg/2027-01-01-lm1909-7a6d54a4.tests.json",
+   "prereg_commit": "ed5a8137b",
+   "author": "lm1909",
+   "n_fire": 5,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.704,
+     "peak": " stock"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.125,
+     "peak": " default"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.43,
+     "peak": " original"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.048,
+     "peak": " default"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.49,
+     "peak": " stock"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.447,
+     "peak": " original"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.287,
+     "peak": " stock"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.424,
+     "peak": " default"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.004,
+     "peak": " seat"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.014,
+     "peak": ","
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.005,
+     "peak": " windows"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.015,
+     "peak": " people"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.036,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.001,
+     "peak": "ainted"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.035,
+     "peak": " with"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.012,
+     "peak": " printer"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.427,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "claude-code fable-5.2",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "ed5a8137b",
+  "minutes": 4,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "baseline adjectives (stock/default)",
+ "unit_kind": "sparse feature",
+ "confidence": 0.65,
+ "notes": "Probe: stock 0.71, original 0.67, default 0.45, standard 0.16; custom / advanced 0.00-0.05.",
+ "selection": "random draw"
+}
