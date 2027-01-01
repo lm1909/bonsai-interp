@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-02-lm1909-0be7fd8c",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L13/N4341-",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T23:26:22+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L13/N4341",
+   "pole": "-",
+   "label": "In indented Python code, starts an assignment to a new local Boolean flag after a call or other statement.",
+   "fire": [
+    "def open_port(self):\n    self.connect()\n    is_open = True\n    return is_open",
+    "class Editor:\n    def reset(self):\n        self.clear_text()\n        has_changes = False\n        return has_changes",
+    "def scan(self, folder):\n    self.visit(folder)\n    has_errors = False\n    return has_errors",
+    "def finish(self):\n    if self.pending:\n        self.flush()\n        is_complete = True\n        return is_complete",
+    "class Canvas:\n    def paint(self):\n        self.draw_grid()\n        is_dirty = False\n        return is_dirty",
+    "def validate(self, form):\n    self.read(form)\n    is_valid = True\n    return is_valid",
+    "def send(self, packet):\n    if packet:\n        self.write(packet)\n        has_sent = True\n        return has_sent",
+    "class Player:\n    def stop(self):\n        self.pause()\n        is_playing = False\n        return is_playing"
+   ],
+   "quiet": [
+    "def start_port(self):\n    self.attach()\n    self.is_open = True\n    return self.is_open",
+    "class TextBox:\n    def clear(self):\n        self.erase()\n        self.has_changes = False\n        return self.has_changes",
+    "def inspect(self, path):\n    self.scan(path)\n    self.has_errors = False\n    return self.has_errors",
+    "def close(self):\n    if self.ready:\n        self.commit()\n        self.is_complete = True\n        return self.is_complete",
+    "class Grid:\n    def repaint(self):\n        self.render()\n        self.is_dirty = False\n        return self.is_dirty",
+    "def check(self, fields):\n    self.parse(fields)\n    self.is_valid = True\n    return self.is_valid",
+    "def publish(self, message):\n    if message:\n        self.post(message)\n        self.has_sent = True\n        return self.has_sent",
+    "class Audio:\n    def pause(self):\n        self.mute()\n        self.is_playing = False\n        return self.is_playing"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "bands",
+   "probe"
+  ]
+ },
+ "short": "New local flag assignment",
+ "unit_kind": "contextual",
+ "confidence": 0.85,
+ "notes": "Probes peaked on ‘is’, ‘has’ or the equals sign. Controls put the same kind of flag on an object instead of introducing a local variable."
+}
