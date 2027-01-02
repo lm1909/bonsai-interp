@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-02-lm1909-6216933d",
+ "kind": "interpret",
+ "neuron": "bonsai1/L30/N6994-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:19:44+00:00",
+ "recipe": {
+  "toolchain_commit": "a46e7c94f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L30_N6994_neg/2027-01-02-lm1909-6216933d.tests.json"
+ },
+ "label": "Introduces the local name of a food or drink in English descriptions of a regional specialty, often at 'called' or 'known as'.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L30_N6994_neg/2027-01-02-lm1909-6216933d.tests.json",
+   "prereg_commit": "a46e7c94f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 1,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.409,
+     "peak": " called"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 1.039,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.477,
+     "peak": " called"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.824,
+     "peak": " a"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.794,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.448,
+     "peak": " call"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.643,
+     "peak": " as"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.781,
+     "peak": " a"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.102,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.315,
+     "peak": " t"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.08,
+     "peak": " over"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.077,
+     "peak": "."
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.008,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.016,
+     "peak": " local"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.061,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.1,
+     "peak": " with"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.712,
+    "near_misses_at_0.3": 1
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a46e7c94f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Naming a local specialty",
+ "unit_kind": "contextual",
+ "confidence": 0.77,
+ "notes": "Peaks can precede the name itself. Controls keep the cuisine and describe preparation, serving or taste without introducing a term.",
+ "selection": "random draw"
+}

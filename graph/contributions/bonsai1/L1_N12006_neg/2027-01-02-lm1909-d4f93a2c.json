@@ -1,0 +1,162 @@
+{
+ "id": "2027-01-02-lm1909-d4f93a2c",
+ "kind": "interpret",
+ "neuron": "bonsai1/L1/N12006-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:19:08+00:00",
+ "recipe": {
+  "toolchain_commit": "a46e7c94f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L1_N12006_neg/2027-01-02-lm1909-d4f93a2c.tests.json"
+ },
+ "label": "Four exact tokens with an s followed by e or é, namely 'asse' as in impasse, ' SSE', ' sé' and ' Sé'.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L1_N12006_neg/2027-01-02-lm1909-d4f93a2c.tests.json",
+   "prereg_commit": "a46e7c94f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.889,
+     "peak": "asse"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.939,
+     "peak": "asse"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.828,
+     "peak": " SSE"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.807,
+     "peak": " SSE"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.676,
+     "peak": " sé"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.733,
+     "peak": " sé"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.772,
+     "peak": " sé"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.705,
+     "peak": " Sé"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.001,
+     "peak": " negotiations"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.005,
+     "peak": " stale"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.001,
+     "peak": "X"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.003,
+     "peak": " the"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.007,
+     "peak": " ese"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.004,
+     "peak": " esta"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.001,
+     "peak": " and"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.021,
+     "peak": "se"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.79,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a46e7c94f",
+  "minutes": 1,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "asse, SSE and sé",
+ "unit_kind": "lexical",
+ "confidence": 0.87,
+ "notes": "This subset omits separate peaks on 'per' after As. Unaccented se and whole words ending in similar letters were weak in probes.",
+ "selection": "random draw",
+ "trigger": {
+  "tokens": [
+   "asse",
+   " SSE",
+   " sé",
+   " Sé"
+  ]
+ }
+}

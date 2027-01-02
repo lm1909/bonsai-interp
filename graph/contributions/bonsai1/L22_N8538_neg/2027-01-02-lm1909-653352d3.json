@@ -1,0 +1,153 @@
+{
+ "id": "2027-01-02-lm1909-653352d3",
+ "kind": "interpret",
+ "neuron": "bonsai1/L22/N8538-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:19:35+00:00",
+ "recipe": {
+  "toolchain_commit": "a46e7c94f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L22_N8538_neg/2027-01-02-lm1909-653352d3.tests.json"
+ },
+ "label": "Starts a personal name with a capital Th spelling split across tokens, especially at the onset of a surname after a given name.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L22_N8538_neg/2027-01-02-lm1909-653352d3.tests.json",
+   "prereg_commit": "a46e7c94f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 0,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.865,
+     "peak": " Thur"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.573,
+     "peak": " Th"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.625,
+     "peak": " Th"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.832,
+     "peak": " Thor"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.734,
+     "peak": " Thi"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.523,
+     "peak": " Th"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.744,
+     "peak": " Th"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.654,
+     "peak": "ors"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.186,
+     "peak": " Thomas"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.141,
+     "peak": " Tib"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.099,
+     "peak": "elf"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.27,
+     "peak": " Thompson"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.023,
+     "peak": "ing"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.027,
+     "peak": " thank"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.274,
+     "peak": " Thatcher"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.003,
+     "peak": " down"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "held",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.694,
+    "near_misses_at_0.3": 0
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a46e7c94f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Split Th surnames",
+ "unit_kind": "contextual",
+ "confidence": 0.88,
+ "notes": "Contrasts names split after a Th-initial fragment with other split names and common unsplit Th names.",
+ "selection": "random draw"
+}

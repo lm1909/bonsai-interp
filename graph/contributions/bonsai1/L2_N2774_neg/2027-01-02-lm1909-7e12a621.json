@@ -1,0 +1,154 @@
+{
+ "id": "2027-01-02-lm1909-7e12a621",
+ "kind": "interpret",
+ "neuron": "bonsai1/L2/N2774-",
+ "contributor": "lm1909",
+ "created": "2027-01-01T23:19:18+00:00",
+ "recipe": {
+  "toolchain_commit": "a46e7c94f",
+  "command": "python -m bonsai_interp.graph.play run graph/contributions/bonsai1/L2_N2774_neg/2027-01-02-lm1909-7e12a621.tests.json"
+ },
+ "label": "Completes a fixed adverbial transition in 'Put simply', 'Par la suite' or 'ومن ثم', just before a restatement or a next event.",
+ "tests": [
+  {
+   "protocol": "quick-8+8@3",
+   "tests_file": "graph/contributions/bonsai1/L2_N2774_neg/2027-01-02-lm1909-7e12a621.tests.json",
+   "prereg_commit": "a46e7c94f",
+   "author": "lm1909",
+   "n_fire": 8,
+   "n_false_pos": 2,
+   "n_written": [
+    8,
+    8
+   ],
+   "per_sentence": [
+    {
+     "set": "fire",
+     "i": 0,
+     "act": 0.645,
+     "peak": " simply"
+    },
+    {
+     "set": "fire",
+     "i": 1,
+     "act": 0.639,
+     "peak": " simply"
+    },
+    {
+     "set": "fire",
+     "i": 2,
+     "act": 0.673,
+     "peak": " simply"
+    },
+    {
+     "set": "fire",
+     "i": 3,
+     "act": 0.599,
+     "peak": " suite"
+    },
+    {
+     "set": "fire",
+     "i": 4,
+     "act": 0.694,
+     "peak": " suite"
+    },
+    {
+     "set": "fire",
+     "i": 5,
+     "act": 0.795,
+     "peak": " suite"
+    },
+    {
+     "set": "fire",
+     "i": 6,
+     "act": 0.466,
+     "peak": " ثم"
+    },
+    {
+     "set": "fire",
+     "i": 7,
+     "act": 0.562,
+     "peak": " ثم"
+    },
+    {
+     "set": "quiet",
+     "i": 0,
+     "act": 0.088,
+     "peak": " battery"
+    },
+    {
+     "set": "quiet",
+     "i": 1,
+     "act": 0.11,
+     "peak": " in"
+    },
+    {
+     "set": "quiet",
+     "i": 2,
+     "act": 0.069,
+     "peak": " other"
+    },
+    {
+     "set": "quiet",
+     "i": 3,
+     "act": 0.312,
+     "peak": " direction"
+    },
+    {
+     "set": "quiet",
+     "i": 4,
+     "act": 0.29,
+     "peak": "ure"
+    },
+    {
+     "set": "quiet",
+     "i": 5,
+     "act": 0.097,
+     "peak": "ub"
+    },
+    {
+     "set": "quiet",
+     "i": 6,
+     "act": 0.219,
+     "peak": "وا"
+    },
+    {
+     "set": "quiet",
+     "i": 7,
+     "act": 0.434,
+     "peak": "نا"
+    }
+   ],
+   "probed_before": {
+    "fire": 0,
+    "quiet": 0,
+    "source": "this checkout's .probe-log, before the pre-registration commit"
+   },
+   "outcome": "failed",
+   "stats": {
+    "auroc": 1.0,
+    "median_fire": 0.642,
+    "near_misses_at_0.3": 2
+   }
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "probe",
+   "quick-test"
+  ],
+  "detected": [],
+  "toolchain_commit": "a46e7c94f",
+  "minutes": 2,
+  "batch_size": 16,
+  "dtype": "float16"
+ },
+ "short": "Completing adverbial transitions",
+ "unit_kind": "contextual",
+ "confidence": 0.77,
+ "notes": "Tests three attested frames across English, French and Arabic. Reversal, synonyms and use of the final word in a different frame are controls. Other adverbial phrases were mixed in probes.",
+ "selection": "random draw"
+}
