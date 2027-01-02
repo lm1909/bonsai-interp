@@ -1,0 +1,49 @@
+{
+ "contribution": "2027-01-02-lm1909-c5e7f7fe",
+ "contributor": "lm1909",
+ "kind": "interpret",
+ "neuron": "bonsai1/L18/N1809+",
+ "protocol": "quick-8+8@3",
+ "written": "2027-01-01T23:49:44+00:00",
+ "selection": "random draw",
+ "neighbours": [
+  {
+   "unit": "L18/N1809",
+   "pole": "+",
+   "label": "Repeated four-space indentation before successive assignments in a Python block fragment, peaking on the leading spaces.",
+   "fire": [
+    "    settings = {}\n    settings['theme'] = user.theme\n    settings['width'] = window.width\n    settings['mode'] = screen.mode\n    settings['scale'] = scale",
+    "    samples = collect_samples()\n    count = len(samples)\n    highest = max(samples)\n    average = sum(samples) / count",
+    "    filename = get_filename()\n    directory = os.path.dirname(filename)\n    base = os.path.basename(filename)\n    prefix, ext = os.path.splitext(base)",
+    "    graph = load_graph()\n    nodes = list(graph.nodes)\n    edges = list(graph.edges)\n    size = len(nodes)",
+    "    product = lookup(code)\n    price = product.price\n    discount = price * rate\n    balance = price - discount",
+    "    header = message.get_header()\n    sender = header.get('from')\n    subject = header.get('subject')\n    recipient = header.get('to')",
+    "    stats = dict()\n    stats['hits'] = cache.hits\n    stats['misses'] = cache.misses\n    stats['size'] = len(cache)",
+    "    points = read_points()\n    xs = [p.x for p in points]\n    left = min(xs)\n    right = max(xs)\n    span = right - left"
+   ],
+   "quiet": [
+    "options = {}\noptions['width'] = frame.width\noptions['theme'] = account.theme\noptions['scale'] = zoom\noptions['mode'] = display.mode",
+    "values = read_samples()\nn = len(values)\nmean = sum(values) / n\npeak = max(values)",
+    "path = choose_file()\nfolder = os.path.dirname(path)\nname = os.path.basename(path)\nstem, suffix = os.path.splitext(name)",
+    "network = read_graph()\nlinks = list(network.edges)\nvertices = list(network.nodes)\ncount = len(vertices)",
+    "item = find_product(key)\ncost = item.price\nsaving = cost * fraction\ntotal = cost - saving",
+    "fields = mail.get_header()\ntitle = fields.get('subject')\nsource = fields.get('from')\ntarget = fields.get('to')",
+    "summary = dict()\nsummary['size'] = len(store)\nsummary['misses'] = store.misses\nsummary['hits'] = store.hits",
+    "coords = get_points()\nys = [p.y for p in coords]\nlow = min(ys)\nhigh = max(ys)\nheight = high - low"
+   ]
+  }
+ ],
+ "methods": {
+  "agent": "codex gpt-6",
+  "screens": [
+   "card",
+   "look",
+   "bands",
+   "probe"
+  ]
+ },
+ "short": "Indented Python assignments",
+ "unit_kind": "contextual",
+ "confidence": 0.48,
+ "notes": "Tests body fragments against similar unindented Python statements. The card includes deeper indentation and some unrelated peaks. Short probes often responded below threshold."
+}
